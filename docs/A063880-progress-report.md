@@ -396,3 +396,33 @@ This places the `|F| = 1` case of 2a in the territory of equations `φ(n)/n = a/
 totient problem and its relatives. That literature (Lehmer, Cohen–Hagis, Pomerance) has
 finiteness and structure results for fixed `ω(n)`, but no result for all `ω`. Still open, but now
 in a standard form.
+
+### 8.5 The `|F| = 1` case in the language of totient equations; literature
+
+With `n = ∏_S q = u·k`, the theorem of §8.4 reads simply
+
+  **`φ(n)/n = σ(p^e) / (2(1 + p^e)) = r(p,e)/2`**, with `n` odd, squarefree and coprime to `p`.
+
+So the degenerate configurations of our `σ/σ*` problem are exactly **solutions of a
+`φ(n)/n`-equation**. The original problem is `∏ r = 2`; the degenerate one is `φ(n)/n = r(p,e)/2`.
+
+**Extra structure.**
+* The reduced denominator of `φ(n)/n` is `n/gcd(n, φ(n))`, which here must equal `u/h'`. Hence
+  every prime of `k` divides `φ(n)`: each `r | k` divides `q − 1` for some `q ∈ S`. This is
+  Graham's chain again, rooted at the primes of `u = (p^e+1)/(p+1)`.
+* `ω(n) ≤ v₂(e+1) − 2` (Lemma C), so for each `(p, e)` there are only finitely many `n`.
+
+**State of the art for this type of equation.**
+* *Lehmer's totient problem* (`φ(n) | n−1`): open since 1932. Cohen–Hagis showed `ω(n) ≥ 14`
+  and `n > 10^20`. Pomerance showed `n ≤ r^{2^r}` when `ω(n) ≤ r`, and that the counting
+  function is `O(x^{1/2} log^{3/4} x)`.
+* *`φ(n) = (2/3)(n+1)`* (Steinerberger's conjecture, arXiv 2504.19915, 2025). The solutions are
+  squarefree, `p ∤ r−1` for prime factors `p, r`, and the classification is complete up to 4
+  prime factors. There are no solutions with 5 or 6 prime factors (computer-assisted), and only
+  finitely many for each fixed `ω`. **The general conjecture remains open.**
+
+**Conclusion for 2a.** The `|F| = 1` case is a member of the same family, a `φ(n)/n = target`
+equation with Graham-chain structure. In that family, *every* known result is "classified up to
+`ω ≤ c`, finite for each fixed `ω`, open in general". Our status fits exactly that pattern:
+`|S| ≥ 5` by computation, finiteness for each `(p, e)` by Lemma C. A proof of 2a for all `k`
+would, in method, also be a breakthrough on problems like Steinerberger's.
