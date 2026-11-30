@@ -136,7 +136,7 @@ AI-assisted work on math conjectures: Lean 4 formal verification and public writ
 - [ ] 7. 📍 **下界 9 ∣ n / 27 ∣ n**
   - [x] 含 3 的偶数三素数核心不存在（Lean）
   - [x] 分支 v₂ = v₃ = 2 至少还需 2 个平方素数（Lean）；至少 4 个 ≥ 11 的素数（计算机辅助）
-  - [x] **偶数三素数核心 2^a·q^b·s^c 对所有 a 都不存在**（纸面证明 + 有限精确计算；不依赖梅森性质）⇒ 素因子 ≤ 3 的核心只有 108
+  - [x] **偶数三素数核心 2^a·q^b·s^c 对所有 a 都不存在**（Lean：`not_core_even_three_prime`）⇒ **素因子 ≤ 3 的核心只有 108**（Lean：`eq_108_of_card_primeFactors_le_three`）
   - [ ] 📍 **给 a = v₂(n) 定上界**——不含 3 的偶数核心中 r(2,a) → 2，Dickson 型有限性失效，这是整个问题的核心难点
 - [ ] 8. 把计算机辅助结果 Lean 化
 - [ ] 9. 一般情形：Zsigmondy 本原素因子等方法（研究性）
