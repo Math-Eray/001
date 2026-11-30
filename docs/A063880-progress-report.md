@@ -1044,3 +1044,66 @@ primitive primes of `(1+q^e)/(q+1)` must lie in `S` or divide `σ(q'^{e'})` for 
 Combined with Lemma C, which gives `|S| ≤ W(F) − 1 ≤ Σ_F log₂(e+1)`, the aim is a counting
 contradiction between Zsigmondy primes, which grow like `Σ τ(e)`, and the 2-adic budget, which
 grows like `Σ log e`.
+
+## 21. Spoof solutions of `σ = 2σ*`: what the multiplicative structure alone can and cannot do
+
+**Definition.** A *spoof* is a list of distinct integer bases `x_i` with `|x_i| ≥ 2` and exponents
+`a_i ≥ 2` such that
+
+  `∏ r̃(x_i, a_i) = 2`,  where `r̃(x,a) = (1 + x + ⋯ + x^a)/(1 + x^a)`.
+
+Exponent 1 is excluded because it gives ratio 1. A spoof is *primitive* if no proper sub-product
+equals 1 or 2. The genuine solution is `{2², 3³}`, that is, `108`.
+
+**Explicit spoofs.** Each was verified with exact rational arithmetic.
+
+| bases^exponents | type |
+|---|---|
+| `3² · 4² · 12² · 13³ · 17³` | all positive; composite bases 4 and 12 |
+| `4² · 5³ · 8² · 13³ · 27² · 28³` | all positive; composite bases |
+| `4² · 7² · 8³ · 12² · 13³ · 17³` | all positive; composite bases |
+| `(−9)³ · 2³ · 4⁵` | negative base |
+| `(−5)³ · 2⁴ · 4³` | negative base |
+
+**Theorem (rigorous, by example).** Fix any argument that uses only the following:
+
+* the product formula `R = ∏ r̃(x,a)` over a list of distinct positive integer bases `≥ 2` with
+  exponents `≥ 2`;
+* the "core" reduction.
+
+Such an argument cannot prove the conjecture. The first spoof above satisfies every such
+constraint, yet it is not `108`. A proof must use that the bases are **primes**, or at least
+that they are **pairwise coprime**: every positive spoof found shares factors between bases,
+for example `4` and `12`.
+
+**Rigidity (search result, bounded).** No spoof with **pairwise coprime** bases was found:
+
+* positive or negative bases, `|x| ≤ 120`, exponents `≤ 10`, at most 4 bases;
+* positive bases, `x ≤ 40`, exponents `≤ 8`, at most 6 bases.
+
+Compare odd perfect numbers. There Descartes' spoof `3²·7²·11²·13²·22021` has pairwise coprime
+positive bases, and the BYU group found many such spoofs. So, **within the searched range**,
+`σ = 2σ*` is more rigid than the odd-perfect-number equation: coprimality alone already blocks
+spoofs. This is evidence, not a theorem.
+
+**The mechanism behind spoofs and behind 108: a telescoping identity.** As polynomials,
+
+  `Φ₃(x) = Φ₆(x+1)`,  hence  `r̃(x, 2) · r̃(x+1, 3) = ((x+1)² + 1)/(x² + 1)`.
+
+* `x = 2` gives `10/5 = 2`. **This is exactly 108 = 2²·3³.** It is also the only `x` with this
+  pair equal to 2, since `(x+1)²+1 = 2(x²+1)` gives `x² = 2x`.
+* The spoofs reuse the same coincidence. For example, `Φ₃(12) = Φ₆(13) = 157` in the first
+  spoof. Also `Φ₆(17) = 273 = Φ₃(3)·Φ₃(4)`.
+* For **prime** bases, the pair `(x, x+1)` must consist of consecutive primes, which forces
+  `x = 2`. This is a concrete reason why primality is the rigid ingredient.
+
+**Consequence for the proof strategy.** Every successful argument must exploit primality in the
+way the identity above suggests. The cancellations that make spoofs possible are coincidences
+between cyclotomic values at *different* bases, such as `Φ_m(x) = Φ_n(y)` or products of them.
+Classifying when such coincidences can happen with prime bases is a well-posed sub-problem. For
+two values it is a Goormaghtigh / Ramanujan–Nagell-type equation. It targets exactly what the
+spoofs show is necessary.
+
+Scripts: `scripts/a063880_spoof_any.py` (any sign; coprime and non-coprime modes),
+`scripts/a063880_spoof_positive.py`, `scripts/a063880_spoof_positive_coprime.py`.
+All were run on the user's machine.
