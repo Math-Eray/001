@@ -18,6 +18,8 @@ STATUS TheoremT*: PROVED (conditional on D, E)
 STATUS TheoremR: PROVED (conditional on the explicit conditions D_0 + D_R/D″ of §6.7; E NOT needed for orbits that stay irrational — Round 9)
 STATUS LemmaD″: OPEN — weaker than D (9^-2s instead of 9^-s), still an infinite Diophantine condition
 STATUS PropositionC1: PROVED (if L=f(L)∈X exists: a_{s+1}(L) is determined by the explicit number f(r_s^σ) up to relative error 9^-s/3)
+STATUS PropositionG: PROVED (a ghost one-sided fixed point ρ cannot coexist with an irrational fixed point L ∈ I(b_σ(ρ)))
+STATUS LemmaD_0 (no ghosts): OPEN — reduced to a rational-root condition on an explicit cubic; none for t≤1200 (817k candidates)
 STATUS Conjecture: OPEN
 ```
 
@@ -549,3 +551,51 @@ CGMU 及其后续工作（Nogueira–Pires–Rosales，Gaivão–Pires）的“�
    最深分支上尾项的分母依次增长（例如 $10^{1.7}\to10^{2.9}$），看不到同余规律。
 
 **路线 E2：ABANDONED**（放弃判据：存活最久的分支没有算术规律；而且由第 1 点，算术约束本来就是空的）。
+
+
+---
+
+## 11. 方向 1：把不等式换成等式——幽灵不动点（Round 13）
+
+**失败模式的分类（启发式）。** 如果轨道永久地卡在某个有理数 $r$ 附近，那么在 $r$ 两侧，$f$ 是两个强压缩（引理 S）。由分段压缩映射的理论，极限集只能是：
+- (a) **幽灵不动点**：$f(r^\sigma)=r$，所有轨道从 $\sigma$ 侧收敛到有理数 $r$，就像 $(1,2)$ 中的 $3/2$；
+- (b) **跨线周期轨道**：例如 2-周期 $\{x,y\}$，$x,y$ 分处 $r$ 两侧；
+- (c) **两侧各有一个不动点**。
+
+(a) 是精确方程，对应条件 $\mathrm D_0$；(b)(c) 的存在性由 $f(r^\pm)-r$ 的**符号和大小比**决定（例如 $\mu_\tau<K\mu_{-\tau}$ 时才可能出现 2-周期），
+仍然是不等式，对应 $\mathrm D_R$ 和 D″。**所以“换成等式”最多只能换掉 $\mathrm D_0$ 这一半。**
+
+### 11.1 幽灵方程的代数形式
+
+**引理 G1（已证）。** $f(\rho^\sigma)$ 是有理数，当且仅当 $\rho=T-1/T$，其中 $T>1$ 是有理数。此时 $T=T_\rho$。
+
+*证明。* $f(\rho^\sigma)=G(c_0,\dots,c_{m-1},T_\rho)$。若 $T_\rho$ 是有理数，结果显然是有理数；反之，$\Phi$ 是可逆的有理 Möbius 变换，$f(\rho^\sigma)$ 有理推出 $T_\rho$ 有理。
+又 $T_\rho=\rho+1/T_\rho$，所以 $\rho=T_\rho-1/T_\rho$；反过来，若 $\rho=T-1/T$，则 $T$ 是 $u^2-\rho u-1=0$ 的正根，即 $T=T_\rho$。∎
+
+在 $(3,4)$ 内，$T=s/t\in(3.302,\,4.243)$，$\rho=(s^2-t^2)/(st)$（$\gcd(s,t)=1$ 时已是最简分数）。
+
+**引理 G2（已证）。** 记 $N=\prod_{i<m}\begin{pmatrix}p_i&q_i\\ q_i&0\end{pmatrix}=\begin{pmatrix}a&b\\c&d\end{pmatrix}$（$\rho$ 的 $\sigma$ 表示的收敛子，不含最后一个）。则
+$$f(\rho^\sigma)=\rho\iff cT^3+(d-a)T^2-(b+c)T-d=0\ \ (T=s/t),$$
+特别地，必须同时有 $t\mid c$ 和 $s\mid d$（有理根定理）。
+
+*证明。* $\Phi(u)=(au+b)/(cu+d)$，方程 $\Phi(T)=T-1/T$ 两边乘以 $T(cT+d)$ 并整理即得。∎
+
+**数值**（`ghost2.py`，记录见 NOTES Round 13）：
+- $t\le1200$ 共 817164 个 $(\rho,\sigma)$；$s\mid d$ 的有 1251 个，$t\mid c$ 的有 4957 个，两者同时成立的只有 12 个，而这 12 个都不满足三次方程。**没有幽灵不动点。**
+- $t\le400$ 时，$\min|f(\rho^\sigma)-\rho|=8.0\times10^{-7}$，在 $\rho=1700957/519138$（$L$ 附近）取到。
+
+整除条件很少成立但并非从不成立，所以单靠分母论证不够；要证 $\mathrm D_0$，还需要用到三次方程本身的结构。**这一步没有完成。**
+
+### 11.2 命题 G（已证）：幽灵与无理不动点互斥
+
+> 设 $L\in X$ 满足 $f(L)=L$，$\rho$ 是有理数，$b_\sigma$ 是它的一个表示，且 $L\in I(b_\sigma)$。则 $f(\rho^\sigma)\ne\rho$。
+
+*证明。* 由引理 S（取 $z=L$），$|L-f(\rho^\sigma)|=|f(L)-f(\rho^\sigma)|\le\frac14 9^{-m}|L-\rho|$。
+若 $f(\rho^\sigma)=\rho$，则 $|L-\rho|\le\frac14 9^{-m}|L-\rho|$，所以 $L=\rho$，与 $L$ 是无理数矛盾。∎
+
+意思是：在 $L$ 自己的柱集链上，不可能有幽灵。但定理 R 需要的 $\mathrm D_0$ 是针对“链会停留的前缀”，而在那种情形下还不知道 $L$ 是否存在，所以命题 G 不能直接推出 $\mathrm D_0$。
+
+### 11.3 结论
+
+方向 1 的第一步（排除幽灵）没有完成：三次方程的有理根问题在 $t\le1200$ 内无解，但没有一般证明。
+更重要的是，即使完成了，也只覆盖失败模式 (a)；(b)(c) 仍是不等式型的 $\mathrm D_R$ / D″。核心障碍不变。
