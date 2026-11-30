@@ -24,6 +24,13 @@ AI-assisted work on math conjectures: Lean 4 formal verification and public writ
 内容简介：证明 A245212 猜想的 2 的幂方向、约化恒等式与素数幂情形（正方向仍开放，与殆完美数问题纠缠），全部已证结论均经 Lean 验证。
 Proves the power-of-two direction, a reduction identity, and the prime-power case of the A245212 conjecture; the forward direction remains open. All proved results are Lean-verified.
 
+### 🔬 进行中 / In progress: OEIS A228993 — 连分数收敛子变换在 (3,4) 上的普适性
+- 说明 / Overview: [results/oeis-a228993/](results/oeis-a228993/)
+- 已证：柱集压缩引理 A、单侧极限引理 B、条件性定理（猜想 ⇐ 引理 C+D+E）。
+- Proved: cylinder-contraction Lemma A, one-sided-limit Lemma B, and a conditional theorem (conjecture ⇐ Lemmas C+D+E).
+- 障碍：引理 D 是关于极限 L 的偏商增长的无穷条件（数值上对 k<156 成立）。
+- Obstacle: Lemma D is an infinite Diophantine condition on L (numerically true for k<156).
+
 ---
 
 # A063880 部分形式化成果 / Partial results on A063880

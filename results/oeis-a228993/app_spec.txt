@@ -1,0 +1,27 @@
+任务书：OEIS A228993 —— (3,4) 内无理数 x 的 L(x) = L(π)
+
+目录里的文件：
+  PROOF.md   证明骨架，带 STATUS 行。这是你唯一的“成果”文件。
+  NOTES.md   计算笔记、反例、数值表。
+  verify.py  数值 ground truth。每轮结束前必须 `python3 verify.py` 全部通过。
+
+每一轮做的事：
+  1. 读 PROOF.md 的 STATUS 行，挑一个 OPEN 或 NUMERICAL ONLY 的引理。
+     建议顺序：E（无理性保持，Pringsheim/Tietze 型判据）
+              → C（区间算术严格化，可新写 verify_rigorous.py）
+              → D′（PROOF §5 (i)：“骑线可恢复” + 没有有理数 r 夹在 f(r-) 与 f(r+) 之间）。
+  2. 写出完整证明，或者写出精确的障碍（哪个不等式不成立、反例数值是多少），更新 STATUS。
+  3. 新出现的每个数值断言，都要在 verify.py 里加对应的 check。
+  4. 在 NOTES.md 末尾追加一段 “Round N” 小结（5 行以内）。
+
+三条禁令：
+  (1) 不许为了让 verify.py 通过而修改或删除已有的 check。只能新增 check。
+      如果发现已有的 check 本身是错的，要在 NOTES.md 里写明理由，再单独改，并在 STATUS 里标注。
+  (2) 不许把数值证据当作对无穷多个情形的证明。“对 k<156 成立”不等于“对所有 k 成立”。
+  (3) 不许写“显然”“容易验证”来跳过步骤。每个不等式都要给出常数，或者引用已证的引理编号。
+
+验收标准（满足任意一条就停）：
+  A. STATUS Conjecture 变成 PROVED，并且 C、D、E 全部是 PROVED，verify.py 全过。
+  B. 找到一个修不好的真正障碍：把它精确写进 PROOF.md §5（陈述、为什么现有方法不够、数值证据），
+     然后输出一行 HARNESS_STOP: <一句话原因>，停止。
+  两种结果都有用。宁可停，也不要编造证明。
