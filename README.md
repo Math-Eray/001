@@ -32,7 +32,7 @@ Proves the power-of-two direction, a reduction identity, and the prime-power cas
 - Obstacle: Lemma D is an infinite Diophantine condition on L (numerically true for k<156).
 
 ### 🔬 进行中 / In progress: OEIS A063880 — σ(n) = 2·usigma(n) ⟹ n ≡ 108 (mod 216)
-- 代码 / Code: [MathProof/A063880.lean](MathProof/A063880.lean) · 说明 / Notes: [docs/A063880.md](docs/A063880.md)
+- 代码 / Code: [MathProof/A063880.lean](MathProof/A063880.lean) · 说明 / Notes: [docs/A063880.md](docs/A063880.md) · 文献 / Literature: [docs/A063880-literature.md](docs/A063880-literature.md)
 - 脚本 / Scripts: [scripts/a063880_verify.py](scripts/a063880_verify.py)（严格验证 / exact check）· [scripts/a063880_cores.py](scripts/a063880_cores.py)（数值搜索 / search）
 - 状态：主定理 `OeisA63880.mod_216_of_a` 是**开放问题**，未证明；下列结论均已在 Lean 中验证（无 `sorry`，仅标准公理），除非另行注明。
 - Status: the main theorem `OeisA63880.mod_216_of_a` is **open** and not proved here; everything below is Lean-verified (no sorry, standard axioms only) unless marked otherwise.
