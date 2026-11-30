@@ -1,0 +1,667 @@
+\documentclass[12pt]{article}
+\usepackage{fullpage}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{url}
+\sloppy
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Open Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\us}{\sigma^{*}}
+\newcommand{\vt}{\nu_2}
+
+\title{Integer values of $\sigma(n)/\sigma^{*}(n)$, the number $108$,\\
+and the conjecture of OEIS A063880}
+\author{AUTHOR NAME\\
+AFFILIATION\\
+\texttt{EMAIL}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\sigma(n)$ be the sum of the divisors of $n$ and $\us(n)$ the sum of its
+unitary divisors. OEIS A063880 lists the $n$ with $\sigma(n)=2\us(n)$; it is
+conjectured that all of them satisfy $n\equiv108\pmod{216}$. We place this
+conjecture inside a natural generalization: \emph{if $R(n)=\sigma(n)/\us(n)$
+is an integer, then $R(n)\in\{1,2\}$, and $R(n)=2$ only for $n=108k$ with $k$
+squarefree and coprime to $6$.} We do not prove either conjecture. We prove
+that both hold whenever the powerful part of $n$ has at most three prime
+factors (for $R=2$ this is formalized in Lean~4), and that a counterexample
+to either must have powerful part larger than $10^{16}$. We develop tools for
+the general case: a structure theorem that bounds the exponents of an even
+counterexample in terms of the sizes of its primes, a $2$-adic identity, an
+``absorption'' theorem for the limiting configurations (solutions at
+infinity) that obstruct the method, and a complete classification of
+coincidences $\Phi_m(a)=\Phi_n(b)$ between cyclotomic values of degree at
+most $4$. We also exhibit ``spoof'' solutions with composite or negative
+bases. They show that no argument using only the multiplicative shape of
+$R$ can settle the conjecture: primality of the bases must be used. A
+telescoping identity, $\Phi_3(x)=\Phi_6(x+1)$, explains both the spoofs
+and the special role of $108=2^2\cdot3^3$. We state precisely what remains
+open.
+\end{abstract}
+
+\section{Introduction}
+
+For a positive integer $n$ let $\sigma(n)=\sum_{d\mid n}d$ and let
+\[
+\us(n)=\sum_{\substack{d\mid n\\ \gcd(d,n/d)=1}} d
+\]
+be the sum of the unitary divisors of $n$ (OEIS A034448). Both functions are
+multiplicative, with $\sigma(p^e)=1+p+\dots+p^e$ and $\us(p^e)=1+p^e$. Put
+\[
+R(n)=\frac{\sigma(n)}{\us(n)}=\prod_{p^e\parallel n} r(p,e),\qquad
+r(p,e)=\frac{1+p+\dots+p^e}{1+p^e}.
+\]
+Since $r(p,1)=1$, the value $R(n)$ depends only on the \emph{core} of $n$,
+the powerful part $\prod_{p^e\parallel n,\,e\ge2}p^e$. Also $R(n)=1$ exactly
+when $n$ is squarefree.
+
+The sequence A063880 consists of the $n$ with $\sigma(n)=2\us(n)$, that is,
+$R(n)=2$. It begins $108, 540, 756, 1188, 1404,\dots$. Since
+$R(108)=r(2,2)\,r(3,3)=\tfrac75\cdot\tfrac{10}{7}=2$, every $n=108k$ with
+$k$ squarefree and $\gcd(k,6)=1$ is a term. The OEIS entry records the
+following conjecture, checked numerically to about $10^7$.
+
+\begin{conjecture}[A063880]\label{conj:a}
+If $\sigma(n)=2\us(n)$, then $n\equiv108\pmod{216}$.
+\end{conjecture}
+
+Assuming Conjecture~\ref{conj:a}, the terms are exactly $108k$ with $k$
+squarefree and coprime to $6$ (see A097702 and A276378). We study the
+conjecture inside the following natural generalization.
+
+\begin{conjecture}[Integer values of $\sigma/\us$]\label{conj:u}
+If $R(n)$ is an integer, then either $R(n)=1$ and $n$ is squarefree, or
+$R(n)=2$ and $n=108k$ with $k$ squarefree and $\gcd(k,6)=1$.
+\end{conjecture}
+
+Conjecture~\ref{conj:u} implies Conjecture~\ref{conj:a}. It additionally
+asserts that $\sigma(n)=c\,\us(n)$ has no solution for any integer $c\ge3$.
+In the same way, the multiply perfect problem asks which integers
+$\sigma(n)/n$ can be.
+
+\paragraph{Results.} Neither conjecture is proved here. Our results are the
+following.
+\begin{enumerate}
+\item Conjecture~\ref{conj:a} is equivalent to ``$108$ is the only core with
+$R=2$'', and to ``$4\mid n$ and $27\mid n$'' (Lean).
+\item Both conjectures hold for every $n$ whose core has at most three prime
+factors (Theorems~\ref{thm:le3} and~\ref{thm:c3}). For $R=2$ this is
+formalized in Lean. For $R=3$ the proof is computer-assisted.
+\item The only powerful $n\le10^{16}$ with $R(n)$ an integer $\ge2$ is $108$
+(Theorem~\ref{thm:1e16}). Hence a counterexample to either conjecture has
+core $>10^{16}$.
+\item A structure theorem for even cores (Theorem~\ref{thm:structure}),
+based on three non-vanishing principles that are formalized in Lean.
+\item An absorption theorem for solutions at infinity
+(Theorem~\ref{thm:absorb}). These limiting configurations are what currently
+blocks a general proof.
+\item Spoof solutions, which show that the primality of the bases is
+indispensable, and the telescoping identity behind $108$ (Section~\ref{sec:spoof}).
+\item A classification of equal cyclotomic values of degree at most $4$
+(Theorem~\ref{thm:cyc}). For distinct prime arguments, the only common values
+are $7$, $13$ and $31$.
+\end{enumerate}
+Section~\ref{sec:open} lists precisely what is missing.
+
+\section{Preliminaries}
+
+\begin{lemma}\label{lem:r}
+Let $p$ be prime and $e\ge1$.
+\begin{enumerate}
+\item $r(p,1)=1$, and $1<r(p,e)<\frac{p}{p-1}$ for $e\ge2$.
+\item $r(p,e)$ is strictly increasing in $e$, and $r(p,e)\to p/(p-1)$.
+\item (Defect identity) $\dfrac{p}{p-1}=r(p,e)\Bigl(1+\dfrac{p+1}{p^{e+1}-1}\Bigr)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(3) is a direct computation using $(p-1)\sigma(p^e)=p^{e+1}-1$. It gives the
+upper bound in (1) and the limit in (2). For $e\ge2$,
+$r(p,e)>1$ is equivalent to $p+\dots+p^{e-1}>0$. Monotonicity follows from
+(3), since $(p+1)/(p^{e+1}-1)$ decreases in $e$.
+\end{proof}
+
+\begin{theorem}[Reformulation; Lean]\label{thm:reform}
+For $n$ with $\sigma(n)=2\us(n)$, the following are equivalent:
+\begin{itemize}
+\item $n\equiv108\pmod{216}$;
+\item the $2$-adic valuation of $n$ is $2$ and $27\mid n$;
+\item $4\mid n$ and $27\mid n$.
+\end{itemize}
+Hence Conjecture~\ref{conj:a} is equivalent to the statement that $108$ is
+the only core with $R=2$.
+\end{theorem}
+
+\begin{theorem}[$2$-adic identity]\label{thm:2adic}
+Let $c$ be an integer and let $n$ be a core with $R(n)=c$. Then
+\[
+\sum_{\substack{p\mid n,\ p\text{ odd}\\ e_p\text{ odd}}}\bigl(\vt(e_p+1)-1\bigr)
+-\#\{p\mid n:\ p\text{ odd},\ e_p\text{ even}\}=\vt(c),
+\]
+where $e_p$ is the exponent of $p$ in $n$ and $\vt$ is the $2$-adic
+valuation.
+\end{theorem}
+\begin{proof}
+For $p=2$, both $\sigma(2^e)$ and $1+2^e$ are odd. Now let $p$ be odd. If $e$
+is even, then $\sigma(p^e)$ is odd and $1+p^e\equiv2\pmod 4$. If $e$ is odd,
+then $\vt(\sigma(p^e))=\vt(p+1)+\vt(e+1)-1$ by the lifting-the-exponent
+lemma, and $\vt(1+p^e)=\vt(p+1)$. Summing the valuations of the factors
+$r(p,e)$ gives the identity.
+\end{proof}
+For $c=2$ this identity is formalized as \texttt{two\_adic\_identity}.
+
+\section{Cores with at most three primes}
+
+\begin{theorem}[Lean]\label{thm:le3}
+If $\sigma(n)=2\us(n)$ and the core of $n$ has at most three prime factors,
+then the core is $108$.
+\end{theorem}
+
+The proof is formalized as
+\[\texttt{eq\_108\_of\_card\_primeFactors\_le\_three}.\]
+It
+splits into cases. Cores with at most two primes are elementary. Odd cores
+with three primes are excluded with Theorem~\ref{thm:2adic} and size
+estimates. The hard case is an even core $2^aq^bs^c$ with $a$ unbounded.
+Put $N=2^{a+1}-1$, so that $r(2,a)=2N/(N+3)$. The equation becomes
+$r(q,b)\,r(s,c)=1+3/N$, and this is settled by an exact ``sandwich''
+argument. The argument combines an explicit polynomial identity, a covering
+lemma, and a finite quadratic check. The Lean development is
+\texttt{MathProof/A063880Even3.lean} in the repository cited in
+Section~\ref{sec:code}.
+
+\begin{theorem}[computer-assisted]\label{thm:c3}
+If the core of $n$ has at most three prime factors and $R(n)=c\ge2$ is an
+integer, then $c=2$ and the core is $108$. In particular
+$\sigma(n)=3\us(n)$ has no solution with such a core.
+\end{theorem}
+
+\begin{proof}
+For $c=2$ this is Theorem~\ref{thm:le3}.
+
+\emph{Excluding $c\ge4$.} Over any three distinct primes,
+$R<\prod p/(p-1)\le2\cdot\frac32\cdot\frac54<4$.
+
+\emph{Reducing $c=3$ to a single family.} Any three primes other than
+$\{2,3,q\}$ give $\prod p/(p-1)\le2\cdot\frac54\cdot\frac76<3$, and two primes
+give at most $2\cdot\frac32=3$, which is not attained strictly. So the core is
+$2^a3^bq^e$ with $q\ge5$ and $a,b,e\ge2$.
+
+\emph{Exact reformulation.} Put $N=2^{a+1}-1$, $M=3^b$,
+\[
+A=3(N+3)(M+1),\qquad D=A-N(3M-1)=4N+9M+9.
+\]
+Using $r(2,a)=2N/(N+3)$, $r(3,b)=(3M-1)/(2(M+1))$ and
+$(q-1)\sigma(q^e)=q^{e+1}-1$, the equation $R=3$ becomes $P(q)=0$, where
+\[
+P(z)=Dz^{e+1}-Az^e+Az-D.
+\]
+Since $\gcd(q,q^{e+1}-1)=1$ and $Aq(q^{e-1}-1)=D(q^{e+1}-1)$, we get
+$q\mid D$. By Theorem~\ref{thm:2adic} with $\vt(3)=0$: if $e=2$ then
+$b\equiv3\pmod4$, and if $e=3$ then $b$ is even.
+
+\emph{Case $e=2$.} Here $P(z)=(z-1)(Dz^2-(A-D)z+D)$, so
+$\Delta_2=(A-D)^2-4D^2$ must be a perfect square.
+\begin{itemize}
+\item A direct check over $a<400$, $b<260$ finds a square only at
+$(a,b)=(2,3)$. There the root is $q=1$; this degenerate root corresponds to
+$108$ itself.
+\item All remaining pairs $(a,b)$ are excluded by congruences: for every
+residue class of $(a,b)$ there is a modulus, built from $2^{12}$, $3^9$ and
+primes below $1300$, modulo which $\Delta_2$ is not a square.
+\end{itemize}
+
+\emph{Case $e=3$.} Here $P(z)=(z-1)(z+1)(Dz^2-Az+D)$, so $\Delta_3=A^2-4D^2$
+must be a square.
+\begin{itemize}
+\item For $a\ge3$, write $M+1=2\mu$. Since $b$ is even, $\mu\equiv1\pmod4$.
+A direct computation gives $\Delta_3=16(\alpha-\delta)(\alpha+\delta)$ with
+\[
+\alpha-\delta=2\bigl(1-3\mu+2^{a-1}(3\mu-4)\bigr),\qquad
+\alpha+\delta=2\bigl(6\mu-1+2^{a-1}(3\mu+4)\bigr).
+\]
+Hence $\vt(\Delta_3)=4+2+1=7$ is odd, and $\Delta_3$ is not a square.
+\item For $a=2$, congruences exclude $b\ge9$, and $b<9$ is checked directly.
+\end{itemize}
+
+\emph{Case $e\ge4$.} Put $X=N+3$, $Y=M+1$, $\alpha=q^e-q$ and
+$\beta=q^{e+1}-1$. The equation is equivalent to
+\[
+(3\alpha X-9\beta)(3\alpha Y-4\beta)=36\beta(\beta-\alpha).
+\]
+Both factors are positive: if both were negative, then $X<3$. Since
+$\beta=q\alpha+q^2-1$, we have
+\[
+3\alpha X-9\beta\equiv-9(q^2-1)\pmod{3\alpha},\qquad
+3\alpha Y-4\beta\equiv\alpha\ \text{or}\ 2\alpha\ \text{minus}\ 4(q^2-1)\pmod{3\alpha}.
+\]
+Because $\alpha\ge 8(q^2-1)$, the two factors are at least $3\alpha/2$ and
+$\alpha/2$ respectively. This gives
+$X\le24q(q+1)+3(q+1)$ and $Y\le8q(q+1)+\tfrac43(q+1)$, hence
+$D=4X+9Y-12\le200q^2$ for $q\ge7$. On the other hand,
+$q\mid D$, and $(q^{e-1}-1)/(q^{\gcd(e-1,2)}-1)$ divides $D/q$, so
+$D>q^3$ and $D\ge q^{e-2}$. Therefore $q<200$, $e\le7$, $a\le18$ and $b\le11$.
+An exact check of the box $q<200$, $e\le12$, $a\le22$, $b\le14$ finds no
+solution.
+\end{proof}
+
+\begin{remark}
+In the congruence sieve for $e=2$, the residue class containing $(a,b)=(2,3)$
+survives every odd modulus, because it carries the degenerate root $q=1$.
+Only $2$-adic and $3$-adic moduli separate it. In this sense $108$ is the
+unique ``near miss'' for $c=3$.
+\end{remark}
+
+\section{A computational bound}
+
+\begin{theorem}[computer-assisted]\label{thm:1e16}
+Among all powerful $n\le10^{16}$, the only one for which $R(n)$ is an
+integer $\ge2$ is $n=108$.
+\end{theorem}
+
+The proof is an exhaustive enumeration of the powerful numbers up to
+$10^{16}$, with an exact integer test of $R(n)\in\mathbb Z$. There are about
+$2\cdot10^{8}$ such numbers; the count up to $10^{12}$ is $2\,158\,391$, in
+agreement with the asymptotic $\frac{\zeta(3/2)}{\zeta(3)}\sqrt x$.
+
+\begin{corollary}
+Every counterexample to Conjecture~\ref{conj:a} or~\ref{conj:u} has core
+greater than $10^{16}$. In particular every term of A063880 below $10^{16}$
+is $\equiv108\pmod{216}$.
+\end{corollary}
+
+\section{Even cores: a structure theorem}\label{sec:structure}
+
+Let $n=2^a\prod_{i=1}^kq_i^{e_i}$ be an even core with $R(n)=2$, where the
+$q_i$ are odd primes and $e_i\ge2$. Put $N=2^{a+1}-1$. Then
+\begin{equation}\label{eq:even}
+\prod_{i=1}^k r(q_i,e_i)=\frac{N+3}{N}.
+\end{equation}
+Since each factor exceeds $1+1/(q_i+1)$, every $q_i>N/3-1$. Also
+$\prod q_i/(q_i-1)>1+3/N$ forces $\min q_i\le kN/3+k$. Write
+$q_i=N^{x_i}$, so $x_i\ge1-o(1)$ and $\min x_i\le1+o(1)$ as $N\to\infty$,
+for fixed $k$. Call $h_i=e_ix_i$ the \emph{height} of $q_i$.
+
+For a partition $\{1,\dots,k\}=F\sqcup S\sqcup L$, consider the integer
+\[
+Q=N\prod_{F}\sigma(q^e)\prod_S q-(N+3)\prod_F(1+q^e)\prod_S(q-1).
+\]
+Here $F$ is kept exact, $S$ has its exponents sent to infinity (by
+Lemma~\ref{lem:r}(3)), and $L$ has its primes sent to infinity. From
+\eqref{eq:even} and Lemma~\ref{lem:r} one obtains
+\[
+|Q|\le C_k\,N^{g},\qquad
+g=1+\sum_F h_i+\sum_S x_i+\max\bigl(\{-h_i:i\in S\}\cup\{-x_i:i\in L\}\bigr).
+\]
+
+\begin{lemma}[Non-vanishing; Lean]\label{lem:nonvan}
+Assume \eqref{eq:even}. Then $Q\ne0$ in each of the following cases.
+\begin{itemize}
+\item[(T1)] $F=\varnothing\ne S$: then $Q=N\prod_Sq-(N+3)\prod_S(q-1)$ is odd.
+\item[(T2)] $S=\varnothing$, $F\neq\varnothing\neq L$: then $Q<0$.
+\item[(T3)] $L=\varnothing\ne S$: then $Q>0$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(T1) $N\prod q$ is odd and $(N+3)\prod(q-1)$ is even. (T2) and (T3) follow
+from Lemma~\ref{lem:r}(1).
+\end{proof}
+
+When $Q\ne0$ we have $|Q|\ge1$, hence $g\ge-O_k(1/\log N)$. Each admissible
+partition therefore yields a linear inequality between heights and sizes.
+
+\begin{theorem}[Structure theorem]\label{thm:structure}
+Fix $k$ and $X\ge1$. There is $N_0(k,X)$ with the following property. If
+$N\ge N_0$ and all $q_i\le N^{X}$, then
+\[
+e_i\le2^{k-1}(1+kX)+1\qquad\text{for all } i.
+\]
+For $k=3$ the size hypothesis is automatic: for $N\ge N_0(3)$ every
+$q_i\le N^{16}$. Consequently there are only finitely many exponent
+patterns for even cores with three odd primes and $N$ large.
+\end{theorem}
+\begin{proof}
+\emph{Exponents.} (T1) with $S$ equal to everything gives
+$\min_ih_i\le1+kX$. Order the heights increasingly. Applying (T3) with $F$
+equal to the $m$ smallest heights and $S$ the rest gives
+$h_{(m+1)}\le1+kX+\sum_{j\le m}h_{(j)}$. By induction,
+$\sum_{j\le m}h_{(j)}\le(2^m-1)(1+kX)$, up to $o(1)$. Since $x_i\ge1-o(1)$,
+the bound on $e_i$ follows.
+
+\emph{Sizes for $k=3$.} Order the primes by size, $x_1\le x_2\le x_3$.
+\begin{itemize}
+\item (T1) with $S=\{1\}$ and $L=\{2,3\}$ gives $x_2\le2$ or $h_1\le2$. In
+the second case, (T2) with $F=\{1\}$ gives $x_2\le3$.
+\item (T1) with $S=\{1,2\}$ gives $x_3\le5$, or some $h_i\le5$ with $i\le2$.
+In the latter case $e_i\le5$. Then the mixed quantity with $F=\{i\}$,
+$S=\{1,2\}\setminus\{i\}$ and $L=\{3\}$ is non-zero by
+Lemma~\ref{lem:C} below, because $\vt(e_i+1)-1\le1$. This bounds either $x_3$
+or the other height by $9$. In the latter case (T2) with $F=\{1,2\}$ gives
+$x_3\le15$.
+\end{itemize}
+All bounds hold up to $o(1)$.
+\end{proof}
+
+\begin{remark}
+For general $k$ the same peeling argument bounds all sizes, except when a
+mixed quantity vanishes. A mixed quantity vanishes exactly when a sub-cluster
+of the primes is an \emph{even solution at infinity}
+(Definition~\ref{def:inf}). Thus, for $N$ large, the even branch of
+Conjecture~\ref{conj:a} reduces, uniformly in $k$, to two things: excluding
+solutions at infinity, and finitely many exponent patterns with primes of
+size $N^{O_k(1)}$. For $k=3$ an exponent-space computation leaves $28$
+patterns (this computation uses floating-point linear programming and has not been certified). For seven of them, for example $(2,3,3)$ and $(3,3,4)$, no
+inequality of the above type is effective at the balanced point
+$x_1=x_2=x_3=1$. We have not been able to exclude these seven patterns.
+\end{remark}
+
+\section{Solutions at infinity}\label{sec:inf}
+
+\begin{definition}\label{def:inf}
+A \emph{solution at infinity} with target $T$ is a pair of disjoint finite
+sets $F$ and $S\ne\varnothing$ of odd primes, with exponents $e_q\ge2$ for
+$q\in F$, such that
+\[
+\prod_{q\in F}r(q,e_q)\prod_{s\in S}\frac{s}{s-1}=T.
+\]
+The relevant targets are $T=2$ (odd cores), $T=(N+3)/N$ (even cores), and
+$T=100/91$ (the branch $v_3(n)=2$).
+\end{definition}
+
+Solutions at infinity are the limits of hypothetical counterexamples in which
+some exponents tend to infinity. They are exactly the configurations where
+the method of Dickson, Pomerance and Heath-Brown~\cite{dickson,hb,nielsen}
+for odd perfect numbers stops giving information. For odd perfect numbers
+the analogous limits are excluded by a single $2$-adic argument, because
+every exact factor $\sigma(p^e)/p^e$ has odd denominator~\cite{byu}. Here
+the denominators $1+q^e$ are even, and the argument survives only in the
+following weakened form.
+
+\begin{lemma}[$2$-adic constraint]\label{lem:C}
+For a solution at infinity with target $2$ or $(N+3)/N$,
+\[
+W(F):=\sum_{q\in F,\ e_q\ \mathrm{odd}}\bigl(\vt(e_q+1)-1\bigr)-\#\{q\in F: e_q\ \mathrm{even}\}
+=1+\sum_{s\in S}\vt(s-1)\ \ge\ 1+|S|.
+\]
+In particular there is no solution at infinity with $W(F)\le|S|$.
+\end{lemma}
+\begin{proof}
+Compare $2$-adic valuations, as in Theorem~\ref{thm:2adic}. Note that
+$\vt(s/(s-1))=-\vt(s-1)$, and both targets have valuation $1$.
+\end{proof}
+
+\begin{theorem}[Absorption]\label{thm:absorb}
+Let $r(p,e)\prod_{s\in S}\frac{s}{s-1}=2$ be a solution at infinity with
+$|F|=1$, and write $e+1=2^tu$ with $u$ odd. Then:
+\begin{enumerate}
+\item $e$ is odd and $t=2+\sum_S\vt(s-1)$; in particular $|S|\le t-2$.
+\item $B'=(1+p^e)/(p+1)$ is odd and squarefree, and every prime factor of
+$B'$ lies in $S$.
+\item $\tau(e)\le\vt(e+1)-1$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) is Lemma~\ref{lem:C}.
+
+(2) Let $K=\prod_S s$. The equation reads $\sigma'K=2B'\varphi(K)$, where
+$\sigma'=\sigma(p^e)/(p+1)$. We have
+\[
+\sigma'=\prod_{d\mid e+1,\ d\ge3}\Phi_d(p),\qquad
+B'=\prod_{d\mid e,\ d>1}\Phi_{2d}(p).
+\]
+Two values $\Phi_m(p)$ and $\Phi_n(p)$ can share a prime $\ell$ only if
+$m/n$ is a power of $\ell$. Since $\gcd(e,e+1)=1$, no such ratio occurs here,
+so $\gcd(\sigma',B')=1$. Hence $B'\mid K$. As $K$ is squarefree, so is $B'$,
+and its prime factors lie in $S$. $B'$ is odd because it is a sum of $e$ odd
+terms and $e$ is odd.
+
+(3) For each divisor $d>1$ of $e$, Zsigmondy's theorem gives a prime of
+order exactly $2d$ modulo $p$. No exception occurs, since $p$ is odd and
+$2d\ge6$. Distinct $d$ give distinct primes, all dividing $B'$. Hence
+$\tau(e)-1\le\omega(B')\le|S|\le t-2$.
+\end{proof}
+
+For instance, $e=2^t-1$ requires $\tau(2^t-1)\le t-1$. Accordingly, the
+smallest admissible exponent found by computer is $e=127$.
+
+\section{Spoofs and the identity behind $108$}\label{sec:spoof}
+
+Following Dittmer~\cite{dittmer} and the BYU group~\cite{byu}, call a list
+of distinct integers $x_i$ with $|x_i|\ge2$ and exponents $a_i\ge2$ a
+\emph{spoof} if
+\[
+\prod_i\tilde r(x_i,a_i)=2,\qquad
+\tilde r(x,a)=\frac{1+x+\dots+x^a}{1+x^a}.
+\]
+The only spoof with all bases prime that we know is $\{2^2,3^3\}$, that is,
+$108$.
+
+\begin{proposition}\label{prop:spoof}
+The following are spoofs:
+\[
+3^2\cdot4^2\cdot12^2\cdot13^3\cdot17^3,\qquad
+4^2\cdot5^3\cdot8^2\cdot13^3\cdot27^2\cdot28^3,\qquad
+(-9)^3\cdot2^3\cdot4^5,\qquad(-5)^3\cdot2^4\cdot4^3.
+\]
+In particular, no argument that uses only the product formula for $R$ over
+distinct positive integer bases with exponents $\ge2$ can prove
+Conjecture~\ref{conj:a}. Any proof must use that the bases are primes, or
+at least that they are pairwise coprime.
+\end{proposition}
+\begin{proof}
+For the first spoof, the factors are $\frac{13}{10},\frac{21}{17},
+\frac{157}{145},\frac{170}{157},\frac{290}{273}$, whose product is $2$.
+The others are checked in the same way.
+\end{proof}
+
+The positive spoofs found by computer all have bases that share prime
+factors, such as $4$ and $12$. A search found no spoof with pairwise coprime
+bases in two ranges:
+\begin{itemize}
+\item $|x|\le120$, exponents $\le10$, at most four bases;
+\item positive $x\le40$, exponents $\le8$, at most six bases.
+\end{itemize}
+This contrasts with odd perfect numbers, where Descartes' spoof
+$3^2\cdot7^2\cdot11^2\cdot13^2\cdot22021$ has pairwise coprime positive
+bases~\cite{dittmer,byu}. The mechanism behind these spoofs, and behind
+$108$, is the polynomial identity $\Phi_3(x)=\Phi_6(x+1)$. It gives
+\begin{equation}\label{eq:tele}
+\tilde r(x,2)\,\tilde r(x+1,3)=\frac{(x+1)^2+1}{x^2+1}.
+\end{equation}
+This equals $2$ only for $x=2$, which is the factorization $108=2^2\cdot3^3$.
+The spoofs reuse such coincidences between cyclotomic values at different
+bases; for example $\Phi_3(12)=\Phi_6(13)=157$. For prime bases, $x$ and
+$x+1$ must both be prime, which forces $x=2$. The next section shows that,
+in low degree, this rigidity is complete.
+
+\section{Coincidences of cyclotomic values}\label{sec:cyc}
+
+\begin{theorem}\label{thm:cyc}
+Let $m,n\in\{3,4,5,6,8,10,12\}$, so that $\varphi(m),\varphi(n)\le4$. Let
+$a,b\ge2$ be integers with $(m,a)\ne(n,b)$ and $\Phi_m(a)=\Phi_n(b)$. Then,
+up to symmetry, one of the following holds:
+\begin{enumerate}
+\item $\Phi_3(a)=\Phi_6(a+1)$;
+\item $\Phi_8(a)=\Phi_4(a^2)$;
+\item $\Phi_{12}(a)=\Phi_6(a^2)$;
+\item $\Phi_{12}(a)=\Phi_3(a^2-1)$;
+\item $\Phi_5(2)=\Phi_3(5)=\Phi_6(6)=31$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:cyc}
+If $a\ne b$ are primes and $\Phi_m(a)=\Phi_n(b)$ with $\varphi(m),\varphi(n)\le4$,
+then the common value is
+\[
+7=\Phi_3(2)=\Phi_6(3),\qquad 13=\Phi_{12}(2)=\Phi_3(3),\qquad\text{or}\qquad
+31=\Phi_5(2)=\Phi_3(5).
+\]
+\end{corollary}
+\begin{proof}
+In family 1, $a$ and $a+1$ are both prime, so $a=2$. Families 2 and 3 would
+make $a^2$ prime, which is impossible. In family 4, $a^2-1$ is prime only
+for $a=2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cyc}]
+Each $\Phi_m$ with $m\ge3$ is strictly increasing on $[1,\infty)$, so equal
+indices force equal arguments.
+
+\emph{Degree $2$ against degree $2$.}
+\begin{itemize}
+\item $\Phi_3(a)=\Phi_6(b)$ means $(b-a-1)(b+a)=0$, which is family 1.
+\item $\Phi_3(a)=\Phi_4(b)$ gives $(2a+1)^2-(2b)^2=1$, impossible.
+\item $\Phi_4(a)=\Phi_6(b)$ gives $(2b-1)^2-(2a)^2=1$, impossible.
+\end{itemize}
+
+\emph{Degree $4$ against degree $2$.} Write
+$4\Phi_3(b)=(2b+1)^2+3$, $4\Phi_4(b)=(2b)^2+4$ and $4\Phi_6(b)=(2b-1)^2+3$.
+Then $4\Phi_n(a)-c$ must be a square, with $c\in\{3,4\}$.
+\begin{itemize}
+\item One checks
+$(2a^2+a)^2<4\Phi_5(a)-c<(2a^2+a+1)^2$ for $a\ge3$ and
+$(2a^2-a)^2<4\Phi_{10}(a)-c<(2a^2-a+1)^2$ for $a\ge2$. Neither is then a
+square.
+\item $4\Phi_8(a)-4=(2a^2)^2$, which is family 2, while $4\Phi_8(a)-3$ is not
+a square.
+\item $4\Phi_{12}(a)-3=(2a^2-1)^2$, which gives families 3 and 4, while
+$4\Phi_{12}(a)-4$ is not a square.
+\item The value $a=2$ for $\Phi_5$ gives $31$, which is family 5.
+\end{itemize}
+
+\emph{Degree $4$ against degree $4$.} We have
+\begin{align*}
+(4a^2+2a+1)^2&<16\Phi_5(a)<(4a^2+2a+2)^2\quad(a\ge4),\\
+(4a^2-2a+1)^2&<16\Phi_{10}(a)<(4a^2-2a+2)^2,\\
+(4a^2)^2&<16\Phi_8(a)<(4a^2+1)^2,\\
+(4a^2-2)^2&<16\Phi_{12}(a)<(4a^2-1)^2 .
+\end{align*}
+Each value lies strictly between consecutive squares, so equal values have
+equal lower endpoints. Every resulting quadratic equation fails, either
+modulo $2$ or $4$, or (for $\Phi_5$ against $\Phi_{10}$) by reducing to
+$2(b-a)=1$. Finally $a\in\{2,3\}$ for $\Phi_5$ gives the values $31$ and
+$121$, which are checked directly.
+\end{proof}
+
+All identities and inequalities above were also verified symbolically, and a
+brute-force check over $a,b\le3000$ finds nothing else. Beyond degree $4$ the
+problem contains Goormaghtigh's equation, for example
+$\Phi_{13}(2)=\Phi_3(90)=8191$, whose general case is
+open~\cite{bugeaud-shorey}.
+
+\section{What remains open}\label{sec:open}
+
+The analysis above isolates precisely what a proof of
+Conjecture~\ref{conj:a} still needs.
+
+\begin{problem}[Solutions at infinity]\label{prob:inf}
+Show that there is no solution at infinity
+(Definition~\ref{def:inf}) with target $2$ or $(N+3)/N$.
+Lemma~\ref{lem:C} and Theorem~\ref{thm:absorb} settle the cases
+$W(F)\le|S|$ and give strong constraints when $|F|=1$. By computation, there
+is none with $|F|+|S|\le5$ for target $2$.
+\end{problem}
+
+\begin{problem}[Balanced patterns]
+Exclude the seven exponent patterns for even cores with three odd primes
+that survive at the balanced point, for example $(2,3,3)$:
+\[
+N\,\Phi_3(p)\Phi_4(u)\Phi_4(v)=(N+3)\,\Phi_4(p)\Phi_6(u)\Phi_6(v),
+\qquad N=2^{a+1}-1.
+\]
+\end{problem}
+
+\begin{problem}[Multiplicative coincidences]
+Extend Theorem~\ref{thm:cyc} from equal values to multiplicative relations
+among low-degree cyclotomic values at distinct primes, allowing the extra
+factors $N$, $N+3$ and $2$.
+\end{problem}
+
+Section~\ref{sec:spoof} shows that a proof must use primality, or at least
+coprimality, of the bases. Section~\ref{sec:cyc} shows how primality enters:
+it removes the polynomial families of cyclotomic coincidences, leaving only
+the values $7$, $13$ and $31$. We stress that we have \emph{not} proved any
+equivalence between these problems and known open problems such as
+Lehmer's totient problem or the odd perfect number problem. The
+resemblances (for instance, the case $|F|=1$ leads to an equation of the
+form $\varphi(K)/K=r(p,e)/2$) are only analogies.
+
+\section{Formalization and code}\label{sec:code}
+
+Theorems~\ref{thm:reform} and~\ref{thm:le3} and Lemma~\ref{lem:nonvan} are
+formalized in Lean~4, with toolchain \texttt{v4.33.1} and Mathlib as pinned
+by the formal-conjectures repository~\cite{fc}. The main names are
+\begin{center}\ttfamily
+\begin{tabular}{l}
+mod\_216\_iff\_exponentPinning\\
+eq\_108\_of\_card\_primeFactors\_le\_three\\
+not\_core\_even\_three\_prime, two\_adic\_identity\\
+t1\_odd, ratio\_lt\_limit, one\_lt\_ratio
+\end{tabular}
+\end{center}
+All of them depend only on the standard axioms \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}, and use neither
+\texttt{sorry} nor \texttt{native\_decide}. The computations behind
+Theorems~\ref{thm:c3} and~\ref{thm:1e16}, the spoof search and the checks
+for Theorem~\ref{thm:cyc} are short Python scripts using exact integer
+arithmetic. Code and data: \url{https://github.com/Math-Eray/001}.
+
+\section*{Acknowledgments}
+The proofs, computations and Lean formalization were developed with the
+assistance of Claude (Anthropic) under the author's direction. The author
+has checked the arguments and takes responsibility for them.
+
+\begin{thebibliography}{99}
+\bibitem{oeis} OEIS Foundation, \emph{The On-Line Encyclopedia of Integer
+Sequences}, sequences A063880, A097702, A276378, A034448.
+\url{https://oeis.org}.
+\bibitem{bugeaud-shorey} Y.~Bugeaud and T.~N.~Shorey, On the Diophantine
+equation $\frac{x^m-1}{x-1}=\frac{y^n-1}{y-1}$, \emph{Pacific J. Math.}
+\textbf{207} (2002), 61--75.
+\bibitem{dickson} L.~E.~Dickson, Finiteness of the odd perfect and primitive
+abundant numbers with $n$ distinct prime factors, \emph{Amer. J. Math.}
+\textbf{35} (1913), 413--422.
+\bibitem{dittmer} S.~J.~Dittmer, Spoof odd perfect numbers, \emph{Math.
+Comp.} \textbf{83} (2014), 2575--2582.
+\bibitem{byu} BYU Computational Number Theory Group, Odd, spoof perfect
+factorizations, preprint, 2020. arXiv:2006.10697.
+\bibitem{fc} Google DeepMind, \emph{formal-conjectures} repository.
+\url{https://github.com/google-deepmind/formal-conjectures}.
+\bibitem{hb} D.~R.~Heath-Brown, Odd perfect numbers, \emph{Math. Proc.
+Cambridge Philos. Soc.} \textbf{115} (1994), 191--196.
+\bibitem{nielsen} P.~P.~Nielsen, An upper bound for odd perfect numbers,
+\emph{Integers} \textbf{3} (2003), A14.
+\bibitem{pollack} P.~Pollack, Finiteness theorems for perfect numbers and
+their kin, \emph{Amer. Math. Monthly} \textbf{119} (2012), 670--681.
+\bibitem{pomerance-rs} C.~Pomerance and S.~Rubinstein-Salzedo, Cyclotomic
+coincidences, preprint, 2019. arXiv:1903.01962.
+\bibitem{subbarao} M.~V.~Subbarao and L.~J.~Warren, Unitary perfect numbers,
+\emph{Canad. Math. Bull.} \textbf{9} (1966), 147--153.
+\end{thebibliography}
+
+\bigskip
+\hrule
+\bigskip
+\noindent 2020 \emph{Mathematics Subject Classification}: Primary 11A25;
+Secondary 11D61, 11Y50.
+
+\noindent \emph{Keywords}: sum of divisors, unitary divisor, cyclotomic
+polynomial, spoof solution, Lean.
+
+\bigskip
+\hrule
+\bigskip
+\noindent (Concerned with sequences A034448, A063880, A097702, and A276378.)
+
+\end{document}
