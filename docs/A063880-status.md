@@ -21,6 +21,10 @@ Equivalent forms (Lean):
 | M3 | The `100/91` branch (block 3) needs at least 5 primes, for all exponents | exact computation; "at least 2" in Lean |
 | M4 | Radical bound: `core < (2·rad)^{2^{2k−1}}`, for every member | paper proof (Nielsen's Lemma 1) |
 | M5 | Even core `2^a q^b s^c` impossible for **every** `a`: the first unconditional result in the degenerate direction | **Lean** (`not_core_even_three_prime`) |
+| M6 | **Structure theorem for even cores, all `k`** (progress report §17). (A) If all primes are `≤ N^X`, then every exponent is `≤ 2^{k−1}(1+kX)`; this part is unconditional. (B) Primes are `≤ N^{C(k)}` unless an *even solution at infinity* occurs. For `k = 3`, (B) is unconditional. | paper proof; non-vanishing tools T1–T3 in **Lean** (`A063880Structure.lean`) |
+| M7 | `k = 3`, large `N`: only 28 exponent patterns survive, 7 of them "balanced" | exact-geometry LP; needs exact certificates |
+| M8 | **Every counterexample has a core `> 10^16`.** Every powerful `n ≤ 10^16` with integer `σ/σ* ≥ 2` is `108`. | exact computation (`a063880_powerful_survey.py`) |
+| M9 | **Unified conjecture** (`σ/σ*` integer ⇒ it is 1 or 2) **holds for every core with `≤ 3` primes**. In particular `σ = 3σ*` has no such solution. | paper proof + congruence sieve + finite box (`sister_c3_three_primes.py`) |
 
 ## Smaller results and tools
 
@@ -42,6 +46,15 @@ Equivalent forms (Lean):
     small `a`;
   * no all-`k` local obstruction (valuations plus unit characters mod 16, 9, 25);
   * so the obstruction is archimedean combined with exact arithmetic, as in the sandwich proofs.
+
+## Where the difficulty now sits (after M6–M9)
+
+The whole conjecture reduces to two kinds of hard core:
+* **solutions at infinity** of Lehmer type, for both the odd target (2a) and the even target
+  `(N+3)/N`;
+* **balanced exponent patterns**, such as the 7 surviving patterns for `k = 3`.
+
+Every other configuration is handled uniformly by the structure theorem.
 
 ## What is missing
 
