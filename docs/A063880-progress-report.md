@@ -582,3 +582,49 @@ the 2-adic identity, with exponents `< 40`:
 
 This turns 2b for `k = 3` from "surface Runge in general" into a finite list of concrete
 sub-problems.
+
+## 12. 2b, `k = 3`: three kinds of small integers, and a correction to §11
+
+Write `q_i = N^{x_i}`. Since `∏ r = 1 + 3/N` and `r(q,e) − 1 ≈ 1/q`, every `q_i > N/3`, and the
+smallest one satisfies `q_min ≤ N + 1`. So `x_min = 1` and `x_i ≥ 1`.
+
+**Three kinds of limit.** Split the primes into `F` (exact), `S` (`e → ∞`, `r → q/(q−1)`) and
+`L` (`q → ∞`, `r → 1`). The integer
+
+  `Q_{F,S,L} = N ∏_F σ(q^e) ∏_S q − (N+3) ∏_F (1+q^e) ∏_S (q−1)`
+
+has `|Q| ≪ N^{g}`, where `g = 1 + Σ_F e x + Σ_S x + max({−e x : S} ∪ {−x : L})`.
+
+**Non-vanishing (correction to §11).**
+* `L = ∅`: `Q > 0` automatically, because `r(q,e) < q/(q−1)`. **Lemma C is not needed here.**
+  The `W(F) ≤ |S|` condition in §11 was redundant. In particular, the `(3,3,even)` family is
+  excluded in the balanced regime as soon as `e ≥ 10`.
+* `S = ∅`: `Q < 0` automatically, because `r > 1`.
+* `S, L` both nonempty: `Q = 0` exactly when `F ∪ S` is a solution at infinity. This is excluded by
+  Lemma C when `W(F) ≤ |S|`.
+
+**Example: a family that only parity kills.** Take a small prime `q₁ ≈ N` with a huge exponent
+and two primes of size `N^t` with exponents `2, 3`, with `e₁ ≈ 5t`. Every `S`-only and `L`-only
+quantity has `g ≥ 0` there. Only the mixed quantity `F = ∅, S = {q₁}, L = {q₂, q₃}` is small:
+
+  `Q = N q₁ − (N+3)(q₁−1) = N + 3 − 3q₁`,  with `|Q| ≪ N^{2−t}`.
+
+But `N + 3` is even and `3q₁` is odd, so `Q` is odd and `|Q| ≥ 1`. Hence `t ≤ 2 + o(1)`.
+So the 2-adic structure is an **essential** ingredient beyond Runge, not a convenience.
+
+**Uniform polynomial bounds (rigorous).** Take `F = {q_min}`, `L = the rest`: the quantity
+`N σ − (N+3)(1+q^e)` is a nonzero integer. This gives `q_mid ≪ N^{1+e_min}`, and inductively
+`q_max ≪ N q_min^{e} q_mid^{e'}`. So for a **fixed exponent pattern**, all three primes are
+`≤ N^{C(e)}`.
+
+**Correction to §11.** The figure "1187/1213" was checked only at the single point `x = (1,1,1)`.
+The non-balanced region is genuinely larger. A first exponent-space LP check (exponents `< 12`)
+was inconclusive: it included a trivial split (`Q = −3`), and the rerun with mixed splits did not
+finish within the time limit. Following the instruction to prefer reasoning over enumeration, it
+was not pushed further.
+
+**Status of 2b (`k = 3`).** The method is: "every sub-cluster equation is impossible exactly
+(k ≤ 2 theorems, Lemma C, parity), so near-solutions must be quantitatively near." Whether the
+three kinds of quantity cover all of exponent space is **not yet proved**. The missing piece is a
+**covering lemma** in the `(x₂, x₃)` plane for each exponent pattern, together with a proof that
+only finitely many patterns can be uncovered.
