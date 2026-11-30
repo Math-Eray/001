@@ -542,3 +542,43 @@ there come from `1+q^e` with small `q` and have only small primes, so the residu
 coarse. Size pruning remains the effective engine. The pairing view's value is structural rather
 than computational: the coincidence table, and order constraints that feed the Zsigmondy /
 Pratt-forest arguments of §8–9.
+
+## 11. Attack on 2b for `k = 3` odd primes: the Runge functions are the cluster defects
+
+**Key identification (verified symbolically).** In the `k = 2` sandwich proof, the integer is
+`T = δR − (N+3)(P−1) = −Δ`, where `Δ = N·PR − (N+3)(P−1)(R−1)` is the limit defect. So the
+"Runge function on the Egyptian cone" sought in §7 is simply a **cluster defect**
+
+  `Δ_{F,S} = N ∏_F σ(q^e) ∏_S q − (N+3) ∏_F (1+q^e) ∏_S (q−1)`
+
+(exponents in `S` replaced by `∞`). It is an integer, and
+`Δ_{F,S} = (N+3)∏_F(1+q^e)∏_S(q−1)·(∏_S(1+η_q) − 1)`, which is small when the exponents in `S`
+are large. **Non-vanishing** of `Δ_{F,S}` is exactly Lemma C (2-adic weight): it is guaranteed
+whenever `W(F) ≤ |S|`.
+
+**Balanced regime** (all three odd primes `≍ N`). Here `|Δ_{F,S}| ≍ N^{1 + Σ_F e + |S| − min_S e}`.
+If this exponent is negative and `W(F) ≤ |S|`, then `Δ_{F,S}` is a nonzero integer of absolute
+value `< 1` for large `N`, a contradiction. Exhaustive check over all exponent triples allowed by
+the 2-adic identity, with exponents `< 40`:
+
+* **1187 of 1213 triples are excluded** (for `N` large, with explicit constants obtainable).
+* **Residual:**
+  * the infinite family **`(3, 3, even)`**, where non-vanishing fails because `W(F) = 2 > |S| = 1`.
+    It needs the solution-at-infinity equation
+    `r(q₁,3)·r(q₂,3)·q₃/(q₃−1) = (N+3)/N` to be ruled out;
+  * 13 sporadic patterns: `(2,3,3)`, `(2,5,7)`, `(3,3,4)` [family], `(3,5,5)`, `(3,5,9)`,
+    `(3,6,11)`, `(4,5,7)`, `(4,7,9)`, `(4,7,13)`, … (full list in the run log). For these, every
+    cluster defect grows.
+
+**Still to do for a complete `k = 3` theorem.**
+1. **Unbalanced regimes** (some primes `≫ N`): use cluster defects over sub-clusters `C`. In the
+   regime `q₃ ≫ N`, the defect of `{q₁, q₂}` is bounded and the last prime is determined.
+2. The **`(3,3,even)` family**: rule out the one-limit solution at infinity above. Same type as
+   the `|F| = 1` analysis of §8.4–8.5, but with an `N`-dependent target.
+3. The **13 sporadic fixed-exponent patterns**: integral points on fixed 3-folds near the cone.
+   These need divisibility tricks like the `w`-trick (exponent-3 primes give
+   `R² − R + 1 | N σ₁ σ₂`).
+4. **Explicit constants**, plus a finite computation for small `N`.
+
+This turns 2b for `k = 3` from "surface Runge in general" into a finite list of concrete
+sub-problems.
