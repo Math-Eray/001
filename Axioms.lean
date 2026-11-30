@@ -1,4 +1,4 @@
-import MathProof.A063880
+import MathProof
 open OeisA63880
 #print axioms usigma_mul
 #print axioms A_iff_prod
@@ -6,3 +6,12 @@ open OeisA63880
 #print axioms mod_216_eq_108_iff
 #print axioms mod_216_iff_exponentPinning
 #print axioms mod_216_of_a_of_exponentPinning
+open OeisA245212
+#print axioms a_six_ne_mul
+#print axioms a_eq
+#print axioms a_eq_sigma_of_eq_two_pow
+#print axioms sum_div_mul_sigma_one
+#print axioms a_sub_sigma_eq_sum
+#print axioms a_sub_sigma_prime_pow
+#print axioms eq_of_a_prime_pow_eq_sigma
+#print axioms OeisA245212.conjecture

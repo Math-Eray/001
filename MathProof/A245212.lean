@@ -1,21 +1,14 @@
 /-
-Copyright 2026 The Formal Conjectures Authors.
+OEIS A245212: partial, machine-checked progress on `OeisA245212.conjecture`
+from google-deepmind/formal-conjectures (`FormalConjectures/OEIS/245212.lean`).
 
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
-
-    https://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.
+Standalone copy: the `FormalConjecturesUtil` import and `@[category ...]` attributes are
+removed so it builds against Mathlib alone. The single `sorry` is the open forward direction.
 -/
-module
-
-public import FormalConjecturesUtil
+import Mathlib.NumberTheory.ArithmeticFunction.Misc
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
 
 /-!
 # Difference between $n \tau(n)$ and $\sum_{d \mid n, d < n} d \tau(d)$
@@ -27,7 +20,6 @@ of divisors of $n$.
 - [A245212](https://oeis.org/A245212)
 -/
 
-@[expose] public section
 
 namespace OeisA245212
 
@@ -39,27 +31,20 @@ is the number of divisors of $n$. -/
 def a (n : ℕ) : ℤ :=
   (n : ℤ) * (n.divisors.card : ℤ) - ∑ d ∈ n.properDivisors, (d : ℤ) * (d.divisors.card : ℤ)
 
-@[category test, AMS 11]
 theorem a_1 : a 1 = 1 := by rfl
 
-@[category test, AMS 11]
 theorem a_2 : a 2 = 3 := by rfl
 
-@[category test, AMS 11]
 theorem a_3 : a 3 = 5 := by rfl
 
-@[category test, AMS 11]
 theorem a_4 : a 4 = 7 := by rfl
 
-@[category test, AMS 11]
 theorem a_5 : a 5 = 9 := by rfl
 
 /-- The sequence is not multiplicative: $a(6) = 13$ but $a(2) a(3) = 15$. -/
-@[category test, AMS 11]
 theorem a_six_ne_mul : a 6 ≠ a 2 * a 3 := by decide
 
 /-- For $n \ne 0$, $a(n) = 2 n \tau(n) - \sum_{d \mid n} d \tau(d)$. -/
-@[category API, AMS 11]
 theorem a_eq (n : ℕ) (hn : n ≠ 0) :
     a n = 2 * (n * n.divisors.card) - ∑ d ∈ n.divisors, (d : ℤ) * d.divisors.card := by
   have h := sum_cons (f := fun d : ℕ => (d : ℤ) * d.divisors.card)
@@ -69,7 +54,6 @@ theorem a_eq (n : ℕ) (hn : n ≠ 0) :
   ring
 
 /-- $a(2^k) = \sigma(2^k)$. -/
-@[category API, AMS 11]
 theorem a_two_pow (k : ℕ) : a (2 ^ k) = σ 1 (2 ^ k) := by
   have hτ : ∀ i : ℕ, (((2 : ℕ) ^ i).divisors.card : ℤ) = i + 1 := by
     intro i
@@ -87,14 +71,12 @@ theorem a_two_pow (k : ℕ) : a (2 ^ k) = σ 1 (2 ^ k) := by
     linear_combination ih
 
 /-- Every power of $2$ satisfies $a(n) = \sigma(n)$. -/
-@[category API, AMS 11]
 theorem a_eq_sigma_of_eq_two_pow (n : ℕ) (h : ∃ k : ℕ, n = 2 ^ k) : a n = (σ 1 n : ℤ) := by
   obtain ⟨k, rfl⟩ := h
   exact a_two_pow k
 
 /-- $\sum_{d \mid n} (n/d) \sigma(d) = \sum_{d \mid n} d \tau(d)$, since both sides are
 $(\mathrm{id} * \mathrm{id} * 1)(n)$. -/
-@[category API, AMS 11]
 theorem sum_div_mul_sigma_one (n : ℕ) :
     ∑ d ∈ n.divisors, (n / d) * σ 1 d = ∑ d ∈ n.divisors, d * d.divisors.card := by
   open ArithmeticFunction in
@@ -120,7 +102,6 @@ theorem sum_div_mul_sigma_one (n : ℕ) :
   simpa [id_apply, pmul_apply, sigma_zero_apply] using this
 
 /-- For $n > 0$, $a(n) - \sigma(n) = \sum_{d \mid n} (n/d)(2d - 1 - \sigma(d))$. -/
-@[category API, AMS 11]
 theorem a_sub_sigma_eq_sum (n : ℕ) (hn : 0 < n) :
     a n - (σ 1 n : ℤ) =
       ∑ d ∈ n.divisors, ((n / d : ℕ) : ℤ) * (2 * (d : ℤ) - 1 - (σ 1 d : ℤ)) := by
@@ -145,7 +126,6 @@ theorem a_sub_sigma_eq_sum (n : ℕ) (hn : 0 < n) :
   ring
 
 /-- For a prime $p$, $a(p^e) - \sigma(p^e) = (p - 2) \sum_{k < e} (k + 1) p^k$. -/
-@[category API, AMS 11]
 theorem a_sub_sigma_prime_pow {p : ℕ} (hp : p.Prime) (e : ℕ) :
     a (p ^ e) - (σ 1 (p ^ e) : ℤ) =
       ((p : ℤ) - 2) * ∑ k ∈ range e, ((k : ℤ) + 1) * (p : ℤ) ^ k := by
@@ -166,7 +146,6 @@ theorem a_sub_sigma_prime_pow {p : ℕ} (hp : p.Prime) (e : ℕ) :
 
 /-- The prime-power case of the conjecture: if $a(p^e) = \sigma(p^e)$, then $e = 0$ or
 $p = 2$. -/
-@[category API, AMS 11]
 theorem eq_of_a_prime_pow_eq_sigma {p : ℕ} (hp : p.Prime) (e : ℕ)
     (h : a (p ^ e) = (σ 1 (p ^ e) : ℤ)) : e = 0 ∨ p = 2 := by
   by_contra! hne
@@ -181,7 +160,6 @@ theorem eq_of_a_prime_pow_eq_sigma {p : ℕ} (hp : p.Prime) (e : ℕ)
   nlinarith [mul_pos hp3 hsum]
 
 /-- Conjecture: $a(n) = \sigma(n)$ iff $n$ is a power of $2$ (A000079). -/
-@[category research open, AMS 11]
 theorem conjecture (n : ℕ) (h : 0 < n) :
     a n = (σ 1 n : ℤ) ↔ ∃ k : ℕ, n = 2 ^ k := by
   refine ⟨fun _ => ?_, a_eq_sigma_of_eq_two_pow n⟩
