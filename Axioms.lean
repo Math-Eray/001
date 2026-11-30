@@ -7,6 +7,8 @@ open OeisA63880
 #print axioms mod_216_iff_exponentPinning
 #print axioms mod_216_of_a_of_exponentPinning
 #print axioms OeisA63880.two_adic_identity
+#print axioms OeisA63880.two_prime_core
+#print axioms OeisA63880.eq_108_of_card_primeFactors_le_two
 open OeisA245212
 #print axioms a_six_ne_mul
 #print axioms a_eq
