@@ -1,0 +1,27 @@
+\contentsline {section}{\numberline {1}问题与记号}{3}{section.1}%
+\contentsline {section}{\numberline {2}第一层：严格约化}{3}{section.2}%
+\contentsline {section}{\numberline {3}第二层：精确的 $p$-adic 工具}{4}{section.3}%
+\contentsline {section}{\numberline {4}第三层：小核心的完全分类}{4}{section.4}%
+\contentsline {subsection}{\numberline {4.1}退化方向上的第一个无条件结果}{5}{subsection.4.1}%
+\contentsline {paragraph}{第 1 步：方程。}{5}{section*.2}%
+\contentsline {paragraph}{第 2 步：关键恒等式（\texttt {even3\_key\_identity}）。}{5}{section*.3}%
+\contentsline {paragraph}{第 3 步：正性与奇偶性。}{5}{section*.4}%
+\contentsline {paragraph}{第 4 步：夹逼（\texttt {even3\_sandwich}）。}{5}{section*.5}%
+\contentsline {paragraph}{第 5 步：指数的形状。}{5}{section*.6}%
+\contentsline {paragraph}{第 6 步：四个分情形引理。}{6}{section*.7}%
+\contentsline {paragraph}{第 7 步：有限检查（\texttt {e3\_finite}）。}{6}{section*.8}%
+\contentsline {section}{\numberline {5}第四层：精确计算给出的下界}{6}{section.5}%
+\contentsline {section}{\numberline {6}第五层：对所有成员成立的一般界}{7}{section.6}%
+\contentsline {section}{\numberline {7}第六层：问题的结构（否定性发现）}{7}{section.7}%
+\contentsline {section}{\numberline {8}第七层：剩余难点的精确定位}{8}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Heath-Brown 迭代与“无穷远解”}{8}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}2b 的几何：埃及分数锥面}{9}{subsection.8.2}%
+\contentsline {section}{\numberline {9}定理之间的依赖关系}{10}{section.9}%
+\contentsline {section}{\numberline {10}第八层：新突破（2026 年 11 月 30 日下午）}{10}{section.10}%
+\contentsline {subsection}{\numberline {10.1}三类小整数与非零性}{11}{subsection.10.1}%
+\contentsline {subsection}{\numberline {10.2}精确计算下界：$10^{16}$}{11}{subsection.10.2}%
+\contentsline {subsection}{\numberline {10.3}统一猜想与第一个无条件结果}{12}{subsection.10.3}%
+\contentsline {paragraph}{统一猜想。}{12}{section*.9}%
+\contentsline {section}{\numberline {11}还差什么}{12}{section.11}%
+\contentsline {paragraph}{结论。}{13}{section*.10}%
+\contentsline {section}{\numberline {A}文件索引}{13}{appendix.A}%

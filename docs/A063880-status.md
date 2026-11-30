@@ -66,6 +66,6 @@ Every other configuration is handled uniformly by the structure theorem.
    curve, and Runge/sandwich works. With 3 or more it is a surface, and no general method exists.
    The only extra structure is that `N + 1` is a power of 2, which points to Baker-type methods.
 3. **Block 3 (`100/91`), `k ≥ 5`.** Same situation as block 1.
-4. **All `k` at once.** This is the same barrier as odd perfect numbers, Subbarao–Warren and
+4. **All `k` at once.** This *resembles* the barrier for odd perfect numbers, Subbarao–Warren and
    Ligh–Wall. No known technique bounds the number of prime factors.
 5. **Engineering.** Formalize M2 and M3 in Lean (certificate-style), and write the paper.
