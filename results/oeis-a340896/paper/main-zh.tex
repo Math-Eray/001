@@ -1,0 +1,139 @@
+\documentclass[12pt]{ctexart}
+\usepackage{amsmath, amssymb, amsthm}
+
+\newtheorem{theorem}{定理}
+\newtheorem{remark}{注记}
+
+\title{OEIS A340896 猜想的一个证明：\\
+$\tau(n^2) < 2\tau(n)$ 当且仅当 $n$ 是素数幂，\\
+及 Lean 形式化}
+\author{Ray Tian\\
+滑铁卢大学数学荣誉课程，加拿大安大略省滑铁卢\\
+\texttt{r42tian@uwaterloo.ca}, \texttt{guojelly123@gmail.com}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+设 $\tau(n)$ 为 $n$ 的正约数个数。OEIS 序列 A340896 是一个不规则三角形，
+其第 $n$ 行列出 $n$ 的所有约数个数小于 $n$ 的约数个数两倍的倍数；
+其评论区记录了一个猜想：第 $n$ 行包含 $n^2$，当且仅当 $n$ 是素数的幂
+（序列 A000961，其中包括 $1$）。由于 $n^2$ 是 $n$ 的倍数，该猜想即
+$\tau(n^2) < 2\tau(n) \iff n \in \mathrm{A000961}$。我们证明了它。
+由 $\tau(n) = \prod_{p \mid n} (e_p + 1)$ 与
+$\tau(n^2) = \prod_{p \mid n} (2e_p + 1)$，当 $n$ 至多有一个素因子时
+不等式成立；当 $n$ 至少有两个素因子时，每个局部因子满足
+$3(e_p + 1) \le 2(2e_p + 1)$，从而迫使 $2\tau(n) < \tau(n^2)$，不等式不成立。
+该证明已在 Lean~4 中形式化，形式陈述只依赖标准公理。
+（本中文版为英文原版的作者译本，内容与英文版一致。）
+\end{abstract}
+
+\section{引言}
+
+对正整数 $n$，设 $\tau(n)$ 为其正约数个数。OEIS 序列 A340896
+\cite{oeis340896} 由 J.~Lowell 于 2021 年贡献，是一个不规则三角形，
+其第 $n$ 行由 $n$ 的满足 $\tau(m) < 2\tau(n)$ 的倍数 $m$ 组成。
+其评论区陈述了如下猜想。
+
+\begin{quote}
+\textbf{猜想。} 第 $n$ 行包含 $n^2$，当且仅当 $n$ 是素数的幂（A000961）。
+\end{quote}
+
+由于 $n^2$ 是 $n$ 的倍数，第 $n$ 行包含 $n^2$ 恰好等价于
+$\tau(n^2) < 2\tau(n)$。注意 A000961 \cite{oeis000961} 把 $1$ 算作
+素数幂（$1 = p^0$），而事实上 $\tau(1) = 1 < 2 = 2\tau(1)$。
+因此该猜想即下述命题：我们在第~2 节证明它，并在第~3 节介绍其
+Lean~4 形式化。
+
+\begin{theorem}\label{thm:main}
+对一切 $n \ge 1$，$\tau(n^2) < 2\tau(n)$ 当且仅当 $n = 1$ 或 $n$ 是
+素数的幂。
+\end{theorem}
+
+证明是初等的；我们不声称它作为民间结论是新的，但据我们所知，
+这是它首次见诸文字，也是首次形式化。等式两边在 $n \le 5000$ 内
+经数值核对无一不符。
+
+\section{证明}
+
+设 $S$ 为 $n$ 的素因子集合，$e_p \ge 1$ 为 $p$ 在 $n$ 中的指数。
+由约数个数的标准公式，
+\[
+\tau(n) = \prod_{p \in S} (e_p + 1),
+\qquad
+\tau(n^2) = \prod_{p \in S} (2e_p + 1).
+\]
+定理~\ref{thm:main} 的右边成立当且仅当 $|S| \le 1$：
+$|S| = 0$ 意味着 $n = 1$，$|S| = 1$ 意味着 $n$ 是素数幂。
+下面说明左边同样恰在 $|S| \le 1$ 时成立。
+
+若 $|S| = 0$，两个乘积都是空乘积，$1 < 2 \cdot 1$。
+若 $|S| = 1$，设 $S = \{p\}$，则 $\tau(n^2) = 2e_p + 1 < 2(e_p + 1) =
+2\tau(n)$。
+
+设 $|S| \ge 2$。对每个 $p \in S$ 有 $e_p \ge 1$，于是
+\[
+3(e_p + 1) \;\le\; 2(2e_p + 1),
+\]
+因为两边之差为 $e_p - 1 \ge 0$。在 $S$ 上取乘积得
+\[
+3^{|S|}\, \tau(n) \;\le\; 2^{|S|}\, \tau(n^2).
+\]
+当 $|S| \ge 2$ 时还有 $2 \cdot 2^{|S|} < 3^{|S|}$（把 $|S|$ 写成
+$j + 2$，即 $8 \cdot 2^j < 9 \cdot 3^j$）。因此
+\[
+2^{|S|} \cdot 2\tau(n) \;<\; 3^{|S|}\, \tau(n) \;\le\; 2^{|S|}\, \tau(n^2),
+\]
+消去 $2^{|S|}$ 得 $2\tau(n) < \tau(n^2)$，即 $\tau(n^2) < 2\tau(n)$
+不成立。证明完毕。\qed
+
+\begin{remark}
+局部不等式 $3(e+1) \le 2(2e+1)$ 是比值界
+$\frac{2e+1}{e+1} \ge \frac{3}{2}$ 的另一种写法：$n$ 的每个素因子
+都把 $\tau(n^2)/\tau(n)$ 乘上一个 $[\frac32, 2)$ 内的因子，该因子
+在 $e = 1$ 时恰为 $\frac32$，随 $e$ 增大趋于 $2$。一个素因子永远
+到不了 $2$；两个素因子已经给出至少 $\frac{9}{4} > 2$。
+\end{remark}
+
+\section{Lean 形式化}
+
+定理~\ref{thm:main} 已在 Lean~4 中形式化（工具链
+\texttt{leanprover/lean4:v4.33.1}，Mathlib 取 formal-conjectures
+仓库所钉的版本 \cite{fc}），陈述如下：
+
+\begin{verbatim}
+theorem a340896 (n : ℕ) (hn : 0 < n) :
+    (n ^ 2).divisors.card < 2 * n.divisors.card
+      ↔ n = 1 ∨ IsPrimePow n
+\end{verbatim}
+
+\noindent 其中 $\tau$ 写为 \texttt{Nat.divisors.card}。析取项
+$n = 1$ 是必需的，因为 Mathlib 的 \texttt{IsPrimePow} 不包含 $1$，
+而 A000961 包含 $1$，且左边在 $n = 1$ 时成立。形式证明与第~2 节
+一致：约数个数乘积来自 \texttt{Nat.card\_divisors} 与
+\texttt{Nat.factorization}；$|S| \ge 2$ 的情形被分离为一个独立的
+乘积引理（\texttt{two\_mul\_prod\_lt}）；右边与 $|S| \le 1$ 的对应
+由 \texttt{isPrimePow\_iff\_card\_primeFactors\_eq\_one} 给出。
+构建（\texttt{lake build -{}-wfail}）无警告通过，
+\texttt{\#print axioms a340896} 只报告标准公理 \texttt{propext}、
+\texttt{Classical.choice} 与 \texttt{Quot.sound}：证明中没有任何
+\texttt{sorry}。代码、逐步证明说明与独立审查报告见
+\texttt{https://github.com/Math-Eray/001} 的
+\texttt{results/oeis-a340896/} 目录。
+
+\section*{致谢}
+Lean 形式化是在作者指导下借助 Claude（Anthropic）完成的。
+作者已独立复核每一步，包括陈述与 OEIS 猜想原文的一致性及公理报告。
+
+\begin{thebibliography}{9}
+\bibitem{oeis340896} OEIS Foundation, \emph{The On-Line Encyclopedia of
+Integer Sequences}，序列 A340896（J.~Lowell, 2021）。
+\texttt{https://oeis.org/A340896}
+\bibitem{oeis000961} OEIS Foundation，序列 A000961（素数幂）。
+\texttt{https://oeis.org/A000961}
+\bibitem{fc} Google DeepMind, \emph{formal-conjectures} 仓库。
+\texttt{https://github.com/google-deepmind/formal-conjectures}
+\end{thebibliography}
+
+\end{document}
