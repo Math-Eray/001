@@ -10,26 +10,9 @@ AI-assisted work on math conjectures: Lean 4 formal verification and public writ
 
 | 项目 / Project | 猜想 / Conjecture | 状态 / Status |
 |---|---|---|
-| [A340896](#a340896) | τ(n²) < 2τ(n) ⟺ n 是素数幂 | ✅ 已证明并经 Lean 验证；论文已投稿 JIS |
 | [A245212](#a245212) | a(n) = σ(n) ⟺ n = 2^k | 🟨 部分结果（反方向、素数幂情形）；正方向开放 |
 | [A228993](#a228993) | (3,4) 上 L(x) = L(π) | 🟨 条件性结果（⇐ D″ + E）；无条件证明开放 |
 | [A063880](#a063880) | σ(n) = 2·usigma(n) ⟹ n ≡ 108 (mod 216) | 🟨 小核心情形已证明；完整猜想开放 |
-
----
-
-<a id="a340896"></a>
-## OEIS A340896 — τ(n²) < 2τ(n) ⟺ n 是素数幂
-
-| 内容 | 状态 |
-|---|---|
-| 陈述形式化（含 n = 1：`n = 1 ∨ IsPrimePow n`） | ✅ |
-| 数学证明 — [PROOF.md](results/oeis-a340896/PROOF.md) | ✅ |
-| Lean 证明，无 `sorry`、仅标准公理 — [A340896.lean](results/oeis-a340896/A340896.lean) | ✅ |
-| 独立审查 — [REVIEW.md](results/oeis-a340896/REVIEW.md) | ✅ |
-| 论文 — [英文 PDF](results/oeis-a340896/paper/A340896-en.pdf) · [中文 PDF](results/oeis-a340896/paper/A340896-zh.pdf) | ✅ |
-| 预印本 doi:10.5281/zenodo.24671123 | ✅ |
-| 投稿 *Journal of Integer Sequences*（2026-11-29） | ✅ |
-| 审稿结果 | ⬜ 等待中 |
 
 ---
 

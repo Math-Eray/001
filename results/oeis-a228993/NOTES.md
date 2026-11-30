@@ -173,6 +173,6 @@ $f(r)$ 与 $f(r^\pm)$ 不同，例如 $f(7/2)=23/7$。对有理点 $y$，引理 
 
 ## Round 14（2026-11-30，路线 W）
 
-- 写成论文：`paper/main.tex`（英文，8 页）与 `paper/main-zh.tex`（中文，8 页），编译为 `A228993-en.pdf`、`A228993-zh.pdf`。格式与 A340896、A245212 相同。
+- 写成论文：`paper/main.tex`（英文，8 页）与 `paper/main-zh.tex`（中文，8 页），编译为 `A228993-en.pdf`、`A228993-zh.pdf`。格式与 A245212 相同。
 - 写论文时发现并修正：引理 C 在“深度为 1 的有理数 $x$”上需要单独处理（$f(x)=[3;3,a_1]$ 落在 $I(3,3)$，深度为 2），论文中已写全。
 - C3、E4 按第 12 轮的评估标为 ABANDONED。按停止条件 B，harness 停止：HARNESS_STOP: all routes done or abandoned; obstruction recorded in PROOF.md §5, §11 and paper §8.
