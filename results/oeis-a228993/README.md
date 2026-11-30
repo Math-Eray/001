@@ -6,7 +6,8 @@
 **状态：开放（未证完）。** 已严格证明：
 - **引理 A**（柱集压缩）：若 $x,y$ 共享前 $k+1$ 个偏商，则 $|f(x)-f(y)|\le\frac98 9^{-(k+1)}|I_k|$；
 - **引理 B**：有理点处单侧极限的闭式；
-- **条件性定理 T\***：猜想 ⇐ 引理 C（有限计算）+ D（链条件）+ E（无理性保持）。
+- **引理 C**：$f^2(X)\subset I(3,3,1)$（手算证明，并由区间算术复核）；
+- **条件性定理 T\***：猜想 ⇐ 引理 D（链条件）+ E（无理性保持）。
 
 **真正的障碍**是引理 D：它是关于极限 $L$ 自身偏商增长的无穷多个条件，数值上对 $k<156$ 成立，而且余量巨大。
 同一个机制在 $(1,2)$ 里真的失效了，结果是 $L(\varphi)=3/2$。详见 [PROOF.md](PROOF.md) §5。
@@ -16,6 +17,7 @@
 | [PROOF.md](PROOF.md) | 证明骨架，带 STATUS 行 |
 | [NOTES.md](NOTES.md) | 数值表、两个假路子的反例、$(1,2)$ 对照 |
 | [verify.py](verify.py) | 数值 ground truth：`pip install mpmath && python3 verify.py`，约 35 秒，全部通过 |
+| [verify_rigorous.py](verify_rigorous.py) | 引理 C 的严格区间算术复核（`mpmath.iv`，不到 1 秒） |
 | [app_spec.txt](app_spec.txt) | 给自动 harness 的任务书（三条禁令 + 验收标准） |
 | [run.sh](run.sh) | `./run.sh 3`：循环调用 Claude Code CLI；每轮结束跑 verify，失败就停 |
 
