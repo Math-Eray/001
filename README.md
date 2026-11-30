@@ -4,7 +4,7 @@
 
 | 序列 | 猜想 | 已验证 | 开放部分 | 文档 |
 |---|---|---|---|---|
-| A063880 | σ(n) = 2·usigma(n) ⟹ n ≡ 108 (mod 216) | 第 1、3 步；原定理 ⇔ `ExponentPinning` | `ExponentPinning`（v₂(n)=2 且 27∣n） | [docs/A063880.md](docs/A063880.md) |
+| A063880 | σ(n) = 2·usigma(n) ⟹ n ≡ 108 (mod 216) | 第 1、3 步；原定理 ⇔ `ExponentPinning`；2-adic 恒等式 | `ExponentPinning`（v₂(n)=2 且 27∣n） | [docs/A063880.md](docs/A063880.md) |
 | A245212 | a(n) = σ(n) ⟺ n 是 2 的幂 | 反方向、约化恒等式、素数幂情形 | 正方向（与 almost perfect numbers 问题纠缠） | [docs/A245212.md](docs/A245212.md) |
 
 ## 结构

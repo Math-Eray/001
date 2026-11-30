@@ -6,6 +6,7 @@ open OeisA63880
 #print axioms mod_216_eq_108_iff
 #print axioms mod_216_iff_exponentPinning
 #print axioms mod_216_of_a_of_exponentPinning
+#print axioms OeisA63880.two_adic_identity
 open OeisA245212
 #print axioms a_six_ne_mul
 #print axioms a_eq

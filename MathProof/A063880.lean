@@ -12,12 +12,16 @@ What is proved here (no `sorry`):
 * `A_iff_prod`               : step 1 of the roadmap, the prime-power equation.
 * `not_squarefree_of_A`      : no member of the sequence is squarefree.
 * `mod_216_eq_108_iff`       : step 3, `n % 216 = 108 ↔ v₂(n) = 2 ∧ 27 ∣ n`.
+* `two_adic_identity`        : the 2-adic identity
+  `∑_{p odd, v_p(n) odd} (v₂(v_p(n) + 1) - 1) = 1 + #{p odd : v_p(n) even}` (via LTE).
 * `mod_216_iff_exponentPinning` : the open theorem is *equivalent* to `ExponentPinning`
   (step 2), which is the genuinely open part and is NOT proved here.
 -/
 import Mathlib.NumberTheory.ArithmeticFunction.Misc
 import Mathlib.Data.Nat.Factorization.Induction
 import Mathlib.Data.Nat.Squarefree
+import Mathlib.NumberTheory.Multiplicity
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.NormNum
 
@@ -200,5 +204,182 @@ theorem mod_216_iff_exponentPinning :
 theorem mod_216_of_a_of_exponentPinning (hpin : ExponentPinning) {n : ℕ} (h : A n) :
     n % 216 = 108 :=
   mod_216_iff_exponentPinning.2 hpin n h
+
+/-! ### The 2-adic identity
+
+Comparing 2-adic valuations of both sides of `∏ σ(p^e) = 2 ∏ (1 + p^e)` gives, via LTE,
+`∑_{p odd, e odd} (v₂(e+1) - 1) = 1 + #{p odd : e even}`. -/
+
+section TwoAdic
+
+/-- Geometric sum for prime powers: `σ(p^k) * (p - 1) + 1 = p^(k+1)`. -/
+theorem sigma_prime_pow_mul_sub_one_add_one {p : ℕ} (hp : p.Prime) (k : ℕ) :
+    σ 1 (p ^ k) * (p - 1) + 1 = p ^ (k + 1) := by
+  rw [ArithmeticFunction.sigma_one_apply_prime_pow hp]
+  obtain ⟨q, rfl⟩ : ∃ q, p = q + 1 := ⟨p - 1, by have := hp.one_lt; omega⟩
+  simp only [Nat.add_sub_cancel]
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [Finset.sum_range_succ]
+    calc (∑ i ∈ Finset.range (k + 1), (q + 1) ^ i + (q + 1) ^ (k + 1)) * q + 1
+        = ((∑ i ∈ Finset.range (k + 1), (q + 1) ^ i) * q + 1) + (q + 1) ^ (k + 1) * q := by ring
+      _ = (q + 1) ^ (k + 1) + (q + 1) ^ (k + 1) * q := by rw [ih]
+      _ = (q + 1) ^ (k + 1 + 1) := by ring
+
+/-- For odd `p`, `σ(p^k)` is a sum of `k + 1` odd terms. -/
+theorem sigma_prime_pow_mod_two {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) (k : ℕ) :
+    σ 1 (p ^ k) % 2 = (k + 1) % 2 := by
+  have hodd : p % 2 = 1 := Nat.odd_iff.1 (hp.odd_of_ne_two hp2)
+  rw [ArithmeticFunction.sigma_one_apply_prime_pow hp]
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [Finset.sum_range_succ, Nat.add_mod, ih, Nat.pow_mod, hodd, one_pow]
+    omega
+
+theorem padicValNat_two_of_mod_two {m : ℕ} (hm : m % 2 = 1) : padicValNat 2 m = 0 :=
+  padicValNat.eq_zero_of_not_dvd (by omega)
+
+/-- For odd `p` and odd `e`: `v₂(σ(p^e)) + 1 = v₂(p + 1) + v₂(e + 1)` (LTE). -/
+theorem padicValNat_sigma_of_odd {p e : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) (he : Odd e) :
+    padicValNat 2 (σ 1 (p ^ e)) + 1 = padicValNat 2 (p + 1) + padicValNat 2 (e + 1) := by
+  have hp3 : 3 ≤ p := by have := hp.two_le; have := hp.odd_of_ne_two hp2; grind
+  have hodd : p % 2 = 1 := Nat.odd_iff.1 (hp.odd_of_ne_two hp2)
+  have hgeom := sigma_prime_pow_mul_sub_one_add_one hp e
+  have hσ : σ 1 (p ^ e) ≠ 0 := by
+    intro h0; rw [h0] at hgeom; have := Nat.one_lt_pow (by omega : e + 1 ≠ 0) hp.one_lt; omega
+  have hmul : padicValNat 2 (p ^ (e + 1) - 1) = padicValNat 2 (σ 1 (p ^ e)) + padicValNat 2 (p - 1) := by
+    rw [← padicValNat.mul hσ (by omega)]
+    congr 1
+    omega
+  have hlte := padicValNat.pow_two_sub_one (x := p) (n := e + 1) hp.one_lt (by omega)
+    (by omega) (he.add_one)
+  omega
+
+/-- For odd `p` and odd `e`: `v₂(1 + p^e) = v₂(p + 1)`. -/
+theorem padicValNat_one_add_pow_of_odd {p e : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) (he : Odd e) :
+    padicValNat 2 (1 + p ^ e) = padicValNat 2 (p + 1) := by
+  have hp3 : 3 ≤ p := by have := hp.two_le; have := hp.odd_of_ne_two hp2; grind
+  have hodd : p % 2 = 1 := Nat.odd_iff.1 (hp.odd_of_ne_two hp2)
+  obtain ⟨j, rfl⟩ := he
+  -- `p^e - 1 = σ(p^(e-1)) * (p - 1)` with `σ(p^(e-1))` odd, so `v₂(p^e - 1) = v₂(p - 1)`.
+  have hgeom := sigma_prime_pow_mul_sub_one_add_one hp (2 * j)
+  have hpar := sigma_prime_pow_mod_two hp hp2 (2 * j)
+  have hσ0 : padicValNat 2 (σ 1 (p ^ (2 * j))) = 0 := padicValNat_two_of_mod_two (by omega)
+  have hσ : σ 1 (p ^ (2 * j)) ≠ 0 := by omega
+  have hminus : padicValNat 2 (p ^ (2 * j + 1) - 1) = padicValNat 2 (p - 1) := by
+    rw [show p ^ (2 * j + 1) - 1 = σ 1 (p ^ (2 * j)) * (p - 1) by omega,
+      padicValNat.mul hσ (by omega), hσ0, zero_add]
+  -- LTE on `p^(2e) - 1 = (p^e + 1)(p^e - 1)`.
+  set x := p ^ (2 * j + 1) with hx
+  have hx1 : 1 < x := Nat.one_lt_pow (by omega) hp.one_lt
+  have hlte := padicValNat.pow_two_sub_one (x := p) (n := 2 * (2 * j + 1)) hp.one_lt (by omega)
+    (by omega) (even_two_mul _)
+  have h2e : padicValNat 2 (2 * (2 * j + 1)) = 1 := by
+    rw [padicValNat.mul (by norm_num) (by omega), padicValNat_self,
+      padicValNat_two_of_mod_two (by omega)]
+  have hsplit : p ^ (2 * (2 * j + 1)) - 1 = (1 + x) * (x - 1) := by
+    obtain ⟨y, hy⟩ : ∃ y, x = y + 1 := ⟨x - 1, by omega⟩
+    rw [pow_mul', ← hx, sq, hy, Nat.add_sub_cancel,
+      show (y + 1) * (y + 1) = (1 + (y + 1)) * y + 1 by ring, Nat.add_sub_cancel]
+  rw [hsplit, padicValNat.mul (by omega) (by omega), hminus] at hlte
+  omega
+
+/-- For odd `p` and even `e`: `v₂(1 + p^e) = 1`, since an odd square is `1 mod 4`. -/
+theorem padicValNat_one_add_pow_of_even {p e : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) (he : Even e) :
+    padicValNat 2 (1 + p ^ e) = 1 := by
+  obtain ⟨m, rfl⟩ := he
+  obtain ⟨t, ht⟩ := (hp.odd_of_ne_two hp2).pow (n := m)
+  have h : 1 + p ^ (m + m) = 2 * (2 * (t * t + t) + 1) := by
+    rw [pow_add, ht]; ring
+  rw [h, padicValNat.mul (by norm_num) (by omega), padicValNat_self]
+  generalize t * t + t = s
+  rw [padicValNat_two_of_mod_two (by omega)]
+
+theorem padicValNat_sigma_two_pow (e : ℕ) : padicValNat 2 (σ 1 (2 ^ e)) = 0 := by
+  have := sigma_prime_pow_mul_sub_one_add_one Nat.prime_two e
+  rw [pow_succ] at this
+  have := Nat.one_le_two_pow (n := e)
+  exact padicValNat_two_of_mod_two (by omega)
+
+theorem padicValNat_one_add_two_pow {e : ℕ} (he : 0 < e) : padicValNat 2 (1 + 2 ^ e) = 0 := by
+  obtain ⟨k, rfl⟩ : ∃ k, e = k + 1 := ⟨e - 1, by omega⟩
+  rw [pow_succ]
+  exact padicValNat_two_of_mod_two (by omega)
+
+/-- The local 2-adic defect `v₂(σ(p^e)) - v₂(1 + p^e)` of a prime power, `e > 0`. -/
+theorem padicValNat_sigma_sub_one_add_pow {p e : ℕ} (hp : p.Prime) (he : 0 < e) :
+    (padicValNat 2 (σ 1 (p ^ e)) : ℤ) - padicValNat 2 (1 + p ^ e) =
+      if p = 2 then 0 else if Even e then -1 else (padicValNat 2 (e + 1) : ℤ) - 1 := by
+  split_ifs with h2 hev
+  · subst h2
+    rw [padicValNat_sigma_two_pow, padicValNat_one_add_two_pow he]
+    simp
+  · rw [padicValNat_one_add_pow_of_even hp h2 hev]
+    have := sigma_prime_pow_mod_two hp h2 e
+    obtain ⟨m, rfl⟩ := hev
+    rw [padicValNat_two_of_mod_two (by omega)]
+    simp
+  · have he' : Odd e := Nat.not_even_iff_odd.1 hev
+    have h1 := padicValNat_sigma_of_odd hp h2 he'
+    have h3 := padicValNat_one_add_pow_of_odd hp h2 he'
+    omega
+
+/-- **The 2-adic identity.** For every member `n` of the sequence,
+`∑_{p odd, e = v_p(n) odd} (v₂(e + 1) - 1) = 1 + #{p odd ∣ n : v_p(n) even}`. -/
+theorem two_adic_identity {n : ℕ} (h : A n) :
+    (∑ p ∈ n.primeFactors with p ≠ 2 ∧ Odd (n.factorization p),
+        ((padicValNat 2 (n.factorization p + 1) : ℤ) - 1)) =
+      1 + ((n.primeFactors.filter fun p => p ≠ 2 ∧ Even (n.factorization p)).card : ℤ) := by
+  have hn : n ≠ 0 := h.1.ne'
+  have hprod := (A_iff_prod hn).1 h
+  simp only [Finsupp.prod, Nat.support_factorization] at hprod
+  set S := n.primeFactors
+  have hS : ∀ p ∈ S, p.Prime ∧ 0 < n.factorization p := fun p hp =>
+    ⟨Nat.prime_of_mem_primeFactors hp,
+      (Nat.prime_of_mem_primeFactors hp).factorization_pos_of_dvd hn (Nat.dvd_of_mem_primeFactors hp)⟩
+  have hv : ∀ g : ℕ → ℕ, (∀ p ∈ S, g p ≠ 0) →
+      padicValNat 2 (∏ p ∈ S, g p) = ∑ p ∈ S, padicValNat 2 (g p) := by
+    intro g hg
+    rw [← Nat.factorization_def _ Nat.prime_two, Nat.factorization_prod hg,
+      Finset.sum_apply']
+    exact Finset.sum_congr rfl fun p _ => Nat.factorization_def _ Nat.prime_two
+  have hσ0 : ∀ p ∈ S, σ 1 (p ^ n.factorization p) ≠ 0 := fun p hp h0 => by
+    have hg := sigma_prime_pow_mul_sub_one_add_one (hS p hp).1 (n.factorization p)
+    rw [h0, zero_mul, zero_add] at hg
+    have := Nat.one_lt_pow (by omega : n.factorization p + 1 ≠ 0) (hS p hp).1.one_lt
+    omega
+  have hu0 : ∀ p ∈ S, 1 + p ^ n.factorization p ≠ 0 := fun _ _ => by omega
+  have hval := congrArg (padicValNat 2) hprod
+  rw [hv _ hσ0, padicValNat.mul (by norm_num) (Finset.prod_ne_zero_iff.2 hu0),
+    padicValNat_self, hv _ hu0] at hval
+  have hsum : ∑ p ∈ S, ((padicValNat 2 (σ 1 (p ^ n.factorization p)) : ℤ) -
+      padicValNat 2 (1 + p ^ n.factorization p)) = 1 := by
+    rw [Finset.sum_sub_distrib]
+    have := congrArg (fun m : ℕ => (m : ℤ)) hval
+    simp only [Nat.cast_add, Nat.cast_sum, Nat.cast_one] at this
+    linarith
+  rw [Finset.sum_congr rfl fun p hp =>
+    padicValNat_sigma_sub_one_add_pow (hS p hp).1 (hS p hp).2] at hsum
+  rw [Finset.sum_filter, Finset.card_filter]
+  simp only [Nat.cast_sum, Nat.cast_ite, Nat.cast_one, Nat.cast_zero]
+  have key : ∀ p ∈ S,
+      (if p ≠ 2 ∧ Odd (n.factorization p) then (padicValNat 2 (n.factorization p + 1) : ℤ) - 1
+        else 0) =
+      (if p = 2 then 0 else if Even (n.factorization p) then -1
+        else (padicValNat 2 (n.factorization p + 1) : ℤ) - 1) +
+      (if p ≠ 2 ∧ Even (n.factorization p) then 1 else 0) := by
+    intro p _
+    by_cases h2 : p = 2
+    · simp [h2]
+    · by_cases hev : Even (n.factorization p)
+      · have : ¬ Odd (n.factorization p) := Nat.not_odd_iff_even.2 hev
+        simp [h2, hev, this]
+      · have : Odd (n.factorization p) := Nat.not_even_iff_odd.1 hev
+        simp [h2, hev, this]
+  rw [Finset.sum_congr rfl key, Finset.sum_add_distrib, hsum]
+
+end TwoAdic
 
 end OeisA63880
