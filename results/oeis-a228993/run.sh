@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 用法: ./run.sh [轮数，默认 3]
+# 用法: ./run.sh [轮数，默认 3]          例如 ROUTE=A1 ./run.sh 3 可以强制走某条路线（路线见 ROADMAP.md）
 # 依赖: python3 + mpmath；Claude Code CLI (`claude`) 已登录，或者在 .env 里提供 ANTHROPIC_API_KEY。
 # .env 查找顺序: $HARNESS_ENV > ./.env > ~/workspace/claude-harness/.env （.env 已被 .gitignore 忽略，不会进仓库）
 set -euo pipefail
@@ -16,9 +16,9 @@ for ((i=1; i<=ROUNDS; i++)); do
   echo "========== Round $i / $ROUNDS =========="
   out=$(claude -p "$(cat app_spec.txt)
 
-这是第 $i 轮。先读 PROOF.md、NOTES.md，再按任务书做一轮。" \
+这是第 $i 轮。先读 ROADMAP.md、PROOF.md、NOTES.md，再按任务书做一轮。${ROUTE:+指定路线 ROUTE=$ROUTE。}" \
         --permission-mode acceptEdits \
-        --allowedTools "Read" "Edit" "Write" "Bash(python3:*)" 2>&1 | tee "round_$i.log")
+        --allowedTools "Read" "Edit" "Write" "Bash(python3:*)" "Bash(pip install:*)" "WebSearch" "WebFetch" 2>&1 | tee "round_$i.log")
   if ! { python3 verify.py && python3 verify_rigorous.py; } > "verify_$i.log" 2>&1; then
     echo "[run.sh] Round $i 之后 verify.py 失败，停止。见 verify_$i.log"; exit 2
   fi
@@ -26,3 +26,4 @@ for ((i=1; i<=ROUNDS; i++)); do
 done
 echo "[run.sh] 结束后 verify:"; python3 verify.py | tail -1
 grep '^STATUS' PROOF.md
+grep '^ROUTE' ROADMAP.md
