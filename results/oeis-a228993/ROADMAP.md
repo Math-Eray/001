@@ -194,7 +194,7 @@ ROUTE C1: ABANDONED (round 10: self-consistency IS informative — a_{s+1}(L)=�
 ROUTE C2: ABANDONED (round 11: abstract weighted-PCM theorem HPC = Theorem R; hypothesis (iii) is exactly D_0+D_R; CGMU uniform-margin argument impossible since Δ dense) → E2
 ROUTE C3: OPEN
 ROUTE E3: ABANDONED (round 9: depth lower bound for f(z) ⇔ PQ upper bound ⇔ D-type condition on explicit rationals; side result: Theorem R needs no E for orbits staying irrational) → C1
-ROUTE E2: NEXT (round 12)
+ROUTE E2: ABANDONED (round 12: rationality of all T_i is automatic once r is rational, so there is no arithmetic constraint; the obstruction is purely metric; surviving branches die at depth 2–4 by enclosures)
 ROUTE E4: OPEN
 ROUTE W:  OPEN
 ```
