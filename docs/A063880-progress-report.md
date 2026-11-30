@@ -703,3 +703,42 @@ bounds above, `z ≤ 12 + ε`. ∎
      `r = A/B`, the reduced denominator of each prime must divide `N` times the numerators of the
      other two primes, as in the `w`-trick used for `k = 2`.
 * An explicit `N₀` and the cases with `N < N₀` still need to be worked out.
+
+## 14. 2b, `k = 3`: from 592 exponent patterns down to 39
+
+By §13, it is enough to consider exponents `≤ 30` and sizes `1 ≤ x_i ≤ 13`. For each admissible
+pattern (592 of them), `scripts/a063880_k3_polytope.py` decides whether the uncovered polytope is
+empty. This is an exponent-space linear-algebra check, not a search over numbers. The polytope is
+cut out by every `Q_{F,S,L}` whose non-vanishing is guaranteed (by sign, or by Lemma C when
+`S` and `L` are both nonempty). The check is a DFS over disjunctions with an LP at each node and
+takes about 17 seconds.
+
+**Result: 553 patterns are excluded for large `N`. 39 remain:**
+
+```
+(2,2,15) (2,3,3) (2,3,11) (2,4,15) (2,5,7) (2,6,15) (2,7,9) (2,7,13) (2,7,17) (2,8,15) (2,11,11)
+(3,3,4) (3,3,6) (3,3,8) (3,3,10) (3,3,12) (3,3,14) (3,3,16) (3,3,18) (3,3,20)
+(3,4,11) (3,4,19) (3,5,5) (3,5,9) (3,5,13) (3,5,17) (3,6,11) (3,8,11) (3,9,9)
+(4,4,15) (4,5,7) (4,6,15) (4,7,9) (4,7,13) (5,5,11) (5,6,7) (5,7,8) (5,7,10) (6,7,9)
+```
+
+* Every surviving exponent is `≤ 20`, and the witness points have sizes `≤ 4.5`. The
+  `(3,3,even)` family stops at 20.
+* Eleven of these patterns survive at the balanced point `x = (1,1,1)`: `(2,3,3)`, `(2,5,7)`,
+  `(3,3,4/6/8)`, `(3,5,5)`, `(3,5,9)`, `(3,6,11)`, `(4,5,7)`, `(4,7,9)` and `(4,7,13)`. These are the
+  core of the difficulty: at the balanced point, no Runge-type quantity is small.
+* **Rigor caveat.** Survival is certified by an explicit witness point. Exclusion relies on HiGHS
+  reporting infeasibility in floating point. It should be re-certified with exact rational
+  arithmetic, for example by Farkas certificates.
+
+**What 2b (`k = 3`) now means.** For `N` large, the only possible even three-odd-prime cores have
+one of the 39 patterns above, with primes `N/3 < q ≤ N^{13}`. For each pattern the equation is a
+fixed polynomial identity. Runge's method is provably exhausted on these, so new input is needed:
+divisibility, or a "second-order" defect that expands one order beyond the leading term.
+
+Divisibility uses the reduced cyclotomic form of `r(q,e)`:
+* for odd `e`, `r = [σ/(q+1)] / [(1+q^e)/(q+1)]`, both of degree `e−1`;
+* for even `e`, `r = σ/(1+q^e)`, both of degree `e`.
+
+The only common factor of numerator and denominator is `Φ₂`. Each reduced denominator must divide
+`N` times the other two reduced numerators, up to a bounded factor.
