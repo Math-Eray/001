@@ -201,3 +201,23 @@ valuations (the 2-adic identity is valid for spoofs, since LTE needs only `x` od
 defect identity of §6. That is the kind of argument (Subbarao–Warren's 2-adic count) that has
 settled an "all `k`" statement before. Small ranges are only evidence, but they make this route
 worth trying.
+
+### 8.1 Pruned exhaustive spoof search (`scripts/a063880_spoof_dfs.py`)
+
+Method: a depth-first search with bases increasing (odd, distinct, `≥ 3`), exponents `2–8`.
+With `m` bases still to choose, all `≥ y`, the product is `< (y/(y−1))^m`, which bounds `y`. The
+last base is solved exactly. The runs report whether the base cap was ever reached. When it was
+**not** reached, the search is **exhaustive** for that number of bases and exponent range.
+
+| case | result | exhaustive? |
+|---|---|---|
+| odd, 3 bases | no spoof (48 nodes) | yes |
+| odd, 4 bases | no spoof (2 736 nodes) | yes |
+| odd, 5 bases | no spoof (841 992 nodes) | yes |
+| even, `2^a` × 2 odd bases | no spoof, `2 ≤ a ≤ 16` | yes for those `a` |
+| even, `2^a` × 3 odd bases | no spoof, `2 ≤ a ≤ 6` | yes for those `a` |
+
+So **with exponents in 2–8, there is no odd spoof with at most 5 bases at all**: no primality
+assumption and no size cap on the bases. The remaining gap is large exponents, where `r(x,e)` is
+within `~x^{−e}` of `x/(x−1)`. The defect identity (§6) is the tool for these: the limit product
+`∏ x/(x−1)` misses `2` by an odd integer `Δ ≥ 1` over `∏(x−1)`.
