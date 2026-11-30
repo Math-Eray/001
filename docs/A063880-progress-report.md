@@ -320,3 +320,29 @@ The coincidence `r(3,2)·7/6 = r(3,5)·61/60` (found in §8) shows that constrai
 *can* be satisfied for other targets. Excluding target `2` must therefore use its specific
 arithmetic, presumably the 2-adic condition `v₂(e+1) ≥ 3` together with Lemma B.2 (all primes of
 `p^e + 1`, `e ≡ 3 mod 4`, are in `S`). Open.
+
+### 8.2 A 2-adic weight bound, and `|F| = 1` (2026-11-30, checks run on the user's machine)
+
+**Lemma C (any `F`).** For a solution at infinity with target `2`, define the 2-adic weight
+`W(F) = Σ_{F, e odd}(v₂(e+1) − 1) − #{F, e even}`. Then
+
+  `W(F) = 1 + Σ_{q∈S} v₂(q−1) ≥ 1 + |S|`.
+
+*Proof:* compare 2-adic valuations of both sides. For odd `e`,
+`v₂σ(p^e) − v₂(1+p^e) = v₂(e+1) − 1`; for even `e` it is `−1`. ∎
+
+A genuine solution has total weight exactly `1` (the 2-adic identity). So a solution at infinity
+needs its exact part `F` to carry **more** 2-adic weight than an entire genuine solution, by at
+least `|S|`.
+
+**Corollary (`|F| = 1`, component `p^e`).** `e` is odd and `|S| ≤ v₂(e+1) − 2`. Moreover:
+* `|S| = 1` is impossible: `q/(q−1) > 2(1−1/p)` forces `(p−2)(q−2) < 2`.
+* `|S| = 2` is impossible. The size window `2(1−1/p) < L_S < 2` leaves exactly 9 candidates
+  `(p; S)`: `(3;5,7)`, `(3;5,11)`, `(3;5,13)`, `(5;3,7)`, `(5;3,11)`, `(5;3,13)`, `(7;3,5)`,
+  `(11;3,5)`, `(13;3,5)`. The list was recomputed independently. For each, the linear equation
+  `2(p−1)(x+1) = L(px − 1)` has a solution `x` that is not an odd power of `p`.
+* Hence **`|F| = 1` forces `|S| ≥ 3` and `32 | e+1`, i.e. `e ≥ 31`.**
+
+For each fixed `m = |S|`, the same method is finite. `L_S` cannot equal `2` (parity), so it lies
+at distance `≥ c_m > 0` below `2`; this bounds `p < 2/c_m`, and `e` is then unique. But `m` is
+only bounded by `v₂(e+1) − 2`, so this does not yet close `|F| = 1` for all `e`.
