@@ -187,9 +187,9 @@
 ## 4. 路线状态表（harness 读写这一节）
 
 ```
-ROUTE A1: OPEN
+ROUTE A1: DONE (orbits with irrational iterates: d_n = 3,9,17,36,73,125,245 for n=2..8; rational-inclusive version infeasible → E routes)
 ROUTE A2: OPEN   (q<=200 done in verify_rigorous.py; q<=300 done ad hoc)
-ROUTE B:  OPEN
+ROUTE B:  IN PROGRESS (round 8)
 ROUTE C1: OPEN
 ROUTE C2: OPEN
 ROUTE C3: OPEN

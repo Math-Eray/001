@@ -6,6 +6,7 @@
   NOTES.md            计算笔记，每轮在末尾追加小结。
   verify.py           数值 ground truth（约 35 秒）。
   verify_rigorous.py  严格区间算术的检查（约 10 秒）。
+  chain_rigorous.py   定理 A1：严格的链（约 3 秒）。
 
 每一轮做的事：
   1. 读 ROADMAP.md §4。如果环境变量 ROUTE 非空（run.sh 会把它写进本提示的末尾），就做那条路线；
@@ -15,7 +16,7 @@
        - 继续：把状态改为 IN PROGRESS (round N)，并在 NOTES 写下本轮做了什么、下一轮做什么；
        - 结论：满足成功判据就改为 DONE(...)；满足放弃判据就改为 ABANDONED(...) → 下一路线，
          并写明是哪一条放弃判据被触发的，附上证据。
-  4. 新的数值断言或严格结论，都要在 verify.py / verify_rigorous.py 中新增检查。
+  4. 新的数值断言或严格结论，都要在 verify.py / verify_rigorous.py / chain_rigorous.py 中新增检查。
   5. 在 NOTES.md 末尾追加 “Round N (route X)” 小结，5 行以内。
 
 四条禁令：
