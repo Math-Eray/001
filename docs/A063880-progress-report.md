@@ -915,3 +915,71 @@ The survey found no `c ≥ 3`, and no fully solvable sister case. Each integer `
 be of the same "multiperfect-type" difficulty as `c = 2`. The direction "solve a sister problem
 completely" therefore does not give an easy unconditional theorem. What it gives is the uniform
 conjecture above, together with the bound `10^16`.
+
+## 19. A first theorem on the unified conjecture: cores with at most 3 primes
+
+**Unified conjecture (§18).** If `R(n) = σ(n)/σ*(n)` is an integer, then `R(n) ∈ {1, 2}`.
+
+**Theorem.** The unified conjecture holds for every `n` whose core (powerful part) has at most
+3 prime factors. Equivalently: if the core has at most 3 primes and `R(n) = c ≥ 2` is an integer,
+then `c = 2` and the core is `108`.
+
+*Proof.*
+
+**Step 1: `c = 2`.** This is the Lean theorem `eq_108_of_card_primeFactors_le_three`.
+
+**Step 2: `c ≥ 4` is impossible.** We have `R < ∏ p/(p−1)`. Over at most 3 distinct primes, this
+bound is at most `2 · 3/2 · 5/4 = 3.75`.
+
+**Step 3: `c = 3` forces the core `2^a 3^b q^e`.** Any 3 primes other than `{2, 3, q}` give
+`∏ p/(p−1) ≤ 2 · 5/4 · 7/6 < 3`. The pair `{2, 3}` alone gives a product strictly below 3, since
+`r < p/(p−1)`. So the core is `2^a 3^b q^e` with `q ≥ 5` and `a, b, e ≥ 2`.
+
+**Step 4: exact reformulation.** Put `N = 2^{a+1}−1`, `M = 3^b`, `A = 3(N+3)(M+1)` and
+`D = 4N+9M+9`. Then
+
+  `r(2,a) r(3,b) r(q,e) = 3`  ⟺  `P(q) = 0`,  where `P(z) = D z^{e+1} − A z^e + A z − D`.
+
+Moreover `P(1) = 0`, `P` is anti-palindromic, and `q | D`.
+
+**Step 5: 2-adic constraints.** The identity `Σ_{odd e}(v₂(e+1)−1) − #{even e} = v₂(3) = 0`
+gives: if `e = 2` then `b ≡ 3 (mod 4)`; if `e = 3` then `b` is even.
+
+**Step 6: `e = 2`.** Here `P = (z−1)(D z² − (A−D) z + D)`, so `Δ₂ = (A−D)² − 4D²` must be a
+perfect square.
+* A direct search over `a < 400`, `b < 260` finds exactly one square, at `(a, b) = (2, 3)`. Its
+  root is `q = 1`. This is `108` itself: formally, `r(1,2) = 3/2` would turn `R = 2` into `3`.
+* Every remaining `(a, b)` is excluded by congruences: `Δ₂` is a non-square modulo a suitable
+  modulus. The modulus combines powers of 2 and 3 with primes up to about 1300 and differs by
+  region (`a ≥ 10, b ≥ 9`; `a = 2..9`; `b = 3, 7`).
+
+**Step 7: `e = 3`.** Here `P = (z−1)(z+1)(D z² − A z + D)`, so `Δ₃ = A² − 4D²` must be a square.
+* For `a ≥ 3`: write `M + 1 = 2μ` with `μ ≡ 1 (mod 4)`. A short computation gives
+  `Δ₃ = 16(α−δ)(α+δ)` with `v₂(α−δ) = 2` and `v₂(α+δ) = 1`. Hence `v₂(Δ₃) = 7` is odd, and `Δ₃`
+  is not a square.
+* For `a = 2`: congruences exclude `b ≥ 9`, and a direct check excludes `b < 9`.
+
+**Step 8: `e ≥ 4`.** Put `X = N+3`, `Y = M+1`, `α = q^e − q` and `β = q^{e+1} − 1`. The equation
+becomes
+
+  `(3αX − 9β)(3αY − 4β) = 36 β (β − α)`.
+
+* Both factors are positive. If both were negative, we would get `X < 3`.
+* The two factors satisfy `3αX − 9β ≡ −9(q²−1) (mod 3α)` and `3αY − 4β ≡ α or 2α, minus 4(q²−1)`.
+  So `3αX − 9β ≥ 3α/2` and `3αY − 4β ≥ α/2`.
+* This gives `X ≤ 24q(q+1) + 3(q+1)` and `Y ≤ 8q(q+1) + (4/3)(q+1)`, hence `D ≤ 200q²` for
+  `q ≥ 7`.
+* On the other hand, `q | D` and `(q^{e−1}−1)/(q^{gcd(e−1,2)}−1)` divides `D/q`. So `D > q³` and
+  `D ≥ q^{e−2}`.
+* Therefore `q < 200` and `e ≤ 7`, with `a ≤ 18` and `b ≤ 11`. An exact check of the box
+  `q < 200`, `e ≤ 12`, `a ≤ 22`, `b ≤ 14` finds no solution.
+
+∎ Computational parts: `scripts/sister_c3_three_primes.py`. This was a congruence sieve plus a
+small box, not a search over `n`; it runs in a few minutes.
+
+**Remarks.**
+* `108` reappears as the **only global obstruction** to the local sieve for `c = 3`. The class
+  `(a, b) = (2, 3)` survives every congruence because it carries the degenerate root `q = 1`.
+  That is exactly why `2`-adic and `3`-adic moduli are needed.
+* This is the first unconditional result on the unified conjecture beyond `c = 2`. It is a
+  candidate theorem for the paper. The congruence steps are machine-checkable certificates.
