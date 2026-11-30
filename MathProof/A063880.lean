@@ -14,6 +14,8 @@ What is proved here (no `sorry`):
 * `mod_216_eq_108_iff`       : step 3, `n % 216 = 108 ↔ v₂(n) = 2 ∧ 27 ∣ n`.
 * `two_adic_identity`        : the 2-adic identity
   `∑_{p odd, v_p(n) odd} (v₂(v_p(n) + 1) - 1) = 1 + #{p odd : v_p(n) even}` (via LTE).
+* `eq_108_of_card_primeFactors_le_two` : a core (every prime at least squared) with at most two
+  prime factors is `108`.
 * `mod_216_iff_exponentPinning` : the open theorem is *equivalent* to `ExponentPinning`
   (step 2), which is the genuinely open part and is NOT proved here.
 -/
@@ -22,6 +24,7 @@ import Mathlib.Data.Nat.Factorization.Induction
 import Mathlib.Data.Nat.Squarefree
 import Mathlib.NumberTheory.Multiplicity
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.NormNum
 
@@ -381,5 +384,186 @@ theorem two_adic_identity {n : ℕ} (h : A n) :
   rw [Finset.sum_congr rfl key, Finset.sum_add_distrib, hsum]
 
 end TwoAdic
+
+/-! ### Cores with at most two primes
+
+If every prime of `n` occurs at least squared and `n` has at most two prime factors, then
+`n = 108`. Size bounds kill two odd primes; for `2^a q^b`, reducing mod `q` gives `q ∣ 3`,
+and then `3^b (2^(a+1) - 7) = 3 (2^(a+1) + 1)` forces `a = 2`, `b = 3`. -/
+
+section TwoPrimes
+
+/-- No prime power is in the sequence: `σ(p^a) ≠ 2 (1 + p^a)`. -/
+theorem sigma_prime_pow_ne_two_mul {p a : ℕ} (hp : p.Prime) :
+    σ 1 (p ^ a) ≠ 2 * (1 + p ^ a) := by
+  intro h
+  have hg := sigma_prime_pow_mul_sub_one_add_one hp a
+  rw [h, pow_succ] at hg
+  obtain ⟨q, rfl⟩ : ∃ q, p = q + 1 := ⟨p - 1, by have := hp.one_lt; omega⟩
+  have hq : 1 ≤ q := by have := hp.one_lt; omega
+  simp only [Nat.add_sub_cancel] at hg
+  nlinarith
+
+/-- `σ(p^a) (p - 1) < p (1 + p^a)`, i.e. `σ(p^a) / (1 + p^a) < p / (p - 1)`. -/
+theorem sigma_prime_pow_mul_lt {p a : ℕ} (hp : p.Prime) :
+    σ 1 (p ^ a) * (p - 1) < p * (1 + p ^ a) := by
+  have hg := sigma_prime_pow_mul_sub_one_add_one hp a
+  rw [pow_succ] at hg
+  have : p ^ a * p = p * p ^ a := mul_comm _ _
+  have := hp.pos
+  nlinarith
+
+/-- Two odd primes `3 ≤ p`, `4 ≤ q` cannot form a core: the product of ratios is `< 2`. -/
+theorem sigma_mul_sigma_lt_of_odd {p q a b : ℕ} (hp : p.Prime) (hq : q.Prime)
+    (hp3 : 3 ≤ p) (hq4 : 4 ≤ q) :
+    σ 1 (p ^ a) * σ 1 (q ^ b) < 2 * ((1 + p ^ a) * (1 + q ^ b)) := by
+  have h1 := sigma_prime_pow_mul_lt hp (a := a)
+  have h2 := sigma_prime_pow_mul_lt hq (a := b)
+  obtain ⟨s, rfl⟩ : ∃ s, p = s + 1 := ⟨p - 1, by omega⟩
+  obtain ⟨t, rfl⟩ : ∃ t, q = t + 1 := ⟨q - 1, by omega⟩
+  simp only [Nat.add_sub_cancel] at h1 h2
+  set A := σ 1 ((s + 1) ^ a)
+  set B := σ 1 ((t + 1) ^ b)
+  set X := 1 + (s + 1) ^ a
+  set Y := 1 + (t + 1) ^ b
+  have h3 : A * s * (B * t) < (s + 1) * X * ((t + 1) * Y) := Nat.mul_lt_mul'' h1 h2
+  have h4 : (s + 1) * (t + 1) ≤ 2 * (s * t) := by nlinarith
+  have h5 : (A * B) * (s * t) < (2 * (X * Y)) * (s * t) := by
+    calc (A * B) * (s * t) = A * s * (B * t) := by ring
+      _ < (s + 1) * X * ((t + 1) * Y) := h3
+      _ = ((s + 1) * (t + 1)) * (X * Y) := by ring
+      _ ≤ (2 * (s * t)) * (X * Y) := Nat.mul_le_mul_right _ h4
+      _ = (2 * (X * Y)) * (s * t) := by ring
+  exact Nat.lt_of_mul_lt_mul_right h5
+
+/-- The case `2^a q^b`: it is a core only for `a = 2`, `q = 3`, `b = 3`. -/
+theorem two_pow_mul_prime_pow_core {q a b : ℕ} (hq : q.Prime) (hq2 : q ≠ 2)
+    (ha : 2 ≤ a) (hb : 2 ≤ b)
+    (h : σ 1 (2 ^ a) * σ 1 (q ^ b) = 2 * ((1 + 2 ^ a) * (1 + q ^ b))) :
+    a = 2 ∧ q = 3 ∧ b = 3 := by
+  have e1 := sigma_prime_pow_mul_sub_one_add_one Nat.prime_two a
+  have e2 := sigma_prime_pow_mul_sub_one_add_one hq b
+  obtain ⟨t, rfl⟩ : ∃ t, q = t + 1 := ⟨q - 1, by have := hq.one_lt; omega⟩
+  obtain ⟨b', rfl⟩ : ∃ b', b = b' + 1 := ⟨b - 1, by omega⟩
+  simp only [Nat.add_sub_cancel] at e1 e2
+  generalize σ 1 (2 ^ a) = S₂ at e1 h
+  generalize σ 1 ((t + 1) ^ (b' + 1)) = S at e2 h
+  rw [show (2 : ℕ) - 1 = 1 from rfl, mul_one, pow_succ] at e1
+  rw [pow_succ, pow_succ] at e2
+  rw [pow_succ] at h
+  set X := 2 ^ a with hX
+  set Y' := (t + 1) ^ b' with hY'
+  -- Reducing modulo `q = t + 1` gives `q ∣ 3`.
+  have hdvd : ((t + 1 : ℕ) : ℤ) ∣ 3 := by
+    refine ⟨-(2 * (X : ℤ) - 1) * ((Y' : ℤ) * (t + 1)) +
+      2 * (1 + X) * (1 + (Y' : ℤ) * (t + 1)) - 2 * (1 + X) * Y', ?_⟩
+    have e1' : (S₂ : ℤ) = 2 * X - 1 := by
+      have := congrArg (fun m : ℕ => (m : ℤ)) e1; push_cast at this; linarith
+    have e2' : (S : ℤ) * t + 1 = (Y' : ℤ) * (t + 1) * (t + 1) := by
+      have := congrArg (fun m : ℕ => (m : ℤ)) e2; push_cast at this; linarith
+    have h' : (S₂ : ℤ) * S = 2 * ((1 + X) * (1 + (Y' : ℤ) * (t + 1))) := by
+      have := congrArg (fun m : ℕ => (m : ℤ)) h; push_cast at this; linarith
+    rw [e1'] at h'
+    push_cast
+    linear_combination (t : ℤ) * h' - (2 * (X : ℤ) - 1) * e2'
+  have hq3 : t + 1 = 3 := by
+    have h3 : t + 1 ∣ 3 := by exact_mod_cast hdvd
+    rcases (Nat.dvd_prime Nat.prime_three).1 h3 with h1 | h1
+    · exact absurd h1 hq.one_lt.ne'
+    · exact h1
+  obtain rfl : t = 2 := by omega
+  -- Now `Y (2X - 7) = 3 (2X + 1)` with `Y = 3^b ≥ 9`, `X = 2^a ≥ 4`.
+  have hX4 : 4 ≤ X := by
+    rw [hX]; calc 4 = 2 ^ 2 := by norm_num
+      _ ≤ 2 ^ a := Nat.pow_le_pow_right (by norm_num) ha
+  have hY3 : 3 ≤ Y' := by
+    rw [hY']; calc 3 = 3 ^ 1 := by norm_num
+      _ ≤ 3 ^ b' := Nat.pow_le_pow_right (by norm_num) (by omega)
+  have key : (Y' : ℤ) * 3 * (2 * X - 7) = 3 * (2 * X + 1) := by
+    have e1' : (S₂ : ℤ) = 2 * X - 1 := by
+      have := congrArg (fun m : ℕ => (m : ℤ)) e1; push_cast at this; linarith
+    have e2' : (S : ℤ) * 2 + 1 = (Y' : ℤ) * 3 * 3 := by
+      have := congrArg (fun m : ℕ => (m : ℤ)) e2; push_cast at this; linarith
+    have h' : (S₂ : ℤ) * S = 2 * ((1 + X) * (1 + (Y' : ℤ) * 3)) := by
+      have := congrArg (fun m : ℕ => (m : ℤ)) h; push_cast at this; linarith
+    rw [e1'] at h'
+    linear_combination 2 * h' - (2 * (X : ℤ) - 1) * e2'
+  have hX8 : X < 8 := by
+    by_contra hc
+    have : (8 : ℤ) ≤ X := by exact_mod_cast not_lt.1 hc
+    have : (3 : ℤ) ≤ Y' := by exact_mod_cast hY3
+    nlinarith
+  have ha2 : a = 2 := by
+    have : 2 ^ a < 2 ^ 3 := by
+      calc 2 ^ a = X := hX.symm
+        _ < 8 := hX8
+        _ = 2 ^ 3 := by norm_num
+    have := (Nat.pow_lt_pow_iff_right (by norm_num)).1 this
+    omega
+  subst ha2
+  have hXv : X = 4 := by rw [hX]; norm_num
+  rw [hXv] at key
+  have hYv : Y' = 9 := by push_cast at key; omega
+  have hb' : b' = 2 := by
+    have h9 : (2 + 1) ^ b' = 9 := by rw [← hY']; exact hYv
+    have h32 : 3 ^ b' = 3 ^ 2 := by norm_num at h9 ⊢; exact h9
+    exact Nat.pow_right_injective (by norm_num : 2 ≤ 3) h32
+  exact ⟨rfl, rfl, by omega⟩
+
+/-- **Two-prime cores.** If `p ≠ q` are primes, `a, b ≥ 2`, and `p^a q^b` satisfies the
+prime-power equation, then `{p^a, q^b} = {2^2, 3^3}`. -/
+theorem two_prime_core {p q a b : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q)
+    (ha : 2 ≤ a) (hb : 2 ≤ b)
+    (h : σ 1 (p ^ a) * σ 1 (q ^ b) = 2 * ((1 + p ^ a) * (1 + q ^ b))) :
+    (p = 2 ∧ a = 2 ∧ q = 3 ∧ b = 3) ∨ (p = 3 ∧ a = 3 ∧ q = 2 ∧ b = 2) := by
+  by_cases hp2 : p = 2
+  · subst hp2
+    obtain ⟨h1, h2, h3⟩ := two_pow_mul_prime_pow_core hq (Ne.symm hpq) ha hb h
+    exact Or.inl ⟨rfl, h1, h2, h3⟩
+  by_cases hq2 : q = 2
+  · subst hq2
+    have h' : σ 1 (2 ^ b) * σ 1 (p ^ a) = 2 * ((1 + 2 ^ b) * (1 + p ^ a)) := by
+      rw [mul_comm, h]; ring
+    obtain ⟨h1, h2, h3⟩ := two_pow_mul_prime_pow_core hp hp2 hb ha h'
+    exact Or.inr ⟨h2, h3, rfl, h1⟩
+  exfalso
+  have hp3 : 3 ≤ p := by have := hp.two_le; omega
+  have hq3 : 3 ≤ q := by have := hq.two_le; omega
+  rcases Nat.lt_or_gt_of_ne hpq with hlt | hlt
+  · exact (sigma_mul_sigma_lt_of_odd hp hq hp3 (by omega)).ne h
+  · have := sigma_mul_sigma_lt_of_odd hq hp hq3 (by omega) (a := b) (b := a)
+    exact this.ne (by rw [mul_comm, h]; ring)
+
+/-- **The only core with at most two prime factors is `108`.** If `n` is in the sequence,
+every prime of `n` occurs at least squared, and `n` has at most two prime factors, then
+`n = 108`. -/
+theorem eq_108_of_card_primeFactors_le_two {n : ℕ} (h : A n)
+    (hpow : ∀ p ∈ n.primeFactors, 2 ≤ n.factorization p) (hcard : n.primeFactors.card ≤ 2) :
+    n = 108 := by
+  have hn : n ≠ 0 := h.1.ne'
+  have hprod := (A_iff_prod hn).1 h
+  simp only [Finsupp.prod, Nat.support_factorization] at hprod
+  have hself := Nat.prod_factorization_pow_eq_self hn
+  simp only [Finsupp.prod, Nat.support_factorization] at hself
+  rcases (by omega : n.primeFactors.card = 0 ∨ n.primeFactors.card = 1 ∨
+      n.primeFactors.card = 2) with h0 | h1 | h2
+  · rw [Finset.card_eq_zero.1 h0] at hprod
+    simp at hprod
+  · obtain ⟨p, hS⟩ := Finset.card_eq_one.1 h1
+    rw [hS, Finset.prod_singleton, Finset.prod_singleton] at hprod
+    have hp : p.Prime := Nat.prime_of_mem_primeFactors (by rw [hS]; simp)
+    exact absurd hprod (sigma_prime_pow_ne_two_mul hp)
+  · obtain ⟨p, q, hpq, hS⟩ := Finset.card_eq_two.1 h2
+    have hp : p.Prime := Nat.prime_of_mem_primeFactors (by rw [hS]; simp)
+    have hq : q.Prime := Nat.prime_of_mem_primeFactors (by rw [hS]; simp)
+    have ha := hpow p (by rw [hS]; simp)
+    have hb := hpow q (by rw [hS]; simp)
+    rw [hS, Finset.prod_pair hpq, Finset.prod_pair hpq] at hprod
+    rw [hS, Finset.prod_pair hpq] at hself
+    rcases two_prime_core hp hq hpq ha hb hprod with ⟨rfl, ha', rfl, hb'⟩ | ⟨rfl, ha', rfl, hb'⟩
+    · rw [← hself, ha', hb']; norm_num
+    · rw [← hself, ha', hb']; norm_num
+
+end TwoPrimes
 
 end OeisA63880
