@@ -37,6 +37,7 @@ Proves the power-of-two direction, a reduction identity, and the prime-power cas
 - 原定理 **等价于** `ExponentPinning`（`mod_216_iff_exponentPinning`），全部难度都在第 2 步
 - 2-adic 恒等式：`Σ_{p 奇, e 奇} (v₂(e+1) − 1) = 1 + #{p 奇 : e 偶}`（`two_adic_identity`）
 - **至多含两个素数的核心只有 108**（`eq_108_of_card_primeFactors_le_two`）
+- **不存在只含三个奇素数的核心**（计算机辅助的严格证明，尚未 Lean 化；见 [docs/A063880.md](docs/A063880.md)）
 - 附带：序列中没有无平方因子数（`not_squarefree_of_A`）
 
-代码 / Code: [MathProof/A063880.lean](MathProof/A063880.lean) · 说明 / Notes: [docs/A063880.md](docs/A063880.md) · 数值搜索 / Search: [scripts/a063880_cores.py](scripts/a063880_cores.py)
+代码 / Code: [MathProof/A063880.lean](MathProof/A063880.lean) · 说明 / Notes: [docs/A063880.md](docs/A063880.md) · 数值搜索 / Search: [scripts/a063880_cores.py](scripts/a063880_cores.py) · 严格验证 / Exact check: [scripts/a063880_verify.py](scripts/a063880_verify.py)
