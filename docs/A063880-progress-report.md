@@ -885,3 +885,33 @@ cluster `F ∪ S ⊆ {1..j}` is an **even solution at infinity**:
 
 So 2b is no longer an independent obstacle. The two genuinely hard parts are "solutions at
 infinity" (the 2a type) and the "balanced patterns" (see §16).
+
+## 18. Exact survey of cores up to `10^16`; the sister equations `σ = c·σ*`
+
+`scripts/a063880_powerful_survey.py` (run on the user's machine; 90 s for `X = 10^16`) enumerates
+**every powerful number** `n ≤ X`. For each, it tests exactly, with integer arithmetic, whether
+`R(n) = σ(n)/σ*(n)` is an integer. Since `R(p) = 1` for a prime `p` with exponent 1, every
+solution of `σ(m) = c·σ*(m)` is a powerful core `n` with `R(n) = c`, times a squarefree number
+coprime to `n`.
+
+**Result (`X = 10^12`, `10^14`, `10^16`):** the only powerful `n ≤ 10^16` with integer
+`R(n) ≥ 2` is `n = 108`, with `R = 2`.
+
+**Corollaries.**
+1. Every counterexample to the A063880 conjecture has a core (powerful part) **greater than
+   `10^16`**. Previously the conjecture had been checked only for `n ≤ 10^6` (OEIS) or
+   `n ≤ 2·10^6` (our sieve). The statement is now: every member `n` whose powerful part is
+   `≤ 10^16` satisfies `n ≡ 108 (mod 216)`. This includes every member `n ≤ 10^16`.
+2. **Sister equations.** For every integer `c ≥ 3`, `σ(m) = c·σ*(m)` has no solution whose
+   powerful part is `≤ 10^16`.
+
+**A natural strengthening (conjecture).** `σ(n)/σ*(n)` is an integer only when it equals 1
+(`n` squarefree) or 2 (`n = 108·k`, `k` squarefree and coprime to 6). The 2-adic identity
+generalises: for `R = c` one gets
+`Σ_{odd e}(v₂(e+1) − 1) − #{even e} = v₂(c)` over the odd primes. So the structural tools of
+§§11–17 apply to every `c`.
+
+The survey found no `c ≥ 3`, and no fully solvable sister case. Each integer `c ≥ 3` appears to
+be of the same "multiperfect-type" difficulty as `c = 2`. The direction "solve a sister problem
+completely" therefore does not give an easy unconditional theorem. What it gives is the uniform
+conjecture above, together with the bound `10^16`.
