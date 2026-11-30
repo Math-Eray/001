@@ -1107,3 +1107,75 @@ spoofs show is necessary.
 Scripts: `scripts/a063880_spoof_any.py` (any sign; coprime and non-coprime modes),
 `scripts/a063880_spoof_positive.py`, `scripts/a063880_spoof_positive_coprime.py`.
 All were run on the user's machine.
+
+## 22. A new tool: classification of cyclotomic coincidences of degree ≤ 4 (pure proof)
+
+Spoofs (§21) and `108` itself both come from equal cyclotomic values at different bases. This
+section classifies all such equalities in low degree.
+
+**Theorem.** Let `m, n ∈ {3, 4, 6}` (degree 2) or `{5, 8, 10, 12}` (degree 4). Let `a, b ≥ 2` be
+integers with `(m, a) ≠ (n, b)` and `Φ_m(a) = Φ_n(b)`. Then, up to swapping the two sides, one of
+the following holds:
+
+1. `Φ₃(a) = Φ₆(a+1)` (polynomial identity `Φ₃(x) = Φ₆(x+1)`);
+2. `Φ₈(a) = Φ₄(a²)`;
+3. `Φ₁₂(a) = Φ₆(a²)`;
+4. `Φ₁₂(a) = Φ₃(a² − 1)`;
+5. the sporadic value `Φ₅(2) = Φ₃(5) = Φ₆(6) = 31` (the first Goormaghtigh number).
+
+**Corollary (prime bases).** If `a ≠ b` are primes, the common value is one of the following, and
+every one of them involves the prime 2:
+
+* `7 = Φ₃(2) = Φ₆(3)`. This is the coincidence behind `108`.
+* `13 = Φ₁₂(2) = Φ₃(3)`.
+* `31 = Φ₅(2) = Φ₃(5)`.
+
+*Proof of the corollary.* In family 1, `a` and `a+1` are both prime, so `a = 2`. Families 2 and 3
+need the square `a²` to be prime, which is impossible. In family 4, `a² − 1 = (a−1)(a+1)` is prime
+only for `a = 2`.
+
+**Proof of the theorem.** All identities and polynomial inequalities below were checked
+symbolically in `scripts/cyclotomic_coincidences_check.py`.
+
+* **Equal arguments.** Each `Φ_m` with `m ≥ 3` is strictly increasing on `[1, ∞)`. So
+  `Φ_m(a) = Φ_m(b)` forces `a = b`.
+* **Degree 2 against degree 2.**
+  * `Φ₃(a) = Φ₆(b)` means `(b − a − 1)(b + a) = 0`, so `b = a + 1`. This is family 1.
+  * `Φ₃(a) = Φ₄(b)` gives `(2a+1)² − (2b)² = 1`, which has no solution with `a, b ≥ 1`.
+  * `Φ₄(a) = Φ₆(b)` gives `(2b−1)² − (2a)² = 1`, which also has no solution.
+* **Degree 4 against degree 2 (Runge-style sandwich).** Write `4Φ₃(b) = (2b+1)² + 3`,
+  `4Φ₄(b) = (2b)² + 4` and `4Φ₆(b) = (2b−1)² + 3`. So we need `4Φ_n(a) − c` to be a perfect
+  square, with `c ∈ {3, 4}`. Then:
+  * `(2a²+a)² < 4Φ₅(a) − c < (2a²+a+1)²` for `a ≥ 3`. The two differences are
+    `3a² + 4a + 4 − c` and `a² − 2a − 3 + c`.
+  * `(2a²−a)² < 4Φ₁₀(a) − c < (2a²−a+1)²` for `a ≥ 2`.
+  * `4Φ₈(a) − 4 = (2a²)²`. This gives `b = a²`, family 2. Also `4Φ₈(a) − 3 = (2a²)² + 1` is
+    never a square.
+  * `4Φ₁₂(a) − 3 = (2a²−1)²`. This gives `b = a²` (family 3, with `Φ₆`) or `b = a² − 1`
+    (family 4, with `Φ₃`). Also `4Φ₁₂(a) − 4 = (2a²−1)² − 1` is never a square.
+  * The case `a = 2` for `Φ₅` gives the value `31`, which is the sporadic case 5.
+* **Degree 4 against degree 4.** We have:
+  * `(4a²+2a+1)² < 16Φ₅(a) < (4a²+2a+2)²` for `a ≥ 4`;
+  * `(4b²−2b+1)² < 16Φ₁₀(b) < (4b²−2b+2)²` for `b ≥ 1`;
+  * `(4a²)² < 16Φ₈(a) < (4a²+1)²`;
+  * `(4a²−2)² < 16Φ₁₂(a) < (4a²−1)²`.
+
+  These are open intervals between consecutive squares, so equal values must have equal lower
+  endpoints. That gives equations such as `4a²+2a+1 = 4b²`, `4a²+2a = 4b²−2b`, `4a² = 4b²−2` and
+  so on. Each fails by parity or modulo 4, or (for `Φ₅` against `Φ₁₀`) reduces to
+  `2(b−a) = 1`. The remaining cases `a ∈ {2, 3}` for `Φ₅` give the values `31` and `121`, and
+  these are checked directly. An independent brute-force check over `a, b ≤ 3000` finds nothing
+  outside the five cases. ∎
+
+**Why this is a tool, and how far it goes.**
+
+* It turns "the 108 coincidence" into a theorem. Among all low-degree cyclotomic values at two
+  different primes, equality happens only at `7`, `13` and `31`, all involving the prime 2. The
+  value `7` is the one used by `108 = 2²·3³`.
+* **What it does not yet do.** The real equation matches values *prime by prime*, so products
+  can match without any single equality. The next tool needed is the **multiplicative
+  version**: classify when products of low-degree cyclotomic values at distinct primes can
+  agree, up to the factors `N`, `N+3` and 2. This is an S-unit-type problem.
+* **Extension.** Degree 6 (`Φ₇, Φ₉, Φ₁₄, Φ₁₈`) is needed for exponents 6, 7 and 9. The same
+  Runge sandwich applies when degrees differ by an even factor. Beyond that one meets
+  Goormaghtigh-type equations, for example `Φ₁₃(2) = Φ₃(90) = 8191`, whose general case is open.
