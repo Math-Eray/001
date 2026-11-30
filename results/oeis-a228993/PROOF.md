@@ -14,6 +14,8 @@ STATUS LemmaC: PROVED (by hand, uses C0; confirmed by verify_rigorous.py)
 STATUS LemmaD: OPEN — genuine obstacle (infinite Diophantine condition on the limit)
 STATUS LemmaE: OPEN (expected true; rational orbits also converge numerically; worst-case bound is borderline since γ_L≈L)
 STATUS TheoremT*: PROVED (conditional on D, E)
+STATUS TheoremR: SKETCH (conditional on D″, E) — bypass of D, Round 4
+STATUS LemmaD″: OPEN — weaker than D (9^-2s instead of 9^-s), still an infinite Diophantine condition
 STATUS Conjecture: OPEN
 ```
 
@@ -206,3 +208,77 @@ $\min|f(r^\pm)-r|=3.9\times10^{-6}$，在 $1576/481$ 处取到。同一扫描在
   D′ 只涉及显式的二次无理数 $f(r^\pm)$，有希望用“$f(r^\pm)$ 都在 $[3.2343,3.3028]$ 里且与 $r$ 的距离有下界”来证。
   这是**最有希望的下一步**。注意还要排除骑线后的两簇又骑到别的有理数上，需要逐层计数。
 - (ii) 找到 $z$ 的独立刻画（函数方程 $z=G(c_0(z),c_1(z),\dots)$），从中读出偏商增长的界。目前看不到怎么做。
+
+
+---
+
+## 6. 绕开 D 的尝试（Round 4）
+
+**结论先说**：绕开在结构上可行，但只是把 D 换成了一个更弱的条件 D″，没有消除障碍。
+D″ 仍然是无穷多个丢番图条件，只是尺度从 $9^{-s}$ 变成 $9^{-2s}$。
+
+### 6.1 单侧压缩
+
+设 $r$ 是深度为 $s$ 的有理数，$\sigma$ 侧的表示为 $[b_0;\dots,b_m]$。
+若 $y\in X$ 在 $\sigma$ 侧且与 $r$ 的距离为 $t$，则 $y$ 以 $[b_0;\dots,b_m]$ 开头，且 $a_{m+1}(y)\gtrsim 1/(tq_m^2)$。
+对这个尾组用引理 A（尾组形式），得到
+$$|f(y)-f(r^\sigma)|\le K_\sigma\,t,\qquad K_\sigma\le\tfrac94\,9^{-(m+1)}\le\tfrac94\,9^{-s}=:K_s .$$
+（推导中用到：尾组区间的长度 $\le 2t$。）也就是说，在 $r$ 的每一侧，$f$ 都是以 $f(r^\sigma)$ 为中心、斜率 $\le K_s$ 的压缩。
+
+### 6.2 条件 D″
+
+对 $(3,4)$ 内的有理数 $r$，记 $\mu_\pm(r)=|f(r^\pm)-r|$。
+
+> **D″($r$)**：$f(r^-)$ 与 $f(r^+)$ 严格位于 $r$ 的同一侧，并且
+> $$\mu_{\min}(r)>\kappa_s\,\mu_{\max}(r),\qquad \kappa_s=\frac{K_s}{1-K_s}.$$
+
+### 6.3 定理 R（**证明草稿**，假设 E）
+
+> 若每个“被骑上”的有理数 $r$（定义见下）都满足 D″($r$)，则猜想成立。
+
+*证明草稿。*
+1. 由 E 和引理 C，集合 $A_n=f^n(X)$ 单调递减：$A_{n+1}=f(A_n)\subset A_n$，且 $A_2\subset C_2$。
+2. 记 $d_n$ 为满足“$A_n$ 落在某个深度 $d$ 柱集内”的最大 $d$。由嵌套性，$d_n$ 不减；由引理 A，$\operatorname{diam}A_{n+1}\le\varepsilon_{d_n}$。
+3. 若 $d_n\to\infty$，则 $\operatorname{diam}A_n\to0$，结论与定理 T* 的证明相同。
+4. 假设 $d_n\equiv d$（$n\ge N$）。这时 $A_n$ 跨过 $I_d$ 中某个深度 $d+1$ 的边界有理数，称 $r$ 被骑上。
+   由嵌套性，可以取所有 $n\ge N$ 共同的 $r$；如果跨过的边界不止一个，它们只能聚集在 $I_d$ 的端点附近，按尾组处理。
+5. 设 $f(r^\pm)$ 都在 $+$ 侧（D″ 的第一部分）。由 6.1：
+   - 在 $-$ 侧、距离为 $t$ 的点，像落在 $+$ 侧距离 $\ge\mu_-$ 减 $K_st$ 处；若仍在 $-$ 侧，新距离 $\le K_st-\mu_-<K_st$。所以 $-$ 侧的距离按 $K_s$ 的倍数几何式缩小，有限步后全部跳到 $+$ 侧。
+   - 在 $+$ 侧、距离为 $t\le M:=\mu_{\max}/(1-K_s)+o(1)$ 的点，像落在 $+$ 侧距离 $\ge\mu_+-K_sM$ 处。
+   
+   由 D″，$\mu_{\min}>K_sM$，所以有限步之后 $A_n$ 完全位于 $r$ 的 $+$ 侧。
+6. 此时 $A_n\subset B(r,M)$ 且不含 $r$。$I_d$ 中其它深度 $d+1$ 的边界离 $r$ 的距离远大于 $M$（端点附近的情形按尾组处理），
+   所以 $A_n$ 落在单个深度 $d+1$ 柱集内，与 $d_n\equiv d$ 矛盾。∎（草稿）
+
+**草稿中尚未严格化的地方**：第 4 步“多个边界在端点处聚集”的尾组处理；第 5 步中 $M$ 的 $o(1)$ 项；6.1 中常数 $\tfrac94$ 的推导细节。
+另外 6.1 只对无理点成立：靠近 $r$ 的低深度有理点 $y=[b,N]$ 满足 $|f(y)-f(r^\sigma)|\approx 0.3\cdot9^{-s}$，与 $t$ 无关。所以定理 R 同样需要 E。
+
+### 6.4 D″ 与 D 的比较：为什么没有真正绕开
+
+若 $r$ 被骑上，则 $|L-r|\lesssim\varepsilon_{s-1}$。$L$ 所在一侧的单侧像满足 $\mu_{\sigma_L}\approx|L-r|$，
+因为 $L=f(L)$ 与 $f(r^{\sigma_L})$ 相差 $\le K_s|L-r|$；另一侧的像满足 $\mu\approx J(r)=|f(r^+)-f(r^-)|$。所以
+$$\text{D″}(r)\ \text{不成立}\iff |L-r|\lesssim\kappa_s J(r)\approx 9^{-2s}\,|I_{s-1}|,$$
+而
+$$\text{D 不成立}\iff |L-r|\lesssim\varepsilon_{s-1}\approx 9^{-s}\,|I_{s-1}| .$$
+
+换成偏商的语言：D 需要 $a_{s+1}(L)\lesssim 9^{s}$ 量级，D″ 只需要 $a_{s+1}(L)\lesssim 81^{s}$ 量级。条件确实变弱了，
+但它仍是关于 $L$ 的无穷多个条件，而能证明的只有 $a_s\le e^{O(s^2)}$。差距仍然是一个平方。
+
+把这个想法再迭代一次（允许骑上之后形成周期簇），预计每次只能再换来一个 $9^{-s}$ 因子，永远达不到 $e^{-O(s^2)}$。
+$(1,2)$ 中的 $3/2$ 正是 D″ 失败的极端情形：$\mu_-=0$，即 $f(3/2^-)=3/2$。
+
+### 6.5 数值
+
+`verify.py` 检查了 $(3,4)$ 内所有 $q\le250$ 的有理数（不只是被骑上的），全部满足 D″：
+两个单侧像都在同侧，$\min_r(\mu_{\min}/\mu_{\max})/\kappa_s=2.41$，在 $r=13/4$（深度 1）处取到；深度越大，余量越大。
+另外扫描了 $q\le400$ 的有理数，同样没有异侧的情形，最紧的仍是 $13/4$。
+数值上 D 本身也从未被触发（§4，$k<120$），所以 D″ 是一道“备用保险”。
+
+### 6.6 下一步
+
+障碍已经稳定：无论走 D 还是 D″，最后都归结为“$L$（或 $f(r^\pm)$）不会过分接近低深度有理数”，
+而且所需界是 $e^{-O(s)}$，现有工具只能给出 $e^{-O(s^2)}$。按 app_spec 的验收标准 B，这是一个**精确写下的真正障碍**。
+
+如果要继续，有两个方向：
+- 证明 E（与 D 无关，是独立的技术问题）；
+- 寻找 $L$ 的某种代数或分析刻画，例如它是不是某个显式函数方程的解，从中读出偏商增长的界。
