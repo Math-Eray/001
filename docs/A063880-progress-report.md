@@ -121,7 +121,20 @@ The program was validated by recovering known components with large exponents, f
 ## 4. Suggested next steps (in order of certainty)
 
 1. ~~Lean: the radical bound and the defect identity.~~ **Done** (`A063880Bounds.lean`).
-2. Lean certificates for "odd core ≥ 6 primes" and "`100/91` needs ≥ 5 primes" (mechanical, large).
+2. Lean certificates for "odd core ≥ 6 primes" and "`100/91` needs ≥ 5 primes".
+   **Assessment (2026-11-30): not feasible as stated.** The `k = 5` search has 2.26M nodes. Without
+   `native_decide`, the Lean kernel would have to check millions of rational inequalities. This
+   needs a mathematical reduction of the search tree first. The `k ≤ 3` parts are already in Lean.
 3. Research: classify partial degeneracies `∏_R r = ∏_S p/(p−1)` (would give `core < C^{4^{2k}}`).
-4. Research: Baker's method for even cores with 3 odd primes (would give the first case of
-   "bounding `a`" beyond curves).
+   **Progress.**
+   * `|S| = 1` is proved impossible (`q | p+1` versus size).
+   * For `|Q| = 1` the equation becomes `Z(1 + q^f) = B·q·σ(q^{f−2})` with
+     `B = ∏_S(p^{e+1}−1)`, `Z = ∏_S p(p^e+1) − B`, so `q | Z`.
+   * Exact search (`scripts/a063880_degeneracy.py`): `|S| ≤ 3`, `p < 80`, `e ≤ 8`, and `q ≤ 10¹²`
+     found **no degeneracy**. This is evidence, not a proof. Larger `q` were skipped.
+4. Research: Baker's method for even cores with 3 odd primes.
+   **Correction:** Baker's linear forms in logarithms handle *fixed bases, unknown exponents*.
+   Here the odd primes are unknown as well, so the method does not apply directly. A workable
+   version would first need the primes bounded in terms of `a`, which is what we are missing.
+   The realistic route for block 2 is a surface analogue of the sandwich argument, using the
+   defect–exponent lemma to make one exponent small. This remains open.
