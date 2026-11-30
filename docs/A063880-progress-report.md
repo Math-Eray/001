@@ -292,3 +292,31 @@ formal triviality.
 problem is now sharp. 2a for all `k` is the statement that the specific target `2` (resp.
 `100/91`, `(N+3)/N`) is not a "limit value" of the multiplicative system `{r(p,e)} ∪ {p/(p−1)}`.
 That is again a statement about all `k`, i.e. the same barrier in a cleaner form.
+
+### 8.1 Structure of solutions at infinity (paper proofs)
+
+Integer form (target `2`, odd primes, `S ≠ ∅`):
+`∏_F σ(p^e) · ∏_S q = 2 ∏_F (1 + p^e) · ∏_S (q − 1)`.
+
+**Lemma A (any `F`).** The largest prime `q_max` of `S` divides some `1 + p^e` with `p ∈ F`.
+In particular `F ≠ ∅`: the case `F = ∅` is also excluded by parity.
+
+**Lemma B (`|F| = 1`, component `p^e`).**
+1. `e ≡ 3 (mod 4)`. More precisely `v₂(e+1) = 2 + Σ_S v₂(q−1) ≥ 3`. Even `e` is impossible by
+   parity.
+2. Every odd prime factor of `p^e + 1` that does not divide `p + 1` lies in `S`. Reason: the
+   reduced numerator of `∏_S q/(q−1)` divides `∏_S q`, and
+   `gcd(p^e+1, p^{e+1}−1) | p+1`, since `p^{e+1} − 1 = p(p^e+1) − (p+1)`.
+3. Every prime `ℓ` of `σ(p^e)(p−1)/G` (with `G` the gcd above) divides `q − 1` for some `q ∈ S`.
+   So `q ≡ 1 (mod ℓ)` and `q ≥ 2ℓ + 1`.
+4. Every `q ∈ S` not dividing `p^e + 1` divides `q' − 1` for some larger `q' ∈ S`.
+
+Items 3–4 are exactly **Graham's chain structure** from the unitary-perfect problem: primes are
+forced to grow along chains. It appears here for the first time, but only on the
+solutions-at-infinity side.
+
+**Why this is not yet a contradiction.** Chains give growth, not a contradiction by themselves.
+The coincidence `r(3,2)·7/6 = r(3,5)·61/60` (found in §8) shows that constraints of this shape
+*can* be satisfied for other targets. Excluding target `2` must therefore use its specific
+arithmetic, presumably the 2-adic condition `v₂(e+1) ≥ 3` together with Lemma B.2 (all primes of
+`p^e + 1`, `e ≡ 3 mod 4`, are in `S`). Open.
