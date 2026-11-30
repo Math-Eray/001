@@ -1,0 +1,122 @@
+# Progress report: OEIS A063880 (`σ(n) = 2σ*(n) ⟹ n ≡ 108 mod 216`)
+
+*Math-Eray/001, 2026-11-30. This is a progress report, not a paper. Main Lean file:
+`MathProof/A063880.lean` and `MathProof/A063880Even3.lean`. Detailed notes: `docs/A063880.md`,
+`docs/A063880-literature.md`, `docs/A063880-status.md`.*
+
+## 0. Bottom line
+
+* **The conjecture is not proved.** It is open in the literature too: OEIS lists numerical evidence
+  only, and Eldar's classification `n = 108·s` is conditional.
+* **What we have:**
+  * a complete classification of small cores (in Lean);
+  * the first unconditional result in the "degenerate" even direction (in Lean);
+  * rigorous computer-assisted lower bounds on the number of primes;
+  * a general radical bound;
+  * a precise map of where every known method stops.
+
+## 1. Setting
+
+Write `r(p,e) = σ(p^e)/(1 + p^e)`. Then `n` is a member iff `∏_{p^e ∥ n} r(p,e) = 2`. Since
+`r(p,1) = 1`, every member is **core × squarefree**, where the core collects the primes with
+exponent `≥ 2`. Proved in Lean:
+
+* the conjecture `⇔ 108 | n ⇔ 4 | n and 27 | n`;
+* once `4 | n` and `9 | n`, `v₂ = 2` and `v₃ ≤ 3` are automatic.
+
+The problem splits into three blocks:
+
+| block | statement | nature |
+|---|---|---|
+| 1 | no odd member | like odd perfect numbers |
+| 2 | an even member has `3` in its core | **degenerate**: `r(2,a) → 2 =` target as `a → ∞` |
+| 3 | `v₃ ≠ 2`, i.e. no odd-prime product equals `100/91` | fixed target, like block 1 |
+
+## 2. Results
+
+### 2.1 Lean (no `sorry`, no `native_decide`, only `propext`, `Classical.choice`, `Quot.sound`)
+
+| theorem | content |
+|---|---|
+| `eq_108_of_card_primeFactors_le_three` | **every core with ≤ 3 primes is `108`** |
+| `not_core_even_three_prime` | no core `2^a q^b s^c`, for every `a` (degenerate direction) |
+| `card_primeFactors_ne_three_of_odd` | no odd core with 3 primes |
+| `two_adic_identity`, `three_adic_identity` | exact valuation balances (exponent shapes) |
+| `local_congruences`, `seed_left/right` | congruence constraints from each prime and from `2^{a+1} − 1` |
+| `exponentPinning_of_lower_bounds` | reduction of the conjecture to `4 \| n`, `27 \| n` |
+| `two_le_card_squared_of_three_sq` | the `100/91` branch needs ≥ 2 extra squared primes |
+| `even3_key_identity`, `even3_sandwich`, `e3_*` | the sandwich machinery (pure algebra + inequalities) |
+
+**The idea behind the three-prime theorem.** With `N = 2^{a+1} − 1` and `δ = 3(P−1) − N`, the
+equation forces
+
+  `−T · D · (y − R) = (N+3)(P+1)N(y − R) + δD(R² − 1)`.
+
+So a positive integer is a sum of two small positive numbers. The 2-adic shapes of the exponents
+make that sum `< 1` in every case except `e = 5`, `P ≤ 17`. Those cases are settled by one
+quadratic inequality each.
+
+### 2.2 Exact computer-assisted results (exact rationals; all exponents; no cap on primes)
+
+| result | method |
+|---|---|
+| **an odd member's core has ≥ 6 primes** | search with large-exponent classes + interval refinement; `k = 5`: 2 257 793 nodes, 0 degenerate nodes |
+| **the `100/91` branch needs ≥ 5 primes** | same, `k = 4`: 1 342 391 nodes |
+
+The program was validated by recovering known components with large exponents, for example
+`3²³·7²·19⁵` and `3⁴·5²·11¹⁷`, and by recovering `108` from the target `10/7`.
+
+### 2.3 Paper proofs
+
+* **Radical bound.** `core < (2·rad(core))^{2^{2k−1}}`, for every member. Write
+  `r(p,e) = (1−1/p)^{−1}(1−1/p^{e+1})(1−1/(p^e+1))`, which gives `∏_{x∈X}(1−1/x) = 2P'/P` over
+  `2k` distinct integers. Then apply Nielsen's Lemma 1.
+* **Defect identity.** `∏(1 + (p+1)/(p^{e+1}−1)) = L/T`, where `Δ = N∏p − (N+3)∏(p−1)` is a
+  positive odd integer (`= 1` for `108`).
+* **Even case.**
+  * `2^{a+1} ≤ 3p_min + 4`, so all odd core primes are about `N/3` or larger.
+  * `δ ≥ 1` for primes with exponent `≥ 3`.
+  * `Δ_S ≥ 1` for all mixed exact/limit configurations (positivity).
+  * **Defect–exponent lemma:** `min_i (q_i^{e_i+1} − 1)/(q_i + 1) ≤ k(N+3)∏(q_j − 1)`, so some
+    odd prime has a small exponent.
+* **Generalized sandwich lemma** for `r(P^e) r(R^f) = 1 + c/M`.
+* **Non-degeneracy facts for Heath-Brown's iteration (new).**
+  * A degenerate stage requires the 2-adic equality
+    `Σ_{V, e odd}(v₂(e+1) − 1) = 1 + #{V, e even} + Σ_S v₂(p−1)`.
+  * The simplest degeneracy, `r(q,f) = 1 + (p+1)/(p^{e+1}−1)`, is impossible: reducing mod `q`
+    gives `q | p+1`, but `q` must be about `p^e` or larger.
+
+### 2.4 Structural / negative findings
+
+* **No spoofs.** With primes replaced by arbitrary odd integers there is no solution: exhaustive
+  for `≤ 5` odd bases with exponents 2–8, and none found in the even cases tested. This is unlike
+  odd perfect numbers (Descartes' spoof).
+* **No all-`k` local obstruction.** Valuations plus unit characters mod 16, 9, 25 can reach the
+  target. So a Subbarao–Warren-style proof is impossible here; the obstruction is
+  archimedean combined with arithmetic.
+
+## 3. What is missing
+
+1. **A bound in terms of `k` alone (odd case and block 3).**
+   * Heath-Brown's iteration needs, at every stage, `∏_S(1−1/p) ≠` (remaining target)⁻¹.
+   * For odd perfect numbers parity gives this. For us `1 + p^e` is even, so parity works only
+     at the first stage.
+   * We showed that degeneracy needs a special 2-adic coincidence, and that the simplest case is
+     impossible.
+   * **Open:** the general partial degeneracy `∏_R r = ∏_{S⊂R} p/(p−1)`.
+2. **Bounding `a` (block 2).** For fixed `k` everything is polynomial in `N`. With 2 odd primes the
+   limiting object is a **curve** (Runge applies, and our proof works). With ≥ 3 it is a
+   **surface**, where integer points can be infinite in general. The one extra structure,
+   `N + 1 = 2^{a+1}`, suggests Baker-type linear forms in logarithms. Not attempted in detail.
+3. **All `k` at once.** This is the barrier shared with odd perfect numbers, Subbarao–Warren and
+   Ligh–Wall. No known technique bounds the number of prime factors.
+4. **Engineering.** Lean certificates for §2.2. Lean versions of the radical bound and the defect
+   identity, which are straightforward.
+
+## 4. Suggested next steps (in order of certainty)
+
+1. Lean: the radical bound and the defect identity (routine).
+2. Lean certificates for "odd core ≥ 6 primes" and "`100/91` needs ≥ 5 primes" (mechanical, large).
+3. Research: classify partial degeneracies `∏_R r = ∏_S p/(p−1)` (would give `core < C^{4^{2k}}`).
+4. Research: Baker's method for even cores with 3 odd primes (would give the first case of
+   "bounding `a`" beyond curves).
