@@ -15,7 +15,7 @@ STATUS TheoremA1: PROVED (computer-assisted, chain_rigorous.py) — for orbits w
 STATUS LemmaD: OPEN — genuine obstacle (infinite Diophantine condition on the limit)
 STATUS LemmaE: OPEN — partial: E-loc PROVED, f(X) has measure 0 PROVED, no rational with q≤200 in f(X) PROVED (computer-assisted)
 STATUS TheoremT*: PROVED (conditional on D, E)
-STATUS TheoremR: PROVED (conditional on E and the explicit conditions D_0 + D_R/D″ of §6.7) — Round 8
+STATUS TheoremR: PROVED (conditional on the explicit conditions D_0 + D_R/D″ of §6.7; E NOT needed for orbits that stay irrational — Round 9)
 STATUS LemmaD″: OPEN — weaker than D (9^-2s instead of 9^-s), still an infinite Diophantine condition
 STATUS Conjecture: OPEN
 ```
@@ -427,3 +427,38 @@ $$|z-\rho|\ge|[b,N+1]-\rho|=\frac{1}{q_m((N+1)q_m+q_{m-1})}\ge\tfrac12\cdot\frac
    **这是“骑线后立即恢复”的一个实例**，与 §6 的定理 R 一致。
 4. A1 没有证明猜想：它只覆盖有限步，而 D 是关于所有步的条件。但它给出了一个无条件的定量结论：
    **任意两条（保持无理的）轨道在 8 步后相差不超过 $3.4\times10^{-267}$。**
+
+
+### 6.8 定理 R 其实不需要引理 E（Round 9）
+
+记 $A'_0=(3,4)$，$A'_{n+1}=f(A'_n\cap X)$，即一直保持无理的轨道在第 $n+1$ 步的位置（$A'_{n+1}$ 本身可能含有理数）。
+
+- **嵌套性不依赖 E**：$A'_1=f(X)\subset A'_0$；若 $A'_n\subset A'_{n-1}$，则 $A'_{n+1}=f(A'_n\cap X)\subset f(A'_{n-1}\cap X)=A'_n$。
+- **§6.7 的证明逐字适用**，只需把 $A_n$ 换成 $A'_n$，并且只对 $A'_n\cap X$ 中的点用引理 A、S：
+  - 引理 A：$\operatorname{diam}A'_{n+1}=\operatorname{diam}f(A'_n\cap X)\le\varepsilon(p_n)$；
+  - 第 3 步：$A'_{n+1}=f(A'_n\cap X)\subset\bar B(w_p,K_dD_n)$，其中 $D_n=\sup_{z\in A'_n\cap X}|z-\rho_p|\le\sup_{z\in A'_n}|z-\rho_p|$；
+  - 第 4 步同理；第 2 步的紧性论证对任意点集都成立；起点 $A'_2\subset C_2$ 由引理 C 给出（引理 C 对所有点成立）。
+
+> **定理 R′（已证，不假设 E）。** 在 §6.7 的条件 $\mathrm D_0$ 与 $\mathrm D_R$（或 $(\mathrm H)+\mathrm D''$）下，存在 $z$，
+> 使得对每个**轨道始终是无理数**的 $x\in X$，都有 $f^n(x)\to z$。
+
+于是引理 E 的作用被精确地隔离出来：**它只影响那些在某一步落到有理数上的轨道**。由 E-fin，落点的分母必须大于 200。
+这些轨道落到有理数之后，就一直留在有理数上，因为 $f(\mathbb Q)\subset\mathbb Q$。
+
+### 6.9 路线 E3 的结论（Round 9）：放弃，并记录归约
+
+**目标**是绕开 E：证明落到有理数 $y$ 上的轨道仍然收敛到 $z$。
+
+**归约（启发式，未严格化）。** 记 $u_n=f^n(y)$，$m_n=\operatorname{depth}(u_n)$。
+由 (A$'$)，$u_{n+1}$ 与某个保持无理的轨道点之间的误差 $\lesssim\varepsilon(j_n)+\frac13 9^{-m_n}$，其中 $j_n$ 是 $u_n$ 与附近无理轨道点的公共深度。
+- 若 $m_n$ 的增长快于 $\log(1/e_n)/\log9$，误差就会以超线性速度消失；
+- 但如果 $u_n$ 与附近轨道点之间夹着低深度的有理数，$j_n$ 就会很小，这又回到 D 型条件。
+
+**数值**（`verify.py` Round 9 检查）：4000 个随机有理数 $z\in C_2$ 中，$\operatorname{depth}(f(z))/\operatorname{depth}(z)\ge2.25$，中位数 3.5（$M=4$）到 9.9（$M=14$）。
+有理轨道的深度依次为 $3\to7\to17\to118$（$7/2$），$5\to13\to77\to2696$（$39/10$）。$f(z)$ 的分母约为 $(\prod q_i)^{1.1}$。
+
+**为什么放弃。** 给 $\operatorname{depth}(f(z))$ 一个下界，等价于给 $f(z)=\Phi_M(z)$ 的偏商一个上界：
+深度小意味着 $f(z)$ 有一个巨大的偏商 $N$，即 $f(z)$ 落在某个低深度有理数的 $1/(Nq_j^2)$ 邻域里。
+这正是 ROADMAP 中 E3 的放弃判据——“$f(z)$ 的偏商上界本身是一个 D 型的丢番图条件”。
+
+按路线图，下一条是 C1。
