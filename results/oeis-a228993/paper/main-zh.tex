@@ -1,0 +1,378 @@
+\documentclass[11pt]{ctexart}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage[hyphens]{url}
+
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注记}
+
+\emergencystretch=3em
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\eps}{\varepsilon}
+
+\title{$(3,4)$ 上的迭代收敛子连分数映射：\\
+压缩引理、计算机辅助的链、条件性普适定理与剩余障碍\\
+（关于 OEIS A228993 猜想）}
+\author{Ray Tian\\
+滑铁卢大学数学荣誉课程，加拿大安大略省滑铁卢\\
+\texttt{r42tian@uwaterloo.ca}, \texttt{guojelly123@gmail.com}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+对 $x>0$，设其收敛子为 $p_i/q_i$，令 $f(x)$ 为以这些收敛子为项的广义连分数
+$f(x)=[p_0/q_0;\,p_1/q_1,\,p_2/q_2,\dots]$ 的值，并令 $L(x)=\lim_n f^n(x)$。
+OEIS A228993 记录了一个猜想：对 $(3,4)$ 内的任意无理数 $x$，$L(x)=L(\pi)=3.2765033850\ldots$。
+本文没有证明这个猜想。我们证明了一组结构性结果，并精确地刻画了剩余的障碍：
+(i)~$f$ 把每个深度为 $k$ 的柱集压缩到其长度的 $\frac98 9^{-(k+1)}$ 倍；在有理数 $\rho$ 的每一侧，
+$f$ 都向单侧极限 $f(\rho^\pm)$ 压缩，而单侧极限有闭式；
+(ii)~迭代两次后，$(3,4)$ 中的每个点都落在 $[465/142,\,2643/805]$ 内；
+(iii)~用计算机辅助的区间算术证明：对迭代中一直保持无理的轨道，8 步之后它们共享前 246 个偏商，彼此相距不超过 $3.4\times10^{-267}$，
+且公共深度大约每步翻倍；
+(iv)~在可计算的二次无理数与有理数之间满足一组显式分离条件时，这类轨道都收敛到同一点；
+每个条件对固定前缀只需有限次检查，但前缀有无穷多个；
+(v)~若极限存在，它的偏商满足一个显式递推；
+(vi)~无理轨道能否落到有理数上，纯粹是一个度量问题；分母不超过 200 的有理数从不会被落到。
+剩下的所有条件都归结为同一件事：一个由极限定义的具体的数，不会异常地接近低深度有理数。
+需要的界是 $e^{-O(s)}$，而能证明的只有 $e^{-O(s^2)}$。
+（本中文版为英文原版的作者译本，内容与英文版一致。）
+\end{abstract}
+
+\section{引言}
+
+对 $x>0$，设 $p_i/q_i$（$i\ge0$）为 $x$ 的简单连分数的收敛子，定义
+\[
+f(x)=\frac{p_0}{q_0}+\cfrac{1}{\dfrac{p_1}{q_1}+\cfrac{1}{\dfrac{p_2}{q_2}+\cdots}}\,,
+\]
+即以收敛子为项的广义连分数（$x$ 为有理数时是有限的）。OEIS A228993 \cite{oeis228993}
+由 C.~Kimberling 于 2013 年贡献，给出 $L(\pi)$ 的十进制展开，其中 $L(x)=\lim_{n\to\infty}f^n(x)$。
+已知 $f(\pi)=3.291191\ldots$，$f^2(\pi)=3.276718\ldots$，且
+\[
+L(\pi)=3.2765033850144244631386972350019\ldots
+\]
+其评论区陈述了如下猜想。
+
+\begin{quote}
+\textbf{猜想。} 若 $x$ 是 $3$ 与 $4$ 之间的无理数，则 $L(x)=L(\pi)$。
+\end{quote}
+
+数值上这个猜想很有说服力：$\sqrt{11}$、$\sqrt{13}$ 以及 $3.9$、$3.01$ 的微小扰动的轨道，
+在 5 到 7 步内就与 $L(\pi)$ 吻合到 100 位，而且误差大约每步平方一次。
+其它整数区间各有自己的极限：$L(e)=2.34840747\ldots$（A229597）；$(4,5)$ 上为 $4.22347020\ldots$；
+$(5,6)$ 上为 $5.18565646\ldots$。在 $(1,2)$ 上观察到的极限是有理数 $3/2$，而且收敛只是代数速度。
+我们在文献中没有找到证明：OEIS wiki 上关于“convergents constant”的页面 \cite{wiki} 称这一主题是经验性的；
+对 $(1,2)$ 只有一个启发式的不动点论证 \cite{lichtblau}。
+
+\paragraph{本文做了什么。}
+我们没有证明这个猜想。第 2 至第 7 节给出严格的部分结果，第 8 节精确刻画剩余的障碍。概括如下：
+
+\begin{itemize}
+\item 引理~\ref{lem:A}（柱集压缩）、引理~\ref{lem:B}（有理点处的单侧极限）、引理~\ref{lem:S}（单侧压缩）；
+\item 引理~\ref{lem:C}：$f^2\big((3,4)\big)\subset[465/142,\,2643/805]$，手算证明；
+\item 定理~\ref{thm:A1}：计算机辅助的链，深度达到 245；
+\item 定理~\ref{thm:R}：在显式分离条件 $\mathrm D_0$、$\mathrm D_R$ 下，对所有保持无理的轨道成立普适性；
+\item 命题~\ref{prop:C1}：极限的偏商满足一个显式递推；
+\item 第~\ref{sec:E} 节：落到有理数是一个度量问题（部分结果 E-loc、E-meas、E-fin，以及对“幽灵”不动点的分析）。
+\end{itemize}
+
+两个朴素的思路都不成立，而它们失败的方式决定了后面的一切。
+第一，\emph{按偏商个数计的前缀翻倍是错的}：存在 $x,y$ 共享五个偏商 $[3;1,3,3,1]$，
+它们的像却只共享四个（$[3;4,3,1,874]$ 与 $[3;4,3,1,873]$），尽管 $|f(x)-f(y)|=2.0\times10^{-10}$。
+第二，\emph{$f$ 不是 Banach 压缩}：它在每个有理数处都间断。例如 $f(7/2^-)=3.26556$，$f(7/2^+)=3.23444$（跳跃 $0.0311$）；
+在 $10/3$ 处的跳跃为 $0.0122$。正确的不变量是公共柱集的深度。
+
+\section{记号与基本估计}
+
+记 $X=(3,4)\setminus\Q$。对 $x\in X$，设 $a_i$ 为其偏商，$c_i=p_i/q_i$ 为其收敛子；记
+\[
+G(t_0,t_1,\dots)=t_0+\cfrac{1}{t_1+\cfrac{1}{t_2+\cdots}}
+\]
+为广义连分数。于是 $f(x)=G(c_0,c_1,\dots)$。\emph{尾项}为 $T_i=G(c_i,c_{i+1},\dots)$，满足 $T_i=c_i+1/T_{i+1}$，且 $f(x)=T_0$。
+对有限词 $b=[b_0;\dots,b_k]$，\emph{柱集} $I(b)$ 是展开以 $b$ 开头的实数集合的闭包，其长度为
+$|I(b)|=1/\big(q_k(q_k+q_{k-1})\big)\le q_k^{-2}$。
+
+\begin{lemma}\label{lem:0}
+对 $x\in X$，所有 $c_i\in[3,4]$，尾项收敛，且 $T_i\in[3,\tfrac{13}{3}]$。
+\end{lemma}
+\begin{proof}
+$c_0=3$；$i\ge1$ 时 $c_i=[3;a_1,\dots,a_i]\in[3,4]$。部分分母 $\ge3$，部分分子为 $1$，所以 $\sum c_i=\infty$，
+由 Seidel--Stern 定理知收敛。又 $T_{i+1}\ge3$，故 $T_i=c_i+1/T_{i+1}\in[3,4+\tfrac13]$。
+\end{proof}
+
+\begin{lemma}[柱集压缩]\label{lem:A}
+若 $x,y\in X$ 共享 $a_0,\dots,a_k$，则
+\[
+|f(x)-f(y)|\le\eps_k:=\tfrac98\,9^{-(k+1)}\,|I_k|,
+\]
+其中 $I_k$ 是它们共同的深度 $k$ 柱集。
+\end{lemma}
+\begin{proof}
+收敛子 $c_0,\dots,c_k$ 只依赖于 $a_0,\dots,a_k$，所以 $\Delta c_i:=c_i(x)-c_i(y)=0$（$i\le k$）。
+$j\ge k$ 时，$c_j(x)$ 与 $c_j(y)$ 都是以 $a_0,\dots,a_k$ 开头的有理数，落在 $I_k$ 中，所以 $|\Delta c_j|\le|I_k|$。由 $T_i=c_i+1/T_{i+1}$，
+\[
+\Delta T_i=\Delta c_i-\frac{\Delta T_{i+1}}{T_{i+1}(x)T_{i+1}(y)},\qquad
+\frac1{T_{i+1}(x)T_{i+1}(y)}\le\frac19 .
+\]
+向上推 $k+1$ 层得 $|\Delta T_0|\le9^{-(k+1)}|\Delta T_{k+1}|$；向下展开（截断误差同样以 $9^{-n}$ 衰减）得
+$|\Delta T_{k+1}|\le\sum_{j\ge0}9^{-j}|\Delta c_{k+1+j}|\le\frac98|I_k|$。
+\end{proof}
+
+数值上比值 $|f(x)-f(y)|/\eps_k$ 从未超过 $0.545$。特别地，$f$ 在每个无理点处连续。
+对与 $x$ 共享 $a_0,\dots,a_k$ 的有理数 $y=[a_0;\dots,a_m]$，同样的计算在第 $m$ 层多出一项：
+\begin{equation}\label{eq:Aprime}
+|f(x)-f(y)|\le\eps_k+\tfrac13\,9^{-m}.
+\end{equation}
+
+\begin{lemma}[单侧极限]\label{lem:B}
+设 $\rho\in(3,4)\cap\Q$，$b=[b_0;\dots,b_m]$ 是 $\rho$ 从 $\sigma$ 侧逼近时所用的展开，其收敛子为 $c_0,\dots,c_m=\rho$。则
+\[
+f(\rho^\sigma):=\lim_{x\to\rho^\sigma,\ x\in X}f(x)=G(c_0,\dots,c_{m-1},T_\rho),
+\qquad T_\rho=\frac{\rho+\sqrt{\rho^2+4}}{2}.
+\]
+\end{lemma}
+\begin{proof}
+当 $x\to\rho^\sigma$ 时，$x$ 以 $b$ 开头，且 $a_{m+1}(x)\to\infty$。下标 $j>m$ 的收敛子落在长度 $\le1/(a_{m+1}q_m^2)\to0$ 的柱集里，
+因此趋于 $\rho$。由引理~\ref{lem:A} 中的尾项压缩，$T_{m+1}(x)\to G(\rho,\rho,\dots)=T_\rho$，从而 $T_m\to\rho+1/T_\rho=T_\rho$。
+\end{proof}
+
+一般情况下，$f(\rho)$ 本身不等于任何一侧的极限，例如 $f(7/2)=23/7$。除非 $\rho^2+4$ 是有理数的平方
+（引理~\ref{lem:G1}），$f(\rho^\pm)$ 是二次无理数。
+
+\begin{lemma}[单侧压缩]\label{lem:S}
+设 $\rho$、$b$、$\sigma$ 如引理~\ref{lem:B}，且 $m\ge1$。则每个 $z\in X\cap I(b)$ 满足
+\[
+|f(z)-f(\rho^\sigma)|\le\tfrac14\,9^{-m}\,|z-\rho| .
+\]
+\end{lemma}
+\begin{proof}
+记 $N=a_{m+1}(z)$，$\Phi(u)=G(c_0,\dots,c_{m-1},u)$。则 $f(z)=\Phi(\rho+1/T_{m+1}(z))$，$f(\rho^\sigma)=\Phi(\rho+1/T_\rho)$。
+$\Phi$ 是 $m$ 个映射 $u\mapsto c_i+1/u$ 的复合，每个映射的参数都 $\ge3$，所以 $\Phi$ 是 $9^{-m}$-Lipschitz 的。
+又 $|1/T_{m+1}-1/T_\rho|\le|T_{m+1}-T_\rho|/9$。记 $\delta_i=T_i(z)-T_\rho$，则 $\delta_i=(c_i-\rho)-\delta_{i+1}/(T_{i+1}T_\rho)$。
+所有 $j>m$ 的 $c_j$ 都落在 $I(b,N)$ 中；这个柱集的端点 $[b,N]=c_{m+1}$ 与 $[b,N+1]$ 位于 $\rho$ 的同一侧，
+且 $[b,N+1]$ 介于 $[b,N]$ 与 $\rho$ 之间。所以 $|c_j-\rho|\le|c_{m+1}-\rho|$，从而 $|\delta_{m+1}|\le\frac98|c_{m+1}-\rho|$。最后，
+\[
+|z-\rho|\ge|[b,N+1]-\rho|=\frac1{q_m((N+1)q_m+q_{m-1})}\ge\frac12|[b,N]-\rho| .
+\]
+三个因子相乘：$9^{-m}\cdot\frac19\cdot\frac98\cdot2=\frac14 9^{-m}$。
+\end{proof}
+
+\section{前两次迭代}
+
+\begin{lemma}\label{lem:C}
+对每个 $x\in(3,4)$（无论有理与否），
+\[
+f^2(x)\in\Big[\tfrac{465}{142},\,\tfrac{2643}{805}\Big]=[3.274647\ldots,\,3.283229\ldots],
+\]
+这个区间位于 $C_2:=I(3,3,1)=[13/4,\,23/7]$ 的内部。
+\end{lemma}
+\begin{proof}
+我们用到两个事实：对任意点，$T_i\ge c_i$；对深度为 $m$ 的有理数，$T_m=c_m$。
+
+\emph{第一步。}对 $x\in X$，$f(x)=3+1/T_1$，其中 $T_1=c_1+1/T_2$，$c_1\in(3,4]$，$T_2\in[3,13/3]$，
+所以 $f(x)\in[3+\tfrac3{13},\,3+\tfrac{13}{42}]$。这个区间包含在 $I(3,3)\cup I(3,4)$ 中，且不含 $10/3$。
+更细地说，$a_1=1$ 时 $T_1\in[4+\tfrac3{13},\tfrac{13}3]$，$a_1\ge2$ 时 $T_1\le\tfrac72+\tfrac13$，
+所以 $f(X)$ 与 $(3.2364,\,3.2609)\ni13/4$ 不相交。
+
+\emph{第二步。}设 $y\in I(3,3)\cup I(3,4)$ 的深度 $\ge2$，所在柱集为 $[\ell,h]$。则 $T_2(y)\in[\ell,\,h+1/\ell]$。
+\begin{itemize}
+\item 前缀为 $[3;3]$ 时，$[\ell,h]=[13/4,10/3]$，于是
+  $T_1=\tfrac{10}3+1/T_2\in[\tfrac{10}3+\tfrac{39}{142},\,\tfrac{10}3+\tfrac4{13}]$，$f(y)\in[\tfrac{465}{142},\,3.27716]$；
+\item 前缀为 $[3;4]$ 时，$[\ell,h]=[16/5,13/4]$，于是
+  $T_1\in[\tfrac{13}4+\tfrac{16}{57},\,\tfrac{13}4+\tfrac5{16}]$，$f(y)\in[3.28070,\,\tfrac{2643}{805}]$。
+\end{itemize}
+
+\emph{第三步（有理数 $x$）。}若 $x$ 是深度 $\ge2$ 的有理数，$T_2(x)\in[3,13/3]$ 仍然成立，所以第一步原样适用，
+包括 $13/4$ 附近的空隙。若 $x=[3;a_1]$ 的深度为 $1$（于是 $a_1\ge2$），则 $f(x)=3+1/c_1=[3;3,a_1]$，是 $I(3,3)$ 中深度为 $2$ 的点。
+
+\emph{第四步。}$I(3,3)\cup I(3,4)$ 中深度 $<2$ 的点只有 $10/3$ 和 $13/4$；由第一步和第三步，它们都不在 $f\big((3,4)\big)$ 中。
+所以第二步适用于 $f\big((3,4)\big)$ 的每个点。
+\end{proof}
+
+另一个区间算术计算（\texttt{verify\_rigorous.py}）独立复核了这个界：它用 763 段区间包住 $f(X)$，凸包为 $[3.23439,\,3.30279]$。
+
+\section{计算机辅助的链}
+
+对 $n\ge0$，令 $A'_n=\{f^n(x): x\in X,\ f(x),\dots,f^{n-1}(x)\in X\}$，即一直保持无理的轨道的第 $n$ 个点。
+
+\begin{theorem}\label{thm:A1}
+存在数值极限 $L^*$ 的闭柱集 $C_{d_n}$，使得 $A'_n\subset C_{d_n}$ 且 $\operatorname{diam}A'_n\le\Delta_n$，其中
+\begin{center}
+\begin{tabular}{c|ccccccc}
+\toprule
+$n$ & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
+\midrule
+$d_n$ & 3 & 9 & 17 & 36 & 73 & 125 & 245\\
+$\Delta_n$ & $8.6\!\times\!10^{-3}$ & $3.8\!\times\!10^{-7}$ & $8.6\!\times\!10^{-18}$ & $2.3\!\times\!10^{-36}$ & $4.1\!\times\!10^{-72}$ & $6.0\!\times\!10^{-144}$ & $3.4\!\times\!10^{-267}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}[证明（计算机辅助）]
+$n=2$ 即引理~\ref{lem:C}。从有限个区间之并 $S_n\supset A'_n$ 得到 $S_{n+1}$ 的方法是：把 $S_n$ 覆盖成块。
+每块由一个前缀和一个包含所有后续收敛子的区间 $J$ 组成；大的偏商按几何方式分组为 $[M,2M)$ 段和 $a\ge M$ 的尾组。
+在每块上，任意无理点的尾项 $T_{k+1}$ 都落在映射 $[a,b]\mapsto[\ell+1/b,\,h+1/a]$ 的精确不动区间 $[a^*,b^*]$ 里，
+其中 $b^*=\frac12\big(h+\sqrt{h^2+4h/\ell}\big)$，$a^*=\ell+1/b^*$。像集用 \texttt{mpmath.iv} 以最高约 400 位的精度包住；
+不断细分，直到每个包络的宽度小于 $10^{-3}\eps_{d_n}$。凸包是否落在所声称的柱集内，用精确有理数算术检查。
+脚本 \texttt{chain\_rigorous.py} 约 3 秒跑完。
+\end{proof}
+
+深度 $d_n$ 大约每步翻倍，这才是“前缀翻倍”的正确形式。继续算下去得到 $\Delta_9\le6.1\times10^{-505}$，$\Delta_{10}\le1.9\times10^{-829}$。
+“保持无理”这个限制是必要的：由 (\ref{eq:Aprime})，块内深度为 $m$ 的有理数会让包络额外变宽约 $0.3\cdot9^{-m}$，
+而每个块里都有无穷多个低深度有理数。
+
+\section{条件性普适定理}
+
+对深度为 $d$ 的前缀 $p$，令 $\rho_p=[p]$，$\sigma_p$ 为 $I(p)$ 位于 $\rho_p$ 的哪一侧。令 $w_p=f(\rho_p^{\sigma_p})$（由引理~\ref{lem:B} 显式给出），
+$K_d=\frac14 9^{-d}$；对 $j\ge2$，令 $\delta_j=|[p,j]-\rho_p|$。
+
+\begin{definition}
+\begin{itemize}
+\item $\mathrm D_0(p)$：$w_p\ne\rho_p$。
+\item $\mathrm D_R(p,j)$：$|w_p-[p,j]|>\frac{K_d}{1-2K_d}\,\delta_j$。
+\item $\mathrm D''(r)$（$r=[p,j]$）：单侧极限 $f(r^\pm)$ 严格位于 $r$ 的同一侧，并且 $\mu_{\min}>\frac{K_{d+1}}{1-K_{d+1}}\mu_{\max}$，
+  其中 $\mu_\pm=|f(r^\pm)-r|$。
+\item $(\mathrm H)(p,j)$：$\eps(p)<\min\big(|I(p,j)|,|I(p,j-1,1)|\big)$，其中 $\eps(p)=\frac98 9^{-(d+1)}|I(p)|$。
+\end{itemize}
+\end{definition}
+
+\begin{theorem}\label{thm:R}
+设每个深度 $d\ge2$ 的前缀 $p$ 都满足 $\mathrm D_0(p)$，并且对每个 $j\ge2$，要么 $\mathrm D_R(p,j)$ 成立，
+要么 $(\mathrm H)(p,j)$ 与 $\mathrm D''([p,j])$ 同时成立。则存在一点 $z$，使得对每个轨道始终留在 $X$ 中的 $x\in X$，都有 $f^n(x)\to z$。
+由定理~\ref{thm:A1}，只需检查深度 $\ge245$、且延伸了 $L^*$ 前 246 个偏商的前缀。
+\end{theorem}
+\begin{proof}
+令 $A'_0=(3,4)$，$A'_{n+1}=f(A'_n\cap X)$。这些集合是嵌套的：$A'_1\subset A'_0$；若 $A'_n\subset A'_{n-1}$，
+则 $A'_{n+1}\subset f(A'_{n-1}\cap X)=A'_n$。设 $d_n$ 为 $A'_n$ 中所有点共享的最长前缀 $p_n$ 的深度。
+$d_n$ 不减，并且由引理~\ref{lem:A}，$\operatorname{diam}A'_{n+1}\le\eps(p_n)$。若 $d_n\to\infty$，直径趋于 $0$，
+所有保持无理的轨道都收敛到 $\bigcap\overline{A'_n}$ 中唯一的点。
+
+否则存在 $N$，使得 $n\ge N$ 时 $d_n=d$、$p_n=p$。这时 $A'_n$ 中有 $a_{d+1}$ 不同的点，所以 $\operatorname{hull}A'_n$ 含有某个边界点 $[p,j]$。
+集合 $\mathcal K_p=\{[p,j]:j\ge2\}\cup\{\rho_p\}$ 是紧的，所以嵌套的非空闭集 $\overline{\operatorname{hull}A'_n}\cap\mathcal K_p$ 有公共点 $r$。
+
+令 $D_n=\sup_{z\in A'_n\cap X}|z-\rho_p|$，$\delta=|r-\rho_p|$。在 $\rho_p$ 处用引理~\ref{lem:S}，得 $A'_{n+1}\subset\bar B(w_p,K_dD_n)$。
+因此 $|w_p-r|\le K_dD_n$，且 $D_{n+1}\le\delta+|w_p-r|+K_dD_n$。取 $\lambda=\limsup D_n$，得到 $|w_p-r|\le\frac{K_d}{1-2K_d}\delta$。
+当 $r=\rho_p$ 时，这与 $\mathrm D_0(p)$ 矛盾；当 $r=[p,j]$ 时，这与 $\mathrm D_R(p,j)$ 矛盾。
+
+在 $(\mathrm H)$ 下另有一个论证。这时 $A'_n$ 落在 $r$ 的两个侧柱集之并中。在两侧分别用引理~\ref{lem:S}，
+可知像集最终严格位于 $r$ 的一侧，且到 $r$ 的距离有正的下界 $\mu_{\min}-K_{d+1}\mu_{\max}/(1-K_{d+1})>0$。
+这同样与 $r\in\overline{\operatorname{hull}A'_n}$ 矛盾。
+\end{proof}
+
+\begin{remark}
+本定理\emph{不}假设轨道避开有理数，它只对避开有理数的轨道下结论。
+朴素的要求是：$L$ 到深度 $d+1$ 的有理数的距离 $\gtrsim\eps_d\approx9^{-d}|I_d|$。与之相比，这里的条件更弱：
+$\mathrm D''$ 只在约 $81^{-d}|I_d|$ 的尺度上失败；$j\gtrsim3^d$ 时，$\mathrm D_R$ 只在 $\le27^{-d}|I_d|$ 的尺度上失败。
+而且这些条件涉及的是显式的数，而不是未知的极限；对固定的 $p$，只需检查有限个 $j$，因为 $j$ 很大时 $\mathrm D_R(p,j)$ 可由 $\mathrm D_0(p)$ 推出。
+沿 $L^*$ 的前缀（$d\le199$），$\mathrm D_R$ 中的最小比值为 $53.7$（在 $d=2$ 处），并大致按 $9^d$ 增长；同时 $|w_p-\rho_p|\ge0.0021|I_d|$。
+\end{remark}
+
+\section{自洽递推}
+
+\begin{proposition}\label{prop:C1}
+设 $L\in X$ 满足 $f(L)=L$。设 $r_s=p_s/q_s$ 为其收敛子，$\sigma$ 为 $L$ 相对 $r_s$ 所在的一侧，$w_s=f(r_s^\sigma)$
+（由前 $s+1$ 个偏商显式决定）。则 $|w_s-L|\le\frac14 9^{-s}|L-r_s|$。令
+\[
+\hat\zeta_{s+1}=\frac1{q_s}\Big(\frac{1}{q_s|w_s-r_s|}-q_{s-1}\Big),
+\]
+则 $L$ 的完全商 $\zeta_{s+1}$ 满足 $|\hat\zeta_{s+1}-\zeta_{s+1}|\le\frac13 9^{-s}(\zeta_{s+1}+1)$。
+因此，除非 $\hat\zeta_{s+1}$ 与某个整数的距离在此误差之内，否则 $a_{s+1}(L)=\lfloor\hat\zeta_{s+1}\rfloor$；并且
+\[
+a_{s+1}(L)\le\frac{1+9^{-s}}{q_s^2\,|f(r_s^\sigma)-r_s|}.
+\]
+\end{proposition}
+\begin{proof}
+在引理~\ref{lem:S} 中取 $\rho=r_s$、$z=L$，并用 $f(L)=L$；再用 $|L-r_s|=1/\big(q_s(q_s\zeta_{s+1}+q_{s-1})\big)$。
+\end{proof}
+
+对数值极限 $L^*$，这个递推在 $s=1,\dots,199$ 上重现了每一个偏商；实际相对误差约为 $0.07\,L^{-2s}$。
+因此 $L$ 的偏商不是“随机”的：每一个都由前面的偏商决定。等价地，$a_{s+1}\approx3.84/|T_{r_s}-t^*_s|$，
+其中 $t^*_s=\Phi_s^{-1}(r_s)$ 是一个分母约为 $10^{0.2s^2}$ 的有理数。
+
+\section{落到有理数上的轨道}\label{sec:E}
+
+定理~\ref{thm:R} 没有处理落到有理数上的轨道；落上之后，轨道就一直留在有理数上。
+引理 E，即 $f(X)\cap\Q=\varnothing$，可以排除这类轨道。广义连分数的标准无理性判据在这里不适用：
+化成整系数之后，部分分子 $q_{n-1}q_n$ 压过部分分母 $p_n$，这种情形不在已知判据的覆盖范围内 \cite{hancl}。
+数值上，$f(x)$ 的渐近分数约分后分母约为 $\prod q_i\cdot L^n$，没有任何抵消。
+
+\begin{proposition}[部分结果]\label{prop:E}
+\begin{enumerate}
+\item[(E-meas)] $f(X)$ 的 Lebesgue 测度为 $0$：用深度 $k$ 的柱集覆盖 $X$，由引理~\ref{lem:A}，$f(X)$ 的外测度至多为 $\frac98 9^{-(k+1)}$。
+\item[(E-loc)] 若 $x\in X$ 从 $\sigma$ 侧逼近有理数 $\rho$，则 $f(x)\ne f(\rho^\sigma)$；事实上 $|T_{m+1}(x)-T_\rho|\ge\frac78|c_{m+1}-\rho|>0$。
+\item[(E-fin)] 分母 $\le200$ 的有理数都不在 $f(X)$ 中（计算机辅助：区间排除；其中 $33/10$、$55/17$、$360/109$、$647/200$ 这四个是单侧极限，用到了 E-loc）。
+\end{enumerate}
+\end{proposition}
+
+\begin{lemma}\label{lem:G1}
+$f(\rho^\sigma)$ 是有理数，当且仅当 $\rho=T-1/T$，其中 $T$ 是有理数；此时 $T=T_\rho$。
+记 $T=s/t$，则\emph{幽灵}不动点 $f(\rho^\sigma)=\rho$ 成立，当且仅当 $s/t$ 是整系数三次多项式 $cX^3+(d-a)X^2-(b+c)X-d$ 的根，其中
+$\begin{pmatrix}a&b\\c&d\end{pmatrix}=\prod_{i<m}\begin{pmatrix}p_i&q_i\\q_i&0\end{pmatrix}$。
+特别地，这需要 $t\mid c$ 且 $s\mid d$。
+\end{lemma}
+
+在 $t\le1200$ 的 817164 个候选中，没有幽灵不动点。两个整除条件同时成立的只有 12 个，而它们都不满足三次方程。
+幽灵也不能与位于其侧柱集中的无理不动点 $L$ 共存：否则引理~\ref{lem:S} 给出 $|L-\rho|\le\frac14 9^{-m}|L-\rho|$。
+
+\begin{remark}
+引理 E 没有算术上的障碍可用。从有理数 $r$ 出发，反推链 $T_{i+1}=1/(T_i-c_i)$ 自动由有理数组成。
+所以 $r\in f(X)$ 只取决于：是否存在一串偏商选择，使这条链永远留在允许的尾项区间里。这是一个度量条件。
+三分 Cantor 集中有理数的刻画依赖于“反向状态只有有限个”，这一论证在这里失效，因为分母每步大约乘以 $q_i/\gcd(v_i,q_i)^2$。
+\end{remark}
+
+\section{障碍}
+
+我们尝试的所有路线都终止于同一个陈述。要排除在深度为 $s$ 的有理数 $r$ 处的永久停滞，需要某个具体的数
+（极限 $L$，或者显式的 $w_p$、$f(r^\pm)$）与 $r$ 的距离不小于约 $C^{-s}|I_s|$；等价地，$L$ 的偏商至多按 $C^s$ 增长。
+现有的下界都要经过 Liouville 型估计，而其中有理数或二次无理数的高度量级为 $\prod_{i\le s}q_i^2=e^{O(s^2)}$，
+所以只能得到 $a_s(L)\le e^{O(s^2)}$。这种性质对 Lebesgue 几乎所有实数都成立，但对一个具体的常数证明它，是公认的难题：
+例如，至今不知道 $\pi$ 的偏商是否有界。我们为 $L$ 找到的唯一特殊结构，是命题~\ref{prop:C1} 的递推。
+
+\paragraph{与分段压缩映射的对照。}
+对只有有限个分段的分段压缩映射，Catsigeras、Guiraud、Meyroneinc 与 Ugalde \cite{cgmu} 证明：
+若吸引子 $\Lambda$ 与间断点集 $\Delta$ 保持正距离，则 $\Lambda$ 是有限个周期轨道的并；
+一般性结果 \cite{gp} 说明这在参数族中是典型情形，但不能用于某个具体的映射。
+在我们的情形中，$\Delta=\Q\cap(3,4)$ 处处稠密，分段有可数无穷个，所以 $d(\Lambda,\Delta)=0$ 永远成立。
+定理~\ref{thm:R} 是一个加权的替代：用 $\mathcal K_p$ 的紧性代替了“在有限个分段中取子列”。它的分离条件正是悬而未决的部分。
+$(1,2)$ 的情形中，极限是有理数 $3/2$，且精确地有 $f(3/2^-)=3/2$，说明吸引子确实可能落在间断点上。
+
+\paragraph{仅仅更换度量无济于事。}
+由 Bessaga 对 Banach 定理的逆定理 \cite{bessaga,dtz}，若一个映射的每个迭代都有唯一不动点，则存在某个完备度量使该映射成为压缩。
+所以“找到一个使 $f$ 压缩的度量”本质上等价于猜想本身，除非这个度量是显式的、并且在 $L$ 附近与欧氏距离可比；
+而在 $L$ 附近，压缩性又要求那些分离条件。
+
+\paragraph{可能的前进方向。}
+(a) 在两个或更多相邻层上利用命题~\ref{prop:C1} 的递推，证明异常大的偏商会自相矛盾；
+(b) 为 $L$ 找到闭式或函数方程形式的刻画；
+(c) 证明 $(1,2)$ 上的类似陈述；那里的机制（$3/2$ 处的幽灵不动点）不同，而且引理~\ref{lem:A} 不给出任何压缩。
+
+\section*{数值证据与代码}
+数值极限、压缩常数、反例、链条件的余量（$\eps_k<\operatorname{dist}(L^*,\partial I_{k+1})$ 对 $1\le k<120$ 成立，余量增长到 $10^{95}$）、
+$\mathrm D_R$ 与 $\mathrm D_0$ 的检查、递推的检查，以及幽灵搜索，都可以用脚本 \texttt{verify.py}（约 35 秒，\texttt{mpmath} 220 位精度）、
+\texttt{verify\_rigorous.py}、\texttt{chain\_rigorous.py} 与 \texttt{ghost\_search.py} 复现。
+这些脚本连同详细的证明文件和研究日志，见 \url{https://github.com/Math-Eray/001} 的 \texttt{results/oeis-a228993/} 目录。
+
+\section*{致谢}
+本文的分析、证明与计算是在作者指导下借助 Claude（Anthropic）完成的。
+
+\begin{thebibliography}{9}
+\bibitem{oeis228993} OEIS Foundation, \emph{The On-Line Encyclopedia of Integer Sequences}，序列 A228993（C.~Kimberling, 2013）。
+\url{https://oeis.org/A228993}
+\bibitem{wiki} OEIS Wiki, \emph{Convergents constant}. \url{https://oeis.org/wiki/Convergents_constant}
+\bibitem{lichtblau} D.~Lichtblau，Mathematica MathGroup 邮件列表帖子，2011 年 6 月。
+\url{https://forums.wolfram.com/mathgroup/archive/2011/Jun/msg00618.html}
+\bibitem{cgmu} E.~Catsigeras, P.~Guiraud, A.~Meyroneinc, E.~Ugalde，关于分段压缩映射，arXiv:1108.1501。
+\bibitem{gp} J.~Gaiv\~ao, B.~Pires，关于一般的分段压缩，arXiv:2404.02371。
+\bibitem{hancl} J.~Han\v{c}l, K.~Lepp\"al\"a, T.~Matala-aho, P.~T\"orm\"a，关于广义连分数的无理性，arXiv:1409.1511。
+\bibitem{bessaga} C.~Bessaga, On the converse of the Banach fixed-point principle, \emph{Colloq.\ Math.} 7 (1959), 41--43.
+\bibitem{dtz} C.~Daskalakis, C.~Tzamos, M.~Zampetakis, A converse to Banach's fixed point theorem and its CLS completeness, arXiv:1702.07339.
+\end{thebibliography}
+
+\end{document}
