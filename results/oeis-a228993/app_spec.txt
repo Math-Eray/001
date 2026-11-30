@@ -1,26 +1,35 @@
-任务书：OEIS A228993 —— (3,4) 内无理数 x 的 L(x) = L(π)
+任务书（v2，配合 ROADMAP.md）：OEIS A228993 —— (3,4) 内无理数 x 的 L(x) = L(π)
 
 目录里的文件：
-  PROOF.md   证明骨架，带 STATUS 行。这是你唯一的“成果”文件。
-  NOTES.md   计算笔记、反例、数值表。
-  verify.py  数值 ground truth。每轮结束前必须 `python3 verify.py` 和 `python3 verify_rigorous.py` 全部通过。
+  ROADMAP.md          路线图：各路线的目标、步骤、成功判据、放弃判据、放弃后去哪；§4 是路线状态表。
+  PROOF.md            证明本体，带 STATUS 行。
+  NOTES.md            计算笔记，每轮在末尾追加小结。
+  verify.py           数值 ground truth（约 35 秒）。
+  verify_rigorous.py  严格区间算术的检查（约 10 秒）。
 
 每一轮做的事：
-  1. 读 PROOF.md 的 STATUS 行，挑一个 OPEN 或 NUMERICAL ONLY 的引理。
-     建议顺序：E（无理性保持，Pringsheim/Tietze 型判据）
-              → D′（PROOF §5 (i)：“骑线可恢复” + 没有有理数 r 夹在 f(r-) 与 f(r+) 之间）。
-  2. 写出完整证明，或者写出精确的障碍（哪个不等式不成立、反例数值是多少），更新 STATUS。
-  3. 新出现的每个数值断言，都要在 verify.py 里加对应的 check。
-  4. 在 NOTES.md 末尾追加一段 “Round N” 小结（5 行以内）。
+  1. 读 ROADMAP.md §4。如果环境变量 ROUTE 非空（run.sh 会把它写进本提示的末尾），就做那条路线；
+     否则按 ROADMAP §2 的建议顺序（A1 → B → E3 → C1 → C2 → E2 → C3 → E4），选第一条不是 DONE 或 ABANDONED 的路线。
+  2. 按 ROADMAP §3 中这条路线的步骤推进一轮。
+  3. 结束时，必须二选一：
+       - 继续：把状态改为 IN PROGRESS (round N)，并在 NOTES 写下本轮做了什么、下一轮做什么；
+       - 结论：满足成功判据就改为 DONE(...)；满足放弃判据就改为 ABANDONED(...) → 下一路线，
+         并写明是哪一条放弃判据被触发的，附上证据。
+  4. 新的数值断言或严格结论，都要在 verify.py / verify_rigorous.py 中新增检查。
+  5. 在 NOTES.md 末尾追加 “Round N (route X)” 小结，5 行以内。
 
-三条禁令：
-  (1) 不许为了让 verify.py 通过而修改或删除已有的 check。只能新增 check。
-      如果发现已有的 check 本身是错的，要在 NOTES.md 里写明理由，再单独改，并在 STATUS 里标注。
-  (2) 不许把数值证据当作对无穷多个情形的证明。“对 k<156 成立”不等于“对所有 k 成立”。
+四条禁令：
+  (1) 不许为了让检查通过而修改或删除已有的 check，只能新增。
+      如果已有的 check 本身有错，先在 NOTES 里写明理由，再单独修改，并在 STATUS 里标注。
+  (2) 不许把数值证据当作对无穷多个情形的证明。
   (3) 不许写“显然”“容易验证”来跳过步骤。每个不等式都要给出常数，或者引用已证的引理编号。
+  (4) 不许跳过放弃判据：判据被触发了就必须标 ABANDONED，不许换个说法接着做。
 
-验收标准（满足任意一条就停）：
-  A. STATUS Conjecture 变成 PROVED，并且 C、D、E 全部是 PROVED，verify.py 全过。
-  B. 找到一个修不好的真正障碍：把它精确写进 PROOF.md §5（陈述、为什么现有方法不够、数值证据），
-     然后输出一行 HARNESS_STOP: <一句话原因>，停止。
-  两种结果都有用。宁可停，也不要编造证明。
+紧急规则：一旦发现某个有理数 r ∈ f(X)，或者找到某个 x 使 L(x) ≠ L，立即停止其它工作，按 ROADMAP A2 的“E-反例分支”处理，
+          并输出一行 HARNESS_STOP: COUNTEREXAMPLE <简述>。
+
+停止条件（满足任意一条，就输出一行 HARNESS_STOP: <原因>）：
+  A. STATUS Conjecture 变为 PROVED，并且 verify.py 和 verify_rigorous.py 全部通过；
+  B. ROADMAP §4 中除 W 以外的路线全部为 DONE 或 ABANDONED；
+  C. 触发了紧急规则。
+宁可停，也不要编造证明。

@@ -18,8 +18,9 @@
 | [NOTES.md](NOTES.md) | 数值表、两个假路子的反例、$(1,2)$ 对照 |
 | [verify.py](verify.py) | 数值 ground truth：`pip install mpmath && python3 verify.py`，约 35 秒，全部通过 |
 | [verify_rigorous.py](verify_rigorous.py) | 引理 C 的严格区间算术复核（`mpmath.iv`，不到 1 秒） |
+| [ROADMAP.md](ROADMAP.md) | 路线图：文献调研、9 条路线的成功/放弃判据与转向关系、路线状态表 |
 | [app_spec.txt](app_spec.txt) | 给自动 harness 的任务书（三条禁令 + 验收标准） |
 | [run.sh](run.sh) | `./run.sh 3`：循环调用 Claude Code CLI；每轮结束跑 verify，失败就停 |
 
 `run.sh` 会读取 `.env`（依次查找 `$HARNESS_ENV`、`./.env`、`~/workspace/claude-harness/.env`）；`.env` 已被 git 忽略。
-`run.sh` 还没有实际跑过，第一次用请先跑 `./run.sh 1`。
+`run.sh` 还没有实际跑过，第一次用请先跑 `./run.sh 1`。可以用 `ROUTE=A1 ./run.sh 3` 指定路线。
