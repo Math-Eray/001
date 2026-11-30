@@ -33,3 +33,7 @@ open OeisA245212
 #print axioms OeisA63880.even3_key_identity
 #print axioms OeisA63880.even3_sandwich
 #print axioms OeisA63880.sigma_prime_pow_int
+#print axioms OeisA63880.e3_generic
+#print axioms OeisA63880.e3_f_three
+#print axioms OeisA63880.e3_f_two
+#print axioms OeisA63880.e3_cover
