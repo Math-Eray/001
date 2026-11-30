@@ -998,7 +998,7 @@ and a nonempty set `S` of odd primes `s ≠ p`, such that
    lies in `S`**: `B' | K`.
 3. `B'` has at least `τ(e) − 1` distinct prime factors. Hence `τ(e) − 1 ≤ ω(B') ≤ |S| ≤ t − 2`,
    that is, **`τ(e) ≤ v₂(e+1) − 1`**.
-4. `S` also contains a prime not dividing `B'`. Writing `K = B'·j`, we have `j > 1` and
+4. ~~`S` also contains a prime not dividing `B'`.~~ **Retracted:** the argument given below for (4) is invalid. Distinct primes `≡ 1 (mod 6)` *can* push `∏(1 − 1/ℓ)` below `3/4` once there are about a dozen of them, so `j = 1` is not excluded. Writing `K = B'·j`, we have `j > 1` and
    `φ(B') φ(j) = σ(p^e) j / (2(p+1))`.
 
 *Proof.*

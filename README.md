@@ -56,7 +56,7 @@ AI-assisted work on math conjectures: Lean 4 formal verification and public writ
 
 **一句话**：猜想本身**仍开放**。已证明：它等价于"比值 σ/σ* = 2 的核心（n 的 powerful 部分）只有 108"；至多 3 个素数的核心确实只有 108；反例的核心必须大于 10^16。
 
-报告：[诚实版总结](docs/A063880-summary.md) · [中文 PDF 报告](docs/report/A063880_report_zh.pdf) · [进度报告（§1–§20）](docs/A063880-progress-report.md) · [总览](docs/A063880-status.md)
+论文初稿（英文，JIS 格式）：[A063880-en.pdf](results/oeis-a063880/paper/A063880-en.pdf) · 报告：[诚实版总结](docs/A063880-summary.md) · [中文 PDF 报告](docs/report/A063880_report_zh.pdf) · [进度报告（§1–§20）](docs/A063880-progress-report.md) · [总览](docs/A063880-status.md)
 
 ### 已证明的结论
 
