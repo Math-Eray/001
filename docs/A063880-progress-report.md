@@ -426,3 +426,55 @@ equation with Graham-chain structure. In that family, *every* known result is "c
 `ω ≤ c`, finite for each fixed `ω`, open in general". Our status fits exactly that pattern:
 `|S| ≥ 5` by computation, finiteness for each `(p, e)` by Lemma C. A proof of 2a for all `k`
 would, in method, also be a breakthrough on problems like Steinerberger's.
+
+## 9. Literature check (Nov 2026) and a new tool: the valuation-budget / closure lemma
+
+### 9.1 What is new on Lehmer and Steinerberger (searched 2026-11-30)
+* **Steinerberger / Erdős #411.** Still open. Hercher (arXiv 2504.19915): any further solution of
+  `φ(n) = (2/3)(n+1)` has at least 7 prime factors and is `≥ 10^14`. An AI-generated working
+  report (July 2026) lists Erdős #411 as open. No primary paper since 2025.
+  Note: the known solutions follow the Sylvester-type recurrence `q_{k+1} = ∏ q_i + 2`
+  (`5, 7, 37, 1297`). Hercher's abstract writes 1195 for 1295, a typo.
+* **Lehmer's totient problem.** Still open. Unrefereed Zenodo deposits (Oct 2026) claim
+  `ω(n) ≥ 16`, and `≥ 20001` prime factors when the quotient is `≥ 3`. A public issue tracker
+  (Nov 2026) records that a "March 2026 claimed proof" fails: an intermediate lemma is falsified
+  by the support `{7, 89, 683, 7213}`.
+* **No breakthrough** in either problem. The pattern is unchanged: classified up to small `ω`,
+  finite for each `ω`, open in general.
+
+**Inspirations.**
+1. Hercher's key structural fact is that for prime factors `p, r` of a solution, `p ∤ r − 1`, an
+   *anti-chain*. Our degenerate configurations are the opposite: they are *forced* to have chains.
+2. "Last prime determined by the prefix" is the shared engine of all these searches, ours
+   included.
+3. The Sylvester recurrence shows why Steinerberger's equation *has* a chain of solutions. Our
+   equation has no such family for `≤ 3` primes (Lean).
+
+### 9.2 New tool: exact `ℓ`-adic budgets (closure lemma)
+
+**Lemma (valuation budget).** For a solution at infinity with target 2,
+`∏_F σ(p^e) · ∏_S q = 2 ∏_F (1+p^e) · ∏_S (q−1)`, and **every** prime `t` satisfies
+
+  `Σ_{q∈S} v_t(q−1) = v_t(∏_F σ(p^e)) + [t ∈ S] − v_t(2 ∏_F (1+p^e))`.
+
+(Compare `t`-adic valuations of the two sides.) The case `t = 2` is Lemma C. The new content is
+that it holds for **all** `t`:
+* **Closure.** If `t ∉ S ∪ P(∏_F σ)`, then `t ∤ q − 1` for every `q ∈ S`. So every `q − 1` is
+  supported on `{2} ∪ S ∪ P(∏_F σ)`.
+* **Exact multiplicities.** A prime of `S` that does not divide `∏_F σ` appears in `∏_S (q−1)`
+  at most once.
+
+**`|F| = 1`: the Pratt-forest picture.** Combine with §8.4, where `∏(q−1) = w·k/2` and `∏ q = u·k`:
+* Primes of `u = (p^e+1)/(p+1)` are **sinks**: for primitive `ℓ | u`, `Σ v_ℓ(q−1) = 0`.
+* Primes `r` of `k` have budget `1 + v_r(w)` (usually exactly 1). Each points to a larger prime
+  `q ∈ S` with `r | q − 1`.
+* So `S` is a **forest whose roots are the primes of `u`**. Every other prime of `S` lies on a
+  chain `r → q → … → ℓ | u`. The multiset of all prime factors of all `q − 1` is exactly that of
+  `w·k/2`.
+* The smallest prime of `S` satisfies `q_min − 1 = 2^v ·` (primes of `w` below `q_min`), with
+  `v ≤ v₂(e+1) − 2`.
+
+This is the structure that Graham exploited for unitary perfect numbers, and that the
+bounded-box paper encodes as Pratt trees. Its use here is to turn 2a into a **combinatorial**
+question: can such a forest, with exact budgets, reach the size `∏ q/(q−1) = 2(1−1/p)(1+η)`?
+Open, but now with a concrete finite-structure handle.
