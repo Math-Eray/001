@@ -225,3 +225,39 @@ Wirsing's "denominator reveals a prime". The natural candidate is the cyclotomic
 a large primitive prime `ℓ` of `σ(p^e)` forces its partner `q` into `≤ φ(d)` residue classes mod
 `ℓ`. This needs `ℓ` large, i.e. lower bounds for the *largest* prime factor of `Φ_n(p)`. The
 known bounds (Stewart) are far too weak for this.
+
+## 7. Attack on 2b (bounding `a`): the geometry, computed
+
+**Setting.** Fix the number `k` of odd primes and their exponents. The even-core equation
+`N ∏(q_j^{e_j+1} − 1) = (N+3) ∏ (q_j − 1)(q_j^{e_j} + 1)` defines an affine variety
+`X_k ⊂ A^{k+1}` (coordinates `N, q_1, …, q_k`) of dimension `k`.
+
+**Boundary at infinity (symbolic computation, any `k`).**
+* The top-degree parts cancel identically. This is the algebraic form of the degeneracy.
+* The next homogeneous part factors as
+  **`∏ q_j^{e_j} · (N·e_{k−1}(q) − 3·e_k(q))`**, where `e_i` is the elementary symmetric
+  polynomial.
+* So the boundary consists of the `k` hyperplanes `{q_j = 0}` and the **Egyptian-fraction cone**
+  `C_k : 3/N = Σ 1/q_j`. Every genuine solution approaches `C_k` (consistent with Fact A, all
+  `q_j ≍ N`).
+* Checked symbolically for `(k, exponents) = (2,(2,3))`, `(3,(2,3,5))`, `(3,(4,2,2))`.
+
+**Arithmetic structure.** Solutions are integral, and `N + 1 = 2^{a+1}` is an `S`-unit for
+`S = {∞, 2}`. So the points are also integral with respect to the affine divisor `{N = −1}`, and
+2-adically they are close to it. This gives **`k + 2` boundary components on a `k`-dimensional
+variety**.
+
+**What known theorems give.**
+
+| tool | requirement | our count | verdict |
+|---|---|---|---|
+| Levin–Autissier / Levin (subspace theorem) | about `2·dim = 2k` components in general position | `k + 2` | holds exactly at **`k = 2`**, which matches our Lean proof; fails for `k ≥ 3` |
+| Vojta's conjecture | `dim + 2 = k + 2` in general position | `k + 2` | numerically on the threshold, **but the boundary is not in general position**: `C_k ⊃ {q_i = q_j = 0}` |
+| Runge (effective) | at each place of `S`, the points are close to few components | at `∞` only `C_k`; at `2` only `{N=−1}` | **favourable**, but the components meet, so Levin's higher-dimensional Runge does not apply as stated; Le Fourn's *tubular* Runge is designed for exactly this situation |
+
+**The `k = 2` proof as a Runge argument.** Our integer `T = δR − K₀` equals
+`−(N(P+R) − 3PR) − 3(P+R) + N + 3`. It is the cone form `C_2` plus a lower-order correction.
+That is, the sandwich proof finds a function that is integral at every solution and *bounded*
+near `C_2`. **The task for `k ≥ 3` is to find the analogous function for `C_k`.** Degree counting
+shows that `C_k` itself equals a degree-`(k−1)` expression on `X_k`, so for `k ≥ 3` one must
+divide out further. This is the precise open step for 2b.
