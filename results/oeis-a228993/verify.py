@@ -252,6 +252,29 @@ def dsec_scan(qmax):
 opp, worst = dsec_scan(250)
 check("D″ 扫描: (3,4) 内 q≤250 全部同侧且 μ_min/μ_max > κ_s", not opp and worst[0] > 1,
       f"最紧 {worst[1]}，比值/κ = {worst[0]:.3f}")
+# Round 8：引理 S（单侧压缩常数 1/4·9^-m）与定理 R 的条件 D_0、D_R（沿 L* 的前缀，d=2..60）
+random.seed(3); worstS = mpf(0)
+for _ in range(200):
+    m_ = random.randint(1, 7); b_ = [3] + [random.randint(1, 6) for _ in range(m_)]
+    Pp, Qq = pq(b_); c_ = [mpf(x) / y for x, y in zip(Pp, Qq)]; rho = c_[-1]; Tr = (rho + sqrt(rho * rho + 4)) / 2
+    w_ = G(c_[:-1] + [rho + 1 / Tr])
+    z_ = from_cf(b_ + [random.choice([1, 2, 5, 40, 1000])] + [random.randint(1, 9) for _ in range(40)], tail=sqrt(2) + 1)
+    worstS = max(worstS, abs(f(z_) - w_) / (mpf(9) ** -m_ * abs(z_ - rho) / 4))
+check("引理 S: |f(z)-f(ρ^σ)| ≤ ¼·9^-m·|z-ρ|", worstS <= 1, "最大比值 " + mp.nstr(worstS, 3))
+minDR = None; minD0 = None
+for d_ in range(2, 61):
+    p_ = aL[:d_ + 1]; Pp, Qq = pq(p_); c_ = [mpf(x) / y for x, y in zip(Pp, Qq)]; rho = c_[-1]
+    Tr = (rho + sqrt(rho * rho + 4)) / 2; w_ = G(c_[:-1] + [rho + 1 / Tr])
+    K_ = mpf(9) ** -d_ / 4; kk = K_ / (1 - 2 * K_); qd, qm_ = Qq[-1], Qq[-2]
+    d0 = abs(w_ - rho) * qd * qd; minD0 = d0 if minD0 is None else min(minD0, d0)
+    j_ = 2
+    while True:
+        dj = mpf(1) / (qd * (j_ * qd + qm_)); ratio = abs(w_ - from_cf(p_ + [j_])) / (kk * dj)
+        minDR = ratio if minDR is None else min(minDR, ratio)
+        if abs(w_ - rho) - dj > 2 * kk * dj and j_ > aL[d_ + 1] + 3: break
+        j_ += 1
+check("定理 R 的条件沿 L* 前缀成立（d=2..60）: D_R 比值 > 1 且 D_0", minDR > 1 and minD0 > 0,
+      f"min D_R 比值 {mp.nstr(minDR, 4)}；min |w_p-ρ_p|·q_d² = {mp.nstr(minD0, 3)}")
 print("     L 的前 40 个偏商:", aL[:40])
 print("     max a_k (k<150):", max(aL[1:150]))
 
