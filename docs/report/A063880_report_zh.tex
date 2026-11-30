@@ -1,0 +1,455 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC Bold}]
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip = 0pt plus 1pt
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{booktabs,array,longtable}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\linespread{1.35}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.3em}
+\setlength{\emergencystretch}{3em}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\renewcommand{\proofname}{证明}
+\newcommand{\tagL}{\textsf{\small [Lean]}}
+\newcommand{\tagC}{\textsf{\small [精确计算]}}
+\newcommand{\tagP}{\textsf{\small [纸面证明]}}
+\newcommand{\tagO}{\textsf{\small [开放]}}
+\renewcommand{\contentsname}{目录}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+
+\title{\textbf{OEIS A063880：$\sigma(n)=2\sigma^*(n)\Rightarrow n\equiv 108 \pmod{216}$}\\[0.5em]
+\large 研究进展报告：一步一步推导了什么，以及各定理如何衔接}
+\author{Math-Eray/001 项目}
+\date{2026 年 11 月 30 日}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+本报告完整记录 A063880 猜想的研究过程。\textbf{猜想本身没有被证明}，它在文献中仍然开放。我们得到的是：
+(1) 一串严格的约化，把猜想化为“$108$ 是唯一的本原项”；
+(2) 素因子个数不超过 3 的核心只有 $108$，这一点已在 Lean 中完整证明，其中包括 $a=v_2(n)$ 无界的“退化方向”；
+(3) 奇数核心至少有 6 个素数、$100/91$ 分支至少有 5 个素数，均为精确计算；
+(4) 对所有成员成立的根基界 $n^2<(4k\cdot\operatorname{rad} n)^{4^k}$，已在 Lean 中证明；
+(5) 对剩余难点的精确定位：所有剩下的困难，都归结为“无穷远解”的不存在性。我们证明了这在最简单的情形下等价于一个 Lehmer 型欧拉函数方程 $\varphi(n)/n=r(p,e)/2$，这类方程在文献中同样开放。
+
+\noindent
+每个结论都标注了可信度：\tagL{} 表示已在 Lean 4 中形式化，不用 sorry 和 native\_decide，只依赖标准公理；\tagC{} 表示精确有理数计算，程序经过验证；\tagP{} 表示纸面证明；\tagO{} 表示尚未解决。
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%=====================================================================
+\section{问题与记号}
+
+\begin{definition}
+$\sigma(n)$ 是 $n$ 的全部因子之和；$\sigma^*(n)$ 是酉因子之和，酉因子指满足 $\gcd(d,n/d)=1$ 的因子 $d$。两者都是积性函数：
+\[
+\sigma(p^e)=1+p+\dots+p^e=\frac{p^{e+1}-1}{p-1},\qquad \sigma^*(p^e)=1+p^e .
+\]
+A063880 是满足 $\sigma(n)=2\sigma^*(n)$ 的 $n$ 组成的序列：$108,540,756,1188,1404,\dots$
+\end{definition}
+
+\noindent\textbf{猜想（Stephan, 2003）。} 每个成员都满足 $n\equiv 108\pmod{216}$。
+
+\begin{definition}[比值]
+对素数幂定义
+\[
+r(p,e)=\frac{\sigma(p^e)}{1+p^e}.
+\]
+由积性，$n=\prod p^{e_p}$ 是成员当且仅当 $\prod_{p\mid n} r(p,e_p)=2$。这就是全文的出发点。
+\end{definition}
+
+\begin{lemma}[比值的基本性质]\label{lem:ratio}
+\tagL\ 对素数 $p$：
+\begin{enumerate}
+\item $r(p,1)=1$；
+\item $r(p,e)$ 关于 $e$ 严格递增，且
+\[
+r(p,e)=\frac{p}{p-1}-\frac{p+1}{(p-1)(p^e+1)}<\frac{p}{p-1};
+\]
+\item 当 $e\ge 2$ 时，$r(p,e)-1\ge \frac{1}{p+1}$。
+\end{enumerate}
+\end{lemma}
+
+第 1 条最关键：指数为 1 的素数对比值没有贡献。所以要研究的只是 $n$ 中指数 $\ge 2$ 的那一部分。
+
+\begin{definition}[核心与本原项]
+$n$ 的\textbf{核心}是所有满足 $p^e\,\|\,n$、$e\ge2$ 的素数幂 $p^e$ 的乘积。于是 $n=$ 核心 $\times$ 无平方因子数，且两部分互素。OEIS 中 Eldar 所说的“本原项”（没有真因子在序列中的项）恰好就是等于自身核心的成员。
+\end{definition}
+
+%=====================================================================
+\section{第一层：严格约化}\label{sec:reduce}
+
+\begin{theorem}[自动上界]\label{thm:upper}
+\tagL\ 若 $4\mid n$ 且 $9\mid n$，则 $v_2(n)=2$ 且 $v_3(n)\le3$。进一步：
+\begin{itemize}
+\item 若 $v_3(n)=3$，则 $n=108\cdot s$，其中 $s$ 无平方因子且与 $6$ 互素；
+\item 若 $v_3(n)=2$，则其余素数的比值之积恰为 $100/91$。
+\end{itemize}
+\end{theorem}
+\begin{proof}[推导]
+$r(2,2)=7/5$，$r(3,2)=13/10$，乘积为 $91/50$。若 $a\ge3$，则 $r(2,3)\cdot r(3,2)=\frac53\cdot\frac{13}{10}>2$，矛盾。若 $b\ge4$，则 $\frac75\cdot r(3,4)=\frac75\cdot\frac{121}{82}>2$，矛盾。$b=3$ 时 $\frac75\cdot\frac{40}{28}=2$，剩余部分的比值必须为 1，所以没有别的核心素数。$b=2$ 时剩余比值为 $2\big/\tfrac{91}{50}=\tfrac{100}{91}$。
+\end{proof}
+
+\begin{corollary}[猜想的等价形式]\label{cor:equiv}
+\tagL\ 下面四件事等价：
+\begin{enumerate}
+\item 猜想成立（$n\equiv108\pmod{216}$）；
+\item $108\mid n$；
+\item $4\mid n$ 且 $27\mid n$；
+\item $108$ 是唯一的本原项，即 Eldar 的条件公式 $a(n)=108\cdot\mathrm{A276378}(n)$ 成立。
+\end{enumerate}
+\end{corollary}
+\begin{proof}[推导]
+1⇔2⇔3 由定理 \ref{thm:upper} 直接得到。
+3⇒4：若本原项 $c=108m$，其中 $m>1$ 与 $6$ 互素，则 $\prod r = 2\cdot\prod_{p\mid m}r>2$，矛盾。
+4⇒3：每个成员都是“本原项 × 互素的无平方因子数”。
+\end{proof}
+
+由此，猜想被拆成三块：
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+块 & 要证明的命题 & 性质 \\ \midrule
+块 1 & $4\mid n$：核心中一定有 $2$，即没有“奇核心” & 与奇完全数同类 \\
+块 2 & 若 $4\mid n$，则 $9\mid n$：偶核心中一定有 $3$ & \textbf{退化}：$r(2,a)\to2$ 恰为目标值 \\
+块 3 & $v_3\neq2$：任何一组素数 $\ge5$ 的比值之积都不等于 $100/91$ & 目标值固定，与块 1 同类 \\ \bottomrule
+\end{tabular}
+\end{center}
+
+%=====================================================================
+\section{第二层：精确的 $p$-adic 工具}
+
+\begin{theorem}[2-adic 恒等式]\label{thm:2adic}
+\tagL\ 对每个成员 $n$，
+\[
+\sum_{\substack{p\ \text{奇},\ e_p\ \text{奇}}}\bigl(v_2(e_p+1)-1\bigr)\;=\;1+\#\{p\ \text{奇}: e_p\ \text{偶}\}.
+\]
+\end{theorem}
+\begin{proof}[推导]
+对等式 $\prod\sigma(p^e)=2\prod(1+p^e)$ 两边取 $v_2$。对奇素数 $p$，按 LTE 引理：
+\begin{itemize}
+\item $e$ 为奇数时，$v_2\sigma(p^e)=v_2(p+1)+v_2(e+1)-1$，$v_2(1+p^e)=v_2(p+1)$；
+\item $e$ 为偶数时，$\sigma(p^e)$ 是奇数，$v_2(1+p^e)=1$。
+\end{itemize}
+$p=2$ 时两边都是奇数，没有贡献。逐项相减，就得到上式。
+\end{proof}
+
+这个恒等式在后面反复出现：它决定了第 \ref{sec:even3} 节里指数的“形状”，也是第 \ref{sec:infinity} 节引理 C 的来源。同样地，对 3 也有精确的赋值平衡（\texttt{three\_adic\_identity}）；此外还有局部同余以及来自 $2^{a+1}-1$ 的“种子同余”。这些都已在 Lean 中证明 \tagL。
+
+%=====================================================================
+\section{第三层：小核心的完全分类}
+
+\begin{theorem}\label{thm:le2}
+\tagL\ 核心最多含 2 个素数的成员，其核心一定是 $108=2^2\cdot3^3$。
+\end{theorem}
+\begin{proof}[思路]
+一个素数时，$r<p/(p-1)\le2$，不可能等于 2。两个奇素数时，$r\cdot r<\frac32\cdot\frac54<2$。所以核心必为 $2^a q^b$，此时需要 $r(q,b)=2/r(2,a)=(N+3)/N$，其中 $N=2^{a+1}-1$。逐一分析可知只有 $a=2$、$q=3$、$b=3$。
+\end{proof}
+
+\begin{theorem}\tagL\ 不存在含 3 个奇素数的核心。\end{theorem}
+
+\begin{theorem}\tagL\ 不存在形如 $2^a\cdot3^b\cdot s^c$ 的偶核心。\end{theorem}
+\begin{proof}[思路]
+由定理 \ref{thm:upper}，$a=2$、$b\in\{2,3\}$。$b=3$ 时不能再有别的核心素数；$b=2$ 时需要 $r(s,c)=100/91$，而单个素数幂不可能做到（\texttt{ratio\_ne\_100\_91}）。
+\end{proof}
+
+\subsection{退化方向上的第一个无条件结果}\label{sec:even3}
+
+\begin{theorem}[偶三素数核心]\label{thm:even3}
+\tagL\ 不存在核心为 $2^a q^b s^c$ 的成员，其中 $a\ge2$，$q<s$ 为奇素数，$b,c\ge2$。这对\textbf{所有} $a$ 都成立。（Lean：\texttt{not\_core\_even\_three\_prime}）
+\end{theorem}
+
+这是全项目最核心的一个证明。难点在于：$a\to\infty$ 时 $r(2,a)\to2$ 恰好等于目标值，所以 Dickson 型的有限性论证全部失效。证明分以下几步。
+
+\paragraph{第 1 步：方程。}记 $N=2^{a+1}-1$。成员条件变为 $N\,\sigma(q^b)\,\sigma(s^c)=(N+3)(1+q^b)(1+s^c)$。
+
+\paragraph{第 2 步：关键恒等式（\texttt{even3\_key\_identity}）。}取素数 $P$（指数 $e$）和 $R$（指数 $f$），令
+\[
+\delta=3(P-1)-N,\quad D=(N+3)(1+P^e)-N\sigma(P^e),\quad T=\delta R-(N+3)(P-1),
+\]
+另记 $\alpha=\sigma(P^e)-1-P^e=P+\dots+P^{e-1}$ 和 $Y=(N+3)(P+1)N$，于是 $D=3(P+1)+\delta\alpha$。方程蕴含整数恒等式
+\[
+-T\cdot D\cdot (R^f-R)=(N+3)(P+1)N\,(R^f-R)+\delta\,D\,(R^2-1).
+\]
+这一步纯粹是代数，在 Lean 中用一条 \texttt{linear\_combination} 完成，系数由计算机代数求出。
+
+\paragraph{第 3 步：正性与奇偶性。}$D>0$。若 $e\ge3$，则 $\delta\ge1$。这里 $\delta=0$ 会迫使 $N=3(P-1)$ 为偶数，与 $N$ 是奇数矛盾；而 $\delta<0$ 与 $D>0$ 矛盾。
+
+\paragraph{第 4 步：夹逼（\texttt{even3\_sandwich}）。}由第 2、3 步，$-T$ 是一个\textbf{正整数}，同时又等于“两个很小的正数之和”。只要这个和小于 1，就得到矛盾。
+
+\paragraph{第 5 步：指数的形状。}由定理 \ref{thm:2adic}，$(b,c)$ 只能是两类之一：
+\begin{itemize}
+\item 都为奇数，其中一个 $\equiv1\pmod4$，另一个 $\equiv3\pmod8$；
+\item 一个为偶数，另一个 $\equiv7\pmod{16}$。
+\end{itemize}
+
+\paragraph{第 6 步：四个分情形引理。}
+\begin{itemize}
+\item \textbf{通用情形}（\texttt{e3\_generic}）：$e\ge6$，且 $2\delta(R^2-1)\le R^f-R$。这时 $D\le 2Y$，从而 $\alpha<2Y$，与 $\alpha\ge P^5$ 矛盾。
+\item \textbf{$w$ 技巧}（\texttt{e3\_f\_three}）：$f=3$。此时 $R\mid D$，记 $D=Rw$，有 $w\mid Y$，从而 $\alpha\le 2Y$。由此 $e\ge6$ 不可能；$e=5$ 时 $P\le17$。
+\item \textbf{$f=2$ 情形}（\texttt{e3\_f\_two}）：$e\ge7$ 时直接矛盾。
+\item \textbf{覆盖引理}（\texttt{e3\_cover}）：$1+R^f\le N\sigma(P^e)(R+1)$。它排除了指数差太大的情形。
+\end{itemize}
+
+\paragraph{第 7 步：有限检查（\texttt{e3\_finite}）。}剩下的只有 $e=5$、$P\le17$、$a\le4$。在这些情形里，$w$ 必须满足一个二次方程，而且 $w\le\gcd(D,Y)$；这个范围小于方程的较小根，所以没有解。每种情形只需一个二次不等式，不需要枚举。
+
+\begin{corollary}[小核心的完全分类]\label{cor:le3}
+\tagL\ 若成员的核心至多含 3 个素数，则核心等于 $108$。\\ Lean 名称：\texttt{eq\_108\_of\_card\_primeFactors\_le\_three}
+\end{corollary}
+
+\begin{remark}
+回头看，第 2 步中的整数 $T$ 可以写成 $T=-(N(P+R)-3PR)-3(P+R)+N+3$，也就是“埃及分数锥面形式”加上低次修正。这说明三素数证明本质上是一个 Runge 型论证，见第 \ref{sec:2b} 节。
+\end{remark}
+
+%=====================================================================
+\section{第四层：精确计算给出的下界}
+
+\begin{theorem}\label{thm:odd6}
+\tagC\ 奇核心至少有 6 个不同素数，对任意指数都成立。
+\end{theorem}
+\begin{theorem}\label{thm:b3}
+\tagC\ 块 3（目标值 $100/91$，素数 $\ge5$）至少需要 5 个素数，对任意指数都成立。
+\end{theorem}
+\noindent\textbf{方法。}按素数从小到大做深度优先搜索，全程使用精确有理数。
+\begin{itemize}
+\item 指数很大的情形归入“大指数类” $(p,\ge E)$，它的比值落在区间 $[r(p,E),\,p/(p-1))$ 内。所以部分乘积是一个区间 $[lo,hi)$。
+\item 若 $lo\ge$ 目标值，就剪枝；若 $hi\ge$ 目标值，就把大指数类细分成 $e=E$ 和 $e\ge E+1$；否则下一个素数 $y$ 由 $(y/(y-1))^m>$ 目标值$/hi$ 给出上界。
+\item 最后一个素数必须满足 $r(y,2)\le t<y/(y-1)$，所以只剩几个候选，它的指数可以精确解出。
+\end{itemize}
+奇数情形 $k=5$ 共 2\,257\,793 个节点，块 3 的 $k=4$ 共 1\,342\,391 个节点，都没有解，也没有退化节点。程序通过反向测试验证：它能找回人为构造的含大指数的解，例如 $3^{23}\cdot7^2\cdot19^5$。
+
+%=====================================================================
+\section{第五层：对所有成员成立的一般界}
+
+\begin{lemma}[缺陷恒等式]\label{lem:defect}
+\tagL\ 
+\[
+\frac{p}{p-1}=r(p,e)\Bigl(1+\frac{p+1}{p^{e+1}-1}\Bigr),\qquad
+r(p,e)=\Bigl(1-\tfrac1p\Bigr)^{-1}\Bigl(1-\tfrac1{p^{e+1}}\Bigr)\Bigl(1-\tfrac1{p^e+1}\Bigr).
+\]
+\end{lemma}
+
+由第二个等式，成员条件可以改写成 $\prod_{x\in X}(1-1/x)=2P'/P$，其中每个核心素数贡献两个整数 $x$，即 $p^{e+1}$ 和 $p^e+1$；$P=\prod p$，$P'=\prod(p-1)$。
+
+\begin{lemma}[Nielsen 型乘积引理]\label{lem:prod}
+\tagL\ 设整数 $x_i\ge2$（$1\le i\le r$）。若 $\prod_i(1-1/x_i)\le a/b$，并且对每个 $j$ 都有 $a/b<\prod_{i\ne j}(1-1/x_i)$，则 $a\prod x_i<(r(a+1))^{2^r}$。（\texttt{prod\_lemma}）
+\end{lemma}
+\begin{proof}[思路]
+最小的 $x_1$ 满足 $(1-1/x_1)^r\le a/(a+1)$。由 Bernoulli 不等式得 $x_1\le r(a+1)$。然后令 $a'=ax_1$、$b'=b(x_1-1)$，对其余的 $x_i$ 归纳。这个版本不要求 $x_i$ 两两不同，所以不需要用 Catalan 定理。
+\end{proof}
+
+\begin{theorem}[根基界]\label{thm:radical}
+\tagL\ 每个成员都满足 $n^2<(4k\cdot\operatorname{rad} n)^{4^k}$，其中 $k=\omega(n)$。\\ Lean 名称：\texttt{radical\_bound}
+\end{theorem}
+\noindent 含义：指数被素数控制住了，不可能出现“素数不变、指数无限增大”的反例。
+
+\begin{proposition}[偶数情形的刚性]\label{prop:rigid}
+\tagP\ 记 $N=2^{a+1}-1$。在偶核心中：
+\begin{enumerate}
+\item[(A)] 每个奇核心素数都满足 $p\ge N/3-1$，即 $2^{a+1}\le3p_{\min}+4$；
+\item[(B)] 指数 $\ge3$ 的奇核心素数满足 $\delta=3(p-1)-N\ge1$；
+\item[(C)] 对任意“部分精确、部分取极限”的配置，缺陷 $\Delta_S\ge1$；
+\item[(D)] 缺陷–指数引理：至少有一个奇素数 $q_i$ 满足 $(q_i^{e_i+1}-1)/(q_i+1)\le k(N+3)\prod_j(q_j-1)$。
+\end{enumerate}
+\end{proposition}
+\noindent 其中 (A) 由引理 \ref{lem:ratio}(3) 推出，(C)(D) 由引理 \ref{lem:defect} 推出。
+
+\begin{theorem}[弱稀疏性]\label{thm:sparse}
+\tagP\ $X$ 以内的本原项个数 $\ll X^{1/2}/(\log\log X)^2$。
+\end{theorem}
+\begin{proof}[思路]
+对奇素数，取值区间 $[r(q,2),q/(q-1))$ 两两不相交，所以每个比值最多对应 2 个素数幂。于是本原项由“去掉最大素数幂后剩下的部分”决定，最多 2 种可能；再对素因子个数 $k$ 求和即可。
+\end{proof}
+
+%=====================================================================
+\section{第六层：问题的结构（否定性发现）}
+
+\begin{itemize}
+\item \textbf{没有伪解。}\tagC\ 把素数换成任意奇数（可以是合数）后，奇数情形在 5 个底以内、指数 2–8 的范围里穷尽搜索，没有找到任何解。这和奇完全数完全不同：奇完全数有笛卡尔的伪解。
+\item \textbf{没有对所有 $k$ 成立的局部障碍。}\tagC\ 同时使用赋值和单位特征标（模 16、9、25），目标仍然可以达到。所以 Subbarao–Warren 那种纯 2-adic 计数的证明在这里不可能成立。
+\item \textbf{启发式估计。}$X$ 以内的 powerful 数约有 $X^{1/2}$ 个，每个满足方程的“概率”约为 $c^{-1}$，所以本原项的预期总数有限；$10^{18}$ 以上的预期个数约为 $10^{-9}$。小核心范围内不存在结构性的整族解（推论 \ref{cor:le3}）。
+\end{itemize}
+结论：真正的障碍来自“大小（阿基米德估计）与精确算术”的结合，也就是第 \ref{sec:even3} 节夹逼论证所用的那种机制。
+
+%=====================================================================
+\section{第七层：剩余难点的精确定位}\label{sec:infinity}
+
+\subsection{Heath-Brown 迭代与“无穷远解”}
+
+要对固定的 $k$ 得到只依赖 $k$ 的上界，标准工具是 Heath-Brown 的迭代（Nielsen、Chen–Tang 的版本）。迭代的每一步都需要一个非退化条件。在奇完全数问题里，这个条件每一步都由奇偶性保证。在我们的问题里，因为 $1+p^e$ 总是偶数，奇偶性只在第一步有效。
+
+\begin{proposition}[无穷远解]
+\tagP\ 迭代中可能遇到的每一种退化，都对应下面方程的一个解：
+\[
+\prod_{p\in F} r(p,e_p)\cdot\prod_{q\in S}\frac{q}{q-1}=2,\qquad S\neq\varnothing .
+\]
+这里 $S$ 中的素数可以理解为“指数取无穷”。偶数情形中，小尺度素数团面对的是目标值为 $(N+3)/N$ 的同一个问题。所以 \textbf{2a 也是 2b 的核心}。
+\end{proposition}
+
+\begin{theorem}\tagC\ 目标值为 $2$ 时，$|F|+|S|\le5$ 的无穷远解不存在；目标值为 $100/91$ 时，$\le4$ 个分量的无穷远解不存在。\end{theorem}
+\noindent 对其他目标值，这种巧合确实会发生，例如 $r(3,2)\cdot\frac76=r(3,5)\cdot\frac{61}{60}=\frac{91}{60}$。所以无穷远解的不存在性是关于具体目标值的真正算术命题，并不平凡。
+
+\begin{lemma}[引理 A]\tagP\ $S$ 中最大的素数一定整除某个 $1+p^e$（$p\in F$）。特别地，$F\neq\varnothing$。\end{lemma}
+
+\begin{lemma}[引理 C：2-adic 权重界]\label{lem:C}
+\tagP\ 记 $W(F)=\sum_{F,\,e\ \text{奇}}(v_2(e+1)-1)-\#\{F,\,e\ \text{偶}\}$。则
+\[
+W(F)=1+\sum_{q\in S}v_2(q-1)\ \ge\ 1+|S|.
+\]
+\end{lemma}
+\noindent 对比：一个真解的总权重恰好是 $1$（定理 \ref{thm:2adic}）。所以无穷远解的精确部分必须比一个完整的真解“更重”。
+
+\begin{corollary}\tagP+\tagC\ 若 $|F|=1$（分量为 $p^e$），则 $|S|=1$ 不可能，$|S|=2$ 也不可能（只有 9 组候选，逐一排除）。结合搜索结果，必须有 $|S|\ge5$，从而 $128\mid e+1$，即 $e\ge127$。\end{corollary}
+
+\begin{theorem}[$|F|=1$ 等价于 Lehmer 型方程]\label{thm:lehmer}
+\tagP\ 记 $u=(p^e+1)/(p+1)$，$w=(p^{e+1}-1)/(p^2-1)$。$|F|=1$ 的无穷远解与满足下面条件的 $(p,e,k)$ 一一对应：$u$ 无平方因子，$k$ 是奇数、无平方因子且与 $pu$ 互素，并且
+\[
+2\varphi(u)\varphi(k)=w\,k .
+\]
+等价地，$n=uk$ 满足 $\dfrac{\varphi(n)}{n}=\dfrac{r(p,e)}{2}$。
+\end{theorem}
+\begin{proof}[推导]
+(1) 方程模 $p$，得 $p\mid \prod q-2\prod(q-1)$。
+(2) $w-u=pR$，其中 $R=(p^{e-1}-1)/(p^2-1)$。
+(3) $\gcd(w,R)=1$，因为两者是以 $p^2$ 为底、长度相邻的两个重一数。由此 $w\mid 2\prod(q-1)$。
+(4) 令 $k=2\prod(q-1)/w$，得 $\prod q=uk$。
+\end{proof}
+
+\noindent\textbf{文献对照。}这类方程（Lehmer 欧拉函数问题，以及 Steinerberger 关于 $\varphi(n)=\frac23(n+1)$ 的问题）的已知结果全都是同一个模式：“素因子个数很小时完全分类，每个固定的个数只有有限个，一般情形开放”。我们的结果正好落在这个模式里。
+
+\subsection{2b 的几何：埃及分数锥面}\label{sec:2b}
+
+固定奇素数的个数 $k$ 和指数，偶核心方程定义了 $\mathbb A^{k+1}$ 中一个 $k$ 维的簇。符号计算表明 \tagP：
+\begin{itemize}
+\item 最高次项恒等抵消，这是退化在代数上的表现；
+\item 次高次部分为 $\prod q_j^{e_j}\cdot\bigl(N e_{k-1}(q)-3e_k(q)\bigr)$。
+\end{itemize}
+所以无穷远边界由 $k$ 个超平面 $\{q_j=0\}$ 和\textbf{埃及分数锥面} $3/N=\sum 1/q_j$ 组成。再加上 $N+1=2^{a+1}$ 这个 $S$-单位条件，共有 $k+2$ 个边界分量。
+\begin{itemize}
+\item Levin–Autissier 型定理需要大约 $2k$ 个分量，只在 $k=2$ 时够用，这和我们的 Lean 证明完全吻合；
+\item Vojta 猜想的数量条件刚好满足，但边界不处于一般位置；
+\item Runge 型方法的条件有利：在实数位置上解只靠近锥面，在 2-adic 位置上只靠近 $\{N=-1\}$。
+\end{itemize}
+$k\ge3$ 时，还缺一个在锥面上有界、并且在所有解上取整数值的函数。
+
+%=====================================================================
+\section{定理之间的依赖关系}
+
+\begin{center}
+\begin{tikzpicture}[font=\small,
+  box/.style={draw, rounded corners, align=center, minimum width=3.6cm, minimum height=0.95cm, inner sep=2pt},
+  L/.style={box, fill=green!12}, C/.style={box, fill=blue!10}, P/.style={box, fill=yellow!20},
+  O/.style={box, fill=red!12, dashed},
+  ar/.style={-{Stealth[length=2mm]}, thick}]
+% lanes: x = 0 (reduction & computation), 5.2 (structure), 10.4 (general bounds)
+\node[font=\bfseries] at (0,1.1) {约化与计算};
+\node[font=\bfseries] at (5.0,1.1) {结构定理};
+\node[font=\bfseries] at (10.0,1.1) {一般界与几何};
+\node[L] (ratio)  at (0,0)     {比值 $r(p,e)$\\引理 \ref{lem:ratio}};
+\node[L] (upper)  at (0,-1.6)  {自动上界\\定理 \ref{thm:upper}};
+\node[L] (equiv)  at (0,-3.2)  {猜想 $\Leftrightarrow$ 三块\\推论 \ref{cor:equiv}};
+\node[C] (odd6)   at (0,-4.8)  {奇核心 $\ge6$ 素数\\定理 \ref{thm:odd6}};
+\node[C] (b3)     at (0,-6.4)  {块 3 $\ge5$ 素数\\定理 \ref{thm:b3}};
+\node[L] (two)    at (5.0,0)   {2-adic 恒等式\\定理 \ref{thm:2adic}};
+\node[L] (even3)  at (5.0,-1.6){偶三素数核心（所有 $a$）\\定理 \ref{thm:even3}};
+\node[L] (le3)    at (5.0,-3.2){核心 $\le3$ 素数 $=108$\\推论 \ref{cor:le3}};
+\node[P] (C)      at (5.0,-4.8){引理 C\\2-adic 权重界};
+\node[P] (leh)    at (5.0,-6.4){$|F|=1\Leftrightarrow\varphi(n)/n=r/2$\\定理 \ref{thm:lehmer}};
+\node[L] (defect) at (10.0,0)  {缺陷恒等式\\引理 \ref{lem:defect}};
+\node[L] (prod)   at (10.0,-1.6){乘积引理\\引理 \ref{lem:prod}};
+\node[L] (rad)    at (10.0,-3.2){根基界\\定理 \ref{thm:radical}};
+\node[P] (rigid)  at (10.0,-4.8){偶数刚性 (A)–(D)\\命题 \ref{prop:rigid}};
+\node[P] (geo)    at (10.0,-6.4){锥面几何\\第 \ref{sec:2b} 节};
+\node[O, minimum width=13.2cm] (gap) at (5.0,-8.2) {开放：对所有 $k$ 排除无穷远解（2a）$\Rightarrow$ 固定 $k$ 有限；\\
+  对所有 $k$ 界定 $a$（2b）；给 $k$ 定上界 $\Rightarrow$ 完整猜想};
+% lane A
+\draw[ar] (ratio) -- (upper); \draw[ar] (upper) -- (equiv); \draw[ar] (equiv) -- (odd6);
+\draw[ar] (equiv.west) to[out=200,in=160] (b3.west);
+% lane B
+\draw[ar] (two) -- (even3); \draw[ar] (even3) -- (le3); \draw[ar] (C) -- (leh);
+\draw[ar] (two.east) to[out=-20,in=20,looseness=0.9] (C.east);
+% lane C
+\draw[ar] (defect) -- (prod); \draw[ar] (prod) -- (rad); \draw[ar] (rigid) -- (geo);
+\draw[ar] (defect.east) to[out=-20,in=20,looseness=0.6] (rigid.east);
+% cross-lane (through the gaps)
+\draw[ar] (ratio.east) -- (even3.west);
+\draw[ar] (upper.east) -- (le3.west);
+\draw[ar] (even3.south east) to[out=-60,in=180] (geo.west);
+% to the open problem
+\draw[ar] (leh) -- (leh |- gap.north); \draw[ar] (geo) -- (geo |- gap.north);
+\end{tikzpicture}
+
+\small 绿色 = Lean；蓝色 = 精确计算；黄色 = 纸面证明；红色虚线 = 开放
+\end{center}
+
+\noindent\textbf{这些定理怎样拼成整体。}
+\begin{enumerate}
+\item 引理 \ref{lem:ratio} 和定理 \ref{thm:upper} 把猜想化为三块（推论 \ref{cor:equiv}）。
+\item 2-adic 恒等式给出指数形状，结合夹逼论证，解决了素因子 $\le3$ 的所有核心（推论 \ref{cor:le3}）。这也说明，即使在 $a$ 无界的退化方向，小 $k$ 的情形也是可以解决的。
+\item 精确搜索把块 1、块 3 推到 6 个和 5 个素数。
+\item 缺陷恒等式和乘积引理给出对所有成员成立的根基界。
+\item 剩下的全部困难都归结为“无穷远解”。引理 C 和定理 \ref{thm:lehmer} 把其中最简单的情形化为 Lehmer 型欧拉函数方程，与文献中的开放问题同族。定理 \ref{thm:lehmer} 的推导还用到了缺陷恒等式；命题 \ref{prop:rigid} 还用到了引理 \ref{lem:ratio}(3)。为了图面清楚，这两条依赖没有画出。
+\end{enumerate}
+
+%=====================================================================
+\section{还差什么}
+
+\begin{center}
+\begin{tabular}{@{}p{0.27\textwidth}p{0.36\textwidth}p{0.28\textwidth}@{}}
+\toprule
+缺口 & 卡在哪里 & 同类已知难题 \\ \midrule
+2a：对所有 $k$ 排除无穷远解 & 奇偶性在迭代后续步骤失效；$|F|=1$ 已化为 $\varphi(n)/n=r(p,e)/2$ & Lehmer 欧拉函数问题、Steinerberger 猜想 \\
+2b：$k\ge3$ 时界定 $a$ & 边界有 $k+2$ 个分量，不处于一般位置；需要锥面上的 Runge 函数 & 曲面与高维簇上的整数点（Vojta） \\
+给 $k$ 定上界 & 需要随底数增长的本原素因子下界，才能形成 Graham 链 & 奇完全数、酉完全数、Ligh–Wall 猜想 \\
+工程 & 定理 \ref{thm:odd6}、\ref{thm:b3} 的 Lean 证书（约 $10^6$ 个节点，规则不允许 native\_decide） & — \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{结论。}猜想在小核心范围内成立，并且已形式化验证；在大范围内有强烈的启发式证据。完整证明所需的每一个缺口，都与数论中已知的长期开放问题同族。
+
+\appendix
+\section{文件索引}
+\noindent\textbf{Lean 文件}
+\begin{itemize}
+\item \texttt{MathProof/A063880.lean}：约化、$p$-adic 工具、小核心
+\item \texttt{MathProof/A063880Even3.lean}：定理 \ref{thm:even3}
+\item \texttt{MathProof/A063880Bounds.lean}：引理 \ref{lem:defect}、\ref{lem:prod}，定理 \ref{thm:radical}
+\item \texttt{Axioms.lean}：公理检查
+\end{itemize}
+\textbf{脚本}（位于 \texttt{scripts/}）
+\begin{itemize}
+\item \texttt{a063880\_rigorous\_odd.py}：定理 \ref{thm:odd6}、\ref{thm:b3}
+\item \texttt{a063880\_infinity.py}：无穷远解
+\item \texttt{a063880\_spoof\_dfs.py}：伪解
+\item \texttt{a063880\_local\_obstruction.py}：局部障碍
+\item \texttt{a063880\_degeneracy.py}：部分退化
+\end{itemize}
+\textbf{文档}（位于 \texttt{docs/}）
+\begin{itemize}
+\item \texttt{A063880.md}、\texttt{A063880-progress-report.md}
+\item \texttt{A063880-status.md}、\texttt{A063880-literature.md}
+\end{itemize}
+
+\end{document}
