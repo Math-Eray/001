@@ -178,3 +178,26 @@ solution by parity. The odd case is the same, with `Δ = ∏ p_i − 2 ∏ (p_i 
    squarefree part contributes nothing and core primes carry exponents. We therefore regard the
    full statement as out of reach of current methods. The honest target is (1) plus the
    unconditional small-`k` classification (done for `k ≤ 3` in Lean).
+
+## 8. Spoof test: is primality even used? (2026-11-30)
+
+A *spoof* replaces the primes by arbitrary odd integers `x ≥ 3`, keeping
+`r(x,e) = σ(x^e)/(1+x^e)` with `σ(x^e) = (x^{e+1}−1)/(x−1)`. Descartes' spoof
+`3²·7²·11²·13²·22021` shows that local, congruence-type arguments cannot prove the odd perfect
+number conjecture. We ran the same test here (`scripts/a063880_spoof.py`, exact rationals; the last
+base is solved exactly, never guessed).
+
+| search | range | spoofs found |
+|---|---|---|
+| odd, 3 bases | bases < 200, exponents 2–8 | **none** |
+| odd, 4 bases | bases < 60, exponents 2–8 | **none** |
+| odd, 3 bases, repeats allowed | bases < 120, exponents 2–12 | **none** |
+| even `2^a` × up to 3 odd bases | `a ≤ 12`, bases < 400 / 80, exponents 2–8 | only `2²·3³` = **108 itself** |
+
+**Interpretation.** Unlike odd perfect numbers, our equation shows no spoofs in these ranges. If
+the *spoof conjecture* holds (no solution over odd integers except 108), then a proof need not
+use primality at all. It could come from the arithmetic of the rational function `r(x,e)` alone:
+valuations (the 2-adic identity is valid for spoofs, since LTE needs only `x` odd), sizes, and the
+defect identity of §6. That is the kind of argument (Subbarao–Warren's 2-adic count) that has
+settled an "all `k`" statement before. Small ranges are only evidence, but they make this route
+worth trying.
