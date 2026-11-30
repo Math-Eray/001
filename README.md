@@ -43,6 +43,7 @@ Proves the power-of-two direction, a reduction identity, and the prime-power cas
 - 第 3 步：`n % 216 = 108 ↔ v₂(n) = 2 ∧ 27 ∣ n`（`mod_216_eq_108_iff`）
 - 原定理 **等价于** `ExponentPinning`（`mod_216_iff_exponentPinning`），全部难度都在第 2 步
 - 2-adic 恒等式：`Σ_{p 奇, e 奇} (v₂(e+1) − 1) = 1 + #{p 奇 : e 偶}`（`two_adic_identity`）
+- 3-adic 恒等式：`Σ_{p≡1 (3)} v₃(e+1) + Σ_{p≡2 (3), e 奇} (v₃(e+1) − v₃(e)) = 0`（`three_adic_identity`）
 - **至多含两个素数的核心只有 108**（`eq_108_of_card_primeFactors_le_two`）
 - **不存在只含三个奇素数的核心**（`card_primeFactors_ne_three_of_odd`）
 - 偶数三素数核心 2^a·q^b·s^c：**a ≤ 13 时不存在**（计算机辅助的严格验证）；a 一般情形仍开放
