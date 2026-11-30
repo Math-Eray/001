@@ -17,6 +17,7 @@ What is proved here (no `sorry`):
 * `eq_108_of_card_primeFactors_le_two` : a core (every prime at least squared) with at most two
   prime factors is `108`.
 * `card_primeFactors_ne_three_of_odd` : no odd core has exactly three prime factors.
+* `three_adic_identity` : the 3-adic analogue of `two_adic_identity`.
 * `mod_216_iff_exponentPinning` : the open theorem is *equivalent* to `ExponentPinning`
   (step 2), which is the genuinely open part and is NOT proved here.
 -/
@@ -885,5 +886,161 @@ theorem card_primeFactors_ne_three_of_odd {n : ℕ} (h : A n) (hodd : Odd n)
         (by linear_combination hr)
 
 end OddThreePrimes
+
+/-! ### The 3-adic identity
+
+Comparing 3-adic valuations of both sides of `∏ σ(p^e) = 2 ∏ (1 + p^e)`. The prime `3` itself
+contributes nothing (both `σ(3^e)` and `1 + 3^e` are `1 mod 3`), so, like the 2-adic identity,
+this constrains the *other* exponents. -/
+
+section ThreeAdic
+
+instance : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
+
+/-- The local 3-adic defect `v₃(σ(p^e)) - v₃(1 + p^e)` (proved below for prime `p`, `e > 0`). -/
+def threeAdicDefect (p e : ℕ) : ℤ :=
+  if p = 3 then 0
+  else if p % 3 = 1 then (padicValNat 3 (e + 1) : ℤ)
+  else if Even e then 0
+  else (padicValNat 3 (e + 1) : ℤ) - padicValNat 3 e
+
+theorem padicValNat_three_of_mod {m : ℕ} (hm : m % 3 ≠ 0) : padicValNat 3 m = 0 :=
+  padicValNat.eq_zero_of_not_dvd (by omega)
+
+theorem pow_mod_three_of_mod_one {p : ℕ} (hp : p % 3 = 1) (e : ℕ) : p ^ e % 3 = 1 := by
+  rw [Nat.pow_mod, hp, one_pow]; norm_num
+
+theorem pow_mod_three_of_mod_two {p : ℕ} (hp : p % 3 = 2) (e : ℕ) :
+    p ^ e % 3 = if Even e then 1 else 2 := by
+  have hsq : p ^ 2 % 3 = 1 := by rw [Nat.pow_mod, hp]
+  rcases Nat.even_or_odd e with ⟨m, rfl⟩ | ⟨m, rfl⟩
+  · rw [if_pos ⟨m, rfl⟩, ← two_mul, pow_mul, Nat.pow_mod, hsq, one_pow]; norm_num
+  · rw [if_neg (by rw [Nat.not_even_iff_odd]; exact ⟨m, rfl⟩), pow_succ, pow_mul, Nat.mul_mod,
+      Nat.pow_mod, hsq, one_pow, hp]; norm_num
+
+/-- `σ(p^e) (p - 1) = p^(e+1) - 1`. -/
+theorem sigma_prime_pow_mul_sub_one {p : ℕ} (hp : p.Prime) (e : ℕ) :
+    σ 1 (p ^ e) * (p - 1) = p ^ (e + 1) - 1 := by
+  have := sigma_prime_pow_mul_sub_one_add_one hp e
+  omega
+
+theorem sigma_prime_pow_ne_zero {p : ℕ} (hp : p.Prime) (e : ℕ) : σ 1 (p ^ e) ≠ 0 := by
+  intro h0
+  have hg := sigma_prime_pow_mul_sub_one_add_one hp e
+  rw [h0, zero_mul, zero_add] at hg
+  have := Nat.one_lt_pow (by omega : e + 1 ≠ 0) hp.one_lt
+  omega
+
+/-- The local 3-adic defect of a prime power. -/
+theorem padicValNat_three_sigma_sub {p e : ℕ} (hp : p.Prime) (he : 0 < e) :
+    (padicValNat 3 (σ 1 (p ^ e)) : ℤ) - padicValNat 3 (1 + p ^ e) = threeAdicDefect p e := by
+  have h3odd : Odd 3 := by decide
+  have hσ := sigma_prime_pow_ne_zero hp e
+  have hgeom := sigma_prime_pow_mul_sub_one hp e
+  have hp1 : 1 < p := hp.one_lt
+  unfold threeAdicDefect
+  by_cases h3 : p = 3
+  · subst h3
+    rw [if_pos rfl]
+    have hσmod : σ 1 (3 ^ e) % 3 = 1 := by
+      have hg := sigma_prime_pow_mul_sub_one_add_one Nat.prime_three e
+      have : 3 ^ (e + 1) % 3 = 0 := by rw [pow_succ]; simp
+      omega
+    have hu : (1 + 3 ^ e) % 3 = 1 := by
+      obtain ⟨k, rfl⟩ : ∃ k, e = k + 1 := ⟨e - 1, by omega⟩
+      rw [pow_succ]; omega
+    rw [padicValNat_three_of_mod (by omega), padicValNat_three_of_mod (by omega)]
+    simp
+  rw [if_neg h3]
+  have hp3 : ¬ 3 ∣ p := fun hd => h3 ((Nat.prime_dvd_prime_iff_eq Nat.prime_three hp).1 hd).symm
+  have hpmod : p % 3 = 1 ∨ p % 3 = 2 := by omega
+  rcases hpmod with h1 | h2
+  · -- `p ≡ 1 (mod 3)`
+    rw [if_pos h1]
+    have hu : padicValNat 3 (1 + p ^ e) = 0 := by
+      have := pow_mod_three_of_mod_one h1 e
+      exact padicValNat_three_of_mod (by omega)
+    have hlte := padicValNat.pow_sub_pow (p := 3) h3odd (x := p) (y := 1) hp1 (by omega) hp3
+      (n := e + 1) (by omega)
+    rw [one_pow, ← hgeom, padicValNat.mul hσ (by omega)] at hlte
+    rw [hu, Nat.cast_zero, sub_zero]
+    exact_mod_cast (by omega : padicValNat 3 (σ 1 (p ^ e)) = padicValNat 3 (e + 1))
+  · -- `p ≡ 2 (mod 3)`
+    rw [if_neg (by omega)]
+    split_ifs with hev
+    · have hu : padicValNat 3 (1 + p ^ e) = 0 := by
+        have := pow_mod_three_of_mod_two h2 e
+        rw [if_pos hev] at this
+        exact padicValNat_three_of_mod (by omega)
+      have hs : padicValNat 3 (σ 1 (p ^ e)) = 0 := by
+        have := pow_mod_three_of_mod_two h2 (e + 1)
+        rw [if_neg (by rw [Nat.not_even_iff_odd]; exact hev.add_one)] at this
+        apply padicValNat.eq_zero_of_not_dvd
+        intro hd
+        have : 3 ∣ p ^ (e + 1) - 1 := hgeom ▸ dvd_mul_of_dvd_left hd _
+        omega
+      rw [hu, hs]; simp
+    · have heo : Odd e := Nat.not_even_iff_odd.1 hev
+      -- `v₃(1 + p^e) = v₃(p + 1) + v₃(e)`
+      have hu := padicValNat.pow_add_pow (p := 3) h3odd (x := p) (y := 1) (by omega) hp3 heo
+      rw [one_pow, add_comm (p ^ e)] at hu
+      -- `v₃(p^(e+1) - 1) = v₃(p + 1) + v₃(e + 1)`, via `(p^2)^((e+1)/2) - 1`
+      obtain ⟨m, hm⟩ := heo.add_one
+      have hm' : e + 1 = 2 * m := by omega
+      have hm0 : m ≠ 0 := by omega
+      have hp2 : p ^ (e + 1) = (p ^ 2) ^ m := by rw [hm', pow_mul]
+      have hsq : 1 < p ^ 2 := Nat.one_lt_pow (by norm_num) hp1
+      have hsqmod : p ^ 2 % 3 = 1 := by
+        have := pow_mod_three_of_mod_two h2 2; simpa using this
+      have hlte := padicValNat.pow_sub_pow (p := 3) h3odd (x := p ^ 2) (y := 1) hsq (by omega)
+        (fun hd => hp3 (Nat.prime_three.dvd_of_dvd_pow hd)) hm0
+      rw [one_pow, ← hp2, ← hgeom, padicValNat.mul hσ (by omega)] at hlte
+      have hpm1 : padicValNat 3 (p - 1) = 0 := padicValNat_three_of_mod (by omega)
+      have hsq1 : padicValNat 3 (p ^ 2 - 1) = padicValNat 3 (p + 1) := by
+        rw [show p ^ 2 - 1 = (p + 1) * (p - 1) by
+          rw [sq]; obtain ⟨t, rfl⟩ : ∃ t, p = t + 1 := ⟨p - 1, by omega⟩
+          simp only [Nat.add_sub_cancel]; ring_nf; omega]
+        rw [padicValNat.mul (by omega) (by omega), hpm1, add_zero]
+      have hm3 : padicValNat 3 (e + 1) = padicValNat 3 m := by
+        rw [hm', padicValNat.mul (by norm_num) hm0, padicValNat_three_of_mod (by norm_num),
+          zero_add]
+      rw [hpm1, hsq1, add_zero] at hlte
+      rw [hu, hm3, Nat.cast_add]
+      have : padicValNat 3 (σ 1 (p ^ e)) = padicValNat 3 (p + 1) + padicValNat 3 m := by omega
+      rw [this, Nat.cast_add]
+      ring
+
+/-- **The 3-adic identity.** For every member `n` of the sequence, the local 3-adic defects
+sum to zero:
+`∑_{p ≡ 1 (3)} v₃(e_p + 1) + ∑_{p ≡ 2 (3), e_p odd} (v₃(e_p + 1) - v₃(e_p)) = 0`,
+where `p = 2` counts as `p ≡ 2 (mod 3)` and `p = 3` contributes nothing. -/
+theorem three_adic_identity {n : ℕ} (h : A n) :
+    ∑ p ∈ n.primeFactors, threeAdicDefect p (n.factorization p) = 0 := by
+  have hn : n ≠ 0 := h.1.ne'
+  have hprod := (A_iff_prod hn).1 h
+  simp only [Finsupp.prod, Nat.support_factorization] at hprod
+  set S := n.primeFactors
+  have hS : ∀ p ∈ S, p.Prime ∧ 0 < n.factorization p := fun p hp =>
+    ⟨Nat.prime_of_mem_primeFactors hp,
+      (Nat.prime_of_mem_primeFactors hp).factorization_pos_of_dvd hn
+        (Nat.dvd_of_mem_primeFactors hp)⟩
+  have hv : ∀ g : ℕ → ℕ, (∀ p ∈ S, g p ≠ 0) →
+      padicValNat 3 (∏ p ∈ S, g p) = ∑ p ∈ S, padicValNat 3 (g p) := by
+    intro g hg
+    rw [← Nat.factorization_def _ Nat.prime_three, Nat.factorization_prod hg,
+      Finset.sum_apply']
+    exact Finset.sum_congr rfl fun p _ => Nat.factorization_def _ Nat.prime_three
+  have hσ0 : ∀ p ∈ S, σ 1 (p ^ n.factorization p) ≠ 0 := fun p hp =>
+    sigma_prime_pow_ne_zero (hS p hp).1 _
+  have hu0 : ∀ p ∈ S, 1 + p ^ n.factorization p ≠ 0 := fun _ _ => by omega
+  have hval := congrArg (padicValNat 3) hprod
+  rw [hv _ hσ0, padicValNat.mul (by norm_num) (Finset.prod_ne_zero_iff.2 hu0),
+    padicValNat_three_of_mod (by norm_num), zero_add, hv _ hu0] at hval
+  have := congrArg (fun m : ℕ => (m : ℤ)) hval
+  simp only [Nat.cast_sum] at this
+  rw [← Finset.sum_congr rfl fun p hp =>
+    padicValNat_three_sigma_sub (hS p hp).1 (hS p hp).2, Finset.sum_sub_distrib, this, sub_self]
+
+end ThreeAdic
 
 end OeisA63880

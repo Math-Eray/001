@@ -11,6 +11,7 @@ open OeisA63880
 #print axioms OeisA63880.eq_108_of_card_primeFactors_le_two
 #print axioms OeisA63880.not_core_of_three_odd_primes
 #print axioms OeisA63880.card_primeFactors_ne_three_of_odd
+#print axioms OeisA63880.three_adic_identity
 open OeisA245212
 #print axioms a_six_ne_mul
 #print axioms a_eq
