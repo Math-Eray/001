@@ -21,7 +21,7 @@ def constraints(es):
         if not (S or L) or not (F or S): continue
         if S and L and W(F,es)>len(S): continue
         base=[0]*3
-        for i in F: base[i]+=es[i]
+        for i in F: base[i]+=es[i]-(1 if (REDUCE and es[i]%2) else 0)   # odd e: Phi_2=(q+1) cancels
         for i in S: base[i]+=1
         terms=[]
         for i in S: t=base[:]; t[i]-=es[i]; terms.append(tuple(t))
@@ -47,8 +47,9 @@ def feasible(es,i0):
             if r is not None: return r
         return None
     return dfs([])
+REDUCE=False
 if __name__=='__main__':
-    EMAX=int(sys.argv[1])
+    EMAX=int(sys.argv[1]); REDUCE=len(sys.argv)>2
     pats=[es for es in itertools.product(range(2,EMAX+1),repeat=3) if es[0]<=es[1]<=es[2] and admissible(es)]
     surv=[]
     for es in pats:
