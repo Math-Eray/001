@@ -31,22 +31,21 @@ Proves the power-of-two direction, a reduction identity, and the prime-power cas
 - 障碍：引理 D 是关于极限 L 的偏商增长的无穷条件（数值上对 k<156 成立）。
 - Obstacle: Lemma D is an infinite Diophantine condition on L (numerically true for k<156).
 
----
-
-# A063880 部分形式化成果 / Partial results on A063880
-
-`OeisA63880.mod_216_of_a`（formal-conjectures）是**开放问题**，这里没有证明它。
-`OeisA63880.mod_216_of_a` is **open**; it is not proved here.
-
-已在 Lean 4.33.1 + Mathlib 中验证（无 `sorry`，只依赖标准公理）：
-- 第 1 步：σ 和 usigma 的积性分解，条件化为素数幂方程（`A_iff_prod`）
-- 第 3 步：`n % 216 = 108 ↔ v₂(n) = 2 ∧ 27 ∣ n`（`mod_216_eq_108_iff`）
-- 原定理 **等价于** `ExponentPinning`（`mod_216_iff_exponentPinning`），全部难度都在第 2 步
-- 2-adic 恒等式：`Σ_{p 奇, e 奇} (v₂(e+1) − 1) = 1 + #{p 奇 : e 偶}`（`two_adic_identity`）
-- 3-adic 恒等式：`Σ_{p≡1 (3)} v₃(e+1) + Σ_{p≡2 (3), e 奇} (v₃(e+1) − v₃(e)) = 0`（`three_adic_identity`）
-- **至多含两个素数的核心只有 108**（`eq_108_of_card_primeFactors_le_two`）
-- **不存在只含三个奇素数的核心**（`card_primeFactors_ne_three_of_odd`）
-- 偶数三素数核心 2^a·q^b·s^c：**a ≤ 13 时不存在**（计算机辅助的严格验证）；a 一般情形仍开放
-- 附带：序列中没有无平方因子数（`not_squarefree_of_A`）
-
-代码 / Code: [MathProof/A063880.lean](MathProof/A063880.lean) · 说明 / Notes: [docs/A063880.md](docs/A063880.md) · 数值搜索 / Search: [scripts/a063880_cores.py](scripts/a063880_cores.py) · 严格验证 / Exact check: [scripts/a063880_verify.py](scripts/a063880_verify.py)
+### 🔬 进行中 / In progress: OEIS A063880 — σ(n) = 2·usigma(n) ⟹ n ≡ 108 (mod 216)
+- 代码 / Code: [MathProof/A063880.lean](MathProof/A063880.lean) · 说明 / Notes: [docs/A063880.md](docs/A063880.md)
+- 脚本 / Scripts: [scripts/a063880_verify.py](scripts/a063880_verify.py)（严格验证 / exact check）· [scripts/a063880_cores.py](scripts/a063880_cores.py)（数值搜索 / search）
+- 状态：主定理 `OeisA63880.mod_216_of_a` 是**开放问题**，未证明；下列结论均已在 Lean 中验证（无 `sorry`，仅标准公理），除非另行注明。
+- Status: the main theorem `OeisA63880.mod_216_of_a` is **open** and not proved here; everything below is Lean-verified (no sorry, standard axioms only) unless marked otherwise.
+- 已证 / Proved:
+  - 第 1 步：素数幂方程（`A_iff_prod`）；第 3 步：`n % 216 = 108 ↔ v₂(n) = 2 ∧ 27 ∣ n`（`mod_216_eq_108_iff`）
+  - 原定理 **等价于** `ExponentPinning`（`mod_216_iff_exponentPinning`），全部难度都在第 2 步
+  - 2-adic 恒等式（`two_adic_identity`）：`Σ_{p 奇, e 奇} (v₂(e+1) − 1) = 1 + #{p 奇 : e 偶}`
+  - 3-adic 恒等式（`three_adic_identity`）：`Σ_{p≡1 (3)} v₃(e+1) + Σ_{p≡2 (3), e 奇} (v₃(e+1) − v₃(e)) = 0`
+  - **至多含两个素数的核心只有 108**（`eq_108_of_card_primeFactors_le_two`）
+  - **不存在只含三个奇素数的核心**（`card_primeFactors_ne_three_of_odd`）
+  - 序列中没有无平方因子数（`not_squarefree_of_A`）
+- 计算机辅助（严格，尚未 Lean 化）/ Computer-assisted (exact, not yet in Lean):
+  - **不存在只含四个奇素数的核心**（[scripts/a063880_oddk.py](scripts/a063880_oddk.py)）
+  - 偶数三素数核心 2^a·q^b·s^c：**a ≤ 13 时不存在**
+- 障碍：偶数核心中 r(2,a) → 2，极限方程 2·1·1 = 2 恰好成立，Dickson 型有限性论证失效。
+- Obstacle: for even cores r(2,a) → 2, so the limit equation 2·1·1 = 2 holds and Dickson-type finiteness fails.
