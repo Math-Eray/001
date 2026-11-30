@@ -820,3 +820,68 @@ kind as open problems on Mersenne numbers.
 
 They are where 2b for `k = 3` meets the difficulty that is typical of odd-perfect-number-type
 problems.
+
+## 17. All `k`: the structure theorem for even cores (proved by hand)
+
+**Setting.** `n = 2^a ∏_{i=1}^k q_i^{e_i}`, `N = 2^{a+1} − 1`, and `∏ r(q_i,e_i) = (N+3)/N`.
+Write `q_i = N^{x_i}` and call `h_i = e_i x_i` the *height*. As before, every `q_i > N/3` and
+`q_min ≤ kN/3 + 1`, so `x_i ≥ 1 − o(1)` and the smallest `x` is `1 + o(1)`. Here `o(1)` means
+`O_k(1/log N)` and is dropped below.
+
+**Three tools.** For a partition `(F, S, L)` of the primes, let
+
+  `Q = N ∏_F σ(q^e) ∏_S q − (N+3) ∏_F (1+q^e) ∏_S (q−1)`.
+
+Then `|Q| ≤ C_k N^{g}` with `g = 1 + Σ_F h + Σ_S x + max({−h : S} ∪ {−x : L})`.
+
+* **T1 (`F = ∅`, parity).** `Q = N∏_S q − (N+3)∏_S(q−1)` is **odd**, because the first term is
+  odd and the second is even. So it never vanishes, and
+  `min(min_S h, min_L x) ≤ 1 + Σ_S x`.
+* **T2 (`S = ∅`, sign).** If `F ≠ ∅` and `L ≠ ∅`, then `Q < 0`, and `min_L x ≤ 1 + Σ_F h`.
+* **T3 (`L = ∅`, sign).** If `S ≠ ∅`, then `Q > 0`, and `min_S h ≤ 1 + Σ_F h + Σ_S x`.
+* **T4 (mixed).** If `W(F) ≤ |S|`, Lemma C gives `Q ≠ 0`, and
+  `min(min_S h, min_L x) ≤ 1 + Σ_F h + Σ_S x`.
+
+### Theorem A (unconditional, every `k`): bounded sizes force bounded heights
+
+If all `x_i ≤ X`, then every height `h_i ≤ 2^{k−1}(1 + kX)`, so every `e_i ≤ 2^{k−1}(1 + kX)`.
+
+*Proof.* T1 with `S = all` (so `L = ∅`) gives `min h ≤ 1 + kX`. Now order the primes by height
+and apply T3 with `F` = the `m` lowest heights and `S` = the rest. This gives
+`h_{(m+1)} ≤ 1 + kX + Σ_{i≤m} h_{(i)}`. Induction gives `Σ_{i≤m} h_{(i)} ≤ (2^m − 1)(1+kX)`. ∎
+
+### Theorem B: sizes are bounded, unless a solution at infinity intervenes
+
+Order the primes by size, `x_1 ≤ … ≤ x_k`, and suppose `x_1, …, x_j ≤ X_j`.
+
+1. T1 with `S = {1..j}` gives: either `x_{j+1} ≤ 1 + jX_j`, or some `i ≤ j` has
+   `h_i ≤ 1 + jX_j`.
+2. In the second case, peel: put `F = {i}` and `S = {1..j} \ F`. As long as `W(F) ≤ |S|`, T4
+   gives that either `x_{j+1}` is bounded, or another prime of `S` has bounded height. Move that
+   prime to `F` and repeat.
+3. When `S = ∅`, T2 bounds `x_{j+1}` directly.
+
+Each step at most doubles the bound, so `X_{j+1} ≤ 2^j (1 + jX_j) + 1`.
+
+The **only** way this chain can fail is the following. At some stage `W(F) > |S|`, and the
+cluster `F ∪ S ⊆ {1..j}` is an **even solution at infinity**:
+
+  `∏_F r(q,e) · ∏_S q/(q−1) = (N+3)/N`,  with `|F ∪ S| ≤ k−1`.
+
+**Corollary.**
+1. **`k = 3` is unconditional.** At `j = 2` the peeled prime has `h ≤ 5`, hence `e ≤ 5`, hence
+   `W ≤ 1 = |S|`. This gives `x ≤ 15` and `e ≤ 4·(1 + 45) = 184`. This is a second, simpler proof
+   of the §13 theorem; §13 has sharper constants.
+2. **Every `k`.** For `N ≥ N₀(k)`, every even core with `k` odd primes either has all exponents
+   `≤ C(k)` and all primes `≤ N^{C(k)}`, or contains an even solution at infinity on at most
+   `k − 1` of its primes. The first failure point is at `k = 4`: a prime with exponent
+   `e ≡ 15 (mod 16)` at size 1.
+
+**Meaning.** The general even branch (2b, all `k`) is reduced, uniformly in `k`, to:
+
+* (i) finitely many exponent patterns for each `k`, with primes of polynomial size in `N`; and
+* (ii) the absence of **even solutions at infinity**. These are Lehmer-type equations of the same
+  kind as 2a, now with target `(N+3)/N`.
+
+So 2b is no longer an independent obstacle. The two genuinely hard parts are "solutions at
+infinity" (the 2a type) and the "balanced patterns" (see §16).
