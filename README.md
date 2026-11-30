@@ -39,6 +39,7 @@ Proves the power-of-two direction, a reduction identity, and the prime-power cas
 - 已证 / Proved:
   - 第 1 步：素数幂方程（`A_iff_prod`）；第 3 步：`n % 216 = 108 ↔ v₂(n) = 2 ∧ 27 ∣ n`（`mod_216_eq_108_iff`）
   - 原定理 **等价于** `ExponentPinning`（`mod_216_iff_exponentPinning`），全部难度都在第 2 步
+  - **上界是自动的**：4 ∣ n 且 9 ∣ n ⇒ v₂ = 2、v₃ ≤ 3；4 ∣ n 且 27 ∣ n ⇒ n = 108·s。所以**主定理只需证下界 4 ∣ n、27 ∣ n**（`exponentPinning_of_lower_bounds`）
   - 2-adic 恒等式（`two_adic_identity`）：`Σ_{p 奇, e 奇} (v₂(e+1) − 1) = 1 + #{p 奇 : e 偶}`
   - 3-adic 恒等式（`three_adic_identity`）：`Σ_{p≡1 (3)} v₃(e+1) + Σ_{p≡2 (3), e 奇} (v₃(e+1) − v₃(e)) = 0`
   - **至多含两个素数的核心只有 108**（`eq_108_of_card_primeFactors_le_two`）
