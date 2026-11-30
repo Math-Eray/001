@@ -17,6 +17,7 @@ STATUS LemmaE: OPEN — partial: E-loc PROVED, f(X) has measure 0 PROVED, no rat
 STATUS TheoremT*: PROVED (conditional on D, E)
 STATUS TheoremR: PROVED (conditional on the explicit conditions D_0 + D_R/D″ of §6.7; E NOT needed for orbits that stay irrational — Round 9)
 STATUS LemmaD″: OPEN — weaker than D (9^-2s instead of 9^-s), still an infinite Diophantine condition
+STATUS PropositionC1: PROVED (if L=f(L)∈X exists: a_{s+1}(L) is determined by the explicit number f(r_s^σ) up to relative error 9^-s/3)
 STATUS Conjecture: OPEN
 ```
 
@@ -462,3 +463,36 @@ $$|z-\rho|\ge|[b,N+1]-\rho|=\frac{1}{q_m((N+1)q_m+q_{m-1})}\ge\tfrac12\cdot\frac
 这正是 ROADMAP 中 E3 的放弃判据——“$f(z)$ 的偏商上界本身是一个 D 型的丢番图条件”。
 
 按路线图，下一条是 C1。
+
+
+---
+
+## 8. 路线 C1：自洽方程 $L=f(L)$（Round 10）
+
+**结论**：与我之前的担心相反，自洽方程**有信息量**。它给出一个显式公式，从 $L$ 的前 $s$ 个偏商算出第 $s+1$ 个。
+但要把它变成偏商的上界，需要一个关于显式数的下界，现有方法只能给出 $e^{-O(s^2)}$。所以 C1 按放弃判据结束（没有得到 $a_s\le C^s$）。
+
+> **命题 C1（已证）。** 设 $L\in X$ 满足 $f(L)=L$，$r=r_s=p_s/q_s$ 是 $L$ 的第 $s$ 个收敛子，$\sigma$ 是 $L$ 相对 $r$ 所在的一侧，$w_s=f(r^\sigma)$（由引理 B，$w_s$ 由 $L$ 的前 $s+1$ 个偏商显式决定）。则
+> 1. $|w_s-L|\le\frac14 9^{-s}|L-r|$，从而 $|w_s-r|=|L-r|\,(1+\theta)$，$|\theta|\le\frac14 9^{-s}$；
+> 2. 令 $\hat\zeta_{s+1}=\dfrac1{q_s}\Big(\dfrac1{q_s|w_s-r|}-q_{s-1}\Big)$，则 $L$ 的完全商 $\zeta_{s+1}\in(a_{s+1},a_{s+1}+1)$ 满足 $|\hat\zeta_{s+1}-\zeta_{s+1}|\le\frac13 9^{-s}(\zeta_{s+1}+1)$。
+>    所以，除非 $\hat\zeta_{s+1}$ 离某个整数的距离在这个误差之内，否则 $a_{s+1}(L)=\lfloor\hat\zeta_{s+1}\rfloor$；
+> 3. 特别地，$a_{s+1}(L)\le\dfrac{1}{q_s^2\,|f(r_s^\sigma)-r_s|}\,(1+9^{-s})$。
+
+*证明。* 第 1 条：在引理 S 中取 $\rho=r$、$b=$ $L$ 的前 $s+1$ 个偏商（$m=s$）、$z=L\in I(b)\cap X$，得到
+$|f(L)-f(r^\sigma)|\le\frac14 9^{-s}|L-r|$，再用 $f(L)=L$。
+第 2 条：由 $L-r=\pm1/(q_s(q_s\zeta_{s+1}+q_{s-1}))$，得 $\zeta_{s+1}=\frac1{q_s}\big(\frac1{q_s|L-r|}-q_{s-1}\big)$。
+把 $|L-r|$ 换成 $|w_s-r|=|L-r|(1+\theta)$，误差为 $\frac{1}{q_s^2|L-r|}\cdot\frac{|\theta|}{1-|\theta|}\le(\zeta_{s+1}+1)\cdot\frac13 9^{-s}$。
+第 3 条由第 2 条直接得到。∎
+
+**数值**（`verify.py` Round 10 检查）：沿 $L^*$ 的 $s=1..199$，**$\lfloor\hat\zeta_{s+1}\rfloor=a_{s+1}$ 全部精确成立**。
+实际的相对误差约为 $0.07\,L^{-2s}$，比证明给出的 $9^{-s}$ 更小，因为实际的尾项 $T_i\approx L$，大于下界 3。
+
+**这意味着什么。**
+1. $L$ 的连分数由一个**显式递推**生成：给定前缀，算出二次无理数 $w_s=f(r_s^\sigma)$，下一个偏商就是 $\lfloor\hat\zeta\rfloor$。
+   这给出了一种不迭代 $f$ 就能计算 $L$ 的方法，也说明 $L$ 的偏商不是“随机”的，而是被前面的偏商决定的。
+2. **D 等价于一个关于显式数的下界**：偏商 $a_{s+1}$ 大，当且仅当 $w_s$ 极接近 $r_s$。
+   等价地写成 $a_{s+1}\approx3.84/|T_{r_s}-t^*_s|$，其中 $t^*_s=\Phi_s^{-1}(r_s)$ 是用 $r_s$ 自己的收敛子反推出来的有理数。数值上，$a_{s+1}\cdot|T_r-t^*|$ 在 $s\le38$ 时稳定在 3.8 到 57 之间。
+3. **为什么卡住。** $T_r$ 是二次无理数，所以它是坏逼近的：$|T_r-u/v|\ge c/(p_s v^2)$。但 $t^*_s$ 的分母约为 $10^{0.2s^2}$（$s=38$ 时为 $10^{287}$），
+   代进去只得到 $a_{s+1}\le e^{O(s^2)}$，与 §5 的界相同。要得到 $a_s\le C^s$，需要证明“$t^*_s$ 逼近 $T_{r_s}$ 的程度不比它的分母所允许的更好”，而这没有现成工具。
+
+**路线 C1：ABANDONED**（放弃判据：只能得到 $e^{O(s^2)}$）。转 C2。

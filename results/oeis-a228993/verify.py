@@ -286,6 +286,14 @@ for _ in range(600):
     while d_: b_.append(n_ // d_); n_, d_ = d_, n_ % d_
     worst_ratio = min(worst_ratio, (len(b_) - 1) / (len(a_) - 1))
 check("观察: depth(f(z)) ≥ 2·depth(z)（600 个随机有理数 z ∈ C_2）", worst_ratio >= 2, f"最小比值 {worst_ratio:.2f}")
+# Round 10（命题 C1）：L 的下一个偏商由显式数 f(r_s^σ) 决定
+miss = []
+for s_ in range(1, 81):
+    c_ = [mpf(x) / y for x, y in zip(P[:s_ + 1], Q[:s_ + 1])]; r_ = c_[-1]; Tr = (r_ + sqrt(r_ * r_ + 4)) / 2
+    w_ = G(c_[:-1] + [r_ + 1 / Tr])
+    zhat = (1 / (Q[s_] * abs(w_ - r_)) - Q[s_ - 1]) / Q[s_]
+    if int(mp.floor(zhat)) != aL[s_ + 1]: miss.append(s_)
+check("命题 C1: s=1..80 时 a_{s+1}(L) = ⌊ζ̂_{s+1}⌋（由 f(r_s^σ) 显式算出）", not miss, "不一致的 s: " + str(miss[:10]))
 print("     L 的前 40 个偏商:", aL[:40])
 print("     max a_k (k<150):", max(aL[1:150]))
 
