@@ -190,8 +190,8 @@
 ROUTE A1: DONE (orbits with irrational iterates: d_n = 3,9,17,36,73,125,245 for n=2..8; rational-inclusive version infeasible → E routes)
 ROUTE A2: OPEN   (q<=200 done in verify_rigorous.py; q<=300 done ad hoc)
 ROUTE B:  DONE (Theorem R proved assuming E: D replaced by D_0 + [D″ under (H) or D_R]; strictly weaker than D (≤27^-d vs 9^-d), explicit numbers, finite check per prefix; still infinitely many prefixes)
-ROUTE C1: NEXT (round 10)
-ROUTE C2: OPEN
+ROUTE C1: ABANDONED (round 10: self-consistency IS informative — a_{s+1}(L)=⌊ζ̂⌋ from explicit f(r_s^σ), exact for s≤199 — but bounding it needs a lower bound on |T_r − t*| beyond Liouville; only e^{O(s²)}) → C2
+ROUTE C2: NEXT (round 11)
 ROUTE C3: OPEN
 ROUTE E3: ABANDONED (round 9: depth lower bound for f(z) ⇔ PQ upper bound ⇔ D-type condition on explicit rationals; side result: Theorem R needs no E for orbits staying irrational) → C1
 ROUTE E2: OPEN
