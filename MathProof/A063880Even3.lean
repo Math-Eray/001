@@ -1,4 +1,5 @@
 import MathProof.A063880
+import Mathlib.Tactic.NormNum.GCD
 
 /-!
 # A063880: no even three-prime core `2^a q^b s^c`
@@ -305,6 +306,348 @@ theorem e3_f_two (hP : (P - 1) * sP = P * x - 1) (hR : (R - 1) * sR = R * y - 1)
   have h6 := lt_of_mul_lt_mul_left h5 (by linarith)
   linarith
 
+/-- A quadratic with no root in `[0, g]`. -/
+theorem e3_quad_no_root {w g S C : ℤ} (hw0 : 0 ≤ w) (hwg : w ≤ g) (h2g : 2 * g ≤ S)
+    (hfg : 0 < g ^ 2 - S * g + C) (hf : w ^ 2 - S * w + C = 0) : False := by
+  have : 0 ≤ (g - w) * (S - w - g) := mul_nonneg (by linarith) (by linarith)
+  nlinarith
+
+/-- Generic-case side condition: `2δ(s²-1) ≤ s^c - s` once `c ≥ 4` and `q ≤ s`. -/
+theorem e3_cond {q s N y : ℤ} (hN : 1 ≤ N) (hqs : q ≤ s) (hs : 6 ≤ s) (hy : s ^ 4 ≤ y) :
+    2 * (3 * (q - 1) - N) * (s ^ 2 - 1) ≤ y - s := by
+  have h1 : 2 * (3 * (q - 1) - N) * (s ^ 2 - 1) ≤ 6 * s * (s ^ 2 - 1) := by
+    have : 0 ≤ s ^ 2 - 1 := by nlinarith
+    nlinarith
+  obtain ⟨t, rfl⟩ : ∃ t, s = t + 6 := ⟨s - 6, by ring⟩
+  have ht : 0 ≤ t := by linarith
+  nlinarith [mul_nonneg ht ht, mul_nonneg (mul_nonneg ht ht) ht,
+    mul_nonneg (mul_nonneg (mul_nonneg ht ht) ht) ht]
+
+/-- Covering contradiction: `1 + y ≤ N σ (s+1)`, `N ≤ 3s - 4`, `4σ ≤ 5z`, `z ≤ s^k`,
+`s^(k+3) ≤ y` is impossible for `s ≥ 6`. -/
+theorem e3_cover_contra {s N σ z y : ℤ} {k : ℕ} (hs : 6 ≤ s) (hN : 1 ≤ N) (hNs : N ≤ 3 * s - 4)
+    (hσ : 4 * σ ≤ 5 * z) (hz0 : 0 ≤ z) (hz : z ≤ s ^ k) (hy : s ^ (k + 3) ≤ y)
+    (hcov : 1 + y ≤ N * σ * (s + 1)) : False := by
+  have hsk : 0 < s ^ k := by positivity
+  have hσ0 : 0 ≤ σ := by
+    by_contra h; push_neg at h
+    have : N * σ * (s + 1) < 0 := by
+      have := mul_neg_of_pos_of_neg (show (0:ℤ) < N by linarith) h
+      exact mul_neg_of_neg_of_pos this (by linarith)
+    have : 0 ≤ y := le_trans (by positivity) hy
+    linarith
+  have h1 : 4 * (N * σ * (s + 1)) ≤ (3 * s - 4) * (5 * s ^ k) * (s + 1) := by
+    have a1 : N * σ ≤ (3 * s - 4) * σ := mul_le_mul_of_nonneg_right hNs hσ0
+    have a2 : 4 * σ ≤ 5 * s ^ k := by linarith
+    have a3 : (3 * s - 4) * (4 * σ) ≤ (3 * s - 4) * (5 * s ^ k) :=
+      mul_le_mul_of_nonneg_left a2 (by linarith)
+    nlinarith
+  have h2 : s ^ (k + 3) = s ^ k * s ^ 3 := by ring
+  rw [h2] at hy
+  have h3 : (3 * s - 4) * (5 * s ^ k) * (s + 1) < 4 * (s ^ k * s ^ 3) := by
+    have : (3 * s - 4) * 5 * (s + 1) < 4 * s ^ 3 := by
+      obtain ⟨t, rfl⟩ : ∃ t, s = t + 6 := ⟨s - 6, by ring⟩
+      have ht : 0 ≤ t := by linarith
+      nlinarith [mul_nonneg ht ht, mul_nonneg (mul_nonneg ht ht) ht]
+    nlinarith
+  linarith
+
+/-- `4 σ(P^e) ≤ 5 P^e` for `P ≥ 5`. -/
+theorem e3_sigma_le {P x sP : ℤ} (hP : (P - 1) * sP = P * x - 1) (hP5 : 5 ≤ P) (hx : 0 ≤ x) :
+    4 * sP ≤ 5 * x := by
+  by_contra h; push_neg at h
+  have := mul_lt_mul_of_pos_left h (show (0:ℤ) < P - 1 by linarith)
+  nlinarith
+
 end Even3Abstract
+
+section Even3Finite
+
+/-- **Finite check** (`e = 5`, `5 ≤ P ≤ 17`). -/
+theorem e3_finite {P a : ℕ} {N x sP R w : ℤ} (hPp : P.Prime) (hP5 : 5 ≤ P) (hP17 : P ≤ 17)
+    (ha2 : 2 ≤ a)
+    (hNa : N = 2 ^ (a + 1) - 1) (hx : x = (P : ℤ) ^ 5)
+    (hsP : ((P : ℤ) - 1) * sP = P * x - 1) (hδ : 1 ≤ 3 * ((P : ℤ) - 1) - N)
+    (hw0 : 0 < w) (hwY : w ∣ (N + 3) * ((P : ℤ) + 1) * N)
+    (hD : (N + 3) * (1 + x) - N * sP = R * w)
+    (hq : w ^ 2 - ((N + 3) * (1 + x) - N * sP + N * sP) * w +
+      ((N + 3) * (1 + x) - N * sP) ^ 2 = 0) : False := by
+  subst hx
+  have hsP' : sP = 1 + P + P ^ 2 + P ^ 3 + P ^ 4 + P ^ 5 := by
+    have h1 : ((P : ℤ) - 1) * (sP - (1 + P + P ^ 2 + P ^ 3 + P ^ 4 + P ^ 5)) = 0 := by
+      linear_combination hsP
+    have h5 : (5 : ℤ) ≤ P := by exact_mod_cast hP5
+    have := (mul_eq_zero.1 h1).resolve_left (by intro h; linarith)
+    linarith
+  subst hsP'
+  have ha : a ≤ 4 := by
+    by_contra h; push_neg at h
+    have : (2 : ℤ) ^ 6 ≤ 2 ^ (a + 1) := pow_le_pow_right₀ (by norm_num) (by omega)
+    have : (P : ℤ) ≤ 17 := by exact_mod_cast hP17
+    omega
+  have hwD : w ∣ (N + 3) * (1 + (P : ℤ) ^ 5) - N * (1 + P + P ^ 2 + P ^ 3 + P ^ 4 + P ^ 5) :=
+    ⟨R, by rw [hD]; ring⟩
+  have hY0 : (N + 3) * ((P : ℤ) + 1) * N ≠ 0 := by
+    have h2 : (2 : ℤ) ^ 1 ≤ 2 ^ (a + 1) := pow_le_pow_right₀ (by norm_num) (by omega)
+    have hP1 : (1 : ℤ) ≤ P := by exact_mod_cast (by omega : 1 ≤ P)
+    have hN1 : 1 ≤ N := by rw [hNa]; linarith
+    exact mul_ne_zero (mul_ne_zero (by linarith) (by linarith)) (by linarith)
+  have hwg := Int.dvd_coe_gcd hwD hwY
+  have hg0 : 0 < ((Int.gcd ((N + 3) * (1 + (P : ℤ) ^ 5) -
+      N * (1 + P + P ^ 2 + P ^ 3 + P ^ 4 + P ^ 5)) ((N + 3) * ((P : ℤ) + 1) * N) : ℕ) : ℤ) := by
+    exact_mod_cast Int.gcd_pos_of_ne_zero_right _ hY0
+  have hwle := Int.le_of_dvd hg0 hwg
+  refine e3_quad_no_root hw0.le hwle ?_ ?_ hq <;> subst hNa <;>
+    interval_cases P <;> (try norm_num at hPp) <;> interval_cases a <;> (try norm_num at hδ) <;> norm_num
+
+end Even3Finite
+
+
+end OeisA63880
+
+namespace OeisA63880
+
+section Even3Shape
+
+theorem v2_facts {e k : ℕ} (hk : padicValNat 2 (e + 1) = k) :
+    2 ^ k ∣ e + 1 ∧ ¬ 2 ^ (k + 1) ∣ e + 1 := by
+  have h0 : e + 1 ≠ 0 := by omega
+  refine ⟨(padicValNat_dvd_iff_le h0).2 hk.ge, fun h => ?_⟩
+  have := (padicValNat_dvd_iff_le h0).1 h
+  omega
+
+/-- **Exponent shapes** for an even core `2^a q^b s^c` (from the 2-adic identity). -/
+theorem even3_shape {n q s : ℕ} (h : A n) (hS : n.primeFactors = {2, q, s})
+    (hq2 : q ≠ 2) (hs2 : s ≠ 2) (hqs : q ≠ s) :
+    (n.factorization q % 4 = 1 ∧ n.factorization s % 8 = 3) ∨
+    (n.factorization q % 8 = 3 ∧ n.factorization s % 4 = 1) ∨
+    (n.factorization q % 16 = 7 ∧ n.factorization s % 2 = 0) ∨
+    (n.factorization q % 2 = 0 ∧ n.factorization s % 16 = 7) := by
+  have H := two_adic_identity h
+  rw [hS] at H
+  have h2q : (2 : ℕ) ∉ ({q, s} : Finset ℕ) := by simp [Ne.symm hq2, Ne.symm hs2]
+  have hqs' : q ∉ ({s} : Finset ℕ) := by simp [hqs]
+  rw [Finset.sum_filter, Finset.card_filter, Finset.sum_insert h2q, Finset.sum_insert hqs',
+    Finset.sum_singleton, Finset.sum_insert h2q, Finset.sum_insert hqs',
+    Finset.sum_singleton] at H
+  generalize hb : n.factorization q = b at H ⊢
+  generalize hc : n.factorization s = c at H ⊢
+  generalize hvb : padicValNat 2 (b + 1) = vb at H
+  generalize hvc : padicValNat 2 (c + 1) = vc at H
+  obtain ⟨hb1, hb2⟩ := v2_facts hvb
+  obtain ⟨hc1, hc2⟩ := v2_facts hvc
+  rcases Nat.even_or_odd b with hbe | hbo <;> rcases Nat.even_or_odd c with hce | hco
+  · have : ¬ Odd b := Nat.not_odd_iff_even.2 hbe
+    have : ¬ Odd c := Nat.not_odd_iff_even.2 hce
+    simp [hq2, hs2, *] at H
+  · have : ¬ Odd b := Nat.not_odd_iff_even.2 hbe
+    have : ¬ Even c := Nat.not_even_iff_odd.2 hco
+    simp [hq2, hs2, *] at H
+    have hv : vc = 3 := by omega
+    subst hv
+    obtain ⟨k, rfl⟩ := hbe
+    right; right; right
+    norm_num at hc1 hc2
+    omega
+  · have : ¬ Even b := Nat.not_even_iff_odd.2 hbo
+    have : ¬ Odd c := Nat.not_odd_iff_even.2 hce
+    simp [hq2, hs2, *] at H
+    have hv : vb = 3 := by omega
+    subst hv
+    obtain ⟨k, rfl⟩ := hce
+    right; right; left
+    norm_num at hb1 hb2
+    omega
+  · have : ¬ Even b := Nat.not_even_iff_odd.2 hbo
+    have : ¬ Even c := Nat.not_even_iff_odd.2 hco
+    simp [hq2, hs2, *] at H
+    obtain ⟨k, rfl⟩ := hbo
+    obtain ⟨m, rfl⟩ := hco
+    have hvb1 : 1 ≤ vb := by
+      by_contra h0; push_neg at h0; interval_cases vb; norm_num at hb2
+    have hvc1 : 1 ≤ vc := by
+      by_contra h0; push_neg at h0; interval_cases vc; norm_num at hc2
+    rcases (by omega : (vb = 1 ∧ vc = 2) ∨ (vb = 2 ∧ vc = 1)) with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    · left; norm_num at hb1 hb2 hc1 hc2; omega
+    · right; left; norm_num at hb1 hb2 hc1 hc2; omega
+
+end Even3Shape
+
+
+section Even3Main
+
+open scoped ArithmeticFunction.sigma
+
+theorem int_odd_of_prime {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) : Odd (p : ℤ) := by
+  obtain ⟨k, hk⟩ := hp.odd_of_ne_two hp2
+  exact ⟨k, by exact_mod_cast hk⟩
+
+/-- **No even three-prime core** `2^a q^b s^c` with `5 ≤ q < s` (equation form). -/
+theorem even3_eq_false {q s a b c : ℕ} (hq : q.Prime) (hs : s.Prime) (hq5 : 5 ≤ q)
+    (hqs : q < s) (ha : 2 ≤ a) (hb : 2 ≤ b) (hc : 2 ≤ c)
+    (hshape : (b % 4 = 1 ∧ c % 8 = 3) ∨ (b % 8 = 3 ∧ c % 4 = 1) ∨
+      (b % 16 = 7 ∧ c % 2 = 0) ∨ (b % 2 = 0 ∧ c % 16 = 7))
+    (h : σ 1 (2 ^ a) * σ 1 (q ^ b) * σ 1 (s ^ c) = 2 * ((1 + 2 ^ a) * (1 + q ^ b) * (1 + s ^ c))) :
+    False := by
+  have h2 := sigma_prime_pow_int Nat.prime_two a
+  have hPq := sigma_prime_pow_int hq b
+  have hPs := sigma_prime_pow_int hs c
+  have hE0 : ((σ 1 (2 ^ a) * σ 1 (q ^ b) * σ 1 (s ^ c) : ℕ) : ℤ) =
+      ((2 * ((1 + 2 ^ a) * (1 + q ^ b) * (1 + s ^ c)) : ℕ) : ℤ) := by rw [h]
+  push_cast at hE0 h2
+  generalize hσ2 : (σ 1 (2 ^ a) : ℤ) = S2 at hE0 h2
+  generalize hσq : (σ 1 (q ^ b) : ℤ) = sq at hE0 hPq
+  generalize hσs : (σ 1 (s ^ c) : ℤ) = ss at hE0 hPs
+  set N : ℤ := 2 ^ (a + 1) - 1 with hN
+  have hS2 : S2 = N := by rw [hN, pow_succ]; linarith
+  have hE : N * sq * ss = (N + 3) * (1 + (q : ℤ) ^ b) * (1 + (s : ℤ) ^ c) := by
+    rw [← hS2, hE0]; rw [hS2, hN, pow_succ]; ring
+  have hE' : N * ss * sq = (N + 3) * (1 + (s : ℤ) ^ c) * (1 + (q : ℤ) ^ b) := by
+    linear_combination hE
+  have h2a : (2 : ℤ) ^ 2 ≤ 2 ^ a := pow_le_pow_right₀ (by norm_num) ha
+  have hN1 : 1 ≤ N := by rw [hN, pow_succ]; linarith
+  have hNodd : Odd N := ⟨2 ^ a - 1, by rw [hN, pow_succ]; ring⟩
+  have hq2 : q ≠ 2 := by omega
+  have hs2 : s ≠ 2 := by omega
+  have hqo := int_odd_of_prime hq hq2
+  have hso := int_odd_of_prime hs hs2
+  have hq5z : (5 : ℤ) ≤ q := by exact_mod_cast hq5
+  have hqsz : (q : ℤ) < s := by exact_mod_cast hqs
+  have hs5z : (5 : ℤ) ≤ s := by linarith
+  have hs6z : (6 : ℤ) ≤ s := by exact_mod_cast (by omega : 6 ≤ s)
+  have hqP : Prime (q : ℤ) := Nat.prime_iff_prime_int.mp hq
+  have hsP : Prime (s : ℤ) := Nat.prime_iff_prime_int.mp hs
+  have powq : ∀ k, k ≤ b → (q : ℤ) ^ k ≤ (q : ℤ) ^ b := fun k hk =>
+    pow_le_pow_right₀ (by linarith) hk
+  have pows : ∀ k, k ≤ c → (s : ℤ) ^ k ≤ (s : ℤ) ^ c := fun k hk =>
+    pow_le_pow_right₀ (by linarith) hk
+  have hqb : (q : ℤ) < (q : ℤ) ^ b := by
+    have := powq 2 hb; nlinarith
+  have hsc : (s : ℤ) < (s : ℤ) ^ c := by
+    have := pows 2 hc; nlinarith
+  -- generic case with `P = q`, `R = s`
+  have generic : 6 ≤ b → 4 ≤ c → False := fun hb6 hc4 =>
+    e3_generic hPq hPs hE hN1 hNodd hqo hq5z (powq 6 hb6) (by linarith) hsc
+      (e3_cond hN1 hqsz.le hs6z (pows 4 hc4))
+  -- `δ_s ≥ 1` when `c ≥ 3`
+  have deltas : 3 ≤ c → N ≤ 3 * s - 4 := fun hc3 => by
+    have hD := e3_D_pos hPs hPq hE' (by linarith) (by linarith [pows 0 (by omega)])
+      (by linarith) hqb hN1
+    have := e3_delta_pos hPs hD hs5z (pows 3 hc3) hNodd hso
+    linarith
+  -- covering contradiction with `P = q`, `R = s`
+  have cover : ∀ k : ℕ, 3 ≤ c → (q : ℤ) ^ b ≤ (s : ℤ) ^ k → k + 3 ≤ c → False := by
+    intro k hc3 hz hkc
+    have hsq0 : 0 < N * sq := by
+      have : 0 < sq := by nlinarith
+      positivity
+    have hcov := e3_cover hPs hE (by linarith [pows 0 (by omega)]) hsq0 (by linarith)
+    exact e3_cover_contra (k := k) hs6z hN1 (deltas hc3) (e3_sigma_le hPq hq5z (by linarith))
+      (by linarith) hz (pows (k + 3) hkc) hcov
+  rcases hshape with ⟨hb4, hc8⟩ | ⟨hb8, hc4⟩ | ⟨hb16, hc2⟩ | ⟨hb2, hc16⟩
+  · rcases (by omega : c = 3 ∨ 11 ≤ c) with rfl | hc11
+    · obtain ⟨hδ, hαY, w, hw0, hwY, hD, hquad⟩ :=
+        e3_f_three hPq hPs hE hN1 hNodd hqo hq5z (powq 3 (by omega)) hsP hs5z rfl
+      rcases (by omega : b = 5 ∨ 9 ≤ b) with rfl | hb9
+      · have h17 := e3_alpha_five hPq hN1 hδ hq5z rfl hαY
+        exact e3_finite hq hq5 (by exact_mod_cast h17) ha rfl rfl hPq hδ hw0 hwY hD hquad
+      · exact e3_alpha_contra hPq hN1 hδ hq5z (powq 6 (by omega)) hαY
+    · rcases (by omega : b = 5 ∨ 9 ≤ b) with rfl | hb9
+      · exact cover 5 (by omega) (pow_le_pow_left₀ (by linarith) hqsz.le 5) (by omega)
+      · exact generic (by omega) (by omega)
+  · rcases (by omega : b = 3 ∨ 11 ≤ b) with rfl | hb11
+    · obtain ⟨hδ, hαY, w, hw0, hwY, hD, hquad⟩ :=
+        e3_f_three hPs hPq hE' hN1 hNodd hso hs5z (pows 3 (by omega)) hqP hq5z rfl
+      rcases (by omega : c = 5 ∨ 9 ≤ c) with rfl | hc9
+      · have h17 := e3_alpha_five hPs hN1 hδ hs5z rfl hαY
+        exact e3_finite hs (by omega) (by exact_mod_cast h17) ha rfl rfl hPs hδ hw0 hwY hD hquad
+      · exact e3_alpha_contra hPs hN1 hδ hs5z (pows 6 (by omega)) hαY
+    · exact generic (by omega) (by omega)
+  · rcases (by omega : c = 2 ∨ 4 ≤ c) with rfl | hc4
+    · exact e3_f_two hPq hPs hE hN1 hNodd hqo hq5z (powq 7 (by omega)) (by linarith) rfl
+    · exact generic (by omega) hc4
+  · rcases (by omega : b ≤ 4 ∨ 6 ≤ b) with hb4 | hb6
+    · have hz : (q : ℤ) ^ b ≤ (s : ℤ) ^ 4 :=
+        le_trans (pow_le_pow_right₀ (by linarith) hb4) (pow_le_pow_left₀ (by linarith) hqsz.le 4)
+      exact cover 4 (by omega) hz (by omega)
+    · exact generic hb6 (by omega)
+
+/-- Equation form of membership for a core with prime factors `{2, q, s}`. -/
+theorem even3_equation {n q s : ℕ} (h : A n) (hS : n.primeFactors = {2, q, s})
+    (hq2 : q ≠ 2) (hs2 : s ≠ 2) (hqs : q ≠ s) :
+    σ 1 (2 ^ n.factorization 2) * σ 1 (q ^ n.factorization q) * σ 1 (s ^ n.factorization s) =
+      2 * ((1 + 2 ^ n.factorization 2) * (1 + q ^ n.factorization q) *
+        (1 + s ^ n.factorization s)) := by
+  have hn : n ≠ 0 := h.1.ne'
+  have hprod := (A_iff_prod hn).1 h
+  simp only [Finsupp.prod, Nat.support_factorization, hS] at hprod
+  have h2q : (2 : ℕ) ∉ ({q, s} : Finset ℕ) := by simp [Ne.symm hq2, Ne.symm hs2]
+  have hqs' : q ∉ ({s} : Finset ℕ) := by simp [hqs]
+  rw [Finset.prod_insert h2q, Finset.prod_insert hqs', Finset.prod_singleton,
+    Finset.prod_insert h2q, Finset.prod_insert hqs', Finset.prod_singleton] at hprod
+  rw [mul_assoc, hprod]; ring
+
+/-- Ordered version: `5 ≤ q < s`. -/
+theorem not_core_even_three_prime_lt {n q s : ℕ} (h : A n) (hS : n.primeFactors = {2, q, s})
+    (hq5 : 5 ≤ q) (hqs : q < s) (hpow : ∀ p ∈ n.primeFactors, 2 ≤ n.factorization p) :
+    False := by
+  have mem : ∀ p ∈ ({2, q, s} : Finset ℕ), p ∈ n.primeFactors := fun p hp => hS ▸ hp
+  have hq := Nat.prime_of_mem_primeFactors (mem q (by simp))
+  have hs := Nat.prime_of_mem_primeFactors (mem s (by simp))
+  have hq2 : q ≠ 2 := by omega
+  have hs2 : s ≠ 2 := by omega
+  exact even3_eq_false hq hs hq5 hqs (hpow 2 (mem 2 (by simp))) (hpow q (mem q (by simp)))
+    (hpow s (mem s (by simp))) (even3_shape h hS hq2 hs2 (by omega))
+    (even3_equation h hS hq2 hs2 (by omega))
+
+/-- **No even three-prime core.** If `n` is a member whose prime factors are exactly `2, q, s`
+(odd, distinct), then some exponent equals `1`. -/
+theorem not_core_even_three_prime {n q s : ℕ} (h : A n) (hS : n.primeFactors = {2, q, s})
+    (hq2 : q ≠ 2) (hs2 : s ≠ 2) (hqs : q ≠ s)
+    (hpow : ∀ p ∈ n.primeFactors, 2 ≤ n.factorization p) : False := by
+  have mem : ∀ p ∈ ({2, q, s} : Finset ℕ), p ∈ n.primeFactors := fun p hp => hS ▸ hp
+  have hq := Nat.prime_of_mem_primeFactors (mem q (by simp))
+  have hs := Nat.prime_of_mem_primeFactors (mem s (by simp))
+  have five : ∀ p : ℕ, p.Prime → p ≠ 2 → p ≠ 3 → 5 ≤ p := fun p hp h2 h3 => by
+    have := hp.two_le
+    rcases (by omega : p = 4 ∨ 5 ≤ p ∨ p = 2 ∨ p = 3) with h4 | h5 | h | h
+    · subst h4; norm_num at hp
+    · exact h5
+    · exact absurd h h2
+    · exact absurd h h3
+  have hswap : ({2, q, s} : Finset ℕ) = {2, s, q} := by
+    ext x; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
+  by_cases hq3 : q = 3
+  · subst hq3; exact not_core_two_three_prime h hS ⟨hs2, Ne.symm hqs⟩ hpow
+  by_cases hs3 : s = 3
+  · subst hs3; exact not_core_two_three_prime h (hS.trans hswap) ⟨hq2, hqs⟩ hpow
+  rcases lt_or_gt_of_ne hqs with hlt | hgt
+  · exact not_core_even_three_prime_lt h hS (five q hq hq2 hq3) hlt hpow
+  · exact not_core_even_three_prime_lt h (hS.trans hswap) (five s hs hs2 hs3) hgt hpow
+
+/-- **Corollary.** A member that is its own core (every exponent `≥ 2`) and has at most three
+prime factors is `108`. -/
+theorem eq_108_of_card_primeFactors_le_three {n : ℕ} (h : A n)
+    (hpow : ∀ p ∈ n.primeFactors, 2 ≤ n.factorization p) (hcard : n.primeFactors.card ≤ 3) :
+    n = 108 := by
+  rcases (by omega : n.primeFactors.card ≤ 2 ∨ n.primeFactors.card = 3) with h2 | h3
+  · exact eq_108_of_card_primeFactors_le_two h hpow h2
+  rcases Nat.even_or_odd n with hev | hodd
+  · exfalso
+    have h2mem : 2 ∈ n.primeFactors :=
+      Nat.mem_primeFactors.2 ⟨Nat.prime_two, even_iff_two_dvd.1 hev, h.1.ne'⟩
+    obtain ⟨x, y, z, hxy, hxz, hyz, hS⟩ := Finset.card_eq_three.1 h3
+    rw [hS] at h2mem
+    simp only [Finset.mem_insert, Finset.mem_singleton] at h2mem
+    rcases h2mem with rfl | rfl | rfl
+    · exact not_core_even_three_prime h hS (Ne.symm hxy) (Ne.symm hxz) hyz hpow
+    · have : ({x, 2, z} : Finset ℕ) = {2, x, z} := Finset.insert_comm _ _ _
+      exact not_core_even_three_prime h (hS.trans this) hxy (Ne.symm hyz) hxz hpow
+    · have : ({x, y, 2} : Finset ℕ) = {2, x, y} := by
+        ext t; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
+      exact not_core_even_three_prime h (hS.trans this) hxz hyz hxy hpow
+  · exact absurd h3 (card_primeFactors_ne_three_of_odd h hodd hpow)
+
+end Even3Main
 
 end OeisA63880

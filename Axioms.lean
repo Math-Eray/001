@@ -37,3 +37,5 @@ open OeisA245212
 #print axioms OeisA63880.e3_f_three
 #print axioms OeisA63880.e3_f_two
 #print axioms OeisA63880.e3_cover
+#print axioms OeisA63880.not_core_even_three_prime
+#print axioms OeisA63880.eq_108_of_card_primeFactors_le_three
