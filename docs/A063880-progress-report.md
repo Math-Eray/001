@@ -193,3 +193,35 @@ The program was validated by recovering known components with large exponents, f
   likely source, do not exist in the tested ranges.
 * **Verdict.** All evidence points to the conjecture being true, but a counterexample with many
   primes cannot be excluded by any current method.
+
+## 6. Route R2 (sparsity): what transfers and what does not
+
+**Why Wirsing's method does not transfer directly.** For `σ(n)/n = a/b` in lowest terms, the
+denominator `b` divides `n`. Each partial quotient therefore *reveals a prime of the remaining
+part*, and Wirsing peels `n` one prime power at a time, with few choices per step. For our ratio
+`σ/σ*`, the reduced denominator divides `σ*(t) = ∏(1+q^f)`, whose primes are **not** primes of
+`t`. So nothing is revealed, and the peeling breaks down.
+
+**Lemma (components are almost injective).** For odd `q`, the values `r(q,e)` with `e ≥ 2` lie in
+`[r(q,2), q/(q−1))`, and `r` is strictly increasing in `e`. These intervals are pairwise
+disjoint for distinct odd `q`, because `1/(q'−1) < q/(q²+1)` for `q' ≥ q+2`. The interval of `2`,
+`[7/5, 2)`, meets only that of `q = 3`. Hence every rational value is `r(p,e)` for **at most two**
+prime powers. (Checked for all odd primes `< 2000` and `e < 30`.)
+
+**Theorem (weak sparsity, paper proof).** The number of primitive terms `≤ X` is
+`≪ X^{1/2}/(log log X)²`. Primitive terms therefore have relative density 0 among powerful numbers.
+
+*Proof sketch.*
+1. Let `c` be primitive with `ω(c) = k`, and let `P` be its largest prime-power component.
+   Then `P ≥ c^{1/k}`, and `r(P) = 2/f(c/P)` is determined by `m = c/P`. By the lemma there are
+   at most 2 choices of `P`.
+2. Here `m` is powerful and `m ≤ X^{1−1/k}`, so there are `≪ X^{(1−1/k)/2}` choices of `m`.
+3. Powerful `c ≤ X` satisfy `k ≤ K = (1+o(1)) log X/(2 log log X)`.
+4. Summing, `Σ_{k≤K} X^{−1/(2k)} ≪ 1/(log log X)²`. The exponent `log X/(2k)` changes by 1 only
+   when `k` changes by about `K/log log X`, and at `k = K` the term is `1/log X`. ∎
+
+**Assessment.** This is genuine but weak. The strong form `X^{o(1)}` would need a substitute for
+Wirsing's "denominator reveals a prime". The natural candidate is the cyclotomic matching (R1):
+a large primitive prime `ℓ` of `σ(p^e)` forces its partner `q` into `≤ φ(d)` residue classes mod
+`ℓ`. This needs `ℓ` large, i.e. lower bounds for the *largest* prime factor of `Φ_n(p)`. The
+known bounds (Stewart) are far too weak for this.
