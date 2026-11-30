@@ -221,3 +221,18 @@ So **with exponents in 2–8, there is no odd spoof with at most 5 bases at all*
 assumption and no size cap on the bases. The remaining gap is large exponents, where `r(x,e)` is
 within `~x^{−e}` of `x/(x−1)`. The defect identity (§6) is the tool for these: the limit product
 `∏ x/(x−1)` misses `2` by an odd integer `Δ ≥ 1` over `∏(x−1)`.
+
+### 8.2 No all-`k` local obstruction (`scripts/a063880_local_obstruction.py`)
+
+**Extra rule.** The equation `∏σ(x^e) = 2∏(1+x^e)` is an equality of integers. So for every prime
+`ℓ`, the `ℓ`-adic valuations must agree, **and** the `ℓ`-free unit parts must agree modulo `ℓ^j`.
+Each component `(x, e)` contributes a vector `(v₂ diff, unit mod 16, v₃ diff, unit mod 9, v₅ diff,
+unit mod 25)`, and the components must sum (in the monoid) to the vector of the factor `2`. If
+the target were unreachable, this would kill every odd member at once, for all `k`, in the
+style of Subbarao–Warren.
+
+**Result.** There are 8 133 distinct component types (`x < 3000`, `e < 40`), and the target **is
+reachable**. So no argument using only these valuations and characters can rule out odd members
+for all `k`. Together with §8.1 (no spoofs), the obstruction must come from the interaction of
+**size** (archimedean) with exact arithmetic. This is the mechanism of the three-prime sandwich
+proof, and of Dickson/Heath-Brown-type arguments.
