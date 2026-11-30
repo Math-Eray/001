@@ -1410,4 +1410,125 @@ theorem exponentPinning_of_lower_bounds
 
 end UpperBounds
 
+/-! ### The branch `v₂ = v₃ = 2`
+
+If `v₂(n) = v₃(n) = 2`, the remaining squared primes must have ratio product `100/91`. No single
+prime power has ratio `100/91`, so at least two further primes occur squared. As a corollary, no
+even core with three primes contains `3`. -/
+
+section BranchThreeSquared
+
+/-- No prime power `s^c` with `s ≥ 5`, `c ≥ 2` has ratio `σ(s^c)/(1 + s^c) = 100/91`. -/
+theorem ratio_ne_100_91 {s c : ℕ} (hs : s.Prime) (h5 : 5 ≤ s) (hc : 2 ≤ c) :
+    ratio s c ≠ 100 / 91 := by
+  intro h
+  by_cases h13 : 13 ≤ s
+  · have := (ratio_lt hs (e := c)).trans_le (div_sub_one_le (by norm_num) h13)
+    rw [h] at this
+    norm_num at this
+  · have hm := ratio_mono hs hc
+    interval_cases s <;> norm_num at hs
+    · rw [h, ratio_val (by norm_num)] at hm; norm_num at hm
+    · rw [h, ratio_val (by norm_num)] at hm; norm_num at hm
+    · rcases (by omega : c = 2 ∨ 3 ≤ c) with rfl | hc3
+      · rw [ratio_val (by norm_num)] at h; norm_num at h
+      · have := ratio_mono (p := 11) (by norm_num) hc3
+        rw [h, ratio_val (by norm_num)] at this; norm_num at this
+
+theorem sigma_prime_eq {p : ℕ} (hp : p.Prime) : σ 1 (p ^ 1) = 1 + p ^ 1 := by
+  rw [ArithmeticFunction.sigma_one_apply_prime_pow hp]
+  simp [Finset.sum_range_succ, add_comm]
+
+/-- **Branch `v₂ = v₃ = 2`.** If `4 ∣ n`, `v₃(n) = 2` for a member `n`, then at least two primes
+`p ≥ 5` occur in `n` with exponent `≥ 2`. -/
+theorem two_le_card_squared_of_three_sq {n : ℕ} (h : A n) (h2 : 2 ≤ n.factorization 2)
+    (h3 : n.factorization 3 = 2) :
+    2 ≤ (((n.primeFactors.erase 2).erase 3).filter (fun p => 2 ≤ n.factorization p)).card := by
+  have hn : n ≠ 0 := h.1.ne'
+  obtain ⟨ha, -⟩ := factorization_two_eq_and_three_le h h2 (by omega)
+  have m2 : 2 ∈ n.primeFactors := by
+    rw [← Nat.support_factorization]; exact Finsupp.mem_support_iff.2 (by omega)
+  have m3 : 3 ∈ n.primeFactors := by
+    rw [← Nat.support_factorization]; exact Finsupp.mem_support_iff.2 (by omega)
+  have hsplit := split_two_three h m2 m3
+  rw [ha, h3, show σ 1 (2 ^ 2) = 7 by decide, show σ 1 (3 ^ 2) = 13 by decide] at hsplit
+  set S := (n.primeFactors.erase 2).erase 3
+  set T := S.filter (fun p => 2 ≤ n.factorization p)
+  have hSsub : ∀ p ∈ S, p ∈ n.primeFactors := fun p hp =>
+    Finset.mem_of_mem_erase (Finset.mem_of_mem_erase hp)
+  -- primes of `S` outside `T` occur exactly once, so their factors cancel
+  have hrest : ∏ p ∈ S.filter (fun p => ¬ 2 ≤ n.factorization p), σ 1 (p ^ n.factorization p) =
+      ∏ p ∈ S.filter (fun p => ¬ 2 ≤ n.factorization p), (1 + p ^ n.factorization p) := by
+    refine Finset.prod_congr rfl fun p hp => ?_
+    obtain ⟨hpS, hlt⟩ := Finset.mem_filter.1 hp
+    have hpp := Nat.prime_of_mem_primeFactors (hSsub p hpS)
+    have hpos := hpp.factorization_pos_of_dvd hn (Nat.dvd_of_mem_primeFactors (hSsub p hpS))
+    rw [show n.factorization p = 1 by omega]
+    exact sigma_prime_eq hpp
+  rw [← Finset.prod_filter_mul_prod_filter_not S (fun p => 2 ≤ n.factorization p),
+    ← Finset.prod_filter_mul_prod_filter_not S (fun p => 2 ≤ n.factorization p), hrest] at hsplit
+  set PT := ∏ p ∈ T, σ 1 (p ^ n.factorization p)
+  set UT := ∏ p ∈ T, (1 + p ^ n.factorization p)
+  set Q := ∏ p ∈ S.filter (fun p => ¬ 2 ≤ n.factorization p), (1 + p ^ n.factorization p)
+  have hQ : 0 < Q := Finset.prod_pos fun _ _ => by omega
+  have hT : 91 * PT = 100 * UT := by
+    have h' : (91 * PT) * Q = (100 * UT) * Q := by
+      have := hsplit
+      norm_num at this
+      ring_nf at this ⊢
+      linarith
+    exact Nat.eq_of_mul_eq_mul_right hQ h'
+  by_contra hlt
+  rcases (by omega : T.card = 0 ∨ T.card = 1) with h0 | h1
+  · have : T = ∅ := Finset.card_eq_zero.1 h0
+    simp only [PT, UT, this, Finset.prod_empty] at hT
+    omega
+  · obtain ⟨s, hTs⟩ := Finset.card_eq_one.1 h1
+    have hsT : s ∈ T := by rw [hTs]; exact Finset.mem_singleton_self s
+    obtain ⟨hsS, hs2⟩ := Finset.mem_filter.1 hsT
+    have hs := Nat.prime_of_mem_primeFactors (hSsub s hsS)
+    have hs23 : s ≠ 2 ∧ s ≠ 3 := by
+      simp only [S, Finset.mem_erase] at hsS; exact ⟨hsS.2.1, hsS.1⟩
+    have hs5 : 5 ≤ s := by
+      have := hs.two_le
+      rcases (by omega : s = 4 ∨ 5 ≤ s ∨ s = 2 ∨ s = 3) with h4 | h5 | h | h
+      · subst h4; norm_num at hs
+      · exact h5
+      · exact absurd h hs23.1
+      · exact absurd h hs23.2
+    simp only [PT, UT, hTs, Finset.prod_singleton] at hT
+    apply ratio_ne_100_91 hs hs5 hs2
+    unfold ratio
+    have hpos : (0 : ℚ) < 1 + (s : ℚ) ^ n.factorization s := by positivity
+    rw [div_eq_div_iff hpos.ne' (by norm_num)]
+    exact_mod_cast (by linarith : σ 1 (s ^ n.factorization s) * 91 =
+      100 * (1 + s ^ n.factorization s))
+
+/-- **No even three-prime core contains `3`.** If `n` is a member whose prime factors are exactly
+`2, 3, s`, then some exponent is `1`. -/
+theorem not_core_two_three_prime {n s : ℕ} (h : A n) (hS : n.primeFactors = {2, 3, s})
+    (hs : s ≠ 2 ∧ s ≠ 3) (hpow : ∀ p ∈ n.primeFactors, 2 ≤ n.factorization p) : False := by
+  have mem : ∀ p ∈ ({2, 3, s} : Finset ℕ), p ∈ n.primeFactors := fun p hp => hS ▸ hp
+  have h2 := hpow 2 (mem 2 (by simp))
+  have h3 := hpow 3 (mem 3 (by simp))
+  have hsp := hpow s (mem s (by simp))
+  obtain ⟨-, hb⟩ := factorization_two_eq_and_three_le h h2 h3
+  rcases (by omega : n.factorization 3 = 2 ∨ 3 ≤ n.factorization 3) with hb2 | hb3
+  · have hc := two_le_card_squared_of_three_sq h h2 hb2
+    have hsub : ((n.primeFactors.erase 2).erase 3).filter (fun p => 2 ≤ n.factorization p) ⊆
+        {s} := by
+      intro p hp
+      simp only [Finset.mem_filter, Finset.mem_erase, hS, Finset.mem_insert,
+        Finset.mem_singleton] at hp
+      simp only [Finset.mem_singleton]
+      omega
+    have := Finset.card_le_card hsub
+    simp at this
+    omega
+  · obtain ⟨-, -, hone⟩ := eq_108_mul_squarefree h h2 hb3
+    have := hone s (mem s (by simp)) hs.1 hs.2
+    omega
+
+end BranchThreeSquared
+
 end OeisA63880
