@@ -230,6 +230,28 @@ check("D′ 扫描对照: (1,2) 内 q≤60 恰为 {3/2}", h1 == [Fraction(3, 2)]
 from mpmath import log as mlog, exp as mexp
 print("     γ_L = q_k^(1/k):", ", ".join(f"k={k}:{mp.nstr(mexp(mlog(Q[k]) / k), 5)}" for k in (50, 100, 150)),
       "；Lévy 常数", mp.nstr(mexp(pi ** 2 / (12 * mlog(2))), 6))
+# D″（绕开 D 的条件）：f(r-), f(r+) 在 r 同侧，且 μ_min/μ_max > κ_s = K/(1-K), K=(9/4)·9^-s
+def dsec_scan(qmax):
+    worst = (1e300, None); opp = []
+    for q in range(2, qmax + 1):
+        for p in range(3 * q + 1, 4 * q):
+            if gcd(p, q) != 1: continue
+            n, d = p, q; a = []
+            while d: a.append(n // d); n, d = d, n % d
+            s_ = len(a) - 1; vals = []
+            for rep in (a, a[:-1] + [a[-1] - 1, 1]):
+                Pp, Qq = pq(rep); c = [p_ / q_ for p_, q_ in zip(Pp, Qq)]; R = p / q
+                v = c[-1] + 1 / ((R + fsqrt(R * R + 4)) / 2)
+                for t in reversed(c[:-1]): v = t + 1 / v
+                vals.append(v - R)
+            if vals[0] * vals[1] <= 0: opp.append(Fraction(p, q)); continue
+            K = 2.25 * 9.0 ** -s_
+            sc = (min(map(abs, vals)) / max(map(abs, vals))) / (K / (1 - K))
+            if sc < worst[0]: worst = (sc, Fraction(p, q))
+    return opp, worst
+opp, worst = dsec_scan(250)
+check("D″ 扫描: (3,4) 内 q≤250 全部同侧且 μ_min/μ_max > κ_s", not opp and worst[0] > 1,
+      f"最紧 {worst[1]}，比值/κ = {worst[0]:.3f}")
 print("     L 的前 40 个偏商:", aL[:40])
 print("     max a_k (k<150):", max(aL[1:150]))
 
