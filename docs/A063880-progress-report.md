@@ -158,3 +158,38 @@ The program was validated by recovering known components with large exponents, f
    version would first need the primes bounded in terms of `a`, which is what we are missing.
    The realistic route for block 2 is a surface analogue of the sandwich argument, using the
    defect–exponent lemma to make one exponent small. This remains open.
+
+## 5. Where exactly we are stuck, and routes around it (2026-11-30, no new enumeration)
+
+### 5.1 The two sticking points
+* **S1. Partial degeneracies (odd case, block 3, and any fixed-`k` bound).**
+  A degeneracy is a configuration with `∏_{q∈Q} r(q,f_q) = ∏_{p∈S}(1 + (p+1)/(p^{e+1}−1))`.
+  In Pollack's "compactification" view of Dickson-type theorems, these are exactly the
+  *solutions at infinity*:
+  * a prime tending to `∞` contributes a factor `1`;
+  * an exponent tending to `∞` contributes `p/(p−1)`.
+
+  So the obstruction is intrinsic, not an artefact of Heath-Brown's bookkeeping. Fixed-`k`
+  finiteness stands or falls with the absence of such configurations.
+* **S2. The even direction (`a → ∞`).** Here a solution at infinity *does* exist: `r(2,∞) = 2`
+  equals the target. For 2 odd primes the scaled limit is a curve, and the sandwich argument
+  works. For 3 or more it is a surface.
+
+### 5.2 Routes around them
+| route | idea | status |
+|---|---|---|
+| **R1. Cyclotomic matching / Goormaghtigh link** | `108` works via the single coincidence `σ(2²) = 7 = (1+3³)/4`. A primitive term is a perfect matching of cyclotomic prime factors between `∏σ(p^e)` and `2∏(1+p^e)`. New primitive terms need new closed cycles of such coincidences, which are equations of Goormaghtigh / Nagell–Ljunggren type (conjecturally finite, only sporadic solutions known). | reformulation; could make "no new primitive term" **conditional on** Goormaghtigh-type conjectures |
+| **R2. Sparsity instead of non-existence** | A Hornfeck–Wirsing-type bound: the number of primitive terms `≤ X` is `≤ X^{o(1)}`. Wirsing's method works for `σ(n)/n = α`; `σ/σ*` should be similar. | plausible **unconditional** theorem; not started |
+| **R3. abc-conditional finiteness** | Radical bounds (we have `n² < (4k·rad n)^{4^k}` in Lean) combined with abc give finiteness results for multiperfect-type problems in the literature. | conditional; not started |
+| **R4. Exclude S1 for structured cases** | `|S| = 1` is done. `|Q| = 1` reduces to `q \| Z` plus `z(1+q^f) = B·σ(q^{f−2})`, two independent divisibility conditions. | partial |
+
+### 5.3 Could the conjecture be false?
+* **Data.** Eldar: no primitive term other than `108` below `10^18`.
+* **Heuristic.** A powerful `c` has ratio exactly 2 with "probability" about `c^{−1+o(1)}`.
+  Powerful numbers have counting function about `X^{1/2}`, so the expected number of primitive
+  terms is finite, and beyond `10^18` it is about `10^{−9}`.
+* **The usual loophole is a structural family**, like Euclid's family for even perfect numbers.
+  We have **proved** that there is none with at most 3 primes (Lean). Spoofs, the next most
+  likely source, do not exist in the tested ranges.
+* **Verdict.** All evidence points to the conjecture being true, but a counterexample with many
+  primes cannot be excluded by any current method.
