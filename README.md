@@ -5,6 +5,11 @@ AI-assisted work on math conjectures: Lean 4 formal verification and public writ
 
 ## 论文 / Papers
 
+### ✅ 已解决 / Solved: OEIS A340896 — τ(n²) < 2τ(n) ⟺ n 是素数幂
+- Lean 证明与审查 / Lean proof and review: [results/oeis-a340896/](results/oeis-a340896/)
+- 状态：猜想已被完整证明并通过 Lean 内核验证（无 sorry，仅标准公理）。论文（中英双版）撰写中。
+- Status: the conjecture is fully proved and Lean-kernel-verified (no sorry, standard axioms only). Bilingual note in preparation.
+
 ### On OEIS A245212: A Reduction Identity, the Prime-Power Case, and a Lean Formalization
 - 英文版 PDF (English): [A245212-en.pdf](results/oeis-a245212/paper/A245212-en.pdf)
 - 中文版 PDF (中文版): [A245212-zh.pdf](results/oeis-a245212/paper/A245212-zh.pdf)
