@@ -275,6 +275,17 @@ for d_ in range(2, 61):
         j_ += 1
 check("定理 R 的条件沿 L* 前缀成立（d=2..60）: D_R 比值 > 1 且 D_0", minDR > 1 and minD0 > 0,
       f"min D_R 比值 {mp.nstr(minDR, 4)}；min |w_p-ρ_p|·q_d² = {mp.nstr(minD0, 3)}")
+# Round 9（路线 E3 的观察）：有理数 z 的像 f(z) 的连分数长度远大于 z 的（数值观察，不是证明）
+random.seed(7); worst_ratio = 1e9
+for _ in range(600):
+    a_ = [3, 3, 1] + [random.choice([1, 1, 1, 2, 2, 3, 4, 6, 10, 30, 200]) for _ in range(random.randint(0, 10))]
+    if a_[-1] == 1: a_[-1] = 2
+    v_ = Fraction(a_[-1])
+    for t in reversed(a_[:-1]): v_ = t + 1 / v_
+    y_ = f_exact(v_); n_, d_ = y_.numerator, y_.denominator; b_ = []
+    while d_: b_.append(n_ // d_); n_, d_ = d_, n_ % d_
+    worst_ratio = min(worst_ratio, (len(b_) - 1) / (len(a_) - 1))
+check("观察: depth(f(z)) ≥ 2·depth(z)（600 个随机有理数 z ∈ C_2）", worst_ratio >= 2, f"最小比值 {worst_ratio:.2f}")
 print("     L 的前 40 个偏商:", aL[:40])
 print("     max a_k (k<150):", max(aL[1:150]))
 
