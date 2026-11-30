@@ -191,6 +191,45 @@ check("有理点附加项问题如预期存在（引理 E 是必要的）", bool
 dstar_fail = [k for k in range(2, NTERMS - 4)
               if (aL[k + 1] + 1) ** 2 * (aL[k + 2] + 2) * (aL[k + 3] + 1) >= 4 * 9 ** k]
 check(f"(D*) 对 2≤k<{NTERMS-4} 成立", not dstar_fail, "失败 k=" + str(dstar_fail[:10]))
+
+# ---------------------------------------------------------------- 7. Round 2：有理轨道、D′ 扫描、γ_L
+from math import gcd, sqrt as fsqrt
+def f_exact(r):
+    n, d = r.numerator, r.denominator; a = []
+    while d: a.append(n // d); n, d = d, n % d
+    Pp, Qq = pq(a); c = [Fraction(p, q) for p, q in zip(Pp, Qq)]
+    v = c[-1]
+    for t in reversed(c[:-1]): v = t + 1 / v
+    return v
+for r0 in (Fraction(7, 2), Fraction(22, 7), Fraction(39, 10)):
+    r = r0; ds = []
+    for _ in range(3):
+        r = f_exact(r); ds.append(abs(mpf(r.numerator) / r.denominator - L))
+    check(f"有理起点 {r0} 的精确轨道收敛到 L", ds[-1] < mpf(10) ** -6, " ".join(mp.nstr(d_, 2) for d_ in ds))
+
+def straddle_scan(lo_int, qmax):
+    hits = []; best = (9.0, None)
+    for q in range(2, qmax + 1):
+        for p in range(lo_int * q + 1, (lo_int + 1) * q):
+            if gcd(p, q) != 1: continue
+            n, d = p, q; a = []
+            while d: a.append(n // d); n, d = d, n % d
+            vals = []
+            for rep in (a, a[:-1] + [a[-1] - 1, 1]):
+                Pp, Qq = pq(rep); c = [p_ / q_ for p_, q_ in zip(Pp, Qq)]; R = p / q
+                v = c[-1] + 1 / ((R + fsqrt(R * R + 4)) / 2)
+                for t in reversed(c[:-1]): v = t + 1 / v
+                vals.append(v - R)
+            if vals[0] * vals[1] <= 0: hits.append(Fraction(p, q))
+            m_ = min(abs(vals[0]), abs(vals[1]))
+            if m_ < best[0]: best = (m_, Fraction(p, q))
+    return hits, best
+h3, b3 = straddle_scan(3, 300); h1, _ = straddle_scan(1, 60)
+check("D′ 扫描: (3,4) 内 q≤300 无骑线不动有理数", not h3, f"最近 {b3[1]}，|f(r±)-r|={b3[0]:.2e}")
+check("D′ 扫描对照: (1,2) 内 q≤60 恰为 {3/2}", h1 == [Fraction(3, 2)], str(h1))
+from mpmath import log as mlog, exp as mexp
+print("     γ_L = q_k^(1/k):", ", ".join(f"k={k}:{mp.nstr(mexp(mlog(Q[k]) / k), 5)}" for k in (50, 100, 150)),
+      "；Lévy 常数", mp.nstr(mexp(pi ** 2 / (12 * mlog(2))), 6))
 print("     L 的前 40 个偏商:", aL[:40])
 print("     max a_k (k<150):", max(aL[1:150]))
 
