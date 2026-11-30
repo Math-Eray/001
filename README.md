@@ -46,6 +46,7 @@ Proves the power-of-two direction, a reduction identity, and the prime-power cas
   - **不存在只含三个奇素数的核心**（`card_primeFactors_ne_three_of_odd`）
   - 局部同余（`local_congruences`）：p^e ∥ n（e ≥ 2）、m = n/p^e 时，p^e ∣ σ(m) + 2(p−1)σ*(m)，p ∣ 2σ*(m) − σ(m)，p^{e−1} < 2σ*(m)
   - 梅森种子同余（`seed_left` / `seed_right`）：a = v₂(n)，q ≠ 3 为奇素数。若 q ∣ 2^{a+1}−1，则 q 整除某个 1+p^e；若 q ∣ 2^a+1，则 q 整除某个 σ(p^e)
+  - 分支 v₂ = v₃ = 2 至少还需 2 个平方素数（`two_le_card_squared_of_three_sq`）；含 3 的偶数三素数核心不存在（`not_core_two_three_prime`）
   - 序列中没有无平方因子数（`not_squarefree_of_A`）
 - 计算机辅助（严格，尚未 Lean 化）/ Computer-assisted (exact, not yet in Lean):
   - **不存在只含四个奇素数的核心**（[scripts/a063880_oddk.py](scripts/a063880_oddk.py)）

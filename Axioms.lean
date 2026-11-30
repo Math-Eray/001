@@ -27,3 +27,6 @@ open OeisA245212
 #print axioms OeisA63880.factorization_two_eq_and_three_le
 #print axioms OeisA63880.eq_108_mul_squarefree
 #print axioms OeisA63880.exponentPinning_of_lower_bounds
+#print axioms OeisA63880.ratio_ne_100_91
+#print axioms OeisA63880.two_le_card_squared_of_three_sq
+#print axioms OeisA63880.not_core_two_three_prime
