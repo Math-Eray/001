@@ -1179,4 +1179,79 @@ theorem local_congruences {n p : ℕ} (h : A n) (hp : p.Prime) (he : 2 ≤ n.fac
 
 end LocalCongruence
 
+/-! ### Seed congruences for the power of 2
+
+Write `a = v₂(n)`. The 2-part contributes `σ(2^a) = 2^(a+1) - 1` on the left and `1 + 2^a` on
+the right. Their gcd divides `3`, so every other odd prime of `2^(a+1) - 1` must be absorbed by
+some `1 + p^e`, and every other odd prime of `2^a + 1` by some `σ(p^e)`, with `p` an odd prime
+of `n`. -/
+
+section Seed
+
+theorem sigma_two_pow (a : ℕ) : σ 1 (2 ^ a) + 1 = 2 ^ (a + 1) := by
+  simpa using sigma_prime_pow_mul_sub_one_add_one Nat.prime_two a
+
+/-- A prime dividing both `2^(a+1) - 1` and `2^a + 1` divides `3`. -/
+theorem dvd_three_of_dvd_seed {q a : ℕ} (h1 : q ∣ σ 1 (2 ^ a)) (h2 : q ∣ 1 + 2 ^ a) : q ∣ 3 := by
+  have hs := sigma_two_pow a
+  have : 3 + σ 1 (2 ^ a) = 2 * (1 + 2 ^ a) := by rw [pow_succ] at hs; omega
+  exact (Nat.dvd_add_right h1).1 (by rw [add_comm, this]; exact dvd_mul_of_dvd_right h2 2)
+
+/-- The prime-power equation with the factor at `2` split off. -/
+theorem seed_split {n : ℕ} (h : A n) (h2 : 2 ∈ n.primeFactors) :
+    σ 1 (2 ^ n.factorization 2) *
+        ∏ p ∈ n.primeFactors.erase 2, σ 1 (p ^ n.factorization p) =
+      2 * ((1 + 2 ^ n.factorization 2) *
+        ∏ p ∈ n.primeFactors.erase 2, (1 + p ^ n.factorization p)) := by
+  have hprod := (A_iff_prod h.1.ne').1 h
+  simp only [Finsupp.prod, Nat.support_factorization] at hprod
+  rw [Finset.mul_prod_erase _ (fun p => σ 1 (p ^ n.factorization p)) h2,
+    Finset.mul_prod_erase _ (fun p => 1 + p ^ n.factorization p) h2]
+  exact hprod
+
+/-- **Seed congruence, left.** An odd prime `q ≠ 3` dividing `2^(a+1) - 1 = σ(2^a)`, with
+`a = v₂(n)`, divides `1 + p^(v_p(n))` for some odd prime `p ∣ n`. -/
+theorem seed_left {n q : ℕ} (h : A n) (hq : q.Prime) (hq2 : q ≠ 2) (hq3 : q ≠ 3)
+    (hdvd : q ∣ σ 1 (2 ^ n.factorization 2)) :
+    ∃ p ∈ n.primeFactors.erase 2, q ∣ 1 + p ^ n.factorization p := by
+  by_cases h2 : 2 ∈ n.primeFactors
+  · have hsplit := seed_split h h2
+    have : q ∣ 2 * ((1 + 2 ^ n.factorization 2) *
+        ∏ p ∈ n.primeFactors.erase 2, (1 + p ^ n.factorization p)) :=
+      hsplit ▸ dvd_mul_of_dvd_left hdvd _
+    rcases (Nat.Prime.dvd_mul hq).1 this with h' | h'
+    · exact absurd ((Nat.prime_dvd_prime_iff_eq hq Nat.prime_two).1 h') hq2
+    rcases (Nat.Prime.dvd_mul hq).1 h' with h'' | h''
+    · exact absurd ((Nat.prime_dvd_prime_iff_eq hq Nat.prime_three).1
+        (dvd_three_of_dvd_seed hdvd h'')) hq3
+    · exact (Prime.dvd_finset_prod_iff hq.prime _).1 h''
+  · have h0 : n.factorization 2 = 0 :=
+      Finsupp.notMem_support_iff.1 (by rwa [Nat.support_factorization])
+    rw [h0, pow_zero, ArithmeticFunction.sigma_one_apply] at hdvd
+    simp at hdvd
+    exact absurd hdvd hq.one_lt.ne'
+
+/-- **Seed congruence, right.** An odd prime `q ≠ 3` dividing `2^a + 1`, with `a = v₂(n)`,
+divides `σ(p^(v_p(n)))` for some odd prime `p ∣ n`. -/
+theorem seed_right {n q : ℕ} (h : A n) (hq : q.Prime) (hq2 : q ≠ 2) (hq3 : q ≠ 3)
+    (hdvd : q ∣ 1 + 2 ^ n.factorization 2) :
+    ∃ p ∈ n.primeFactors.erase 2, q ∣ σ 1 (p ^ n.factorization p) := by
+  by_cases h2 : 2 ∈ n.primeFactors
+  · have hsplit := seed_split h h2
+    have : q ∣ σ 1 (2 ^ n.factorization 2) *
+        ∏ p ∈ n.primeFactors.erase 2, σ 1 (p ^ n.factorization p) :=
+      hsplit ▸ dvd_mul_of_dvd_right (dvd_mul_of_dvd_left hdvd _) 2
+    rcases (Nat.Prime.dvd_mul hq).1 this with h' | h'
+    · exact absurd ((Nat.prime_dvd_prime_iff_eq hq Nat.prime_three).1
+        (dvd_three_of_dvd_seed h' hdvd)) hq3
+    · exact (Prime.dvd_finset_prod_iff hq.prime _).1 h'
+  · have h0 : n.factorization 2 = 0 :=
+      Finsupp.notMem_support_iff.1 (by rwa [Nat.support_factorization])
+    rw [h0, pow_zero] at hdvd
+    have : q ≤ 2 := Nat.le_of_dvd (by norm_num) hdvd
+    have := hq.two_le
+    omega
+
+end Seed
+
 end OeisA63880
