@@ -3,12 +3,11 @@
 目录里的文件：
   PROOF.md   证明骨架，带 STATUS 行。这是你唯一的“成果”文件。
   NOTES.md   计算笔记、反例、数值表。
-  verify.py  数值 ground truth。每轮结束前必须 `python3 verify.py` 全部通过。
+  verify.py  数值 ground truth。每轮结束前必须 `python3 verify.py` 和 `python3 verify_rigorous.py` 全部通过。
 
 每一轮做的事：
   1. 读 PROOF.md 的 STATUS 行，挑一个 OPEN 或 NUMERICAL ONLY 的引理。
      建议顺序：E（无理性保持，Pringsheim/Tietze 型判据）
-              → C（区间算术严格化，可新写 verify_rigorous.py）
               → D′（PROOF §5 (i)：“骑线可恢复” + 没有有理数 r 夹在 f(r-) 与 f(r+) 之间）。
   2. 写出完整证明，或者写出精确的障碍（哪个不等式不成立、反例数值是多少），更新 STATUS。
   3. 新出现的每个数值断言，都要在 verify.py 里加对应的 check。
