@@ -784,3 +784,39 @@ genuinely different tool. Candidates:
    `≡ 1 (mod 4)`, while `N = 2^{a+1}−1`.
 2. An upper bound on `#{(u,v,w)}` combined with the heuristic. This gives density results only,
    not a proof.
+## 16. Balanced patterns: local and cyclotomic-shape attempts (negative result)
+
+**Local test** (`scripts/a063880_k3_local.py`). For the seven balanced patterns and every prime
+power `m` among 3, 9, 27, 5, 25, 7, 49 and the primes 11–97, we computed the classes
+`a mod ord_m(2)` for which there are units `u, v, w (mod m)` with
+
+  `N·∏σ ≡ (N+3)·∏(1+q^e) (mod m)`.
+
+Then we intersected over `m`, since `a` is shared. **Every class of `a` survives for every
+pattern. There is no local obstruction.**
+
+**Cyclotomic prime shapes.** In the reduced equation `N ∏A = (N+3) ∏B`, we have
+`gcd(N, N+3) | 3`. So every prime `ℓ ≠ 3` dividing `N` must divide some `B`, a product of values
+`Φ_m(q)`, and then `ℓ ≡ 1 (mod m)` or `ℓ | m`. Likewise, odd primes dividing `2^a+1` must divide
+`∏A`. For `(3,3,4)` this means:
+
+* primes of `2^{a+1}−1`, other than 3, must be `≡ 1 (mod 6)` or `≡ 1 (mod 8)`;
+* odd primes of `2^a+1` must be `≡ 1 (mod 4)` or `≡ 1 (mod 5)`, or equal to 5, with 3 balanced
+  3-adically: `v₃(a+1) − v₃(a) = #{exponent-3 primes ≡ 2 mod 3} ≥ 0`.
+
+These conditions restrict `a` to a thin set, but they cannot be shown to be empty. For example,
+for `a` with `a+1` prime, a Mersenne prime `2^{a+1} − 1` is `≡ 7 (mod 24)`, which is allowed.
+Proving emptiness would require statements about the prime factorisation of `2^m ± 1` of the same
+kind as open problems on Mersenne numbers.
+
+**Assessment.** The seven balanced patterns `(2,3,3)`, `(2,5,7)`, `(3,3,4)`, `(3,3,6)`, `(3,5,5)`,
+`(4,5,7)` and `(4,7,9)` are closed under every elementary tool tried so far:
+
+* Runge and cluster defects, with sign, parity and Lemma C;
+* the cyclotomic reduction;
+* divisibility;
+* local congruences;
+* prime shapes.
+
+They are where 2b for `k = 3` meets the difficulty that is typical of odd-perfect-number-type
+problems.
