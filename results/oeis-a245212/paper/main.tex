@@ -1,0 +1,259 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath, amssymb, amsthm, hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+
+\title{On OEIS A245212: A Reduction Identity, the Prime-Power Case,\\
+and a Lean Formalization}
+\author{Ray Tian\\
+Honours Mathematics, University of Waterloo, Waterloo, Ontario, Canada\\
+\texttt{r42tian@uwaterloo.ca}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\tau(n)$ be the number of divisors of $n$ and $\sigma(n)$ the sum of its
+divisors, and define
+$a(n) = n\tau(n) - \sum_{d \mid n,\, d < n} d\,\tau(d)$ (OEIS A245212).
+It is conjectured that $a(n) = \sigma(n)$ if and only if $n$ is a power of $2$.
+We prove three parts of this conjecture and reduce the remaining part to an
+explicit condition. First, $a(2^k) = \sigma(2^k)$ for all $k$. Second, we prove
+the reduction identity
+$a(n) - \sigma(n) = \sum_{d \mid n} \frac{n}{d}\,\bigl(2d - 1 - \sigma(d)\bigr)$,
+in which the zeros of $2d - 1 - \sigma(d)$ are exactly the almost perfect
+numbers. Third, for prime powers,
+$a(p^e) - \sigma(p^e) = (p-2)\sum_{k<e} (k+1)p^k$, so the conjecture holds
+whenever $n$ is a prime power. Writing $n = 2^k m$ with $m$ odd, we also obtain
+the exact criterion
+$a(n) - \sigma(n) = Q(m)\bigl(2^{k+1} - 1\bigr) - P(m)\bigl(1 + k\,2^{k+1}\bigr)$
+for two explicit divisor sums $P(m), Q(m) > 0$; in particular there is no
+solution with $m$ prime. The forward direction of the conjecture remains open:
+the identity shows that it is entangled with almost-perfect-type zeros, and a
+computation finds no counterexample for $n \le 2 \cdot 10^7$. All stated
+results except the conjectural forward direction are formalized in Lean~4,
+depending only on the standard axioms.
+\end{abstract}
+
+\section{Introduction}
+
+For a positive integer $n$, let $\tau(n)$ denote the number of positive
+divisors of $n$ and $\sigma(n)$ their sum. Define
+\[
+a(n) \;=\; n\,\tau(n) \;-\; \sum_{\substack{d \mid n \\ d < n}} d\,\tau(d).
+\]
+This is OEIS sequence A245212 \cite{oeis245212}, where the formula
+$a(n) = 2n\tau(n) - \sum_{d \mid n} d\,\tau(d)$ is already recorded; we use
+whichever form is convenient. The following conjecture is stated there.
+
+\begin{quote}
+\textbf{Conjecture.} For $n \ge 1$, $a(n) = \sigma(n)$ if and only if $n$ is a
+power of $2$.
+\end{quote}
+
+\noindent The implication $\Leftarrow$ is proved in Section~4, and the
+implication $\Rightarrow$ is proved when $n$ is a prime power in Section~3.
+The general case of $\Rightarrow$ remains open. Section~2 proves a reduction
+identity that locates the difficulty precisely: the difference
+$a(n) - \sigma(n)$ is a divisor sum whose summand vanishes exactly at the
+almost perfect numbers, and Section~5 turns the identity into an exact
+criterion in terms of the odd part of $n$. Section~6 reports a computation,
+and Section~7 describes a formalization of all proved statements in Lean~4.
+
+We write $f * g$ for the Dirichlet convolution
+$(f * g)(n) = \sum_{d \mid n} f(d)\, g(n/d)$, and $\mathbf{1}$ for the constant
+function $1$. Recall $\sigma = \mathrm{id} * \mathbf{1}$ and
+$n\,\tau(n) = (\mathrm{id} * \mathrm{id})(n)$.
+
+\section{The reduction identity}
+
+\begin{theorem}\label{thm:identity}
+For all $n \ge 1$,
+\[
+a(n) - \sigma(n) \;=\; \sum_{d \mid n} \frac{n}{d}\, h(d),
+\qquad\text{where}\qquad h(d) = 2d - 1 - \sigma(d).
+\]
+\end{theorem}
+
+\begin{proof}
+Put $f = \mathrm{id} * \mathrm{id}$, so $f(n) = n\tau(n)$, and
+$F = f * \mathbf{1}$, so $F(n) = \sum_{d \mid n} d\,\tau(d)$ and
+$a = 2f - F$. Since $F = \mathrm{id} * (\mathrm{id} * \mathbf{1})
+= \mathrm{id} * \sigma$, we have $a - \sigma = 2f - \mathrm{id} * \sigma - \sigma$.
+On the other hand, with $h = 2\,\mathrm{id} - \mathbf{1} - \sigma$,
+\[
+\mathrm{id} * h \;=\; 2\,(\mathrm{id} * \mathrm{id}) \;-\; \mathrm{id} * \mathbf{1}
+\;-\; \mathrm{id} * \sigma \;=\; 2f - \sigma - \mathrm{id} * \sigma,
+\]
+which agrees with $a - \sigma$. Expanding $(\mathrm{id} * h)(n)$ gives the
+stated sum.
+\end{proof}
+
+\begin{remark}
+$h(d) = 0$ if and only if $\sigma(d) = 2d - 1$, i.e.\ if and only if $d$ is an
+\emph{almost perfect number}. The only known almost perfect numbers are the
+powers of $2$ \cite{oeis000079}, and whether any others exist is a classical
+open problem. However, Theorem~\ref{thm:identity} does \emph{not} reduce the
+conjecture to that problem: $h(d) > 0$ for deficient $d$ and $h(d) < 0$ for
+abundant $d$, so the sum in Theorem~\ref{thm:identity} can vanish by
+cancellation across divisors. We say the forward direction is
+\emph{entangled} with the almost perfect problem, not equivalent to it.
+A warning is in order: $a$ itself is not multiplicative. Indeed
+$a(6) = 13 \ne 15 = a(2)\,a(3)$, and $a(n) \ge \sigma(n)$ fails in general,
+e.g.\ $a(12) = 25 < 28 = \sigma(12)$. Any proof of the forward direction must
+therefore work with the identity, not with prime-power factorization of $a$.
+\end{remark}
+
+\section{Prime powers}
+
+\begin{theorem}\label{thm:primepow}
+For every prime $p$ and every $e \ge 0$,
+\[
+a(p^e) - \sigma(p^e) \;=\; (p-2) \sum_{k=0}^{e-1} (k+1)\, p^k.
+\]
+\end{theorem}
+
+\begin{proof}
+The divisors of $p^e$ are $p^0, \dots, p^e$ and $\tau(p^i) = i+1$, so
+$a(p^e) = 2(e+1)p^e - \sum_{i=0}^{e} (i+1)p^i$ and
+$\sigma(p^e) = \sum_{i=0}^{e} p^i$. Let $D(e) = a(p^e) - \sigma(p^e)$. Then
+$D(0) = 0$ and, for $e \ge 1$,
+\[
+D(e) - D(e-1) = 2(e+1)p^e - 2e\,p^{e-1} - (e+1)p^e - p^e
+= e\,p^{e-1}(p-2).
+\]
+Summing the differences gives
+$D(e) = (p-2) \sum_{j=1}^{e} j\, p^{j-1}$, which is the stated formula after
+reindexing.
+\end{proof}
+
+\begin{corollary}
+If $a(p^e) = \sigma(p^e)$ then $e = 0$ or $p = 2$. In other words, the
+conjecture holds whenever $n$ is a prime power.
+\end{corollary}
+
+\begin{proof}
+For $p = 2$ the right side of Theorem~\ref{thm:primepow} is $0$. For odd $p$
+and $e \ge 1$ it is positive, since already the term $k = 0$ of the sum
+equals $1$.
+\end{proof}
+
+The local sums $\sum_{j \le e} (j+1) x^j$ appearing here also occur, in a
+multiplicative framework for the sister sequence A245211, in \cite{zenodo};
+the difference formula of Theorem~\ref{thm:primepow} itself does not seem to
+appear in the literature.
+
+\section{Powers of two}
+
+\begin{theorem}\label{thm:pow2}
+For all $k \ge 0$, $a(2^k) = \sigma(2^k) = 2^{k+1} - 1$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:primepow} with $p = 2$, or directly: the identity
+$\sum_{i=0}^{k} (i+1) 2^i = k\, 2^{k+1} + 1$ gives
+$a(2^k) = 2(k+1)2^k - (k\,2^{k+1} + 1) = 2^{k+1} - 1 = \sigma(2^k)$.
+\end{proof}
+
+\noindent This proves the direction $\Leftarrow$ of the conjecture.
+
+\section{The odd part: an exact criterion}
+
+For odd $m > 1$ define two positive divisor sums
+\[
+P(m) = \sum_{\substack{d \mid m \\ d < m}} d\,\tau(d),
+\qquad
+Q(m) = \sum_{d \mid m} (m - d) \;=\; m\,\tau(m) - \sigma(m).
+\]
+
+\begin{theorem}\label{thm:criterion}
+Let $n = 2^k m$ with $k \ge 0$ and $m$ odd. Then
+\[
+a(n) - \sigma(n) \;=\; Q(m)\,\bigl(2^{k+1} - 1\bigr) \;-\; P(m)\,\bigl(1 + k\,2^{k+1}\bigr).
+\]
+Consequently $a(n) = \sigma(n)$ if and only if
+$\dfrac{Q(m)}{P(m)} = k + \dfrac{k+1}{2^{k+1} - 1}$ (for $m > 1$).
+\end{theorem}
+
+\begin{proof}
+Using $\sum_{i=0}^{k} (i+1) 2^i = k\,2^{k+1} + 1$ and the fact that the divisors
+of $n$ are the numbers $2^i d$ with $0 \le i \le k$ and $d \mid m$,
+\[
+\sum_{e \mid n} e\,\tau(e)
+= \Bigl(\sum_{i=0}^{k} (i+1) 2^i\Bigr) \Bigl(\sum_{d \mid m} d\,\tau(d)\Bigr)
+= \bigl(k\,2^{k+1} + 1\bigr)\bigl(P(m) + m\tau(m)\bigr).
+\]
+Also $2n\tau(n) = 2^{k+1}(k+1)\, m\tau(m)$ and
+$\sigma(n) = (2^{k+1} - 1)\,\sigma(m) = (2^{k+1} - 1)\bigl(m\tau(m) - Q(m)\bigr)$.
+In $a(n) - \sigma(n) = 2n\tau(n) - \sum_{e \mid n} e\tau(e) - \sigma(n)$ the
+coefficient of $m\tau(m)$ is
+$2^{k+1}(k+1) - (k\,2^{k+1} + 1) - (2^{k+1} - 1) = 0$,
+leaving exactly the stated expression.
+\end{proof}
+
+\begin{corollary}
+There is no solution of $a(n) = \sigma(n)$ with $n = 2^k m$ and $m$ prime.
+\end{corollary}
+
+\begin{proof}
+For prime $m$, $P(m) = 1$ and $Q(m) = m - 1$, so $Q(m)/P(m) = m - 1$ is an
+integer $\ge 2$. But the right side of the criterion equals $1$ when $k = 0$
+and lies strictly between $k$ and $k+1$ when $k \ge 1$; it never takes an
+integer value $\ge 2$.
+\end{proof}
+
+\noindent The remaining difficulty is concentrated in composite odd $m$,
+particularly when $m$ has abundant divisors, where no argument is currently
+known.
+
+\section{Computation}
+
+A sieve-style computation of $\tau$, $\sigma$ and $a$ found no counterexample
+to the conjecture for $n \le 2 \cdot 10^7$: for every such $n$,
+$a(n) = \sigma(n)$ holds exactly for the powers of $2$. The identity of
+Theorem~\ref{thm:identity} was additionally checked for $n \le 2 \cdot 10^5$.
+
+\section{Formalization in Lean}
+
+All results above other than the conjectural forward direction are formalized
+in Lean~4 (toolchain \texttt{leanprover/lean4:v4.33.1}, Mathlib as pinned by
+the formal-conjectures repository \cite{fc}, on whose statement of the
+conjecture, \texttt{OeisA245212.conjecture}, the formalization is based).
+The principal lemmas are \texttt{a\_two\_pow} (Theorem~\ref{thm:pow2}),
+\texttt{a\_sub\_sigma\_eq\_sum} (Theorem~\ref{thm:identity}),
+\texttt{a\_sub\_sigma\_prime\_pow} (Theorem~\ref{thm:primepow}) and
+\texttt{eq\_of\_a\_prime\_pow\_eq\_sigma}. Each depends only on the standard
+axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound},
+as reported by \texttt{\#print axioms}; the forward direction is left as the
+single \texttt{sorry} in the formal statement, so the full conjecture in Lean
+still depends on \texttt{sorryAx}, as it should. The code is available at
+\url{https://github.com/Math-Eray/001} under \texttt{results/oeis-a245212/}.
+
+\section*{Acknowledgments}
+The Lean formalization was produced with the assistance of Claude (Anthropic)
+under the author's direction. All results were independently re-verified,
+including the numerical checks of Sections~3 and~5 and a literature search
+confirming that the identity of Theorem~\ref{thm:identity} and the observation
+of Section~5 do not appear in prior work on this sequence family.
+
+\begin{thebibliography}{9}
+\bibitem{oeis245212} OEIS Foundation, \emph{The On-Line Encyclopedia of Integer
+Sequences}, sequence A245212. \url{https://oeis.org/A245212}
+\bibitem{oeis245211} OEIS Foundation, sequence A245211.
+\url{https://oeis.org/A245211}
+\bibitem{oeis245214} OEIS Foundation, sequence A245214 (comment of A.~Eldar,
+2024). \url{https://oeis.org/A245214}
+\bibitem{oeis000079} OEIS Foundation, sequence A000079 (powers of $2$; the
+known almost perfect numbers). \url{https://oeis.org/A000079}
+\bibitem{zenodo} \emph{A Single-Cycle Reduction for a Weighted Divisor
+Equation} (on sequence A245211), Zenodo, 2026.
+\url{https://zenodo.org/records/22882458}
+\bibitem{fc} Google DeepMind, \emph{formal-conjectures} repository,
+\texttt{FormalConjectures/OEIS/245212.lean}.
+\url{https://github.com/google-deepmind/formal-conjectures}
+\end{thebibliography}
+
+\end{document}
