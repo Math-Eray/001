@@ -12,6 +12,11 @@ open OeisA63880
 #print axioms OeisA63880.not_core_of_three_odd_primes
 #print axioms OeisA63880.card_primeFactors_ne_three_of_odd
 #print axioms OeisA63880.three_adic_identity
+#print axioms OeisA63880.t1_odd
+#print axioms OeisA63880.ratio_lt_limit
+#print axioms OeisA63880.one_lt_ratio
+#print axioms OeisA63880.prod_ratio_lt_limit
+#print axioms OeisA63880.one_lt_prod_ratio
 open OeisA245212
 #print axioms a_six_ne_mul
 #print axioms a_eq
