@@ -261,3 +261,34 @@ That is, the sandwich proof finds a function that is integral at every solution 
 near `C_2`. **The task for `k ≥ 3` is to find the analogous function for `C_k`.** Degree counting
 shows that `C_k` itself equals a degree-`(k−1)` expression on `X_k`, so for `k ≥ 3` one must
 divide out further. This is the precise open step for 2b.
+
+## 8. Route 2a: solutions at infinity (computed on the user's machine, 2026-11-30)
+
+**Reformulation.** Every degeneracy that Heath-Brown's iteration can meet is a *solution at
+infinity* of the membership equation:
+
+  `∏_{F} r(p,e) · ∏_{S} p/(p−1) = 2`, with `S ≠ ∅`
+
+(primes in `S` carry "exponent `∞`"). If none exist with at most `k` components, the iteration
+gives an effective bound for cores with `k` primes. The even case needs the same with target
+`(N+3)/N`: if the odd primes split into scales, the small-scale cluster faces exactly this
+problem. So **2a is also the core of 2b**.
+
+**Exact search** (`scripts/a063880_infinity.py`; large-exponent classes with interval
+refinement; full leaves with upper end exactly equal to the target are recorded):
+
+| target | components | nodes | solutions at infinity |
+|---|---|---|---|
+| `2` (odd case) | ≤ 5 | 2 955 257 (37 s) | **none** |
+| `100/91` (block 3) | ≤ 4 | 1 797 667 (20 s) | **none** |
+
+**Validation.** Targets built from known configurations, such as `r(3,3)·5/4` and
+`5/4·r(7,3)·13/12`, are recovered. The program also found an unrequested coincidence,
+`r(3,2)·7/6 = r(3,5)·61/60 = 91/60`. So solutions at infinity **do exist for other targets**,
+and 2a is a genuine arithmetic statement about the targets `2`, `100/91` and `(N+3)/N`, not a
+formal triviality.
+
+**Consequence.** No new range for the conjecture: `k ≤ 5` was already settled. But the open
+problem is now sharp. 2a for all `k` is the statement that the specific target `2` (resp.
+`100/91`, `(N+3)/N`) is not a "limit value" of the multiplicative system `{r(p,e)} ∪ {p/(p−1)}`.
+That is again a statement about all `k`, i.e. the same barrier in a cleaner form.
