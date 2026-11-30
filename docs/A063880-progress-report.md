@@ -742,3 +742,45 @@ Divisibility uses the reduced cyclotomic form of `r(q,e)`:
 
 The only common factor of numerator and denominator is `Φ₂`. Each reduced denominator must divide
 `N` times the other two reduced numerators, up to a bounded factor.
+
+## 15. Cyclotomic reduction: 39 → 28 patterns; the attempt on `(3,3,4)`
+
+**Observation.** For odd `e`, the numerator and denominator of `r(q,e) = σ(q^e)/(1+q^e)` share
+the factor `Φ₂(q) = q+1`, and only that factor (as polynomials). So the integer `Q_{F,S,L}` stays
+an integer after dividing by `q+1` for every prime in `F` with odd exponent. In the exponent
+inequalities, the height of such a prime drops from `e·x` to `(e−1)·x`. Rerunning
+`scripts/a063880_k3_polytope.py 30 reduce` gives **28 surviving patterns**:
+
+```
+(2,2,15) (2,3,3) (2,3,11) (2,4,15) (2,5,7) (2,6,15) (2,7,9) (2,7,13) (2,7,17) (2,8,15) (2,11,11)
+(3,3,4) (3,3,6) (3,3,8) (3,3,10) (3,3,12) (3,4,11) (3,5,5) (3,5,9) (3,5,13) (3,6,11)
+(4,4,15) (4,6,15) (4,5,7) (4,7,9) (5,6,7) (5,7,8) (6,7,9)
+```
+
+Seven of them survive at the balanced point: `(2,3,3)`, `(2,5,7)`, `(3,3,4)`, `(3,3,6)`, `(3,5,5)`,
+`(4,5,7)` and `(4,7,9)`.
+
+**Attempt on `(3,3,4)`.** Write `u, v` for the primes with exponent 3 and `w` for the prime with
+exponent 4. The equation is
+
+  `N (u²+1)(v²+1) Φ₅(w) = (N+3)(u²−u+1)(v²−v+1) Φ₈(w)`.
+
+* The following pairs are coprime: `Φ₅(w), Φ₈(w)`; `u²+1, u²−u+1`; `v²+1, v²−v+1`. Hence
+  `Φ₈(w) | N(u²+1)(v²+1)` and `Φ₅(w) | (N+3)(u²−u+1)(v²−v+1)`.
+* So the common ratio `K = N(u²+1)(v²+1)/Φ₈(w)` is an integer. At the balanced point,
+  `K ≈ N`, which is not small.
+* Second-order expansion:
+  `Δ = N·uvw − (N+3)(u−1)(v−1)(w−1) = (N+3)[ (v−1)(w−1)/(u²+1) + (u−1)(w−1)/(v²+1) ] + O(1)`.
+  Turning this into an integer requires multiplying by `(u²+1)(v²+1) ≈ N⁴`. The error term
+  grows by the same factor, so no small integer results.
+
+**Conclusion.** At the balanced point the equation defines a 3-dimensional family of
+near-solutions in which no rational function of bounded height is small. Methods of Runge type
+(including the cyclotomic reduction) are exhausted on these 7 patterns. Closing them needs a
+genuinely different tool. Candidates:
+
+1. Divisibility combined with the prime-factor shape of cyclotomic values. For example, every
+   odd prime factor of `Φ₈(w)` is `≡ 1 (mod 8)`, and every odd prime factor of `u²+1` is
+   `≡ 1 (mod 4)`, while `N = 2^{a+1}−1`.
+2. An upper bound on `#{(u,v,w)}` combined with the heuristic. This gives density results only,
+   not a proof.
