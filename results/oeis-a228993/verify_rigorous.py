@@ -187,5 +187,44 @@ for s in sorted(set(specials)):
     if not ex: bad.append(s)
 check(f"步骤 3: {len(set(specials))} 个特殊有理点全部处理完", not bad, "未处理: " + str(bad))
 
-print(f"\n{'LEMMA C PROVED (computer-assisted)' if ok else 'LEMMA C NOT ESTABLISHED'}   ({time.time()-t0:.1f}s)")
+
+# ------------------------------------------------------------------ 步骤 4（引理 E 的部分结果）：小分母有理数不在 f(X) 中
+# 引理 E-loc：尾组 (p, a_{k+1}≥M) 中的点 x 满足 f(x) ≠ f(ρ^σ)，ρ=[p]。当 ρ²+4 是有理数平方时 f(ρ^σ) 是有理数，
+# 搜索会沿着这个尾组无限细分，此时用 E-loc 直接排除这个尾组。
+from math import gcd, isqrt
+import bisect
+def onesided_rational_limit(pc):
+    rho = cf_value(pc.p)
+    m2 = rho.numerator ** 2 + 4 * rho.denominator ** 2; m = isqrt(m2)
+    if m * m != m2: return None
+    v = Fr(rho.numerator + m, 2 * rho.denominator)
+    c = convergents(pc.p)
+    for t in reversed(c[:-1]): v = t + 1 / v
+    return v
+def exclude_eloc(r, maxn=100000):
+    R = ivq(r); stack = roots(12); n = 0; used = 0
+    while stack:
+        pc = stack.pop(); n += 1
+        if n > maxn: return False, n, used
+        E = pc.enclosure()
+        if E.b < R.a or E.a > R.b: continue
+        if pc.tail is not None and len(pc.p) >= 2 and onesided_rational_limit(pc) == r:
+            used += 1; continue
+        stack.extend(split(pc, 12))
+    return True, n, used
+A_ = [float(a) for a, b in U1]; B_ = [float(b) for a, b in U1]
+def inU_fast(r):
+    x = r.numerator / r.denominator; i = bisect.bisect_right(A_, x + 1e-12) - 1
+    return i >= 0 and x <= B_[i] + 1e-12          # 只用于挑候选；不在包络里的有理数由步骤 1 严格排除
+QMAX = 200
+cands = [Fr(p, q) for q in range(1, QMAX + 1) for p in range(3 * q + 1, 4 * q) if gcd(p, q) == 1 and inU_fast(Fr(p, q))]
+# 严格性：f(X) ⊂ U1（步骤 1），所以 U1 之外的有理数自动不在 f(X) 中；浮点挑选时两端各放宽 1e-12，避免漏掉端点附近的候选
+fails = []; eloc = []
+for r in cands:
+    good_, n_, u_ = exclude_eloc(r)
+    if not good_: fails.append(r)
+    if u_: eloc.append(r)
+check(f"步骤 4: f(X) 包络内 q≤{QMAX} 的 {len(cands)} 个有理数都不在 f(X) 中", not fails,
+      f"用到 E-loc 的: {[str(x) for x in eloc]}；未排除: {fails}")
+print(f"\n{'LEMMA C PROVED + E(q≤200) PROVED (computer-assisted)' if ok else 'LEMMA C NOT ESTABLISHED'}   ({time.time()-t0:.1f}s)")
 sys.exit(0 if ok else 1)

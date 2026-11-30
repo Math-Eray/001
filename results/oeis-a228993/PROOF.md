@@ -12,7 +12,7 @@ STATUS LemmaA: PROVED
 STATUS LemmaB: PROVED
 STATUS LemmaC: PROVED (by hand, uses C0; confirmed by verify_rigorous.py)
 STATUS LemmaD: OPEN — genuine obstacle (infinite Diophantine condition on the limit)
-STATUS LemmaE: OPEN (expected true; rational orbits also converge numerically; worst-case bound is borderline since γ_L≈L)
+STATUS LemmaE: OPEN — partial: E-loc PROVED, f(X) has measure 0 PROVED, no rational with q≤200 in f(X) PROVED (computer-assisted)
 STATUS TheoremT*: PROVED (conditional on D, E)
 STATUS TheoremR: SKETCH (conditional on D″, E) — bypass of D, Round 4
 STATUS LemmaD″: OPEN — weaker than D (9^-2s instead of 9^-s), still an infinite Diophantine condition
@@ -67,6 +67,11 @@ $$f(r^\sigma)=\lim_{x\to r^\sigma,\,x\in X}f(x)=G\big(c_0,\dots,c_{m-1},\,T_r\bi
 *证明。* 当 $x\to r^\sigma$ 时，$x$ 以 $[b_0;\dots,b_m]$ 开头，且 $a_{m+1}(x)\to\infty$；
 $j>m$ 的收敛子落在长度 $\le 1/(a_{m+1}q_m^2)\to0$ 的柱集里，所以都趋于 $r$。
 由引理 A 证明中的尾项压缩，$T_{m+1}(x)\to G(r,r,\dots)=T_r$，从而 $T_m\to r+1/T_r=T_r$。∎
+
+**更正（Round 5）。** 以前我说 $f(r^\pm)$ 总是二次无理数，这是错的。当 $r^2+4$ 是有理数的平方时，$T_r$ 是有理数，
+此时 $f(r^\pm)$ 也是有理数。这种 $r=p/q$ 对应毕达哥拉斯三元组 $(p,2q,m)$。例如：
+- $r=15/4$：$T_r=4$，$f(r^\pm)=55/17,\ 647/200$；
+- $r=91/30$：$T_r=10/3$，一侧的极限为 $33/10$。
 
 一般情况下 $f(r)$ 本身（有限广义连分数）不等于任何一侧的极限。例如 $f(7/2)=23/7\approx3.2857$，
 而 $f(7/2^-)=3.26556$，$f(7/2^+)=3.23444$。
@@ -167,6 +172,47 @@ $f(X)\subset X$，即无理数的像仍是无理数。
   数值上 $\gamma_L=q_k^{1/k}\approx3.29$（$k=290$），Lévy 常数为 3.2758，$L=3.2765$：**恰好在临界点附近**。
   所以只对凸包做最坏估计，原则上就不能处理有理点；必须利用实际轨道中的有理数深度很大这一事实（深度 $m\gg\log q/\log\gamma$）。
 
+### 引理 E 的 Round 5 进展
+
+E 等价于 $f(X)\cap\mathbb Q=\varnothing$。目前得到的结果如下。
+
+**E-meas（已证）。** $f(X)$ 的 Lebesgue 测度为 0。
+
+*证明。* 用全部深度为 $k$ 的柱集覆盖 $X$。由引理 A，每个柱集的像落在长度 $\le\varepsilon_k=\frac98 9^{-(k+1)}|I_k|$ 的区间里。
+所以 $f(X)$ 的外测度 $\le\frac98 9^{-(k+1)}\sum|I_k|=\frac98 9^{-(k+1)}\to0$。∎
+
+粗略估计还给出 Hausdorff 维数 $\le 0.75$，常数尚未仔细核对。所以 $f(X)$ 是一个很“瘦”的类 Cantor 集；E 问的是这个集合里有没有有理数。
+
+**E-loc（已证）。** 设 $\rho=[b_0;\dots,b_m]$ 是有理数，$x\in X$ 以 $b_0,\dots,b_m$ 开头，且 $a_{m+1}(x)=N$。则 $f(x)\ne f(\rho^\sigma)$，
+这里 $\sigma$ 是 $x$ 所在的那一侧。
+
+*证明。* 记 $\Phi(t)=G(c_0,\dots,c_{m-1},t)$，它是单射（Möbius 变换）。由于 $T_\rho=\rho+1/T_\rho$，有
+$f(x)=\Phi(\rho+1/T_{m+1}(x))$，$f(\rho^\sigma)=\Phi(\rho+1/T_\rho)$。所以只需证明 $T_{m+1}(x)\ne T_\rho$。
+记 $\delta_i=T_i(x)-T_\rho$（$i>m$），则 $\delta_i=(c_i-\rho)-\delta_{i+1}/(T_{i+1}T_\rho)$，其中 $1/(T_{i+1}T_\rho)\le1/9$。
+所有 $c_j$（$j>m$）都落在柱集 $I(b,N)$ 中。这个柱集的两个端点是 $[b,N]=c_{m+1}$ 和 $[b,N+1]$，都在 $\rho$ 的同一侧，
+而且 $[b,N+1]$ 介于 $[b,N]$ 与 $\rho$ 之间，所以 $|c_j-\rho|\le|c_{m+1}-\rho|$。
+由此 $|\delta_{m+2}|\le\frac98|c_{m+1}-\rho|$，从而
+$|\delta_{m+1}|\ge|c_{m+1}-\rho|-\frac19\cdot\frac98|c_{m+1}-\rho|=\frac78|c_{m+1}-\rho|>0$。∎
+
+E-loc 的作用是：当 $f(\rho^\sigma)$ 是有理数时（毕达哥拉斯型的 $\rho$），这个有理数是 $f(X)$ 的极限点，单纯的区间细分不会自动结束；
+E-loc 把这一支直接排除。
+
+**E-fin（已证，计算机辅助，`verify_rigorous.py` 步骤 4）。** 分母 $\le200$ 的有理数都不在 $f(X)$ 中。
+在 $f(X)$ 的严格包络里，这样的有理数共 33 个，其中 $33/10$、$55/17$、$360/109$、$647/200$ 用到了 E-loc；包络之外的有理数由步骤 1 直接排除。
+另外单独跑过：$q\le300$ 的 66 个候选也全部排除。
+
+**为什么完整的 E 难。**
+- 每个具体的有理数 $r$ 都可以判定：$f(X)$ 的闭包只比 $f(X)$ 多出所有单侧极限 $f(\rho^\pm)$。
+  所以要么 $r$ 不在闭包里（由紧性，细分搜索有限步结束），要么 $r$ 是某个单侧极限（用 E-loc 排除那一支），要么 $r\in f(X)$。
+  对 $q\le300$，第三种情况从未出现。
+- 但这只是逐个判定的“半判定”。一次性证明需要说明：一个测度为零、由非算术“数字系统”生成的 Cantor 集里不含有理数。
+  标准的无理性判据都用不上：把 $f(x)$ 化成整系数广义连分数后，部分分子是 $q_{n-1}q_n$，部分分母是 $p_n$，
+  Tietze/Pringsheim 条件 $b_n\ge a_n+1$ 不成立；用收敛子逼近的判据也不行，因为分母 $\sim\prod q_i^2$ 的增长远快于误差 $L^{-2n}$ 的衰减。
+- 我没有找到一次性的论证。E 是否对所有无理数都成立，我也不确定：$f(X)$ 不可数，类 Cantor 集里含有有理数并不罕见（例如三分 Cantor 集含 $1/4$）。
+
+**能否绕开 E。** 如果某个 $f(x)=y$ 是有理数，只需证明 $L(y)=L$。有理起点的轨道数值上都收敛（§7），但严格证明要求有理轨道上点的连分数深度增长得够快。
+最坏情形下的增长比是 $\log L/\log\gamma_L\approx1$，又正好卡在临界点上，与 §E Round 2 的现象相同。
+
 ## 定理 T*（条件性）　**PROVED（假设 D、E）**
 
 若引理 D、E 成立，则存在无理数 $z\in(3,4)$，使得对所有 $x\in X$，$f^n(x)\to z$，且 $f(z)=z$。
@@ -189,7 +235,7 @@ $\lesssim 9^{-k}q_k^{-2}$，也就是 $a_{k+2}(z)$ 大到 $\gtrsim 9^k q_k^2/q_{
 能证的只有下面这些：
 
 1. **自洽界太弱。** $z$ 离 $r=p_k/q_k$ 很近，又有 $z=f(z)\approx f(r^\sigma)$（引理 B），
-   所以 $|r-f(r^\sigma)|$ 很小。而 $f(r^\sigma)\in\mathbb Q(\sqrt{r^2+4})$ 是二次无理数，
+   所以 $|r-f(r^\sigma)|$ 很小。而 $f(r^\sigma)\in\mathbb Q(\sqrt{r^2+4})$（除毕达哥拉斯型的 $r$ 外）是二次无理数，
    高度 $H\sim\prod_{i\le k}q_i^2=e^{O(k^2)}$。Liouville 界给出 $|r-f(r^\sigma)|\ge c/(q_k^2H)$，
    从而只得到 $a_{k+1}(z)\le e^{O(k^2)}$。（D*）需要的是 $a_k\le e^{O(k)}$，差一个平方。
 2. **有限计算原则上不够。** (D*) 是无穷多个条件；数值只能验证有限个 $k$（这里验到 156）。
