@@ -3,153 +3,114 @@
 AI 辅助的数学猜想研究：Lean 4 形式化验证 + 公开论文。
 AI-assisted work on math conjectures: Lean 4 formal verification and public write-ups.
 
-> 图例 / Legend：✅ 已完成 done · ❌ 已放弃 abandoned · 📍 **当前位置 we are here** · ⬜ 未开始 not started · ⏭️ 可选 optional
+> 图例 / Legend：✅ 已完成（已证明）· 🔢 已完成（证明中含有限精确计算）· 🟨 部分完成 / 有条件 / 尚不严格 · ⬜ 未完成（开放）
 > 最后更新 / Last updated: 2026-11-30
 
 ## 总览 / Overview
 
-| 项目 / Project | 猜想 / Conjecture | 进度 / Progress | 当前位置 / We are here |
-|---|---|---|---|
-| [A340896](#a340896) | τ(n²) < 2τ(n) ⟺ n 是素数幂 | 🟩🟩🟩🟩🟩🟩🟩⬜ 7/8 | ✅ 已证明 → 📍 期刊审稿中 |
-| [A245212](#a245212) | a(n) = σ(n) ⟺ n = 2^k | 🟩🟩🟩🟩🟩🟩🟨⬜ 6/8 | 🟡 部分结果已投稿；正方向开放 |
-| [A228993](#a228993) | (3,4) 上 L(x) = L(π) | 🟩🟩🟩🟩🟥⬜⬜⬜⬜⬜⬜ 5/11 | 🔬 第 10 轮：路线 C1（攻 D″） |
-| [A063880](#a063880) | σ(n) = 2·usigma(n) ⟹ n ≡ 108 (mod 216) | 🟩🟩🟩🟩🟩🟩⬜⬜⬜⬜ 6/10 | 🔬 [中文报告 PDF](docs/report/A063880_report_zh.pdf) · [进度报告](docs/A063880-progress-report.md)：素因子 ≤ 3 的核心只有 108（Lean）；反例核心 > 10^16；偶核心结构定理（所有 k）；统一猜想 σ/σ*∈{1,2} 对 ≤3 素数核心成立；完整猜想仍开放 |
+| 项目 / Project | 猜想 / Conjecture | 状态 / Status |
+|---|---|---|
+| [A340896](#a340896) | τ(n²) < 2τ(n) ⟺ n 是素数幂 | ✅ 已证明并经 Lean 验证；论文已投稿 JIS |
+| [A245212](#a245212) | a(n) = σ(n) ⟺ n = 2^k | 🟨 部分结果（反方向、素数幂情形）；正方向开放 |
+| [A228993](#a228993) | (3,4) 上 L(x) = L(π) | 🟨 条件性结果（⇐ D″ + E）；无条件证明开放 |
+| [A063880](#a063880) | σ(n) = 2·usigma(n) ⟹ n ≡ 108 (mod 216) | 🟨 小核心情形已证明；完整猜想开放 |
 
 ---
 
 <a id="a340896"></a>
-## ✅ OEIS A340896 — τ(n²) < 2τ(n) ⟺ n 是素数幂（已解决 / Solved）
+## OEIS A340896 — τ(n²) < 2τ(n) ⟺ n 是素数幂
 
-**状态**：猜想已被完整证明并通过 Lean 内核验证（无 `sorry`，仅标准公理）。
-**Status**: fully proved and Lean-kernel-verified (no `sorry`, standard axioms only).
-
-### 路线图 / Roadmap
-
-```
-形式化陈述 ─→ 数学证明 ─→ Lean 验证 ─→ 独立审查 ─→ 中英论文 ─→ Zenodo 预印本 ─→ 投稿 JIS ─→ [ 审稿 ] ─→ 发表
-    ✅           ✅          ✅           ✅          ✅            ✅              ✅          📍         ⬜
-```
-
-- [x] 1. 陈述形式化（注意 n = 1 的情形：`n = 1 ∨ IsPrimePow n`）
-- [x] 2. 数学证明 — [PROOF.md](results/oeis-a340896/PROOF.md)
-- [x] 3. Lean 证明 — [A340896.lean](results/oeis-a340896/A340896.lean)
-- [x] 4. 独立审查 — [REVIEW.md](results/oeis-a340896/REVIEW.md)
-- [x] 5. 论文 — [英文 PDF](results/oeis-a340896/paper/A340896-en.pdf) · [中文 PDF](results/oeis-a340896/paper/A340896-zh.pdf)
-- [x] 6. 预印本 — doi:10.5281/zenodo.24671123
-- [x] 7. 投稿 *Journal of Integer Sequences*（2026-11-29）
-- [ ] 8. 📍 **等待审稿意见**，按意见修改 → 接收 / 发表
-- [ ] ⏭️ 发表后：在 OEIS 条目中补充引用，向 formal-conjectures 提交 Lean 证明
+| 内容 | 状态 |
+|---|---|
+| 陈述形式化（含 n = 1：`n = 1 ∨ IsPrimePow n`） | ✅ |
+| 数学证明 — [PROOF.md](results/oeis-a340896/PROOF.md) | ✅ |
+| Lean 证明，无 `sorry`、仅标准公理 — [A340896.lean](results/oeis-a340896/A340896.lean) | ✅ |
+| 独立审查 — [REVIEW.md](results/oeis-a340896/REVIEW.md) | ✅ |
+| 论文 — [英文 PDF](results/oeis-a340896/paper/A340896-en.pdf) · [中文 PDF](results/oeis-a340896/paper/A340896-zh.pdf) | ✅ |
+| 预印本 doi:10.5281/zenodo.24671123 | ✅ |
+| 投稿 *Journal of Integer Sequences*（2026-11-29） | ✅ |
+| 审稿结果 | ⬜ 等待中 |
 
 ---
 
 <a id="a245212"></a>
-## 🟡 OEIS A245212 — a(n) = σ(n) ⟺ n 是 2 的幂（部分结果 / Partial result）
+## OEIS A245212 — a(n) = σ(n) ⟺ n 是 2 的幂
 
-论文 / Paper: *On OEIS A245212: A Reduction Identity, the Prime-Power Case, and a Lean Formalization*
+| 内容 | 状态 |
+|---|---|
+| 反方向：n = 2^k ⟹ a(n) = σ(n)（`a_eq_sigma_of_eq_two_pow`，Lean） | ✅ |
+| 约化恒等式 a(n) − σ(n) = Σ (n/d)(2d − 1 − σ(d))（`a_sub_sigma_eq_sum`，Lean） | ✅ |
+| 素数幂情形（`eq_of_a_prime_pow_eq_sigma`，Lean） | ✅ |
+| 数值检验：n ≤ 2·10⁷ 无反例 | 🔢 |
+| 论文 — [英文 PDF](results/oeis-a245212/paper/A245212-en.pdf) · [中文 PDF](results/oeis-a245212/paper/A245212-zh.pdf)；预印本 doi:10.5281/zenodo.24670719；已投稿 JIS（2026-11-29） | ✅ |
+| **正方向** a(n) = σ(n) ⟹ n = 2^k（`OeisA245212.conjecture` 中仍有一个 `sorry`） | ⬜ 开放 |
 
-**状态**：反方向（2 的幂 ⟹ 等式）、约化恒等式、素数幂情形均已证明并经 Lean 验证；**正方向仍开放**，与殆完美数问题纠缠。到 n ≤ 2·10⁷ 无反例。
-**Status**: the power-of-two direction, a reduction identity and the prime-power case are Lean-verified; the forward direction is open (entangled with the almost-perfect-number problem).
-
-### 路线图 / Roadmap
-
-```
-              ┌─ 部分结果线 ─→ 中英论文 ─→ 预印本 ─→ 投稿 JIS ─→ [ 审稿 ] ─→ 发表
-              │       ✅           ✅        ✅          ✅          📍          ⬜
-反方向+约化 ──┤
-+素数幂 ✅    └─ 完整证明线 ─→ [ 正方向 a(n)=σ(n) ⟹ n=2^k ] ─→ Lean 去掉最后一个 sorry
-                                       📍 开放（≈ 殆完美数问题）           ⬜
-```
-
-- [x] 1. 反方向：n = 2^k ⟹ a(n) = σ(n)（`a_eq_sigma_of_eq_two_pow`）
-- [x] 2. 约化恒等式 a(n) − σ(n) = Σ (n/d)(2d − 1 − σ(d))（`a_sub_sigma_eq_sum`）
-- [x] 3. 素数幂情形（`eq_of_a_prime_pow_eq_sigma`）
-- [x] 4. 论文 — [英文 PDF](results/oeis-a245212/paper/A245212-en.pdf) · [中文 PDF](results/oeis-a245212/paper/A245212-zh.pdf)
-- [x] 5. 预印本 — doi:10.5281/zenodo.24670719
-- [x] 6. 投稿 *Journal of Integer Sequences*（2026-11-29）
-- [ ] 7. 📍 **等待审稿意见**
-- [ ] 8. 📍 **正方向（开放）**：`OeisA245212.conjecture` 中仍有一个 `sorry`
-
-文件 / Files: [说明 docs/A245212.md](docs/A245212.md) · [Lean MathProof/A245212.lean](MathProof/A245212.lean)
+文件 / Files: [docs/A245212.md](docs/A245212.md) · [MathProof/A245212.lean](MathProof/A245212.lean)
 
 ---
 
 <a id="a228993"></a>
-## 🔬 OEIS A228993 — 连分数收敛子变换在 (3,4) 上的普适性（进行中 / In progress）
+## OEIS A228993 — 连分数收敛子变换在 (3,4) 上的普适性
 
 **猜想**：对 (3,4) 内任意无理数 x，迭代极限 L(x) = L(π) = 3.27650338501442…
-**状态：开放。** 已证引理 A、B、C，定理 A1（链条件到深度 245），条件性定理 T\* 和 R。第 9 轮发现：对始终保持无理的轨道，定理 R′ 不需要引理 E。剩下两个障碍：
-- **D / D″**：关于极限 L 自身偏商增长的无穷丢番图条件（数值上对 k < 156 成立，余量极大）；
-- **E**：f(X) 中没有有理数（分母 ≤ 200 已严格排除）。
 
-### 路线图 / Roadmap
+| 内容 | 状态 |
+|---|---|
+| 引理 A（柱集压缩）、B（单侧极限）、C（f²(X) ⊂ I(3,3,1)） | ✅ |
+| 定理 T\*：猜想 ⇐ D + E | ✅（条件性） |
+| 定理 R / R′：D 可换成更弱的 D″；对始终无理的轨道不需要 E | ✅（条件性） |
+| 链条件：f⁸(x) 落在 245 层柱集，直径 ≤ 3.4×10⁻²⁶⁷ | 🔢 |
+| E 的有限部分：f(X) 中没有分母 ≤ 300 的有理数 | 🔢 |
+| 条件 D″（极限 L 自身偏商的增长；数值上对 k < 156 成立） | ⬜ 开放 |
+| 条件 E（f(X) 中没有有理数） | ⬜ 开放 |
 
-详细路线（成功/放弃判据、转向关系）见 [ROADMAP.md](results/oeis-a228993/ROADMAP.md)。
-
-```
-引理 A,B,C ─→ 定理 T* ─→ A1 链到深度 245 ─→ B 定理 R ─→ E3 绕开 E ─→ C1 攻 D″ ─→ C2 ─→ E2 ─→ C3 ─→ E4 ─→ W 写论文
-    ✅           ✅            ✅              ✅         ❌ 放弃        📍         ⬜     ⬜     ⬜     ⬜      ⬜
-                                                     （第 9 轮）    （第 10 轮）
-```
-
-| 路线 / Route | 内容 | 状态 |
-|---|---|---|
-| 基础 | 引理 A（柱集压缩）、B（单侧极限）、C（f²(X) ⊂ I(3,3,1)） | ✅ |
-| T\* | 猜想 ⇐ D + E | ✅ 条件性 |
-| A1 | 链条件：f⁸(x) 落在 245 层柱集，直径 ≤ 3.4×10⁻²⁶⁷ | ✅（计算机辅助） |
-| B | 定理 R：D 换成更弱的 D″ | ✅（第 8 轮；第 9 轮去掉对 E 的依赖） |
-| E3 | 证明有理轨道深度增长，从而绕开 E | ❌ 第 9 轮放弃：深度下界 ⇔ D 型条件；副产品：定理 R′ 不需要 E |
-| A2 | E-fin 扩到分母 ≤ 10⁴~10⁵ | 🟨 ≤ 300 已完成 |
-| **C1** | **攻 D″：从 L = f(L) 自洽自举出 a_{s+1}(L) 的上界** | 📍 **第 10 轮** |
-| C2 → C3 | 攻 D″：加权 PCM 理论 → 换度量 | ⬜ |
-| E2 → E4 | 攻 E：同余结构 → 弱化 E | ⬜ |
-| W | 写论文（随时可启动，所有路线失败时的终点） | ⬜ |
-
-文件 / Files: [README](results/oeis-a228993/README.md) · [PROOF.md](results/oeis-a228993/PROOF.md) · [NOTES.md](results/oeis-a228993/NOTES.md) · [ROADMAP.md](results/oeis-a228993/ROADMAP.md)
+文件 / Files: [README](results/oeis-a228993/README.md) · [PROOF.md](results/oeis-a228993/PROOF.md) · [NOTES.md](results/oeis-a228993/NOTES.md)
 
 ---
 
 <a id="a063880"></a>
-## 🔬 OEIS A063880 — σ(n) = 2·usigma(n) ⟹ n ≡ 108 (mod 216)（进行中 / In progress）
+## OEIS A063880 — σ(n) = 2·usigma(n) ⟹ n ≡ 108 (mod 216)
 
-**状态**：主定理 `OeisA63880.mod_216_of_a` 是**开放问题**，未证明。已证明它**等价于**两个下界 `4 ∣ n` 和 `27 ∣ n`（上界是自动的）。以下结论除注明外均已 Lean 验证（无 `sorry`，仅标准公理）。
-**Status**: the main theorem is **open**. It is proved equivalent to the two lower bounds `4 ∣ n` and `27 ∣ n`.
+**一句话**：猜想本身**仍开放**。已证明：它等价于"比值 σ/σ* = 2 的核心（n 的 powerful 部分）只有 108"；至多 3 个素数的核心确实只有 108；反例的核心必须大于 10^16。
 
-### 路线图 / Roadmap
+报告：[诚实版总结](docs/A063880-summary.md) · [中文 PDF 报告](docs/report/A063880_report_zh.pdf) · [进度报告（§1–§20）](docs/A063880-progress-report.md) · [总览](docs/A063880-status.md)
 
-```
-第1步 素数幂方程 ─→ 第3步 mod 216 ⟺ v₂=2 ∧ 27|n ─→ 化归为下界 4|n, 27|n ─→ ┬─ 4|n（无奇数项）  ─→ 主定理 ─→ 论文
-       ✅                     ✅                          ✅                   │     🟨 ≤4 个奇素数已排除
-                                                                              └─ 9|n / 27|n       ─→
-                                                                                    📍 难点：不含 3 的偶数核心
-```
+### 已证明的结论
 
-- [x] 1. 第 1 步：素数幂方程（`A_iff_prod`）
-- [x] 2. 第 3 步：`n % 216 = 108 ↔ v₂(n) = 2 ∧ 27 ∣ n`（`mod_216_eq_108_iff`）
-- [x] 3. 原定理 ⟺ `ExponentPinning`（`mod_216_iff_exponentPinning`）
-- [x] 4. 上界自动成立，问题化归为下界 `4 ∣ n`、`27 ∣ n`（`exponentPinning_of_lower_bounds`）
-- [x] 5. 工具：2-adic / 3-adic 恒等式、局部同余、梅森种子同余、无平方因子数不在序列中
-- [ ] 6. 🟨 **下界 4 ∣ n**（等价于“没有奇数项”）
-  - [x] 至多两个素数的核心只有 108（Lean）
-  - [x] 不存在三个奇素数的核心（Lean）
-  - [x] 不存在四个奇素数的核心（计算机辅助，[a063880_oddk.py](scripts/a063880_oddk.py)，尚未 Lean 化）
-  - [x] **奇数核心至少 6 个素数，对任意指数成立**（精确计算，[a063880_rigorous_odd.py](scripts/a063880_rigorous_odd.py)）
-  - [ ] 一般情形（Heath-Brown 迭代的后续非退化性缺口，见进度报告 §3）
-- [ ] 7. 📍 **下界 9 ∣ n / 27 ∣ n**
-  - [x] 含 3 的偶数三素数核心不存在（Lean）
-  - [x] 分支 v₂ = v₃ = 2 至少还需 2 个平方素数（Lean）；**至少 5 个素数，对任意指数成立**（精确计算）
-  - [x] **偶数三素数核心 2^a·q^b·s^c 对所有 a 都不存在**（Lean：`not_core_even_three_prime`）⇒ **素因子 ≤ 3 的核心只有 108**（Lean：`eq_108_of_card_primeFactors_le_three`）
-  - [ ] 📍 **给 a = v₂(n) 定上界**——不含 3 的偶数核心中 r(2,a) → 2，Dickson 型有限性失效，这是整个问题的核心难点
-- [ ] 8. 把计算机辅助结果 Lean 化
-- [x] 9. 研究：Zsigmondy / bounded-box / Heath-Brown–Nielsen 调研；根基界 core < (2·rad)^{2^{2k−1}}；无伪解；无全 k 局部障碍（见[进度报告](docs/A063880-progress-report.md)）
-- [ ] 10. 主定理（开放）；当前成果见 [中文报告 PDF](docs/report/A063880_report_zh.pdf)、[进度报告](docs/A063880-progress-report.md) 与 [总览](docs/A063880-status.md)
-  - 收尾（2026-11-30）：剩余难点全部归结为“无穷远解”，其中 |F|=1 情形等价于 Lehmer 型方程 φ(n)/n = r(p,e)/2，形式上类似 Lehmer 欧拉函数问题、Steinerberger 猜想（**仅为类比，未证明任何等价或互推关系**）
-- [x] 11. **新突破（2026-11-30 下午，进度报告 §11–§19）**
-  - [x] 偶核心结构定理（对所有 k）：素数大小有界 ⇒ 指数 ≤ 2^{k−1}(1+kX)（无条件）；大小有界，除非出现偶数无穷远解；k=3 无条件。非零性工具 T1–T3 已 Lean 化（[A063880Structure.lean](MathProof/A063880Structure.lean)）
-  - [x] k=3、N 足够大：只剩 28 种指数组合（7 种平衡组合是硬核）
-  - [x] **反例核心 > 10^16**（精确计算 [powerful_survey](scripts/a063880_powerful_survey.py)；此前 OEIS 只验证到 10^6）
-  - [x] **统一猜想 σ/σ* ∈ {1,2} 对核心 ≤ 3 个素数成立**；特别地 σ = 3σ* 在这个范围内无解（[sister_c3](scripts/sister_c3_three_primes.py)）
+| 结论 | 状态 |
+|---|---|
+| 化简：猜想 ⟺ 唯一核心是 108 ⟺ `4 ∣ n` 且 `27 ∣ n`（`mod_216_iff_exponentPinning` 等） | ✅ Lean |
+| 2-adic / 3-adic 恒等式、局部同余、无平方因子数不在序列中 | ✅ Lean |
+| **至多 3 个素数的核心只有 108**（`eq_108_of_card_primeFactors_le_three`） | ✅ Lean |
+| 偶数三素数核心 2^a·q^b·s^c 对**所有** a 都不存在（`not_core_even_three_prime`） | ✅ Lean |
+| 非零性工具：奇偶性 T1、符号 T2/T3（[A063880Structure.lean](MathProof/A063880Structure.lean)） | ✅ Lean |
+| 根基界：core < (2·rad)^{2^{2k−1}} | ✅ 纸面证明 |
+| 偶核心结构定理（所有 k）：素数大小有界 ⇒ 指数有界；k = 3 时大小也有界 | 🟨 纸面证明，常数 N₀(k) 尚未写明 |
+| 无穷远解 \|F\| = 1 的吸收定理：(1+p^e)/(p+1) 无平方因子、素因子全在 S 中，且 τ(e) ≤ v₂(e+1) − 1 | ✅ 纸面证明 |
 
-文件 / Files: [Lean MathProof/A063880.lean](MathProof/A063880.lean) · [说明 docs/A063880.md](docs/A063880.md) · [文献 docs/A063880-literature.md](docs/A063880-literature.md) · 脚本 [verify](scripts/a063880_verify.py) · [cores](scripts/a063880_cores.py) · [target](scripts/a063880_target.py) · [oddk](scripts/a063880_oddk.py)
+### 证明中含有限精确计算的结论
+
+| 结论 | 状态 |
+|---|---|
+| **反例的核心 > 10^16**（[powerful_survey](scripts/a063880_powerful_survey.py)；OEIS 记录的数值验证为 10^6–10^7） | 🔢 |
+| 奇数核心至少 6 个素数（任意指数）（[rigorous_odd](scripts/a063880_rigorous_odd.py)） | 🔢 |
+| 100/91 分支至少 5 个素数（任意指数） | 🔢 |
+| 无穷远解：目标 2 时 ≤ 5 个分量无解，目标 100/91 时 ≤ 4 个分量无解 | 🔢 |
+| **统一猜想（σ/σ* 为整数 ⟹ 取 1 或 2）对至多 3 个素数的核心成立**；特别地 σ = 3σ* 在此范围无解（[sister_c3](scripts/sister_c3_three_primes.py)） | 🔢 纸面化简 + 同余筛 + 有限检验 |
+| k = 3、N 足够大时只剩 28 种指数组合（其中 7 种"平衡"组合） | 🟨 依赖浮点线性规划，尚不严格 |
+
+### 未解决
+
+| 卡点 | 状态 |
+|---|---|
+| 无穷远解（2a）：∏_F r · ∏_S q/(q−1) = 2（或 (N+3)/N）是否有解 | ⬜ 开放 |
+| 平衡指数组合（如 k = 3 的 7 种） | ⬜ 开放 |
+| 计算类结论的 Lean 证书化 | ⬜ |
+| 完整猜想 | ⬜ 开放 |
+
+> 与 Lehmer 欧拉函数问题、奇完全数等问题只有**形式上的相似**，没有证明任何等价或互推关系。
+
+文件 / Files: [MathProof/A063880.lean](MathProof/A063880.lean) · [A063880Even3.lean](MathProof/A063880Even3.lean) · [A063880Bounds.lean](MathProof/A063880Bounds.lean) · [A063880Structure.lean](MathProof/A063880Structure.lean) · [docs/A063880.md](docs/A063880.md) · [文献](docs/A063880-literature.md)
 
 ---
 
