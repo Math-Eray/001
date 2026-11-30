@@ -36,23 +36,39 @@ def next_primes(p):
         q += 1
 
 
+def _clear(first, m, P):
+    """True iff no product of ratios of `first` lies in (2/L(P)^m, 2]."""
+    V.steps = 0
+    w = V.can(2 / L(P) ** m, F(2), first)
+    if w is None:
+        return True
+    prod = 1
+    for q, e in zip(first, w):
+        prod *= V.r(q, e)
+    if prod == 2:
+        raise RuntimeError(f"core with fewer primes: {first} {w}")
+    return False
+
+
 def gap_threshold(first, m):
-    """Least P (as a bound p_j < P) certified by `can`; raises if 2 is approached."""
+    """A bound P with p_j < P, certified by `can`; raises if 2 is approached.
+
+    `_clear` is monotone in P (larger P gives a smaller interval), so after
+    doubling we bisect down to the least certified P."""
     P = first[-1] + 2
-    while True:
-        V.steps = 0
-        w = V.can(2 / L(P) ** m, F(2), first)
-        if w is None:
-            return P
-        prod = 1
-        for q, e in zip(first, w):
-            prod *= V.r(q, e)
-        if prod == 2:
-            raise RuntimeError(f"core with fewer primes: {first} {w}")
+    while not _clear(first, m, P):
         P = 2 * P
+    lo, hi = P // 2, P  # _clear(hi) holds; _clear(lo) fails or lo is too small
+    while hi - lo > 1:
+        mid = (lo + hi) // 2
+        if mid > first[-1] and _clear(first, m, mid):
+            hi = mid
+        else:
+            lo = mid
+    return hi
 
 
-def cores(k):
+def cores(k, p1_filter=None, p2_filter=None):
     found, tuples = [], []
 
     def rec(first):
@@ -72,6 +88,14 @@ def cores(k):
         for p in next_primes(start):
             if p < 3:
                 continue
+            if j == 0 and p1_filter is not None and not p1_filter(p):
+                if Lfirst * L(p) ** m <= 2:
+                    break
+                continue
+            if j == 1 and p2_filter is not None and not p2_filter(p):
+                if Lfirst * L(p) ** m <= 2:
+                    break
+                continue
             if Lfirst * L(p) ** m <= 2:
                 break
             if bound is not None and p >= bound:
@@ -84,6 +108,12 @@ def cores(k):
 
 if __name__ == "__main__":
     k = int(sys.argv[1])
-    found, tuples = cores(k)
+    # optional filters to split the search across processes, e.g. "p1=3" "p2!=5"
+    filt = {}
+    for arg in sys.argv[2:]:
+        key, neg = arg[:2], "!=" in arg
+        v = int(arg.split("=")[-1])
+        filt[key] = (lambda v, neg: (lambda p: (p != v) if neg else (p == v)))(v, neg)
+    found, tuples = cores(k, filt.get("p1"), filt.get("p2"))
     print(f"k={k}: {len(tuples)} prime tuples checked; odd cores found: {found}")
     print("  first tuples:", tuples[:8], "..." if len(tuples) > 8 else "")
