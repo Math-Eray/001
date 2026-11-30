@@ -15,7 +15,7 @@ STATUS TheoremA1: PROVED (computer-assisted, chain_rigorous.py) — for orbits w
 STATUS LemmaD: OPEN — genuine obstacle (infinite Diophantine condition on the limit)
 STATUS LemmaE: OPEN — partial: E-loc PROVED, f(X) has measure 0 PROVED, no rational with q≤200 in f(X) PROVED (computer-assisted)
 STATUS TheoremT*: PROVED (conditional on D, E)
-STATUS TheoremR: SKETCH (conditional on D″, E) — bypass of D, Round 4
+STATUS TheoremR: PROVED (conditional on the explicit conditions D_0 + D_R/D″ of §6.7; E NOT needed for orbits that stay irrational — Round 9)
 STATUS LemmaD″: OPEN — weaker than D (9^-2s instead of 9^-s), still an infinite Diophantine condition
 STATUS Conjecture: OPEN
 ```
@@ -279,7 +279,7 @@ $$|f(y)-f(r^\sigma)|\le K_\sigma\,t,\qquad K_\sigma\le\tfrac94\,9^{-(m+1)}\le\tf
 > **D″($r$)**：$f(r^-)$ 与 $f(r^+)$ 严格位于 $r$ 的同一侧，并且
 > $$\mu_{\min}(r)>\kappa_s\,\mu_{\max}(r),\qquad \kappa_s=\frac{K_s}{1-K_s}.$$
 
-### 6.3 定理 R（**证明草稿**，假设 E）
+### 6.3 定理 R（**证明草稿**，假设 E；已被 §6.7 的严格版本取代）
 
 > 若每个“被骑上”的有理数 $r$（定义见下）都满足 D″($r$)，则猜想成立。
 
@@ -331,6 +331,72 @@ $(1,2)$ 中的 $3/2$ 正是 D″ 失败的极端情形：$\mu_-=0$，即 $f(3/2^
 - 寻找 $L$ 的某种代数或分析刻画，例如它是不是某个显式函数方程的解，从中读出偏商增长的界。
 
 
+### 6.7 定理 R 的严格版本（Round 8，路线 B）
+
+**引理 S（单侧压缩，已证）。** 设 $\rho$ 是有理数，它的某个连分数表示为 $b=[b_0;\dots,b_m]$（$m\ge1$，收敛子 $c_0,\dots,c_m=\rho$），
+$\sigma$ 是柱集 $I(b)$ 所在的那一侧。则对所有 $z\in X\cap I(b)$，
+$$|f(z)-f(\rho^\sigma)|\le\tfrac14\,9^{-m}\,|z-\rho| .$$
+
+*证明。* 记 $N=a_{m+1}(z)$，$\Phi(u)=G(c_0,\dots,c_{m-1},u)$。则 $f(z)=\Phi(\rho+1/T_{m+1}(z))$，而由引理 B，$f(\rho^\sigma)=\Phi(\rho+1/T_\rho)$。
+$\Phi$ 是 $m$ 个映射 $u\mapsto c_i+1/u$ 的复合，每个映射的参数都 $\ge3$，所以 $\Phi$ 是 $9^{-m}$-Lipschitz 的。
+又 $|1/T_{m+1}-1/T_\rho|\le|T_{m+1}-T_\rho|/9$；由 E-loc 证明中的展开，$|T_{m+1}-T_\rho|\le\frac98|c_{m+1}-\rho|=\frac98|[b,N]-\rho|$。
+最后，$z\in I(b,N)$，而 $[b,N+1]$ 介于 $z$ 与 $\rho$ 之间，所以
+$$|z-\rho|\ge|[b,N+1]-\rho|=\frac{1}{q_m((N+1)q_m+q_{m-1})}\ge\tfrac12\cdot\frac{1}{q_m(Nq_m+q_{m-1})}=\tfrac12|[b,N]-\rho| .$$
+三者相乘：$|f(z)-f(\rho^\sigma)|\le9^{-m}\cdot\frac19\cdot\frac98\cdot2|z-\rho|=\frac14 9^{-m}|z-\rho|$。∎
+（数值检验：300 个随机样本，最大比值 0.38。）
+
+**记号。** 对深度为 $d$ 的前缀 $p$，令 $\rho_p=[p]$，$\sigma_p$ 为 $I(p)$ 所在的一侧，$w_p=f(\rho_p^{\sigma_p})$，$K_d=\frac14 9^{-d}$；
+对 $j\ge2$，令 $\delta_j=|[p,j]-\rho_p|$。
+
+> **条件。**
+> - $\mathrm D_0(p)$：$w_p\ne\rho_p$。
+> - $\mathrm D_R(p,j)$：$|w_p-[p,j]|>\dfrac{K_d}{1-2K_d}\,\delta_j$。
+> - $\mathrm D''(r)$：对 $r=[p,j]$，$f(r^\pm)$ 严格位于 $r$ 的同一侧，并且 $\mu_{\min}>\dfrac{K_{d+1}}{1-K_{d+1}}\mu_{\max}$。
+> - $(\mathrm H)(p,j)$：$\varepsilon(p)<\min\big(|I(p,j)|,\,|I(p,j-1,1)|\big)$，其中 $\varepsilon(p)=\frac98 9^{-(d+1)}|I(p)|$。
+
+> **定理 R（已证，假设 E）。** 若对每个前缀 $p$（深度 $d\ge2$）都有 $\mathrm D_0(p)$，并且对每个 $j\ge2$，
+> $\mathrm D_R(p,j)$ 成立，或者 $(\mathrm H)(p,j)$ 与 $\mathrm D''([p,j])$ 同时成立，则猜想成立。
+> 并且只需要对“链会停留的前缀”验证这些条件；由定理 A1，这些前缀的深度 $\ge245$，并且延伸了 $L^*$ 的前 246 个偏商。
+
+*证明。*
+1. 由 E，$A_n=f^n(X)$ 单调递减（$A_{n+1}\subset A_n\subset X$）；由引理 C，$A_2\subset C_2$。
+   记 $d_n$ 为 $A_n$ 中所有点共享的偏商数减 1，$p_n$ 为这个公共前缀。$d_n$ 不减。
+   若 $d_n\to\infty$，由引理 A，$\operatorname{diam}A_{n+1}\le\varepsilon(p_n)\to0$，从而 $\bigcap\overline{A_n}=\{z\}$，所有轨道都收敛到 $z$。
+2. 否则存在 $N$，使得 $n\ge N$ 时 $d_n=d$、$p_n=p$，并且 $\operatorname{diam}A_n\le\varepsilon(p)$（$n\ge N+1$）。
+   令 $\mathcal K_p=\{[p,j]:j\ge2\}\cup\{\rho_p\}$，这是一个紧集（$[p,j]\to\rho_p$）。
+   由于 $A_n$ 中存在两个点的 $a_{d+1}$ 不同，比如 $j<j'$，凸包 $\operatorname{hull}A_n$ 包含边界点 $[p,j']$。
+   所以 $R_n=\overline{\operatorname{hull}A_n}\cap\mathcal K_p$ 是非空、闭、递减的集合列，交集非空。取 $r\in\bigcap R_n$。
+3. **一般论证（覆盖 $r=\rho_p$ 和所有 $r=[p,j]$）。** 令 $D_n=\sup_{z\in A_n}|z-\rho_p|$。
+   由于 $A_n\subset I(p)\cap X$，对 $b=p$ 用引理 S：$A_{n+1}\subset\bar B(w_p,K_dD_n)$。
+   因为 $r\in\overline{\operatorname{hull}A_{n+1}}$，有 $|w_p-r|\le K_dD_n$；同时 $D_{n+1}\le|w_p-\rho_p|+K_dD_n\le\delta+|w_p-r|+K_dD_n$，其中 $\delta=|r-\rho_p|$。
+   令 $\lambda=\limsup D_n$，则 $\lambda\le(\delta+|w_p-r|)/(1-K_d)$，从而 $|w_p-r|\le K_d\lambda$，整理得 $|w_p-r|\le\frac{K_d}{1-2K_d}\delta$。
+   - 当 $r=\rho_p$（$\delta=0$）时，这与 $\mathrm D_0(p)$ 矛盾；
+   - 当 $r=[p,j]$ 时，这与 $\mathrm D_R(p,j)$ 矛盾。
+4. **另一种论证（当 $r=[p,j]$ 且 $(\mathrm H)$ 成立）。** 由 $\operatorname{diam}A_n\le\varepsilon(p)$ 和 $r\in\overline{\operatorname{hull}A_n}$，得 $A_n\subset(r-\varepsilon(p),\,r+\varepsilon(p))\subset I(b^+)\cup I(b^-)$，
+   这里 $b^\pm$ 是 $r$ 的两个表示 $[p,j]$ 和 $[p,j-1,1]$（$m=d+1$ 和 $d+2$）。在两侧分别用引理 S（常数 $\le K_{d+1}$），
+   得 $A_{n+1}\subset\bar B(f(r^+),K_{d+1}D'_n)\cup\bar B(f(r^-),K_{d+1}D'_n)$，其中 $D'_n=\sup|z-r|$。
+   接下来与 §6.3 第 5 步相同：设两个单侧像都在 $\tau$ 侧，则 $\limsup D'_n\le\mu_{\max}/(1-K_{d+1})$，
+   且 $A_{n+1}$ 的点在 $\tau$ 侧、与 $r$ 的距离 $\ge\mu_{\min}-K_{d+1}D'_n$。由 $\mathrm D''$，$n$ 足够大时这个距离有正的下界，
+   于是 $r\notin\overline{\operatorname{hull}A_{n+1}}$，矛盾。
+5. 所以第 2 步的情形不可能出现，$d_n\to\infty$。∎
+
+**这个条件比 D 弱多少？** 以深度 $d$、小的 $j$ 为例：
+
+| 条件 | 何时失败 | 尺度 |
+|---|---|---|
+| D | $|L-[p,j]|\lesssim\varepsilon_d$ | $9^{-d}\lvert I_d\rvert$ |
+| $\mathrm D_R$ | 显式数 $w_p$ 落在 $[p,j]$ 的 $9^{-d}\delta_j$ 邻域内 | $j$ 小时与 D 同阶；$j\gtrsim3^d$ 时 $\le27^{-d}\lvert I_d\rvert$ |
+| $\mathrm D''$（需要 H，大约 $j\lesssim3^d$） | $\mu_{\min}\lesssim9^{-d}\mu_{\max}$ | 约 $81^{-d}\lvert I_d\rvert$ |
+
+按“取较弱者”组合后：$j$ 小时用 $\mathrm D''$（$81^{-d}$），$j$ 大时用 $\mathrm D_R$（$\le27^{-d}$）。**在所有情形下都严格弱于 D。**
+而且这些条件涉及的都是**显式的数**（$w_p$、$f(r^\pm)$ 和有理数），不是未知的极限 $L$。
+对固定的 $p$，$\mathrm D_R(p,j)$ 在 $j$ 足够大时由 $\mathrm D_0(p)$ 自动推出，所以**每个前缀只需有限次检查**。
+
+**但仍然是无穷多个前缀。** 尺度 $27^{-d}$ 与能证明的 $e^{-O(d^2)}$ 之间仍差一个平方，核心障碍没有消失。
+
+**数值**（$L^*$ 的前缀，$d=2..199$）：
+- $\mathrm D_R$ 处处成立，最小比值 53.7（$d=2$），$d=100$ 时为 $2\times10^{95}$；
+- $\mathrm D_0$：$\min_d|w_p-\rho_p|/|I_d|=0.0021$，远离 0。
 ---
 
 ## 7. 定理 A1（计算机辅助，无条件；Round 7）
@@ -361,3 +427,38 @@ $(1,2)$ 中的 $3/2$ 正是 D″ 失败的极端情形：$\mu_-=0$，即 $f(3/2^
    **这是“骑线后立即恢复”的一个实例**，与 §6 的定理 R 一致。
 4. A1 没有证明猜想：它只覆盖有限步，而 D 是关于所有步的条件。但它给出了一个无条件的定量结论：
    **任意两条（保持无理的）轨道在 8 步后相差不超过 $3.4\times10^{-267}$。**
+
+
+### 6.8 定理 R 其实不需要引理 E（Round 9）
+
+记 $A'_0=(3,4)$，$A'_{n+1}=f(A'_n\cap X)$，即一直保持无理的轨道在第 $n+1$ 步的位置（$A'_{n+1}$ 本身可能含有理数）。
+
+- **嵌套性不依赖 E**：$A'_1=f(X)\subset A'_0$；若 $A'_n\subset A'_{n-1}$，则 $A'_{n+1}=f(A'_n\cap X)\subset f(A'_{n-1}\cap X)=A'_n$。
+- **§6.7 的证明逐字适用**，只需把 $A_n$ 换成 $A'_n$，并且只对 $A'_n\cap X$ 中的点用引理 A、S：
+  - 引理 A：$\operatorname{diam}A'_{n+1}=\operatorname{diam}f(A'_n\cap X)\le\varepsilon(p_n)$；
+  - 第 3 步：$A'_{n+1}=f(A'_n\cap X)\subset\bar B(w_p,K_dD_n)$，其中 $D_n=\sup_{z\in A'_n\cap X}|z-\rho_p|\le\sup_{z\in A'_n}|z-\rho_p|$；
+  - 第 4 步同理；第 2 步的紧性论证对任意点集都成立；起点 $A'_2\subset C_2$ 由引理 C 给出（引理 C 对所有点成立）。
+
+> **定理 R′（已证，不假设 E）。** 在 §6.7 的条件 $\mathrm D_0$ 与 $\mathrm D_R$（或 $(\mathrm H)+\mathrm D''$）下，存在 $z$，
+> 使得对每个**轨道始终是无理数**的 $x\in X$，都有 $f^n(x)\to z$。
+
+于是引理 E 的作用被精确地隔离出来：**它只影响那些在某一步落到有理数上的轨道**。由 E-fin，落点的分母必须大于 200。
+这些轨道落到有理数之后，就一直留在有理数上，因为 $f(\mathbb Q)\subset\mathbb Q$。
+
+### 6.9 路线 E3 的结论（Round 9）：放弃，并记录归约
+
+**目标**是绕开 E：证明落到有理数 $y$ 上的轨道仍然收敛到 $z$。
+
+**归约（启发式，未严格化）。** 记 $u_n=f^n(y)$，$m_n=\operatorname{depth}(u_n)$。
+由 (A$'$)，$u_{n+1}$ 与某个保持无理的轨道点之间的误差 $\lesssim\varepsilon(j_n)+\frac13 9^{-m_n}$，其中 $j_n$ 是 $u_n$ 与附近无理轨道点的公共深度。
+- 若 $m_n$ 的增长快于 $\log(1/e_n)/\log9$，误差就会以超线性速度消失；
+- 但如果 $u_n$ 与附近轨道点之间夹着低深度的有理数，$j_n$ 就会很小，这又回到 D 型条件。
+
+**数值**（`verify.py` Round 9 检查）：4000 个随机有理数 $z\in C_2$ 中，$\operatorname{depth}(f(z))/\operatorname{depth}(z)\ge2.25$，中位数 3.5（$M=4$）到 9.9（$M=14$）。
+有理轨道的深度依次为 $3\to7\to17\to118$（$7/2$），$5\to13\to77\to2696$（$39/10$）。$f(z)$ 的分母约为 $(\prod q_i)^{1.1}$。
+
+**为什么放弃。** 给 $\operatorname{depth}(f(z))$ 一个下界，等价于给 $f(z)=\Phi_M(z)$ 的偏商一个上界：
+深度小意味着 $f(z)$ 有一个巨大的偏商 $N$，即 $f(z)$ 落在某个低深度有理数的 $1/(Nq_j^2)$ 邻域里。
+这正是 ROADMAP 中 E3 的放弃判据——“$f(z)$ 的偏商上界本身是一个 D 型的丢番图条件”。
+
+按路线图，下一条是 C1。
