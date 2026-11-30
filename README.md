@@ -3,7 +3,7 @@
 AI 辅助的数学猜想研究：Lean 4 形式化验证 + 公开论文。
 AI-assisted work on math conjectures: Lean 4 formal verification and public write-ups.
 
-> 图例 / Legend：✅ 已完成 done · 📍 **当前位置 we are here** · ⬜ 未开始 not started · ⏭️ 可选 optional
+> 图例 / Legend：✅ 已完成 done · ❌ 已放弃 abandoned · 📍 **当前位置 we are here** · ⬜ 未开始 not started · ⏭️ 可选 optional
 > 最后更新 / Last updated: 2026-11-30
 
 ## 总览 / Overview
@@ -12,7 +12,7 @@ AI-assisted work on math conjectures: Lean 4 formal verification and public writ
 |---|---|---|---|
 | [A340896](#a340896) | τ(n²) < 2τ(n) ⟺ n 是素数幂 | 🟩🟩🟩🟩🟩🟩🟩⬜ 7/8 | ✅ 已证明 → 📍 期刊审稿中 |
 | [A245212](#a245212) | a(n) = σ(n) ⟺ n = 2^k | 🟩🟩🟩🟩🟩🟩🟨⬜ 6/8 | 🟡 部分结果已投稿；正方向开放 |
-| [A228993](#a228993) | (3,4) 上 L(x) = L(π) | 🟩🟩🟩🟩⬜⬜⬜⬜⬜⬜⬜ 4/11 | 🔬 第 9 轮：路线 E3 |
+| [A228993](#a228993) | (3,4) 上 L(x) = L(π) | 🟩🟩🟩🟩🟥⬜⬜⬜⬜⬜⬜ 5/11 | 🔬 第 10 轮：路线 C1（攻 D″） |
 | [A063880](#a063880) | σ(n) = 2·usigma(n) ⟹ n ≡ 108 (mod 216) | 🟩🟩🟩🟩🟩⬜⬜⬜⬜⬜ 5/10 | 🔬 难点：不含 3 的偶数核心 |
 
 ---
@@ -77,7 +77,7 @@ AI-assisted work on math conjectures: Lean 4 formal verification and public writ
 ## 🔬 OEIS A228993 — 连分数收敛子变换在 (3,4) 上的普适性（进行中 / In progress）
 
 **猜想**：对 (3,4) 内任意无理数 x，迭代极限 L(x) = L(π) = 3.27650338501442…
-**状态：开放。** 已证引理 A、B、C，定理 A1（链条件到深度 245），条件性定理 T\* 和 R。剩下两个障碍：
+**状态：开放。** 已证引理 A、B、C，定理 A1（链条件到深度 245），条件性定理 T\* 和 R。第 9 轮发现：对始终保持无理的轨道，定理 R′ 不需要引理 E。剩下两个障碍：
 - **D / D″**：关于极限 L 自身偏商增长的无穷丢番图条件（数值上对 k < 156 成立，余量极大）；
 - **E**：f(X) 中没有有理数（分母 ≤ 200 已严格排除）。
 
@@ -87,8 +87,8 @@ AI-assisted work on math conjectures: Lean 4 formal verification and public writ
 
 ```
 引理 A,B,C ─→ 定理 T* ─→ A1 链到深度 245 ─→ B 定理 R ─→ E3 绕开 E ─→ C1 攻 D″ ─→ C2 ─→ E2 ─→ C3 ─→ E4 ─→ W 写论文
-    ✅           ✅            ✅              ✅            📍           ⬜         ⬜     ⬜     ⬜     ⬜      ⬜
-                                                       （第 9 轮）
+    ✅           ✅            ✅              ✅         ❌ 放弃        📍         ⬜     ⬜     ⬜     ⬜      ⬜
+                                                     （第 9 轮）    （第 10 轮）
 ```
 
 | 路线 / Route | 内容 | 状态 |
@@ -96,10 +96,11 @@ AI-assisted work on math conjectures: Lean 4 formal verification and public writ
 | 基础 | 引理 A（柱集压缩）、B（单侧极限）、C（f²(X) ⊂ I(3,3,1)） | ✅ |
 | T\* | 猜想 ⇐ D + E | ✅ 条件性 |
 | A1 | 链条件：f⁸(x) 落在 245 层柱集，直径 ≤ 3.4×10⁻²⁶⁷ | ✅（计算机辅助） |
-| B | 定理 R：D 换成更弱的 D″ | ✅（第 8 轮） |
-| **E3** | **证明有理轨道深度增长，从而绕开 E** | 📍 **第 9 轮** |
+| B | 定理 R：D 换成更弱的 D″ | ✅（第 8 轮；第 9 轮去掉对 E 的依赖） |
+| E3 | 证明有理轨道深度增长，从而绕开 E | ❌ 第 9 轮放弃：深度下界 ⇔ D 型条件；副产品：定理 R′ 不需要 E |
 | A2 | E-fin 扩到分母 ≤ 10⁴~10⁵ | 🟨 ≤ 300 已完成 |
-| C1 → C2 → C3 | 攻 D″：自洽自举 → 加权 PCM 理论 → 换度量 | ⬜ |
+| **C1** | **攻 D″：从 L = f(L) 自洽自举出 a_{s+1}(L) 的上界** | 📍 **第 10 轮** |
+| C2 → C3 | 攻 D″：加权 PCM 理论 → 换度量 | ⬜ |
 | E2 → E4 | 攻 E：同余结构 → 弱化 E | ⬜ |
 | W | 写论文（随时可启动，所有路线失败时的终点） | ⬜ |
 
