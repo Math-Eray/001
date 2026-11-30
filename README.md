@@ -142,7 +142,7 @@ AI-assisted work on math conjectures: Lean 4 formal verification and public writ
 - [ ] 8. 把计算机辅助结果 Lean 化
 - [x] 9. 研究：Zsigmondy / bounded-box / Heath-Brown–Nielsen 调研；根基界 core < (2·rad)^{2^{2k−1}}；无伪解；无全 k 局部障碍（见[进度报告](docs/A063880-progress-report.md)）
 - [ ] 10. 主定理（开放）；当前成果见 [中文报告 PDF](docs/report/A063880_report_zh.pdf)、[进度报告](docs/A063880-progress-report.md) 与 [总览](docs/A063880-status.md)
-  - 收尾（2026-11-30）：剩余难点全部归结为“无穷远解”，其中 |F|=1 情形等价于 Lehmer 型方程 φ(n)/n = r(p,e)/2，与 Lehmer 欧拉函数问题、Steinerberger 猜想同族
+  - 收尾（2026-11-30）：剩余难点全部归结为“无穷远解”，其中 |F|=1 情形等价于 Lehmer 型方程 φ(n)/n = r(p,e)/2，形式上类似 Lehmer 欧拉函数问题、Steinerberger 猜想（**仅为类比，未证明任何等价或互推关系**）
 - [x] 11. **新突破（2026-11-30 下午，进度报告 §11–§19）**
   - [x] 偶核心结构定理（对所有 k）：素数大小有界 ⇒ 指数 ≤ 2^{k−1}(1+kX)（无条件）；大小有界，除非出现偶数无穷远解；k=3 无条件。非零性工具 T1–T3 已 Lean 化（[A063880Structure.lean](MathProof/A063880Structure.lean)）
   - [x] k=3、N 足够大：只剩 28 种指数组合（7 种平衡组合是硬核）
