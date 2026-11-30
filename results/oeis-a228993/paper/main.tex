@@ -1,0 +1,507 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage[hyphens]{url}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\emergencystretch=3em
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\eps}{\varepsilon}
+
+\title{The Iterated Convergent Continued-Fraction Map on $(3,4)$:\\
+Contraction Lemmas, a Computer-Assisted Chain,\\
+a Conditional Universality Theorem, and the Remaining Obstruction\\
+(on the OEIS A228993 Conjecture)}
+\author{Ray Tian\\
+Honours Mathematics, University of Waterloo, Waterloo, ON, Canada\\
+\texttt{r42tian@uwaterloo.ca}, \texttt{guojelly123@gmail.com}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For $x>0$ with convergents $p_i/q_i$, let $f(x)$ be the value of the
+generalized continued fraction whose terms are the convergents,
+$f(x)=[p_0/q_0;\,p_1/q_1,\,p_2/q_2,\dots]$, and let $L(x)=\lim_n f^n(x)$.
+OEIS A228993 records the conjecture that $L(x)=L(\pi)=3.2765033850\ldots$ for every
+irrational $x\in(3,4)$. We do not prove the conjecture. We prove a set of
+structural results and isolate the obstruction precisely.
+(i)~$f$ contracts each depth-$k$ cylinder by a factor $\frac98 9^{-(k+1)}$ of its
+length, and on either side of a rational $\rho$ it contracts towards the one-sided
+limit $f(\rho^\pm)$, for which we give a closed form.
+(ii)~After two iterations every point of $(3,4)$ lies in $[465/142,\,2643/805]$.
+(iii)~A computer-assisted interval-arithmetic proof shows that all orbits that stay
+irrational share their first $246$ partial quotients after $8$ iterations and are
+within $3.4\times10^{-267}$ of each other; the common depth roughly doubles at
+each step.
+(iv)~The conjecture holds for all such orbits under explicit separation conditions
+between computable quadratic irrationals and rationals; each condition is a finite
+check per prefix, but there are infinitely many prefixes.
+(v)~If the limit exists, its partial quotients obey an explicit recursion.
+(vi)~Whether an irrational orbit can hit a rational is a purely metric question; no
+rational with denominator $\le200$ is ever hit.
+All of the conditions that remain reduce to one statement: a specific number defined
+as a limit is not abnormally close to low-depth rationals, with the needed bound
+$e^{-O(s)}$ against the provable $e^{-O(s^2)}$.
+\end{abstract}
+
+\section{Introduction}
+
+For $x>0$ let $p_i/q_i$ ($i\ge0$) be the convergents of the simple continued fraction
+of $x$, and define
+\[
+f(x)=\frac{p_0}{q_0}+\cfrac{1}{\dfrac{p_1}{q_1}+\cfrac{1}{\dfrac{p_2}{q_2}+\cdots}}\,,
+\]
+the generalized continued fraction whose terms are the convergents (a finite one if
+$x$ is rational). OEIS A228993 \cite{oeis228993}, contributed by C.~Kimberling in
+2013, gives the decimal expansion of $L(\pi)$, where $L(x)=\lim_{n\to\infty}f^n(x)$;
+one has $f(\pi)=3.291191\ldots$, $f^2(\pi)=3.276718\ldots$, and
+\[
+L(\pi)=3.2765033850144244631386972350019\ldots
+\]
+Its comments section states:
+
+\begin{quote}
+\textbf{Conjecture.} If $x$ is an irrational number between $3$ and $4$, then
+$L(x)=L(\pi)$.
+\end{quote}
+
+Numerically the conjecture is compelling: orbits of $\sqrt{11}$, $\sqrt{13}$ and of
+perturbations of $3.9$ and $3.01$ agree with $L(\pi)$ to $100$ digits within $5$--$7$
+steps, and the error is roughly squared at each step. Other integer intervals have
+their own limits ($L(e)=2.34840747\ldots$, A229597; $4.22347020\ldots$ on $(4,5)$;
+$5.18565646\ldots$ on $(5,6)$). On $(1,2)$ the observed limit is the rational
+$3/2$, and the convergence is only algebraic. We know of no proof in the literature.
+The OEIS wiki page on the ``convergents constant'' \cite{wiki} describes the topic as
+empirical, and for $(1,2)$ there is only a heuristic fixed-point argument
+\cite{lichtblau}.
+
+\paragraph{What this paper does.}
+We do not prove the conjecture. We give rigorous partial results (Sections 2--7), and we
+identify the remaining obstruction precisely (Section~8). In outline:
+
+\begin{itemize}
+\item Lemma~\ref{lem:A} (cylinder contraction), Lemma~\ref{lem:B} (one-sided limits at
+  rationals), Lemma~\ref{lem:S} (one-sided contraction).
+\item Lemma~\ref{lem:C}: $f^2\big((3,4)\big)\subset[465/142,\,2643/805]$, by hand.
+\item Theorem~\ref{thm:A1}: a computer-assisted chain to depth $245$.
+\item Theorem~\ref{thm:R}: universality for all orbits that stay irrational, under
+  explicit separation conditions $\mathrm D_0$, $\mathrm D_R$.
+\item Proposition~\ref{prop:C1}: an explicit recursion for the partial quotients of the
+  limit.
+\item Section~\ref{sec:E}: hitting rationals is a metric question (partial results E-loc,
+  E-meas, E-fin, and an analysis of ``ghost'' fixed points).
+\end{itemize}
+
+Two naive approaches fail, and their failure shaped everything that follows.
+First, \emph{prefix doubling in the number of partial quotients is false}: there are
+$x,y$ sharing the five partial quotients $[3;1,3,3,1]$ whose images share only four
+($[3;4,3,1,874]$ versus $[3;4,3,1,873]$), although $|f(x)-f(y)|=2.0\times10^{-10}$.
+Second, \emph{$f$ is not a Banach contraction}: it is discontinuous at every rational,
+for instance $f(7/2^-)=3.26556$ and $f(7/2^+)=3.23444$ (jump $0.0311$), and the jump at
+$10/3$ is $0.0122$. The right invariant is the depth of the common cylinder.
+
+\section{Notation and the basic estimates}
+
+Write $X=(3,4)\setminus\Q$. For $x\in X$ let $a_i$ be its partial quotients,
+$c_i=p_i/q_i$ its convergents, and let
+\[
+G(t_0,t_1,\dots)=t_0+\cfrac{1}{t_1+\cfrac{1}{t_2+\cdots}}
+\]
+denote a generalized continued fraction. Then $f(x)=G(c_0,c_1,\dots)$. The
+\emph{tails} are $T_i=G(c_i,c_{i+1},\dots)$, so that $T_i=c_i+1/T_{i+1}$ and
+$f(x)=T_0$. For a finite word $b=[b_0;\dots,b_k]$ the \emph{cylinder} $I(b)$ is the
+closure of the set of reals whose expansion begins with $b$; its length is
+$|I(b)|=1/\big(q_k(q_k+q_{k-1})\big)\le q_k^{-2}$.
+
+\begin{lemma}\label{lem:0}
+For $x\in X$, every $c_i$ lies in $[3,4]$, the tails converge, and
+$T_i\in[3,\tfrac{13}{3}]$.
+\end{lemma}
+\begin{proof}
+$c_0=3$, and for $i\ge1$, $c_i=[3;a_1,\dots,a_i]\in[3,4]$. The partial denominators are
+$\ge3$ and the partial numerators equal $1$, so $\sum c_i=\infty$ and the
+Seidel--Stern theorem gives convergence. Since $T_{i+1}\ge3$, we get
+$T_i=c_i+1/T_{i+1}\in[3,4+\tfrac13]$.
+\end{proof}
+
+\begin{lemma}[cylinder contraction]\label{lem:A}
+If $x,y\in X$ share $a_0,\dots,a_k$, then
+\[
+|f(x)-f(y)|\le\eps_k:=\tfrac98\,9^{-(k+1)}\,|I_k|,
+\]
+where $I_k$ is their common depth-$k$ cylinder.
+\end{lemma}
+\begin{proof}
+The convergents $c_0,\dots,c_k$ depend only on $a_0,\dots,a_k$, so
+$\Delta c_i:=c_i(x)-c_i(y)=0$ for $i\le k$. For $j\ge k$, both $c_j(x)$ and $c_j(y)$
+are rationals beginning with $a_0,\dots,a_k$, hence lie in $I_k$ and
+$|\Delta c_j|\le|I_k|$. From $T_i=c_i+1/T_{i+1}$,
+\[
+\Delta T_i=\Delta c_i-\frac{\Delta T_{i+1}}{T_{i+1}(x)T_{i+1}(y)},\qquad
+\frac1{T_{i+1}(x)T_{i+1}(y)}\le\frac19 .
+\]
+Going up $k+1$ levels gives $|\Delta T_0|\le9^{-(k+1)}|\Delta T_{k+1}|$, and expanding
+downwards (the truncation error also decays like $9^{-n}$) gives
+$|\Delta T_{k+1}|\le\sum_{j\ge0}9^{-j}|\Delta c_{k+1+j}|\le\frac98|I_k|$.
+\end{proof}
+
+Numerically the ratio $|f(x)-f(y)|/\eps_k$ never exceeded $0.545$. In particular
+$f$ is continuous at every irrational point. For a rational
+$y=[a_0;\dots,a_m]$ that shares $a_0,\dots,a_k$ with $x$, the same computation gives
+an additional term at level $m$:
+\begin{equation}\label{eq:Aprime}
+|f(x)-f(y)|\le\eps_k+\tfrac13\,9^{-m}.
+\end{equation}
+
+\begin{lemma}[one-sided limits]\label{lem:B}
+Let $\rho\in(3,4)\cap\Q$, and let $b=[b_0;\dots,b_m]$ be the expansion of $\rho$ that
+approaches it from the side $\sigma$, with convergents $c_0,\dots,c_m=\rho$. Then
+\[
+f(\rho^\sigma):=\lim_{x\to\rho^\sigma,\ x\in X}f(x)=G(c_0,\dots,c_{m-1},T_\rho),
+\qquad T_\rho=\frac{\rho+\sqrt{\rho^2+4}}{2}.
+\]
+\end{lemma}
+\begin{proof}
+As $x\to\rho^\sigma$, $x$ begins with $b$ and $a_{m+1}(x)\to\infty$. The convergents
+with index $j>m$ lie in a cylinder of length at most $1/(a_{m+1}q_m^2)\to0$, so
+they tend to $\rho$. By the tail contraction used in Lemma~\ref{lem:A},
+$T_{m+1}(x)\to G(\rho,\rho,\dots)=T_\rho$, and therefore
+$T_m\to\rho+1/T_\rho=T_\rho$.
+\end{proof}
+
+In general $f(\rho)$ itself equals neither one-sided limit: for example
+$f(7/2)=23/7$. The number $f(\rho^\pm)$ is a quadratic irrational unless
+$\rho^2+4$ is the square of a rational (Lemma~\ref{lem:G1}).
+
+\begin{lemma}[one-sided contraction]\label{lem:S}
+With $\rho$, $b$ and $\sigma$ as in Lemma~\ref{lem:B} and $m\ge1$, every
+$z\in X\cap I(b)$ satisfies
+\[
+|f(z)-f(\rho^\sigma)|\le\tfrac14\,9^{-m}\,|z-\rho| .
+\]
+\end{lemma}
+\begin{proof}
+Let $N=a_{m+1}(z)$ and $\Phi(u)=G(c_0,\dots,c_{m-1},u)$. Then
+$f(z)=\Phi(\rho+1/T_{m+1}(z))$ and $f(\rho^\sigma)=\Phi(\rho+1/T_\rho)$.
+$\Phi$ is a composition of $m$ maps $u\mapsto c_i+1/u$, each evaluated at an argument
+$\ge3$, so $\Phi$ is $9^{-m}$-Lipschitz. Next,
+$|1/T_{m+1}-1/T_\rho|\le|T_{m+1}-T_\rho|/9$. Writing
+$\delta_i=T_i(z)-T_\rho$, we have $\delta_i=(c_i-\rho)-\delta_{i+1}/(T_{i+1}T_\rho)$.
+All $c_j$ with $j>m$ lie in $I(b,N)$, whose endpoints $[b,N]=c_{m+1}$ and $[b,N+1]$
+are on the same side of $\rho$ with $[b,N+1]$ between $[b,N]$ and $\rho$; hence
+$|c_j-\rho|\le|c_{m+1}-\rho|$ and $|\delta_{m+1}|\le\frac98|c_{m+1}-\rho|$. Finally
+\[
+|z-\rho|\ge|[b,N+1]-\rho|=\frac1{q_m((N+1)q_m+q_{m-1})}\ge\frac12|[b,N]-\rho| .
+\]
+Multiplying the three factors gives
+$9^{-m}\cdot\frac19\cdot\frac98\cdot2=\frac14 9^{-m}$.
+\end{proof}
+
+\section{The first two iterations}
+
+\begin{lemma}\label{lem:C}
+For every $x\in(3,4)$, rational or not,
+\[
+f^2(x)\in\Big[\tfrac{465}{142},\,\tfrac{2643}{805}\Big]=[3.274647\ldots,\,3.283229\ldots],
+\]
+an interval contained in the interior of $C_2:=I(3,3,1)=[13/4,\,23/7]$.
+\end{lemma}
+\begin{proof}
+We use two facts: for any point, $T_i\ge c_i$; and for a rational of depth $m$,
+$T_m=c_m$.
+
+\emph{Step 1.} For $x\in X$ we have $f(x)=3+1/T_1$ with $T_1=c_1+1/T_2$,
+$c_1\in(3,4]$ and $T_2\in[3,13/3]$, so $f(x)\in[3+\tfrac3{13},\,3+\tfrac{13}{42}]$.
+This interval lies in $I(3,3)\cup I(3,4)$ and excludes $10/3$. More precisely, $a_1=1$
+gives $T_1\in[4+\tfrac3{13},\tfrac{13}3]$ and $a_1\ge2$ gives
+$T_1\le\tfrac72+\tfrac13$, so $f(X)$ misses $(3.2364,\,3.2609)\ni13/4$.
+
+\emph{Step 2.} Let $y\in I(3,3)\cup I(3,4)$ have depth $\ge2$, with cylinder
+$[\ell,h]$. Then $T_2(y)\in[\ell,\,h+1/\ell]$.
+\begin{itemize}
+\item For the prefix $[3;3]$ we have $[\ell,h]=[13/4,10/3]$, so
+  $T_1=\tfrac{10}3+1/T_2\in[\tfrac{10}3+\tfrac{39}{142},\,\tfrac{10}3+\tfrac4{13}]$ and
+  $f(y)\in[\tfrac{465}{142},\,3.27716]$.
+\item For the prefix $[3;4]$ we have $[\ell,h]=[16/5,13/4]$, so
+  $T_1\in[\tfrac{13}4+\tfrac{16}{57},\,\tfrac{13}4+\tfrac5{16}]$ and
+  $f(y)\in[3.28070,\,\tfrac{2643}{805}]$.
+\end{itemize}
+
+\emph{Step 3 (rational $x$).} If $x$ is rational of depth $\ge2$, then $T_2(x)\in[3,13/3]$ still holds,
+so Step~1 applies verbatim, including the gap around $13/4$. If $x=[3;a_1]$ has depth $1$
+(so $a_1\ge2$), then $f(x)=3+1/c_1=[3;3,a_1]$, a point of $I(3,3)$ of depth $2$.
+
+\emph{Step 4.} The only points of $I(3,3)\cup I(3,4)$ of depth $<2$ are $10/3$ and $13/4$,
+and by Steps~1 and~3 neither lies in $f\big((3,4)\big)$. So Step~2 applies to every
+point of $f\big((3,4)\big)$.
+\end{proof}
+
+A separate interval-arithmetic computation (\texttt{verify\_rigorous.py}) confirms
+the bound: it encloses $f(X)$ in $763$ intervals with hull $[3.23439,\,3.30279]$.
+
+\section{A computer-assisted chain}
+
+For $n\ge0$ let $A'_n=\{f^n(x): x\in X,\ f(x),\dots,f^{n-1}(x)\in X\}$, the $n$-th
+points of the orbits that have stayed irrational.
+
+\begin{theorem}\label{thm:A1}
+There are closed cylinders $C_{d_n}$ of the numerical limit $L^*$ such that
+$A'_n\subset C_{d_n}$ and $\operatorname{diam}A'_n\le\Delta_n$, with
+\begin{center}
+\begin{tabular}{c|ccccccc}
+\toprule
+$n$ & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
+\midrule
+$d_n$ & 3 & 9 & 17 & 36 & 73 & 125 & 245\\
+$\Delta_n$ & $8.6\!\times\!10^{-3}$ & $3.8\!\times\!10^{-7}$ & $8.6\!\times\!10^{-18}$ & $2.3\!\times\!10^{-36}$ & $4.1\!\times\!10^{-72}$ & $6.0\!\times\!10^{-144}$ & $3.4\!\times\!10^{-267}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}[Proof (computer-assisted)]
+The case $n=2$ is Lemma~\ref{lem:C}. To pass from a finite union of intervals
+$S_n\supset A'_n$ to $S_{n+1}$, cover $S_n$ by pieces. A piece consists of a prefix
+together with an interval $J$ that contains all later convergents; large partial
+quotients are grouped geometrically into blocks $[M,2M)$ and tails $a\ge M$. On each
+piece, the tail $T_{k+1}$ of any irrational point lies in the exact fixed interval
+$[a^*,b^*]$ of $[a,b]\mapsto[\ell+1/b,\,h+1/a]$, where
+$b^*=\frac12\big(h+\sqrt{h^2+4h/\ell}\big)$ and $a^*=\ell+1/b^*$. The image is then
+enclosed with \texttt{mpmath.iv} at up to about $400$ digits, and the pieces are refined
+until each enclosure is narrower than $10^{-3}\eps_{d_n}$. Containment of the hull in
+the stated cylinder is checked in exact rational arithmetic. The script
+\texttt{chain\_rigorous.py} runs in about $3$ seconds.
+\end{proof}
+
+The depth $d_n$ roughly doubles at each step; this is the correct form of ``prefix
+doubling''. Continuing gives $\Delta_9\le6.1\times10^{-505}$ and
+$\Delta_{10}\le1.9\times10^{-829}$. The restriction to orbits that stay irrational is
+needed: a rational of depth $m$ inside a piece adds about $0.3\cdot9^{-m}$ to the
+enclosure by (\ref{eq:Aprime}), and every piece contains infinitely many low-depth
+rationals.
+
+\section{A conditional universality theorem}
+
+For a prefix $p$ of depth $d$, let $\rho_p=[p]$ and let $\sigma_p$ be the side of
+$\rho_p$ on which $I(p)$ lies. Put $w_p=f(\rho_p^{\sigma_p})$, which is explicit by
+Lemma~\ref{lem:B}, $K_d=\frac14 9^{-d}$, and $\delta_j=|[p,j]-\rho_p|$ for $j\ge2$.
+
+\begin{definition}
+\begin{itemize}
+\item $\mathrm D_0(p)$: $w_p\ne\rho_p$.
+\item $\mathrm D_R(p,j)$: $|w_p-[p,j]|>\frac{K_d}{1-2K_d}\,\delta_j$.
+\item $\mathrm D''(r)$, for $r=[p,j]$: the one-sided limits $f(r^\pm)$ lie strictly on
+  the same side of $r$, and $\mu_{\min}>\frac{K_{d+1}}{1-K_{d+1}}\mu_{\max}$, where
+  $\mu_\pm=|f(r^\pm)-r|$.
+\item $(\mathrm H)(p,j)$: $\eps(p)<\min\big(|I(p,j)|,|I(p,j-1,1)|\big)$, where
+  $\eps(p)=\frac98 9^{-(d+1)}|I(p)|$.
+\end{itemize}
+\end{definition}
+
+\begin{theorem}\label{thm:R}
+Suppose that every prefix $p$ of depth $d\ge2$ satisfies $\mathrm D_0(p)$, and that for
+every $j\ge2$ either $\mathrm D_R(p,j)$ holds, or $(\mathrm H)(p,j)$ and
+$\mathrm D''([p,j])$ both hold. Then there is a point $z$ with $f^n(x)\to z$ for every
+$x\in X$ whose orbit stays in $X$. By Theorem~\ref{thm:A1}, it suffices to check
+prefixes of depth $\ge245$ that extend the first $246$ partial quotients of $L^*$.
+\end{theorem}
+\begin{proof}
+Put $A'_0=(3,4)$ and $A'_{n+1}=f(A'_n\cap X)$. The sets are nested:
+$A'_1\subset A'_0$, and $A'_n\subset A'_{n-1}$ implies
+$A'_{n+1}\subset f(A'_{n-1}\cap X)=A'_n$. Let $d_n$ be the depth of the longest prefix
+$p_n$ shared by all points of $A'_n$. Then $d_n$ is nondecreasing and, by
+Lemma~\ref{lem:A}, $\operatorname{diam}A'_{n+1}\le\eps(p_n)$. If $d_n\to\infty$, the
+diameters tend to $0$ and every orbit that stays irrational converges to the single
+point of $\bigcap\overline{A'_n}$.
+
+Otherwise $d_n=d$ and $p_n=p$ for all $n\ge N$. Then $A'_n$ contains points with
+different $a_{d+1}$, so $\operatorname{hull}A'_n$ contains a boundary point $[p,j]$.
+The set $\mathcal K_p=\{[p,j]:j\ge2\}\cup\{\rho_p\}$ is compact, so the nested nonempty
+closed sets $\overline{\operatorname{hull}A'_n}\cap\mathcal K_p$ have a common point
+$r$.
+
+Let $D_n=\sup_{z\in A'_n\cap X}|z-\rho_p|$ and $\delta=|r-\rho_p|$. Lemma~\ref{lem:S}
+applied at $\rho_p$ gives $A'_{n+1}\subset\bar B(w_p,K_dD_n)$. Hence
+$|w_p-r|\le K_dD_n$ and $D_{n+1}\le\delta+|w_p-r|+K_dD_n$. Taking
+$\lambda=\limsup D_n$ yields $|w_p-r|\le\frac{K_d}{1-2K_d}\delta$. This contradicts
+$\mathrm D_0(p)$ when $r=\rho_p$, and $\mathrm D_R(p,j)$ when $r=[p,j]$.
+
+Under $(\mathrm H)$ there is a second argument. Here $A'_n$ lies in the union of the
+two side cylinders of $r$. Lemma~\ref{lem:S} applied on each side shows that the images
+eventually lie strictly on one side of $r$, at a distance from $r$ bounded below by
+$\mu_{\min}-K_{d+1}\mu_{\max}/(1-K_{d+1})>0$. This again contradicts
+$r\in\overline{\operatorname{hull}A'_n}$.
+\end{proof}
+
+\begin{remark}
+The theorem does \emph{not} assume that orbits avoid rationals; it concludes only
+about those that do. Compared with the naive requirement that $L$ stays at distance
+$\gtrsim\eps_d\approx9^{-d}|I_d|$ from depth-$(d+1)$ rationals, the conditions are
+weaker. $\mathrm D''$ fails only at scale about $81^{-d}|I_d|$; $\mathrm D_R$ fails
+only at scale $\le27^{-d}|I_d|$ when $j\gtrsim3^d$. Moreover, they involve explicit
+numbers rather than the unknown limit, and for each fixed $p$ only finitely many $j$
+need checking, since $\mathrm D_R(p,j)$ follows from $\mathrm D_0(p)$ for large $j$.
+Along the prefixes of $L^*$ with $d\le199$, the smallest ratio in $\mathrm D_R$ is
+$53.7$ (at $d=2$) and grows roughly like $9^{d}$, while $|w_p-\rho_p|\ge0.0021|I_d|$.
+\end{remark}
+
+\section{The self-consistency recursion}
+
+\begin{proposition}\label{prop:C1}
+Suppose $L\in X$ satisfies $f(L)=L$. Let $r_s=p_s/q_s$ be its convergents, $\sigma$ the
+side of $L$ relative to $r_s$, and $w_s=f(r_s^\sigma)$, which is explicit in the first
+$s+1$ partial quotients. Then $|w_s-L|\le\frac14 9^{-s}|L-r_s|$, and with
+\[
+\hat\zeta_{s+1}=\frac1{q_s}\Big(\frac{1}{q_s|w_s-r_s|}-q_{s-1}\Big),
+\]
+the complete quotient $\zeta_{s+1}$ of $L$ satisfies
+$|\hat\zeta_{s+1}-\zeta_{s+1}|\le\frac13 9^{-s}(\zeta_{s+1}+1)$. Consequently
+$a_{s+1}(L)=\lfloor\hat\zeta_{s+1}\rfloor$ unless $\hat\zeta_{s+1}$ lies within this
+error of an integer, and
+\[
+a_{s+1}(L)\le\frac{1+9^{-s}}{q_s^2\,|f(r_s^\sigma)-r_s|}.
+\]
+\end{proposition}
+\begin{proof}
+Apply Lemma~\ref{lem:S} with $\rho=r_s$ and $z=L$, and use $f(L)=L$. Then use
+$|L-r_s|=1/\big(q_s(q_s\zeta_{s+1}+q_{s-1})\big)$.
+\end{proof}
+
+For the numerical $L^*$ the recursion reproduces every partial quotient for
+$s=1,\dots,199$; the actual relative error is about $0.07\,L^{-2s}$. Thus the partial
+quotients of $L$ are not ``random'': each one is determined by the preceding ones.
+Equivalently, $a_{s+1}\approx3.84/|T_{r_s}-t^*_s|$, where
+$t^*_s=\Phi_s^{-1}(r_s)$ is a rational whose denominator is about $10^{0.2s^2}$.
+
+\section{Orbits that hit rationals}\label{sec:E}
+
+Theorem~\ref{thm:R} leaves aside the orbits that land on a rational, after which they
+stay rational. Lemma~E, the statement $f(X)\cap\Q=\varnothing$, would exclude them.
+Standard irrationality criteria for generalized continued fractions do not apply: after
+clearing denominators, the partial numerators $q_{n-1}q_n$ dominate the partial
+denominators $p_n$, a regime that is not covered by the known criteria \cite{hancl}.
+Numerically, the reduced denominators of the approximants of $f(x)$ are about
+$\prod q_i\cdot L^n$, with no cancellation.
+
+\begin{proposition}[partial results]\label{prop:E}
+\begin{enumerate}
+\item[(E-meas)] $f(X)$ has Lebesgue measure $0$: covering $X$ by the depth-$k$
+  cylinders shows, by Lemma~\ref{lem:A}, that $f(X)$ has outer measure at most
+  $\frac98 9^{-(k+1)}$.
+\item[(E-loc)] If $x\in X$ approaches a rational $\rho$ from the side $\sigma$, then
+  $f(x)\ne f(\rho^\sigma)$; indeed $|T_{m+1}(x)-T_\rho|\ge\frac78|c_{m+1}-\rho|>0$.
+\item[(E-fin)] No rational with denominator $\le200$ lies in $f(X)$
+  (computer-assisted: interval exclusion, using E-loc for the four rationals
+  $33/10$, $55/17$, $360/109$, $647/200$ that are one-sided limits).
+\end{enumerate}
+\end{proposition}
+
+\begin{lemma}\label{lem:G1}
+$f(\rho^\sigma)$ is rational if and only if $\rho=T-1/T$ for a rational $T$, in which
+case $T=T_\rho$. A \emph{ghost} fixed point $f(\rho^\sigma)=\rho$ with $T=s/t$ holds
+if and only if $s/t$ is a root of the integer cubic
+$cX^3+(d-a)X^2-(b+c)X-d$, where
+$\begin{pmatrix}a&b\\c&d\end{pmatrix}
+=\prod_{i<m}\begin{pmatrix}p_i&q_i\\q_i&0\end{pmatrix}$.
+In particular such a fixed point requires $t\mid c$ and $s\mid d$.
+\end{lemma}
+
+Among the $817164$ candidates with $t\le1200$ there is no ghost fixed point. The two
+divisibilities hold simultaneously for only $12$ of them, and none of these satisfies
+the cubic. A ghost cannot coexist with an irrational fixed point $L$ lying in its own
+side cylinder: Lemma~\ref{lem:S} would give $|L-\rho|\le\frac14 9^{-m}|L-\rho|$.
+
+\begin{remark}
+There is no arithmetic obstruction to Lemma~E. Starting from a rational $r$, the
+backward chain $T_{i+1}=1/(T_i-c_i)$ consists of rationals automatically. So
+$r\in f(X)$ is decided solely by whether some choice of partial quotients keeps the
+chain inside the admissible tail intervals forever, which is a metric condition. The
+argument that characterizes the rationals of the middle-third Cantor set (finitely many
+backward states) fails here, because the denominators grow by a factor of about
+$q_i/\gcd(v_i,q_i)^2$ at each step.
+\end{remark}
+
+\section{The obstruction}
+
+All routes we tried end at the same statement. To exclude a permanent stall at a
+rational $r$ of depth $s$, one needs that a specific number (the limit $L$, or the
+explicit $w_p$, $f(r^\pm)$) is not closer than about $C^{-s}|I_s|$ to $r$.
+Equivalently, the partial quotients of $L$ must grow at most like $C^s$. All available
+lower bounds go through Liouville-type estimates for rationals or quadratic
+irrationals whose heights are of order $\prod_{i\le s}q_i^2=e^{O(s^2)}$; this yields
+only $a_s(L)\le e^{O(s^2)}$. Such a property holds for Lebesgue-almost every real, but
+proving it for a specific constant is a well-known difficulty: for instance, it is not
+known whether the partial quotients of $\pi$ are bounded. The only special structure
+we found for $L$ is the recursion of Proposition~\ref{prop:C1}.
+
+\paragraph{Comparison with piecewise contractions.}
+For piecewise contracting maps with finitely many pieces, Catsigeras, Guiraud,
+Meyroneinc and Ugalde \cite{cgmu} show that if the attractor $\Lambda$ keeps a
+positive distance from the discontinuity set $\Delta$, then $\Lambda$ is a finite union
+of periodic orbits; genericity results \cite{gp} say that this is the typical situation
+in parametrized families, but they do not apply to an individual map. Here $\Delta=\Q\cap(3,4)$ is dense and there are countably many
+pieces, so $d(\Lambda,\Delta)=0$ always. Theorem~\ref{thm:R} is a weighted
+replacement, in which compactness of $\mathcal K_p$ replaces the extraction of
+subsequences over finitely many pieces. Its separation condition is exactly what
+remains open. The case $(1,2)$, where the limit is the rational $3/2$ and
+$f(3/2^-)=3/2$ exactly, shows that the attractor really can sit on a discontinuity.
+
+\paragraph{Changing the metric does not help by itself.}
+By Bessaga's converse to Banach's theorem \cite{bessaga,dtz}, if every iterate of a
+map has a unique fixed point, then some complete metric makes the map a contraction.
+So ``finding a metric in which $f$ contracts'' is essentially equivalent to the
+conjecture, unless the metric is explicit and comparable with the Euclidean one near
+$L$; near $L$, however, contraction again requires the separation conditions.
+
+\paragraph{Possible ways forward.}
+(a) Exploit the recursion of Proposition~\ref{prop:C1} at two or more consecutive
+levels, to show that an exceptionally large partial quotient is self-defeating.
+(b) Find a closed-form or functional characterization of $L$.
+(c) Prove the analogous statement on $(1,2)$, where the mechanism (a ghost fixed point
+at $3/2$) is different and where Lemma~\ref{lem:A} gives no contraction.
+
+\section*{Numerical evidence and code}
+The numerical limit, the contraction constants, the counterexamples, the chain margins
+(the condition $\eps_k<\operatorname{dist}(L^*,\partial I_{k+1})$ holds for
+$1\le k<120$ with margin growing to $10^{95}$), the check of $\mathrm D_R$ and
+$\mathrm D_0$, the recursion check, and the ghost search are all reproducible from the
+scripts \texttt{verify.py} (about $35$ seconds, \texttt{mpmath} at $220$ digits),
+\texttt{verify\_rigorous.py}, \texttt{chain\_rigorous.py} and
+\texttt{ghost\_search.py}. They are available at
+\url{https://github.com/Math-Eray/001} under \texttt{results/oeis-a228993/},
+together with a detailed proof file and a research log.
+
+\section*{Acknowledgment}
+The analysis, the proofs and the computations were produced with the assistance of
+Claude (Anthropic), under the author's direction.
+
+\begin{thebibliography}{9}
+\bibitem{oeis228993} OEIS Foundation, \emph{The On-Line Encyclopedia of Integer
+Sequences}, sequence A228993 (C.~Kimberling, 2013). \url{https://oeis.org/A228993}
+\bibitem{wiki} OEIS Wiki, \emph{Convergents constant}.
+\url{https://oeis.org/wiki/Convergents_constant}
+\bibitem{lichtblau} D.~Lichtblau, post to the Mathematica MathGroup list, June 2011.
+\url{https://forums.wolfram.com/mathgroup/archive/2011/Jun/msg00618.html}
+\bibitem{cgmu} E.~Catsigeras, P.~Guiraud, A.~Meyroneinc, E.~Ugalde, on piecewise
+contracting maps, arXiv:1108.1501.
+\bibitem{gp} J.~Gaiv\~ao, B.~Pires, on generic piecewise contractions, arXiv:2404.02371.
+\bibitem{hancl} J.~Han\v{c}l, K.~Lepp\"al\"a, T.~Matala-aho, P.~T\"orm\"a, on the
+irrationality of generalized continued fractions, arXiv:1409.1511.
+\bibitem{bessaga} C.~Bessaga, On the converse of the Banach fixed-point principle,
+\emph{Colloq.\ Math.} 7 (1959), 41--43.
+\bibitem{dtz} C.~Daskalakis, C.~Tzamos, M.~Zampetakis, A converse to Banach's fixed
+point theorem and its CLS completeness, arXiv:1702.07339.
+\end{thebibliography}
+
+\end{document}

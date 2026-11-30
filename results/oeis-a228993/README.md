@@ -22,6 +22,7 @@
 | [verify_rigorous.py](verify_rigorous.py) | 引理 C 的严格区间算术复核（`mpmath.iv`，不到 1 秒） |
 | [ROADMAP.md](ROADMAP.md) | 路线图：文献调研、9 条路线的成功/放弃判据与转向关系、路线状态表 |
 | [chain_rigorous.py](chain_rigorous.py) | 定理 A1：严格的链，8 步后 $d_8=245$（约 3 秒） |
+| [paper/](paper/) | 论文：英文 `A228993-en.pdf`、中文 `A228993-zh.pdf`（LaTeX 源文件 `main.tex`、`main-zh.tex`） |
 | [app_spec.txt](app_spec.txt) | 给自动 harness 的任务书（三条禁令 + 验收标准） |
 | [run.sh](run.sh) | `./run.sh 3`：循环调用 Claude Code CLI；每轮结束跑 verify，失败就停 |
 
