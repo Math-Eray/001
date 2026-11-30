@@ -346,3 +346,20 @@ least `|S|`.
 For each fixed `m = |S|`, the same method is finite. `L_S` cannot equal `2` (parity), so it lies
 at distance `≥ c_m > 0` below `2`; this bounds `p < 2/c_m`, and `e` is then unique. But `m` is
 only bounded by `v₂(e+1) − 2`, so this does not yet close `|F| = 1` for all `e`.
+
+### 8.3 Combining Lemma C with the exact search
+
+The search of §8 (run on the user's machine) is complete for **all** solutions at infinity with
+`|F| + |S| ≤ 5`, and found none. With Lemma C:
+
+* **`|F| = 1` ⇒ `|S| ≥ 5` ⇒ `v₂(e+1) ≥ 7`, i.e. `128 | e+1` and `e ≥ 127`.**
+* In general: `|F| + |S| ≥ 6` and `W(F) ≥ |S| + 1`. The smaller `F` is, the more 2-adic weight it
+  must carry. For example, `|F| = 2` needs `|S| ≥ 4`, so
+  `v₂(e₁+1) + v₂(e₂+1) ≥ 7` when both exponents are odd.
+
+**Attempted general step (open).** For `|F| = 1` the window is extremely narrow:
+`L_S − 2(1−1/p) = 2(p²−1)/(p(p^{e+1}−1)) < 2/p^e`. Remove the largest prime `Q ∈ S`. By parity
+the remaining product misses `2(1−1/p)` by a nonzero amount `J/(p·D')`, with
+`D' = ∏_{S∖Q}(q−1)` and `J ≥ 1` an integer. This gives `J·Q ≈ 2(p−1)·D'` up to a correction of
+size about `t/h` (notation of §8.1). Turning this into a contradiction needs control of the
+divisibility relations between `Q` (a prime of `(p^e+1)/(p+1)`) and `D'`. Not yet achieved.
