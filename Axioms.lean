@@ -24,3 +24,6 @@ open OeisA245212
 #print axioms OeisA63880.local_congruences
 #print axioms OeisA63880.seed_left
 #print axioms OeisA63880.seed_right
+#print axioms OeisA63880.factorization_two_eq_and_three_le
+#print axioms OeisA63880.eq_108_mul_squarefree
+#print axioms OeisA63880.exponentPinning_of_lower_bounds
