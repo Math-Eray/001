@@ -478,3 +478,31 @@ This is the structure that Graham exploited for unitary perfect numbers, and tha
 bounded-box paper encodes as Pratt trees. Its use here is to turn 2a into a **combinatorial**
 question: can such a forest, with exact budgets, reach the size `∏ q/(q−1) = 2(1−1/p)(1+η)`?
 Open, but now with a concrete finite-structure handle.
+
+### 9.3 Attempt: forest + budgets ⇒ contradiction? (partial)
+
+**Exact form.** From §8.4, `k/φ(k) = 2φ(u)/w` *exactly*. The reduced numerator of `k/φ(k)` divides
+`k`. Hence the odd part of `2φ(u)/gcd(2φ(u), w)` divides `k`.
+
+**Proposition (relative Pratt closure).** For each prime `ℓ | u`, every odd prime `t | ℓ − 1` with
+`t ∤ w` lies in `S`, and recursively for those `t`. So the *Pratt closure of `P(u)` relative to
+`P(w)`* is contained in `S`. By Lemma C it therefore has at most `v₂(e+1) − 2` elements. Here
+`u = (p^e+1)/(p+1)` is at least `3^{126}`, by §8.3 (`e ≥ 127`).
+
+This is a strong smallness condition: a huge cyclotomic value whose primes have tiny Pratt trees.
+Heuristically it never happens, since Pratt trees of large primes have about `log` many nodes.
+
+**Why it is not yet a proof.**
+1. Fermat-type primes have one-level Pratt trees, and there is no unconditional lower bound on
+   Pratt-tree size valid for *all* primes. Ford–Konyagin–Luca bound heights only for almost all
+   primes.
+2. Size arguments alone cannot work. Take `p = 257` and `k ⊇ {3, 5, 17}`: then
+   `k`-part `= 255/128` and the target `2(1−1/257) = 512/257`, so the `u`-part must supply
+   `65536/65535`. This is almost exactly the contribution `65537/65536` of the Fermat prime
+   `65537`. The obstruction is only that `u = Φ_{254}(257)` is astronomically larger than `65537`.
+   The constraint `∏_{ℓ|u} ℓ = u` is what kills it, not the size of the product.
+
+**Open step.** Combine `∏_{ℓ|u} ℓ = u ≈ p^{e−1}` (very few, very large roots) with "the roots'
+`ℓ − 1` factor over `S ∪ P(w)` with exact budgets". The natural tool would be a lower bound for
+the number of distinct prime factors of `ℓ − 1` over primitive primes `ℓ` of `Φ_{2d}(p)`. No such
+bound exists in the literature in the needed generality.
