@@ -1,0 +1,243 @@
+\documentclass[12pt]{ctexart}
+\usepackage{amsmath, amssymb, amsthm}
+
+\newtheorem{theorem}{定理}
+\newtheorem{corollary}{推论}
+\newtheorem{remark}{注记}
+
+\title{关于 OEIS A245212：一个约化恒等式、素数幂情形与 Lean 形式化}
+\author{Ray Tian\\
+滑铁卢大学数学荣誉课程，加拿大安大略省滑铁卢\\
+\texttt{r42tian@uwaterloo.ca}, \texttt{guojelly123@gmail.com}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+设 $\tau(n)$ 为 $n$ 的约数个数，$\sigma(n)$ 为其约数之和，定义
+$a(n) = n\tau(n) - \sum_{d \mid n,\, d < n} d\,\tau(d)$（OEIS A245212）。
+猜想断言：$a(n) = \sigma(n)$ 当且仅当 $n$ 是 $2$ 的幂。
+我们证明了该猜想的三个部分，并把剩余部分约化为一个显式条件。
+第一，对一切 $k$ 有 $a(2^k) = \sigma(2^k)$。第二，我们证明约化恒等式
+$a(n) - \sigma(n) = \sum_{d \mid n} \frac{n}{d}\,\bigl(2d - 1 - \sigma(d)\bigr)$，
+其中被加项 $2d - 1 - \sigma(d)$ 的零点恰好是殆完美数（almost perfect numbers）。
+第三，对素数幂有
+$a(p^e) - \sigma(p^e) = (p-2)\sum_{k<e} (k+1)p^k$，故猜想在 $n$ 为素数幂时成立。
+把 $n = 2^k m$（$m$ 为奇数）展开，还得到精确判据
+$a(n) - \sigma(n) = Q(m)\bigl(2^{k+1} - 1\bigr) - P(m)\bigl(1 + k\,2^{k+1}\bigr)$，
+其中 $P(m), Q(m)$ 是两个显式约数和；特别地，$m$ 为素数时无解。
+猜想的正方向仍然开放：恒等式表明它与殆完美型零点纠缠在一起，
+且计算表明 $n \le 2 \cdot 10^7$ 内无反例。
+除猜想的正方向外，本文所有结论都已在 Lean~4 中形式化，只依赖标准公理。
+（本中文版为英文原版的作者译本，内容与英文版一致；英文版预印本：
+\texttt{doi:10.5281/zenodo.24670719}。）
+\end{abstract}
+
+\section{引言}
+
+设 $\tau(n)$ 为正整数 $n$ 的正约数个数，$\sigma(n)$ 为其正约数之和。定义
+\[
+a(n) \;=\; n\,\tau(n) \;-\; \sum_{\substack{d \mid n \\ d < n}} d\,\tau(d).
+\]
+这是 OEIS 序列 A245212 \cite{oeis245212}，其中已记录公式
+$a(n) = 2n\tau(n) - \sum_{d \mid n} d\,\tau(d)$；两种形式我们都会用到。
+该序列页面陈述了如下猜想。
+
+\begin{quote}
+\textbf{猜想。} 对 $n \ge 1$，$a(n) = \sigma(n)$ 当且仅当 $n$ 是 $2$ 的幂。
+\end{quote}
+
+\noindent 其中方向 $\Leftarrow$ 在第~4 节证明；方向 $\Rightarrow$ 在 $n$ 为素数幂时
+于第~3 节证明，一般情形仍然开放。第~2 节证明一个约化恒等式，它精确地定位了
+困难所在：差 $a(n) - \sigma(n)$ 是一个约数和，其被加项恰好在殆完美数处为零；
+第~5 节把恒等式化为关于 $n$ 的奇数部分的精确判据。第~6 节报告计算结果，
+第~7 节介绍上述已证结论在 Lean~4 中的形式化。
+
+记 $f * g$ 为 Dirichlet 卷积
+$(f * g)(n) = \sum_{d \mid n} f(d)\, g(n/d)$，$\mathbf{1}$ 为常值函数 $1$。
+回忆 $\sigma = \mathrm{id} * \mathbf{1}$ 且
+$n\,\tau(n) = (\mathrm{id} * \mathrm{id})(n)$。
+
+\section{约化恒等式}
+
+\begin{theorem}\label{thm:identity}
+对一切 $n \ge 1$，
+\[
+a(n) - \sigma(n) \;=\; \sum_{d \mid n} \frac{n}{d}\, h(d),
+\qquad\text{其中}\qquad h(d) = 2d - 1 - \sigma(d).
+\]
+\end{theorem}
+
+\begin{proof}
+令 $f = \mathrm{id} * \mathrm{id}$，则 $f(n) = n\tau(n)$；令
+$F = f * \mathbf{1}$，则 $F(n) = \sum_{d \mid n} d\,\tau(d)$ 且
+$a = 2f - F$。由于 $F = \mathrm{id} * (\mathrm{id} * \mathbf{1})
+= \mathrm{id} * \sigma$，有 $a - \sigma = 2f - \mathrm{id} * \sigma - \sigma$。
+另一方面，取 $h = 2\,\mathrm{id} - \mathbf{1} - \sigma$，则
+\[
+\mathrm{id} * h \;=\; 2\,(\mathrm{id} * \mathrm{id}) \;-\; \mathrm{id} * \mathbf{1}
+\;-\; \mathrm{id} * \sigma \;=\; 2f - \sigma - \mathrm{id} * \sigma,
+\]
+与 $a - \sigma$ 一致。展开 $(\mathrm{id} * h)(n)$ 即得所求和式。
+\end{proof}
+
+\begin{remark}
+$h(d) = 0$ 当且仅当 $\sigma(d) = 2d - 1$，即当且仅当 $d$ 是
+\emph{殆完美数}。已知的殆完美数只有 $2$ 的幂 \cite{oeis000079}，
+是否存在其他殆完美数是一个经典开放问题。但是，定理~\ref{thm:identity}
+\emph{并没有}把猜想归约到该问题：$d$ 亏量（deficient）时 $h(d) > 0$，
+$d$ 过剩（abundant）时 $h(d) < 0$，故定理~\ref{thm:identity} 中的求和可以
+通过不同约数之间的正负抵消而为零。我们称正方向与殆完美数问题
+\emph{纠缠}，而不是等价于它。
+还要提醒一点：$a$ 本身不是乘性函数。例如
+$a(6) = 13 \ne 15 = a(2)\,a(3)$，且 $a(n) \ge \sigma(n)$ 一般不成立，
+如 $a(12) = 25 < 28 = \sigma(12)$。因此正方向的任何证明都必须使用
+恒等式，而不能对 $a$ 做素数幂分解。
+\end{remark}
+
+\section{素数幂}
+
+\begin{theorem}\label{thm:primepow}
+对每个素数 $p$ 与每个 $e \ge 0$，
+\[
+a(p^e) - \sigma(p^e) \;=\; (p-2) \sum_{k=0}^{e-1} (k+1)\, p^k.
+\]
+\end{theorem}
+
+\begin{proof}
+$p^e$ 的约数为 $p^0, \dots, p^e$ 且 $\tau(p^i) = i+1$，故
+$a(p^e) = 2(e+1)p^e - \sum_{i=0}^{e} (i+1)p^i$，
+$\sigma(p^e) = \sum_{i=0}^{e} p^i$。记 $D(e) = a(p^e) - \sigma(p^e)$。
+则 $D(0) = 0$，且对 $e \ge 1$，
+\[
+D(e) - D(e-1) = 2(e+1)p^e - 2e\,p^{e-1} - (e+1)p^e - p^e
+= e\,p^{e-1}(p-2).
+\]
+把差分求和得
+$D(e) = (p-2) \sum_{j=1}^{e} j\, p^{j-1}$，换指标即得所求公式。
+\end{proof}
+
+\begin{corollary}
+若 $a(p^e) = \sigma(p^e)$，则 $e = 0$ 或 $p = 2$。换言之，
+猜想在 $n$ 为素数幂时成立。
+\end{corollary}
+
+\begin{proof}
+$p = 2$ 时定理~\ref{thm:primepow} 右边为 $0$。$p$ 为奇素数且 $e \ge 1$ 时
+右边为正，因为求和中 $k = 0$ 的项已经等于 $1$。
+\end{proof}
+
+这里出现的局部和 $\sum_{j \le e} (j+1) x^j$ 也曾在姊妹序列 A245211 的
+一个乘性框架中出现 \cite{zenodo}；但定理~\ref{thm:primepow} 的差公式
+本身似乎未见于文献。
+
+\section{$2$ 的幂}
+
+\begin{theorem}\label{thm:pow2}
+对一切 $k \ge 0$，$a(2^k) = \sigma(2^k) = 2^{k+1} - 1$。
+\end{theorem}
+
+\begin{proof}
+由定理~\ref{thm:primepow} 取 $p = 2$，或直接验证：恒等式
+$\sum_{i=0}^{k} (i+1) 2^i = k\, 2^{k+1} + 1$ 给出
+$a(2^k) = 2(k+1)2^k - (k\,2^{k+1} + 1) = 2^{k+1} - 1 = \sigma(2^k)$。
+\end{proof}
+
+\noindent 这就证明了猜想的方向 $\Leftarrow$。
+
+\section{奇数部分：精确判据}
+
+对奇数 $m > 1$ 定义两个正的约数和
+\[
+P(m) = \sum_{\substack{d \mid m \\ d < m}} d\,\tau(d),
+\qquad
+Q(m) = \sum_{d \mid m} (m - d) \;=\; m\,\tau(m) - \sigma(m).
+\]
+
+\begin{theorem}\label{thm:criterion}
+设 $n = 2^k m$，其中 $k \ge 0$、$m$ 为奇数。则
+\[
+a(n) - \sigma(n) \;=\; Q(m)\,\bigl(2^{k+1} - 1\bigr) \;-\; P(m)\,\bigl(1 + k\,2^{k+1}\bigr).
+\]
+从而（$m > 1$ 时）$a(n) = \sigma(n)$ 当且仅当
+$\dfrac{Q(m)}{P(m)} = k + \dfrac{k+1}{2^{k+1} - 1}$。
+\end{theorem}
+
+\begin{proof}
+用 $\sum_{i=0}^{k} (i+1) 2^i = k\,2^{k+1} + 1$，并注意 $n$ 的约数
+恰为 $2^i d$（$0 \le i \le k$，$d \mid m$），得
+\[
+\sum_{e \mid n} e\,\tau(e)
+= \Bigl(\sum_{i=0}^{k} (i+1) 2^i\Bigr) \Bigl(\sum_{d \mid m} d\,\tau(d)\Bigr)
+= \bigl(k\,2^{k+1} + 1\bigr)\bigl(P(m) + m\tau(m)\bigr).
+\]
+又有 $2n\tau(n) = 2^{k+1}(k+1)\, m\tau(m)$ 与
+$\sigma(n) = (2^{k+1} - 1)\,\sigma(m) = (2^{k+1} - 1)\bigl(m\tau(m) - Q(m)\bigr)$。
+在 $a(n) - \sigma(n) = 2n\tau(n) - \sum_{e \mid n} e\tau(e) - \sigma(n)$ 中，
+$m\tau(m)$ 的系数为
+$2^{k+1}(k+1) - (k\,2^{k+1} + 1) - (2^{k+1} - 1) = 0$，
+剩下的正是所求表达式。
+\end{proof}
+
+\begin{corollary}
+当 $n = 2^k m$ 且 $m$ 为素数时，$a(n) = \sigma(n)$ 无解。
+\end{corollary}
+
+\begin{proof}
+$m$ 为素数时 $P(m) = 1$、$Q(m) = m - 1$，故 $Q(m)/P(m) = m - 1$ 是
+$\ge 2$ 的整数。但判据右边在 $k = 0$ 时等于 $1$，在 $k \ge 1$ 时
+严格介于 $k$ 与 $k+1$ 之间，永远取不到 $\ge 2$ 的整数。
+\end{proof}
+
+\noindent 剩余的困难集中在 $m$ 为合奇数、特别是 $m$ 含有过剩约数的情形，
+目前尚无已知论证。
+
+\section{计算}
+
+用筛法同时计算 $\tau$、$\sigma$ 与 $a$，在 $n \le 2 \cdot 10^7$ 内
+未发现猜想的反例：对所有这样的 $n$，$a(n) = \sigma(n)$ 恰在 $n$ 为
+$2$ 的幂时成立。定理~\ref{thm:identity} 的恒等式另在 $n \le 2 \cdot 10^5$
+内逐一核对无误。
+
+\section{Lean 形式化}
+
+除猜想的正方向外，本文所有结论都已在 Lean~4 中形式化
+（工具链 \texttt{leanprover/lean4:v4.33.1}，Mathlib 取
+formal-conjectures 仓库所钉的版本 \cite{fc}；形式化以该仓库中
+\texttt{OeisA245212.conjecture} 的陈述为基础）。
+主要引理为 \texttt{a\_two\_pow}（定理~\ref{thm:pow2}）、
+\texttt{a\_sub\_sigma\_eq\_sum}（定理~\ref{thm:identity}）、
+\texttt{a\_sub\_sigma\_prime\_pow}（定理~\ref{thm:primepow}) 与
+\texttt{eq\_of\_a\_prime\_pow\_eq\_sigma}。
+据 \texttt{\#print axioms} 报告，每条只依赖标准公理
+\texttt{propext}、\texttt{Classical.choice} 与 \texttt{Quot.sound}；
+正方向在形式陈述中保留为唯一的 \texttt{sorry}，因此 Lean 中的完整
+猜想仍然依赖 \texttt{sorryAx}——理应如此。
+代码见 \texttt{https://github.com/Math-Eray/001} 的
+\texttt{results/oeis-a245212/} 目录。
+
+\section*{致谢}
+Lean 形式化是在作者指导下借助 Claude（Anthropic）完成的。
+全部结论都经过独立复核，包括第~3、5 节的数值核对，以及一次文献检索，
+确认定理~\ref{thm:identity} 的恒等式与第~5 节的观察未见于此前关于
+这一序列族的工作。
+
+\begin{thebibliography}{9}
+\bibitem{oeis245212} OEIS Foundation, \emph{The On-Line Encyclopedia of Integer
+Sequences}, 序列 A245212. \texttt{https://oeis.org/A245212}
+\bibitem{oeis245211} OEIS Foundation, 序列 A245211.
+\texttt{https://oeis.org/A245211}
+\bibitem{oeis245214} OEIS Foundation, 序列 A245214（A.~Eldar 2024 年评论）.
+\texttt{https://oeis.org/A245214}
+\bibitem{oeis000079} OEIS Foundation, 序列 A000079（$2$ 的幂；已知的
+殆完美数）. \texttt{https://oeis.org/A000079}
+\bibitem{zenodo} \emph{A Single-Cycle Reduction for a Weighted Divisor
+Equation}（关于序列 A245211）, Zenodo, 2026.
+\texttt{https://zenodo.org/records/22882458}
+\bibitem{fc} Google DeepMind, \emph{formal-conjectures} 仓库,
+\texttt{FormalConjectures/OEIS/245212.lean}.
+\texttt{https://github.com/google-deepmind/formal-conjectures}
+\end{thebibliography}
+
+\end{document}

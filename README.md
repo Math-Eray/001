@@ -1,28 +1,30 @@
-# Math-Eray/001：OEIS 开放猜想的部分形式化成果
+# Math-Eray 001 — 数学猜想研究 / Math Conjecture Research
 
-两个都是 google-deepmind/formal-conjectures 里标为 `research open` 的猜想，**主定理都没有证明**。下表只收录在 Lean 中验证过的部分结果。
+AI 辅助的数学猜想研究：Lean 4 形式化验证 + 公开论文。
+AI-assisted work on math conjectures: Lean 4 formal verification and public write-ups.
 
-| 序列 | 猜想 | 已验证 | 开放部分 | 文档 |
-|---|---|---|---|---|
-| A063880 | σ(n) = 2·usigma(n) ⟹ n ≡ 108 (mod 216) | 第 1、3 步；原定理 ⇔ `ExponentPinning`；2-adic 恒等式 | `ExponentPinning`（v₂(n)=2 且 27∣n） | [docs/A063880.md](docs/A063880.md) |
-| A245212 | a(n) = σ(n) ⟺ n 是 2 的幂 | 反方向、约化恒等式、素数幂情形 | 正方向（与 almost perfect numbers 问题纠缠） | [docs/A245212.md](docs/A245212.md) |
+## 论文 / Papers
 
-## 结构
+### On OEIS A245212: A Reduction Identity, the Prime-Power Case, and a Lean Formalization
+- 英文版 PDF (English): [A245212-en.pdf](results/oeis-a245212/paper/A245212-en.pdf)
+- 中文版 PDF (中文版): [A245212-zh.pdf](results/oeis-a245212/paper/A245212-zh.pdf)
+- 预印本 / Preprint: doi:10.5281/zenodo.24670719 (Zenodo)
+- 已投稿 / Submitted to: Journal of Integer Sequences (2026-11-29)
+- Lean 条目与审查 / Lean entry and review: [results/oeis-a245212/](results/oeis-a245212/)
 
-```
-MathProof/A063880.lean   # 无 sorry
-MathProof/A245212.lean   # 仅 conjecture 有 1 个 sorry（开放方向）
-Axioms.lean              # 所有主要引理的 #print axioms
-docs/                    # 每个问题一份说明（英文）
-```
+内容简介：证明 A245212 猜想的 2 的幂方向、约化恒等式与素数幂情形（正方向仍开放，与殆完美数问题纠缠），全部已证结论均经 Lean 验证。
+Proves the power-of-two direction, a reduction identity, and the prime-power case of the A245212 conjecture; the forward direction remains open. All proved results are Lean-verified.
 
-## 构建
+---
 
-Lean 4.33.1，Mathlib `0df444a3`，与 formal-conjectures 一致。
+# A063880 部分形式化成果
 
-```
-lake build
-lake env lean Axioms.lean
-```
+`OeisA63880.mod_216_of_a`（formal-conjectures）是**开放问题**，这里没有证明它。
 
-除 `OeisA245212.conjecture` 外，所有引理只依赖 `propext`、`Classical.choice`、`Quot.sound`。
+已在 Lean 4.33.1 + Mathlib 中验证（无 `sorry`，只依赖标准公理）：
+- 第 1 步：σ 和 usigma 的积性分解，条件化为素数幂方程（`A_iff_prod`）
+- 第 3 步：`n % 216 = 108 ↔ v₂(n) = 2 ∧ 27 ∣ n`（`mod_216_eq_108_iff`）
+- 原定理 **等价于** `ExponentPinning`（`mod_216_iff_exponentPinning`），全部难度都在第 2 步
+- 附带：序列中没有无平方因子数（`not_squarefree_of_A`）
+
+详见 [PROOF.md](PROOF.md)。
