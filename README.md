@@ -13,7 +13,7 @@ AI-assisted work on math conjectures: Lean 4 formal verification and public writ
 | [A340896](#a340896) | τ(n²) < 2τ(n) ⟺ n 是素数幂 | 🟩🟩🟩🟩🟩🟩🟩⬜ 7/8 | ✅ 已证明 → 📍 期刊审稿中 |
 | [A245212](#a245212) | a(n) = σ(n) ⟺ n = 2^k | 🟩🟩🟩🟩🟩🟩🟨⬜ 6/8 | 🟡 部分结果已投稿；正方向开放 |
 | [A228993](#a228993) | (3,4) 上 L(x) = L(π) | 🟩🟩🟩🟩🟥⬜⬜⬜⬜⬜⬜ 5/11 | 🔬 第 10 轮：路线 C1（攻 D″） |
-| [A063880](#a063880) | σ(n) = 2·usigma(n) ⟹ n ≡ 108 (mod 216) | 🟩🟩🟩🟩🟩🟩⬜⬜⬜⬜ 6/10 | 🔬 [进度报告](docs/A063880-progress-report.md)：素因子 ≤ 3 的核心只有 108（Lean）；完整猜想仍开放 |
+| [A063880](#a063880) | σ(n) = 2·usigma(n) ⟹ n ≡ 108 (mod 216) | 🟩🟩🟩🟩🟩🟩⬜⬜⬜⬜ 6/10 | 🔬 [中文报告 PDF](docs/report/A063880_report_zh.pdf) · [进度报告](docs/A063880-progress-report.md)：素因子 ≤ 3 的核心只有 108（Lean）；完整猜想仍开放 |
 
 ---
 
@@ -141,7 +141,8 @@ AI-assisted work on math conjectures: Lean 4 formal verification and public writ
   - [ ] 📍 **给 a = v₂(n) 定上界**——不含 3 的偶数核心中 r(2,a) → 2，Dickson 型有限性失效，这是整个问题的核心难点
 - [ ] 8. 把计算机辅助结果 Lean 化
 - [x] 9. 研究：Zsigmondy / bounded-box / Heath-Brown–Nielsen 调研；根基界 core < (2·rad)^{2^{2k−1}}；无伪解；无全 k 局部障碍（见[进度报告](docs/A063880-progress-report.md)）
-- [ ] 10. 主定理（开放）；当前成果见 [进度报告](docs/A063880-progress-report.md) 与 [总览](docs/A063880-status.md)
+- [ ] 10. 主定理（开放）；当前成果见 [中文报告 PDF](docs/report/A063880_report_zh.pdf)、[进度报告](docs/A063880-progress-report.md) 与 [总览](docs/A063880-status.md)
+  - 收尾（2026-11-30）：剩余难点全部归结为“无穷远解”，其中 |F|=1 情形等价于 Lehmer 型方程 φ(n)/n = r(p,e)/2，与 Lehmer 欧拉函数问题、Steinerberger 猜想同族
 
 文件 / Files: [Lean MathProof/A063880.lean](MathProof/A063880.lean) · [说明 docs/A063880.md](docs/A063880.md) · [文献 docs/A063880-literature.md](docs/A063880-literature.md) · 脚本 [verify](scripts/a063880_verify.py) · [cores](scripts/a063880_cores.py) · [target](scripts/a063880_target.py) · [oddk](scripts/a063880_oddk.py)
 
