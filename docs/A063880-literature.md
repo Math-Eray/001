@@ -76,3 +76,105 @@ literature, and what it offers us, is listed below.
    same style is the general non-degeneracy question. We know of no published method for it.
 3. **Local congruences** (`local_congruences`, Lean) are the single-prime case of the
    needs/debt bookkeeping. They should be combined with item 1.
+
+---
+
+# Round 2 (2026-11-30): Zsigmondy methods, the bounded-box paper, and the general case
+
+## 4. What the bounded-box paper (arXiv 2605.20475) actually solves
+
+* **Problem.** It studies the Subbarao–Warren conjecture: the five known unitary perfect numbers
+  (`σ*(n) = 2n`) are the only ones. It works with the balance
+  `(2^a + 1) ∏(p^e + 1) = 2^{a+1} ∏ p^e`.
+* **Unconditional result.** It eliminates everything inside a *bounded enumeration box*:
+  * odd prime kernels with `p ≤ 2000`, organised as source strongly connected components of a
+    dependency graph;
+  * seed exponents `a ≤ 10000`.
+
+  Only the known kernels `3²` and `5⁴` survive. It also proves some structural lemmas about the
+  exceptional set `H_even`, and a thinness bound via Ford's theorem.
+* **Conditional results.** Finiteness of `H_even` (Conjecture 7) and Theorems 28 and 31 depend on
+  hypotheses about `Φ_{4p}(2)`: mod-16 equidistribution and ω-growth. The author says explicitly
+  that the full conjecture is **not** proved.
+* **Tools.**
+  * Zsigmondy and Bilu–Hanrot–Voutier primitive divisors;
+  * seed congruences from `ord_ℓ(2)`;
+  * three filters: Zsigmondy, non-Higgs witnesses, and 2-adic overshoot;
+  * Pratt trees, Aurifeuillean factorisations, and factor tables (Cunningham, FactorDB).
+
+**Cited works that matter for us:**
+
+| Work | Content | Use for us |
+|---|---|---|
+| Subbarao–Warren 1966 | no odd UPN (2-adic count) | our 2-adic identity is the analogue, but balanced |
+| Wall 1975 / 1988 | 5th UPN; new UPN has ≥ 9 odd components | bounding by ratio products + case analysis (what we do) |
+| Graham 1989 | UPN `2^m s`, `s` squarefree: only 3 | "chain" argument, see below |
+| Bilu–Hanrot–Voutier 2001 | primitive divisors of Lucas/Lehmer `u_n` for all `n > 30` | general Zsigmondy |
+| Stewart 1977/2013, Hong 2022 | the primitive part of `2^n − 1` is large: `P(2^n − 1) ≥ n^{1+c/log log n}` | size of primes forced by `N = 2^{a+1} − 1` |
+| Ford 2014; Ford–Konyagin–Luca 2010 | Pratt trees, thin sets of primes | density only, no finiteness |
+
+## 5. How Zsigmondy is used in this family of problems
+
+* **Graham (UPN, squarefree odd part).** The proof does *not* actually use Zsigmondy.
+  * Every odd prime of `2^m + 1` must divide `s`.
+  * For each such `p`, every odd prime of `p + 1` must divide `s` too.
+  * This forces chains with `p' ≡ −1 (mod p)`, so `p' ≥ 2p − 1`. The primes therefore grow
+    geometrically, and the product converges below the target.
+  * It works because every prime contributes exactly `(p+1)/p`.
+* **Nielsen (odd perfect numbers, `ω ≥ 9, 10`).**
+  * Write `σ(p^a) = ∏_{d | a+1, d > 1} Φ_d(p)`.
+  * Each `Φ_d(p)` has a primitive prime `q ≡ 1 (mod d)`, which must divide `N`.
+  * The result is a finite but huge case tree, closed by computation.
+* **Yamada (odd superperfect numbers), Pomerance / Heath-Brown / Nielsen (fixed `ω`).**
+  * They get *effective finiteness for each fixed number of primes*.
+  * The engine is non-degeneracy: the "limit" equation, with some exponents sent to ∞, has no
+    solution, so some exponent or prime is bounded. Induct on this.
+
+In our problem the integer identity `∏ σ(p^e) = 2 ∏ (1 + p^e)` can be split into cyclotomic factors:
+`∏∏_{d | e+1, d>1} Φ_d(p) = 2 ∏∏_{d | 2e, d ∤ e} Φ_d(p)`. A primitive prime `ℓ ≡ 1 (mod e+1)` of
+`Φ_{e+1}(p)` must divide some `Φ_{d'}(p')` with `d' | 2e'` and `d' ∤ e'`, and the reverse holds too.
+This is a needs/debt graph like the one in the bounded-box paper. Unlike Graham's setting, the
+edges do **not** force primes to grow, so on its own this gives no finiteness.
+
+## 6. Two new elementary facts (checked numerically; easy to formalise)
+
+**(A) The power of 2 is tied to the smallest odd core prime.** For `e ≥ 2`,
+`r(p,e) − 1 ≥ 1/(p+1)`. In an even core, `∏_{odd} r(p_i, e_i) = 1 + 3/N`, so every odd core prime
+satisfies **`p ≥ N/3 − 1`**, i.e. `2^{a+1} ≤ 3p + 4`. Conversely `r(p,e) − 1 < 1/(p−1)` forces
+the smallest odd core prime to be at most about `kN/3`. So all odd core primes have size
+comparable to `N = 2^{a+1} − 1`. This is the rigidity behind the three-prime proof.
+
+**(B) Defect identity.** `(p/(p−1)) / r(p,e) = 1 + (p+1)/(p^{e+1} − 1)`. Hence, for an even core
+with odd primes `p_1, …, p_k`,
+
+  `∏_i (1 + (p_i+1)/(p_i^{e_i+1} − 1)) = 1 + Δ / ((N+3) ∏(p_i − 1))`,
+  where `Δ = N ∏ p_i − (N+3) ∏ (p_i − 1)`.
+
+`Δ` is a **positive odd integer**, because `N ∏ p_i` is odd and `(N+3) ∏(p_i − 1)` is even. For
+`108`, `Δ = 7·3 − 10·2 = 1`. So the left side exceeds 1 by at least `1/((N+3)∏ p_i) ≈ N^{−(k+1)}`.
+This forces **some** `p_i^{e_i+1} ≲ k(N+3) ∏ p_j`, i.e. the smallest exponent is at most about
+`k + 1`. This is the first step of a Heath-Brown-type induction, and the "limit equation" has no
+solution by parity. The odd case is the same, with `Δ = ∏ p_i − 2 ∏ (p_i − 1)` odd.
+
+## 7. Assessment: how could the general case be proved?
+
+1. **Realistic, and new: effective finiteness for each fixed `k`, in both parities.**
+   * Use (B) to bound one exponent, then repeat with that component fixed. Each partial limit
+     equation again has an odd, nonzero defect.
+   * Use (A) to keep `N` tied to the primes.
+   * What remains: equations with all exponents bounded, where `N, p_1, …, p_k` are comparable.
+     For `k = 2` the integer sandwich (our Lean proof) settles this. For larger `k` it is a
+     higher-dimensional Runge problem, and is the hard step.
+   * Even so, this gives "finitely many cores with `k` primes" (Dickson–Pomerance type), not the
+     conjecture.
+2. **The full conjecture** requires bounding `k`. This is exactly where all the classical relatives
+   are stuck:
+   * odd perfect numbers;
+   * Subbarao–Warren (unitary perfect numbers);
+   * Ligh–Wall (non-unitary perfect numbers are `2^{p+1}(2^p − 1)`).
+
+   No known technique bounds the number of prime factors. Zsigmondy and primitive divisors give
+   congruence and size constraints, but Graham's growth mechanism does not transfer, because our
+   squarefree part contributes nothing and core primes carry exponents. We therefore regard the
+   full statement as out of reach of current methods. The honest target is (1) plus the
+   unconditional small-`k` classification (done for `k ≤ 3` in Lean).
