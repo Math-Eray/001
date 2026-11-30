@@ -1531,4 +1531,62 @@ theorem not_core_two_three_prime {n s : ℕ} (h : A n) (hS : n.primeFactors = {2
 
 end BranchThreeSquared
 
+/-! ### Even three-prime cores: the key identity and the sandwich inequality
+
+For a core `2^a P^e R^f` put `N = 2^(a+1) - 1`, `x = P^e`, `y = R^f`, `sP = σ(P^e)`, `sR = σ(R^f)`,
+`δ = 3(P-1) - N`, `D = (N+3)(1+x) - N sP`, `T = δR - (N+3)(P-1)`. The equation
+`N sP sR = (N+3)(1+x)(1+y)` forces `-T · D · (y - R) = (N+3)(P+1)N(y-R) + δD(R²-1)`, so `-T` is a
+positive integer and `D(y-R) ≤ (N+3)(P+1)N(y-R) + δD(R²-1)`. Every case of the paper proof
+(docs/A063880.md, "no even three-prime core") is a contradiction with this inequality. -/
+
+section EvenThreeSandwich
+
+/-- **Key identity** (pure algebra over `ℤ`). -/
+theorem even3_key_identity {P R x y N sP sR : ℤ}
+    (hP : (P - 1) * sP = P * x - 1) (hR : (R - 1) * sR = R * y - 1)
+    (hE : N * sP * sR = (N + 3) * (1 + x) * (1 + y)) :
+    -((3 * (P - 1) - N) * R - (N + 3) * (P - 1)) * ((N + 3) * (1 + x) - N * sP) * (y - R) =
+      (N + 3) * (P + 1) * N * (y - R) +
+        (3 * (P - 1) - N) * ((N + 3) * (1 + x) - N * sP) * (R ^ 2 - 1) := by
+  linear_combination (R - 1) * (3 * (P - 1) - N) * hE - (3 * (P - 1) - N) * N * sP * hR
+    - N * (N + 3) * (y - R) * hP
+
+/-- **Sandwich inequality.** Under the positivity conditions of the proof, `-T ≥ 1`. -/
+theorem even3_sandwich {P R x y N sP sR : ℤ}
+    (hP : (P - 1) * sP = P * x - 1) (hR : (R - 1) * sR = R * y - 1)
+    (hE : N * sP * sR = (N + 3) * (1 + x) * (1 + y))
+    (hN : 1 ≤ N) (hδ : 0 ≤ 3 * (P - 1) - N) (hR1 : 1 ≤ R)
+    (hD : 0 < (N + 3) * (1 + x) - N * sP) (hy : R < y) :
+    1 ≤ -((3 * (P - 1) - N) * R - (N + 3) * (P - 1)) ∧
+    ((N + 3) * (1 + x) - N * sP) * (y - R) ≤
+      (N + 3) * (P + 1) * N * (y - R) +
+        (3 * (P - 1) - N) * ((N + 3) * (1 + x) - N * sP) * (R ^ 2 - 1) := by
+  have key := even3_key_identity hP hR hE
+  generalize hT : -((3 * (P - 1) - N) * R - (N + 3) * (P - 1)) = T at key ⊢
+  generalize hDdef : (N + 3) * (1 + x) - N * sP = D at key hD ⊢
+  generalize hδdef : 3 * (P - 1) - N = δ at key hδ ⊢
+  have hyR : 0 < y - R := by linarith
+  have h1 : 0 < (N + 3) * (P + 1) * N * (y - R) := by
+    apply mul_pos (mul_pos (mul_pos (by linarith) (by linarith)) (by linarith)) hyR
+  have h2 : 0 ≤ δ * D * (R ^ 2 - 1) :=
+    mul_nonneg (mul_nonneg hδ hD.le) (by nlinarith)
+  have hTD : 0 < T * (D * (y - R)) := by rw [← mul_assoc]; linarith
+  have hT1 : 1 ≤ T := by
+    by_contra hc
+    have : T ≤ 0 := by omega
+    nlinarith [mul_pos hD hyR]
+  refine ⟨hT1, ?_⟩
+  nlinarith [mul_pos hD hyR]
+
+/-- Bridge from `σ` on prime powers to the hypotheses `hP`, `hR` above. -/
+theorem sigma_prime_pow_int {p : ℕ} (hp : p.Prime) (k : ℕ) :
+    ((p : ℤ) - 1) * (σ 1 (p ^ k) : ℤ) = (p : ℤ) * ((p : ℤ) ^ k) - 1 := by
+  have h := sigma_prime_pow_mul_sub_one_add_one hp k
+  have h1 : 1 ≤ p := hp.one_lt.le
+  have : ((σ 1 (p ^ k) * (p - 1) + 1 : ℕ) : ℤ) = ((p ^ (k + 1) : ℕ) : ℤ) := by rw [h]
+  push_cast [Nat.cast_sub h1] at this
+  linear_combination this
+
+end EvenThreeSandwich
+
 end OeisA63880

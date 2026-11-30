@@ -30,3 +30,6 @@ open OeisA245212
 #print axioms OeisA63880.ratio_ne_100_91
 #print axioms OeisA63880.two_le_card_squared_of_three_sq
 #print axioms OeisA63880.not_core_two_three_prime
+#print axioms OeisA63880.even3_key_identity
+#print axioms OeisA63880.even3_sandwich
+#print axioms OeisA63880.sigma_prime_pow_int
