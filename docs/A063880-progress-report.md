@@ -68,10 +68,15 @@ The program was validated by recovering known components with large exponents, f
 
 ### 2.3 Paper proofs
 
-* **Radical bound.** `core < (2·rad(core))^{2^{2k−1}}`, for every member. Write
+* **Radical bound — now in Lean** (`MathProof/A063880Bounds.lean`, `radical_bound`):
+  every member satisfies **`n² < (4k·rad n)^{4^k}`**. The Lean proof uses our own variant of
+  Nielsen's Lemma 1 (`prod_lemma`: `a∏x_i < (r(a+1))^{2^r}`). The smallest `x` satisfies
+  `x₁ ≤ r(a+1)` by Bernoulli; then induct. This variant needs no distinctness, hence no Catalan.
+  The paper version was `core < (2·rad(core))^{2^{2k−1}}`. Write
   `r(p,e) = (1−1/p)^{−1}(1−1/p^{e+1})(1−1/(p^e+1))`, which gives `∏_{x∈X}(1−1/x) = 2P'/P` over
   `2k` distinct integers. Then apply Nielsen's Lemma 1.
-* **Defect identity.** `∏(1 + (p+1)/(p^{e+1}−1)) = L/T`, where `Δ = N∏p − (N+3)∏(p−1)` is a
+* **Defect identity — in Lean** (`defect_identity`, `ratio_mul_one_sub`).
+  `∏(1 + (p+1)/(p^{e+1}−1)) = L/T`, where `Δ = N∏p − (N+3)∏(p−1)` is a
   positive odd integer (`= 1` for `108`).
 * **Even case.**
   * `2^{a+1} ≤ 3p_min + 4`, so all odd core primes are about `N/3` or larger.
@@ -115,7 +120,7 @@ The program was validated by recovering known components with large exponents, f
 
 ## 4. Suggested next steps (in order of certainty)
 
-1. Lean: the radical bound and the defect identity (routine).
+1. ~~Lean: the radical bound and the defect identity.~~ **Done** (`A063880Bounds.lean`).
 2. Lean certificates for "odd core ≥ 6 primes" and "`100/91` needs ≥ 5 primes" (mechanical, large).
 3. Research: classify partial degeneracies `∏_R r = ∏_S p/(p−1)` (would give `core < C^{4^{2k}}`).
 4. Research: Baker's method for even cores with 3 odd primes (would give the first case of
