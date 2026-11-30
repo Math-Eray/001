@@ -21,3 +21,4 @@ open OeisA245212
 #print axioms a_sub_sigma_prime_pow
 #print axioms eq_of_a_prime_pow_eq_sigma
 #print axioms OeisA245212.conjecture
+#print axioms OeisA63880.local_congruences

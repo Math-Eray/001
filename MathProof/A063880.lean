@@ -1043,4 +1043,140 @@ theorem three_adic_identity {n : ℕ} (h : A n) :
 
 end ThreeAdic
 
+/-! ### Local congruences
+
+For a member `n` and a prime power `p^e ∥ n` with `e ≥ 2`, write `m = n / p^e`. Then
+
+  `σ(m) + 2(p-1) σ*(m) = p^e (p σ(m) - 2(p-1) σ*(m))`,
+
+so `p^e` divides `σ(m) + 2(p-1)σ*(m)`, `p` divides `2σ*(m) - σ(m) > 0`, and
+`p^(e-1) < 2σ*(m)`. For `2^a q^b` this is the step `q ∣ 3` of `two_pow_mul_prime_pow_core`. -/
+
+section LocalCongruence
+
+/-- The equation of a member, split at a prime power `p^e ∥ n`. -/
+theorem sigma_mul_eq_of_A {n p : ℕ} (h : A n) (hp : p.Prime) (he : 0 < n.factorization p) :
+    σ 1 (n / p ^ n.factorization p) * σ 1 (p ^ n.factorization p) =
+      2 * (usigma (n / p ^ n.factorization p) * (1 + p ^ n.factorization p)) := by
+  have hn : n ≠ 0 := h.1.ne'
+  set e := n.factorization p
+  set m := n / p ^ e
+  have hcop : Nat.Coprime (p ^ e) m :=
+    Nat.Coprime.pow_left _ (Nat.coprime_ordCompl hp hn)
+  have hnm : p ^ e * m = n := Nat.ordProj_mul_ordCompl_eq_self n p
+  have h2 := h.2
+  rw [← hnm, ArithmeticFunction.isMultiplicative_sigma.map_mul_of_coprime hcop,
+    usigma_mul hcop] at h2
+  rw [usigma_prime_pow hp he] at h2
+  linarith [h2, mul_comm (σ 1 (p ^ e)) (σ 1 m), mul_comm (1 + p ^ e) (usigma m)]
+
+/-- **Local congruence identity.** -/
+theorem local_congruence_identity {n p : ℕ} (h : A n) (hp : p.Prime)
+    (he : 0 < n.factorization p) :
+    ((σ 1 (n / p ^ n.factorization p) : ℤ) + 2 * (p - 1) * usigma (n / p ^ n.factorization p)) =
+      (p : ℤ) ^ n.factorization p *
+        (p * σ 1 (n / p ^ n.factorization p) - 2 * (p - 1) * usigma (n / p ^ n.factorization p)) := by
+  have heq := sigma_mul_eq_of_A h hp he
+  set e := n.factorization p
+  set m := n / p ^ e
+  have hg := sigma_prime_pow_mul_sub_one_add_one hp e
+  have hcast : (σ 1 (p ^ e) : ℤ) * ((p : ℤ) - 1) + 1 = (p : ℤ) ^ (e + 1) := by
+    have := congrArg (Nat.cast : ℕ → ℤ) hg
+    push_cast [Nat.cast_sub hp.one_lt.le] at this
+    exact this
+  have heq' : (σ 1 m : ℤ) * σ 1 (p ^ e) = 2 * ((usigma m : ℤ) * (1 + (p : ℤ) ^ e)) := by
+    exact_mod_cast heq
+  rw [pow_succ] at hcast
+  linear_combination (-(p : ℤ) + 1) * heq' + (σ 1 m : ℤ) * hcast
+
+/-- **Local congruences.** For `p^e ∥ n` with `e ≥ 2` and `m = n / p^e`:
+`σ(m) < 2σ*(m)`, `p^e ∣ σ(m) + 2(p-1)σ*(m)`, `p ∣ 2σ*(m) - σ(m)`, and `p^(e-1) < 2σ*(m)`. -/
+theorem local_congruences {n p : ℕ} (h : A n) (hp : p.Prime) (he : 2 ≤ n.factorization p) :
+    σ 1 (n / p ^ n.factorization p) < 2 * usigma (n / p ^ n.factorization p) ∧
+    p ^ n.factorization p ∣
+      σ 1 (n / p ^ n.factorization p) + 2 * (p - 1) * usigma (n / p ^ n.factorization p) ∧
+    p ∣ 2 * usigma (n / p ^ n.factorization p) - σ 1 (n / p ^ n.factorization p) ∧
+    p ^ (n.factorization p - 1) < 2 * usigma (n / p ^ n.factorization p) := by
+  have heq := sigma_mul_eq_of_A h hp (by omega)
+  have hid := local_congruence_identity h hp (by omega)
+  set e := n.factorization p
+  set m := n / p ^ e
+  set S := σ 1 m
+  set U := usigma m
+  have hp1 : 1 < p := hp.one_lt
+  -- `σ(p^e) > 1 + p^e` for `e ≥ 2`
+  have hbig : 1 + p ^ e < σ 1 (p ^ e) := by
+    have hg := sigma_prime_pow_mul_sub_one_add_one hp e
+    obtain ⟨t, rfl⟩ : ∃ t, p = t + 2 := ⟨p - 2, by omega⟩
+    simp only [show t + 2 - 1 = t + 1 by omega] at hg
+    have hpe : (t + 2) ^ 2 ≤ (t + 2) ^ e := Nat.pow_le_pow_right (by omega) he
+    rw [pow_succ] at hg
+    nlinarith
+  have hS0 : 0 < S := by
+    have : 0 < σ 1 (p ^ e) := by omega
+    rcases Nat.eq_zero_or_pos S with h0 | h0
+    · rw [h0, zero_mul] at heq
+      have : 0 < U := by
+        rcases Nat.eq_zero_or_pos U with hU | hU
+        · exfalso
+          have hm0 : m ≠ 0 := by
+            have hn : n ≠ 0 := h.1.ne'
+            exact (Nat.div_pos (Nat.ordProj_le p hn) (by positivity)).ne'
+          have : 1 ∈ unitaryDivisors m := by
+            simp [unitaryDivisors, hm0]
+          have : 1 ≤ U := Finset.single_le_sum (f := fun d => d) (fun _ _ => Nat.zero_le _) this
+          omega
+        · exact hU
+      have : 0 < U * (1 + p ^ e) := by positivity
+      omega
+    · exact h0
+  have hlt : S < 2 * U := by
+    by_contra hge
+    push_neg at hge
+    have : 2 * U * (1 + p ^ e) < S * σ 1 (p ^ e) := by
+      calc 2 * U * (1 + p ^ e) ≤ S * (1 + p ^ e) := Nat.mul_le_mul_right _ hge
+        _ < S * σ 1 (p ^ e) := Nat.mul_lt_mul_of_pos_left hbig hS0
+    nlinarith
+  -- the cofactor `K = p S - 2(p-1)U` is a positive integer
+  set K : ℤ := (p : ℤ) * S - 2 * (p - 1) * U with hK
+  have hpe0 : (0 : ℤ) < (p : ℤ) ^ e := by positivity
+  have hKpos : 0 < K := by
+    have : (0 : ℤ) < (S : ℤ) + 2 * (p - 1) * U := by
+      have : (1 : ℤ) < p := by exact_mod_cast hp1
+      have : (0 : ℤ) ≤ U := by positivity
+      have : (0 : ℤ) < S := by exact_mod_cast hS0
+      nlinarith
+    rw [hid] at this
+    exact pos_of_mul_pos_right this hpe0.le
+  obtain ⟨k, hk⟩ : ∃ k : ℕ, K = k := ⟨K.toNat, (Int.toNat_of_nonneg hKpos.le).symm⟩
+  have hk0 : 0 < k := by omega
+  have hidN : S + 2 * (p - 1) * U = p ^ e * k := by
+    have : ((S + 2 * (p - 1) * U : ℕ) : ℤ) = ((p ^ e * k : ℕ) : ℤ) := by
+      push_cast [Nat.cast_sub hp1.le]
+      rw [← hk, hid]
+    exact_mod_cast this
+  refine ⟨hlt, ⟨k, hidN⟩, ?_, ?_⟩
+  · -- `p ∣ 2U - S`: from `S + 2(p-1)U = p^e k`, i.e. `(2U - S) + p^e k = 2pU`
+    have hpe : p ∣ p ^ e := dvd_pow_self p (by omega)
+    have h1 : (2 * U - S) + p ^ e * k = p * (2 * U) := by
+      have : 2 * (p - 1) * U + 2 * U = p * (2 * U) := by
+        obtain ⟨t, rfl⟩ : ∃ t, p = t + 1 := ⟨p - 1, by omega⟩
+        simp only [Nat.add_sub_cancel]; ring
+      omega
+    have : p ∣ (2 * U - S) + p ^ e * k := h1 ▸ dvd_mul_right p _
+    exact (Nat.dvd_add_right (dvd_mul_of_dvd_left hpe k)).1 (by rwa [add_comm] at this)
+  · -- `p^e ≤ p^e k = S + 2(p-1)U < 2pU`
+    have h2 : p ^ e * k < p * (2 * U) := by
+      have : 2 * (p - 1) * U + 2 * U = p * (2 * U) := by
+        obtain ⟨t, rfl⟩ : ∃ t, p = t + 1 := ⟨p - 1, by omega⟩
+        simp only [Nat.add_sub_cancel]; ring
+      omega
+    have h3 : p ^ e ≤ p ^ e * k := Nat.le_mul_of_pos_right _ hk0
+    have h4 : p ^ e = p * p ^ (e - 1) := by
+      rw [← pow_succ']; congr 1; omega
+    rw [h4] at h3 h2
+    exact Nat.lt_of_mul_lt_mul_left (h3.trans_lt h2)
+
+end LocalCongruence
+
 end OeisA63880

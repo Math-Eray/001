@@ -43,6 +43,7 @@ Proves the power-of-two direction, a reduction identity, and the prime-power cas
   - 3-adic 恒等式（`three_adic_identity`）：`Σ_{p≡1 (3)} v₃(e+1) + Σ_{p≡2 (3), e 奇} (v₃(e+1) − v₃(e)) = 0`
   - **至多含两个素数的核心只有 108**（`eq_108_of_card_primeFactors_le_two`）
   - **不存在只含三个奇素数的核心**（`card_primeFactors_ne_three_of_odd`）
+  - 局部同余（`local_congruences`）：p^e ∥ n（e ≥ 2）、m = n/p^e 时，p^e ∣ σ(m) + 2(p−1)σ*(m)，p ∣ 2σ*(m) − σ(m)，p^{e−1} < 2σ*(m)
   - 序列中没有无平方因子数（`not_squarefree_of_A`）
 - 计算机辅助（严格，尚未 Lean 化）/ Computer-assisted (exact, not yet in Lean):
   - **不存在只含四个奇素数的核心**（[scripts/a063880_oddk.py](scripts/a063880_oddk.py)）
