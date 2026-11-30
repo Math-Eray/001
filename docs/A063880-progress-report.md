@@ -506,3 +506,39 @@ Heuristically it never happens, since Pratt trees of large primes have about `lo
 `ℓ − 1` factor over `S ∪ P(w)` with exact budgets". The natural tool would be a lower bound for
 the number of distinct prime factors of `ℓ − 1` over primitive primes `ℓ` of `Φ_{2d}(p)`. No such
 bound exists in the literature in the needed generality.
+
+## 10. Cyclotomic pairing view (user's reformulation) and a pruning experiment (2026-11-30)
+
+**Reformulation (checked).**
+* `σ(p^e) = ∏_{d | e+1, d>1} Φ_d(p)` and `1 + p^e = ∏_{d | 2e, d ∤ e} Φ_d(p)`. For odd `e`, the
+  factor `Φ_2(p)` cancels.
+* `108` is the pair of coincidences `Φ_3(2) = 7 = Φ_6(3)` and `Φ_4(3) = 10 = 2·Φ_4(2)`. The
+  equation reads `7·10 = 2·5·7`.
+* A member is a **perfect matching** of primitive primes `ℓ` between numerator and denominator,
+  with order constraints when `ℓ ∤ d`:
+  * denominator side: `ord_ℓ(q)` is even with 2-adic valuation `v₂(e_q)+1`, so
+    `ℓ ≡ 1 (mod 2^{v₂(e_q)+1})`;
+  * numerator side with even `e_p`: `ord_ℓ(p)` is odd.
+* For the even direction: `2^{a+1}−1 | 3∏(1+q^b)` and `2^a+1 | 3∏σ(q^b)`, with Zsigmondy primes
+  constraining `ord_ℓ(q)`. This is a systematic version of the Lean "seed congruences".
+
+**Where the matching can prune.** At the leaves of the interval DFS the last prime is solved
+exactly, so the matching is used in full there automatically. The bottleneck is the
+second-to-last level, a long loop over `q₁`. There the reduced remaining target `X/Y` satisfies
+`Y | (1+q₁^{f₁})(1+q₂^{f₂})`. So the prime absorbing each `ℓ | Y` lies in the classes
+`{x : x^f ≡ −1 (mod ℓ)}`; loop it over those classes and solve the other prime exactly.
+
+**Experiment** (user's machine; odd primes, exponents 2–8, target 2; both methods recover
+constructed test solutions):
+
+| method | `k = 4` work | `k = 5` work / time |
+|---|---|---|
+| interval DFS (baseline) | 2 310 | 299 152 / 1.5 s |
+| pairing, largest `ℓ \| Y` | 1 900 | 272 295 / 3.2 s |
+| pairing, all `ℓ \| Y` (CRT over splits) | 2 232 | > 321 402, timeout at 110 s |
+
+**Conclusion.** Divisibility pruning gives only about 10% at the bottleneck. The denominators `Y`
+there come from `1+q^e` with small `q` and have only small primes, so the residue classes are
+coarse. Size pruning remains the effective engine. The pairing view's value is structural rather
+than computational: the coincidence table, and order constraints that feed the Zsigmondy /
+Pratt-forest arguments of §8–9.
