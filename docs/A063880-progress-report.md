@@ -15,6 +15,25 @@
   * a general radical bound;
   * a precise map of where every known method stops.
 
+## 0.1 Relation to the OEIS comments (Eldar, 2024)
+
+OEIS calls a term *primitive* if no proper divisor of it is in the sequence. Eldar notes that
+primitive terms are powerful, that every term is (primitive term) × (squarefree, coprime), that
+`108` is the only primitive term below `10^18`, and that *if there are no other primitive terms*,
+then `a(n) = 108·A276378(n)` (A276378: `k` with `6k` squarefree).
+
+In our language, a primitive term is exactly a member that equals its own **core**.
+**The following are equivalent:**
+1. `108` is the only primitive term;
+2. Eldar's formula `a(n) = 108·A276378(n)`;
+3. the mod-216 conjecture.
+
+(3)⇒(1): if `108 | c` for a powerful member `c = 108·m` with `m > 1` coprime to 6, then
+`r(c) = 2·r(m) > 2`, a contradiction. So our results are statements about primitive terms:
+* a primitive term `≠ 108` has **≥ 4 distinct primes** (Lean);
+* if odd, **≥ 6** (exact computation);
+* every primitive term satisfies `c² < (4k·rad c)^{4^k}` (Lean).
+
 ## 1. Setting
 
 Write `r(p,e) = σ(p^e)/(1 + p^e)`. Then `n` is a member iff `∏_{p^e ∥ n} r(p,e) = 2`. Since
@@ -130,8 +149,9 @@ The program was validated by recovering known components with large exponents, f
    * `|S| = 1` is proved impossible (`q | p+1` versus size).
    * For `|Q| = 1` the equation becomes `Z(1 + q^f) = B·q·σ(q^{f−2})` with
      `B = ∏_S(p^{e+1}−1)`, `Z = ∏_S p(p^e+1) − B`, so `q | Z`.
-   * Exact search (`scripts/a063880_degeneracy.py`): `|S| ≤ 3`, `p < 80`, `e ≤ 8`, and `q ≤ 10¹²`
-     found **no degeneracy**. This is evidence, not a proof. Larger `q` were skipped.
+   * Exact search (`scripts/a063880_degeneracy.py`, Miller–Rabin, no cap on `q`): `|S| = 1` with
+     `e ≤ 12`; `|S| = 2` with `p < 200`, `e ≤ 8`; `|S| = 3` with the 15 smallest odd primes and
+     `e ≤ 5`. It found **no degeneracy with `|Q| = 1`**. This is evidence, not a proof.
 4. Research: Baker's method for even cores with 3 odd primes.
    **Correction:** Baker's linear forms in logarithms handle *fixed bases, unknown exponents*.
    Here the odd primes are unknown as well, so the method does not apply directly. A workable
