@@ -628,3 +628,78 @@ was not pushed further.
 three kinds of quantity cover all of exponent space is **not yet proved**. The missing piece is a
 **covering lemma** in the `(x₂, x₃)` plane for each exponent pattern, together with a proof that
 only finitely many patterns can be uncovered.
+
+## 13. Theorem (2b, `k = 3`, hand proof): finitely many exponent patterns, primes polynomial in `N`
+
+**Theorem.** There is an effective absolute `N₀` with the following property. If `n = 2^a q₁^{e₁} q₂^{e₂} q₃^{e₃}`
+is a member with three odd primes and `N = 2^{a+1} − 1 ≥ N₀`, then
+
+* every exponent satisfies `e_i ≤ 30`, and
+* every prime satisfies `q_i ≤ N^{13}`.
+
+So for large `N`, 2b with `k = 3` reduces to finitely many exponent patterns, with all primes of
+polynomial size in `N`.
+
+### Setup
+
+Let `p` be the smallest odd prime, with exponent `f`. Call the other two `u` and `v`, with exponents
+`b` and `c`, and sizes `u = N^y`, `v = N^z`, where `1 ≤ y ≤ z`. As noted in §12, `x_p = 1`.
+
+Every quantity `Q_{F,S,L}` from §12 satisfies `|Q| ≤ C·N^{g}` with an absolute constant `C`. When
+`Q ≠ 0` this forces `g ≥ −ε`, where `ε = O(1/log N)`. Below, `ε` is dropped. The inequalities
+used are:
+
+| name | `F / S / L` | inequality | why `Q ≠ 0` |
+|---|---|---|---|
+| L1 | `p / – / u,v` | `y ≤ 1+f` | sign |
+| L2 | `p,u / – / v` | `z ≤ 1+f+by` | sign |
+| S∗ | `– / p,u,v / –` | `min(f,by,cz) ≤ 2+y+z` | sign |
+| Sp, Su, Sv | single `S` | `f ≤ 2+by+cz`, `(b−1)y ≤ 1+f+cz`, `(c−1)z ≤ 1+f+by` | sign |
+| Suv, Spu, Spv | two in `S` | `min(by,cz) ≤ 1+f+y+z`, `min(f,by) ≤ 2+cz+y`, `min(f,cz) ≤ 2+by+z` | sign |
+| M1 | `– / p / u,v` | `min(f,y) ≤ 2` | Lemma C (`W(∅)=0`), i.e. parity |
+| M2 | `– / p,u / v` | `min(f,by,z) ≤ 2+y` | Lemma C |
+| M3 | `p / u / v` | `min(by,z) ≤ 1+f+y` | Lemma C, needs `W({p}) ≤ 1` |
+| M4 | `u / p / v` | `min(f,z) ≤ 2+by` | Lemma C, needs `W({u}) ≤ 1` |
+
+Recall that `W({q}) ≤ 1` holds unless the exponent `e` is odd with `v₂(e+1) ≥ 3`. In particular it
+holds for every `e ≤ 6`.
+
+### Proof
+
+**Case I: `f ≥ 3`.** By M1, `y ≤ 2`. By M2, `min(f, by, z) ≤ 4`.
+
+* **(a) `z ≤ 4`.** Then all sizes are at most 4. By S∗, the smallest height (`e·x`) is at most 8.
+  The two-element `S` inequality for the two largest heights bounds the middle height by
+  `1 + 8 + 8 = 17`. The single `S` inequality for the largest height gives
+  `h_max ≤ 1 + 8 + 17 + 4 = 30`. Since every size is at least 1, every exponent is `≤ 30`.
+* **(b) `by ≤ 4`.** Then `b ≤ 4`, so M4 applies and gives `min(f, z) ≤ 6`.
+  * If `f ≤ cz`, combine with Spv and Sv: either `f ≤ 6` and then `c ≤ 12, z ≤ 11`; or `z ≤ 6` and
+    then `f ≤ 12, c ≤ 18`.
+  * If `f > cz`, Spv gives `(c−1)z ≤ 6`, and Sp gives `f ≤ 18`.
+* **(c) `f ≤ 4`, i.e. `f ∈ {3,4}`.** Then M3 applies and gives `min(by, z) ≤ 7`.
+  * If `by ≤ cz`: either `b ≤ 7` and then Sv gives `c ≤ 13`; or `z ≤ 7`, and then Suv gives
+    `by ≤ 14` and Sv gives `c ≤ 20`.
+  * If `cz < by`: Suv gives `(c−1)z ≤ 7`, and Su gives `b ≤ 20`.
+
+**Case II: `f = 2`.** By L1, `y ≤ 3`. M3 applies (since `W({p}) = −1`) and gives
+`min(by, z) ≤ 6`.
+
+* If `z ≤ 6`: Suv makes one of `b, c` at most 12, and then Su or Sv bounds the other by 16.
+* If `by ≤ 6`: Sv gives `(c−1)z ≤ 9`, so `c ≤ 10` and `z ≤ 9`.
+
+In every case all exponents are `≤ 30`. The sizes satisfy `y ≤ 3` and, via L2 together with the
+bounds above, `z ≤ 12 + ε`. ∎
+
+### Remarks
+
+* The parity and Lemma C quantities (M1–M4) are essential. Without them, the infinite family of
+  §12 (`e₁ ≈ 5t`, `y = z = t`) survives.
+* **What remains for `k = 3`:** for each admissible pattern with exponents `≤ 30`, the primes lie
+  in a box `N ≤ q ≤ N^{13}`, and the equation becomes a fixed polynomial family in `N`. Two routes
+  to close it:
+  1. Show that the uncovered polytope of each pattern is empty, using all `Q`'s. This is a finite,
+     exact linear-algebra check, not a numerical search.
+  2. For patterns whose polytope is nonempty, apply divisibility. In the reduced form
+     `r = A/B`, the reduced denominator of each prime must divide `N` times the numerators of the
+     other two primes, as in the `w`-trick used for `k = 2`.
+* An explicit `N₀` and the cases with `N < N₀` still need to be worked out.
