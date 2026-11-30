@@ -16,6 +16,7 @@ What is proved here (no `sorry`):
   `∑_{p odd, v_p(n) odd} (v₂(v_p(n) + 1) - 1) = 1 + #{p odd : v_p(n) even}` (via LTE).
 * `eq_108_of_card_primeFactors_le_two` : a core (every prime at least squared) with at most two
   prime factors is `108`.
+* `card_primeFactors_ne_three_of_odd` : no odd core has exactly three prime factors.
 * `mod_216_iff_exponentPinning` : the open theorem is *equivalent* to `ExponentPinning`
   (step 2), which is the genuinely open part and is NOT proved here.
 -/
@@ -25,6 +26,10 @@ import Mathlib.Data.Nat.Squarefree
 import Mathlib.NumberTheory.Multiplicity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.NormNum.Prime
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.GCongr
+import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.NormNum
 
@@ -565,5 +570,320 @@ theorem eq_108_of_card_primeFactors_le_two {n : ℕ} (h : A n)
     · rw [← hself, ha', hb']; norm_num
 
 end TwoPrimes
+
+/-! ### Cores with three odd primes
+
+There is no core consisting of exactly three odd primes. Write
+`ratio p e = σ(p^e) / (1 + p^e)`, so that a core is a product of ratios equal to `2`.
+Since `ratio p e = p/(p-1) - (p+1)/((p-1)(p^e+1))`, the ratio is monotone in `e` with
+supremum `p/(p-1)`. Size alone forces the primes to be `(3, 5, s)` with `s ∈ {7, 11, 13}`, and
+for each of these a short case split on the exponents leaves an inequality between explicit
+rationals. -/
+
+section OddThreePrimes
+
+/-- The local ratio `σ(p^e) / (1 + p^e)`. -/
+def ratio (p e : ℕ) : ℚ := (σ 1 (p ^ e) : ℚ) / (1 + (p : ℚ) ^ e)
+
+theorem ratio_eq {p e : ℕ} (hp : p.Prime) :
+    ratio p e = (p : ℚ) / (p - 1) - (p + 1) / ((p - 1) * ((p : ℚ) ^ e + 1)) := by
+  have h := sigma_prime_pow_mul_sub_one_add_one hp e
+  have hp1 : (1 : ℚ) < p := by exact_mod_cast hp.one_lt
+  have hcast : (σ 1 (p ^ e) : ℚ) * ((p : ℚ) - 1) + 1 = (p : ℚ) ^ (e + 1) := by
+    have := congrArg (Nat.cast : ℕ → ℚ) h
+    push_cast [Nat.cast_sub hp.one_lt.le] at this
+    exact this
+  have hpe : (0 : ℚ) < (p : ℚ) ^ e := by positivity
+  have hne1 : (p : ℚ) - 1 ≠ 0 := by linarith
+  have hs : (σ 1 (p ^ e) : ℚ) = ((p : ℚ) ^ (e + 1) - 1) / (p - 1) := by
+    rw [eq_div_iff hne1]; linarith
+  unfold ratio
+  rw [hs]
+  have hne2 : (1 : ℚ) + (p : ℚ) ^ e ≠ 0 := by linarith
+  have hne3 : (p : ℚ) ^ e + 1 ≠ 0 := by linarith
+  field_simp
+  ring
+
+theorem ratio_mono {p e e' : ℕ} (hp : p.Prime) (h : e ≤ e') : ratio p e ≤ ratio p e' := by
+  have hp1 : (1 : ℚ) < p := by exact_mod_cast hp.one_lt
+  rw [ratio_eq hp, ratio_eq hp]
+  have hpow : (p : ℚ) ^ e ≤ (p : ℚ) ^ e' := pow_le_pow_right₀ hp1.le h
+  have h0 : (0 : ℚ) < (p - 1) * ((p : ℚ) ^ e + 1) := by
+    have : (0 : ℚ) < (p : ℚ) ^ e := by positivity
+    have : (0 : ℚ) < (p : ℚ) - 1 := by linarith
+    positivity
+  gcongr
+
+theorem ratio_lt {p e : ℕ} (hp : p.Prime) : ratio p e < (p : ℚ) / (p - 1) := by
+  have hp1 : (1 : ℚ) < p := by exact_mod_cast hp.one_lt
+  rw [ratio_eq hp]
+  have : (0 : ℚ) < (p : ℚ) ^ e := by positivity
+  have : (0 : ℚ) < (p : ℚ) - 1 := by linarith
+  have : (0 : ℚ) < (p + 1) / ((p - 1) * ((p : ℚ) ^ e + 1)) := by positivity
+  linarith
+
+theorem ratio_pos {p : ℕ} (hp : 0 < p) (e : ℕ) : 0 < ratio p e := by
+  unfold ratio
+  have : 0 < σ 1 (p ^ e) := by
+    rw [ArithmeticFunction.sigma_one_apply]
+    exact Finset.sum_pos (fun i hi => Nat.pos_of_mem_divisors hi)
+      ⟨1, Nat.one_mem_divisors.2 (pow_pos hp e).ne'⟩
+  positivity
+
+/-- `p/(p-1)` is antitone in `p`. -/
+theorem div_sub_one_le {p P : ℕ} (hP : 2 ≤ P) (h : P ≤ p) :
+    (p : ℚ) / (p - 1) ≤ (P : ℚ) / (P - 1) := by
+  have h1 : (2 : ℚ) ≤ P := by exact_mod_cast hP
+  have h2 : (P : ℚ) ≤ p := by exact_mod_cast h
+  rw [div_le_div_iff₀ (by linarith) (by linarith)]
+  nlinarith
+
+theorem mul3_lt {u v w U V W : ℚ} (hu0 : 0 < u) (hv0 : 0 ≤ v) (hw0 : 0 ≤ w)
+    (hu : u ≤ U) (hv : v ≤ V) (hw : w < W) (hV : 0 < V) :
+    u * v * w < U * V * W := by
+  have hU : 0 < U := hu0.trans_le hu
+  calc u * v * w ≤ U * V * w := by gcongr
+    _ < U * V * W := by gcongr
+
+theorem mul3_le {u v w U V W : ℚ} (hU : 0 ≤ U) (hV : 0 ≤ V) (hW : 0 ≤ W)
+    (hu : U ≤ u) (hv : V ≤ v) (hw : W ≤ w) : U * V * W ≤ u * v * w :=
+  mul_le_mul (mul_le_mul hu hv hV (hU.trans hu)) hw hW
+    (mul_nonneg (hU.trans hu) (hV.trans hv))
+
+/-- The prime-power equation for three prime powers, as an equation between ratios. -/
+theorem ratio_mul_ratio_mul_ratio {p q s a b c : ℕ}
+    (h : σ 1 (p ^ a) * σ 1 (q ^ b) * σ 1 (s ^ c) =
+      2 * ((1 + p ^ a) * (1 + q ^ b) * (1 + s ^ c))) :
+    ratio p a * ratio q b * ratio s c = 2 := by
+  have := congrArg (Nat.cast : ℕ → ℚ) h
+  push_cast at this
+  unfold ratio
+  have h1 : (0 : ℚ) < 1 + (p : ℚ) ^ a := by positivity
+  have h2 : (0 : ℚ) < 1 + (q : ℚ) ^ b := by positivity
+  have h3 : (0 : ℚ) < 1 + (s : ℚ) ^ c := by positivity
+  field_simp
+  linarith
+
+/-- Size bounds: three odd primes forming a core must be `3 < 5 < s` with `s ∈ {7, 11, 13}`. -/
+theorem odd_three_primes {p q s a b c : ℕ} (hp : p.Prime) (hq : q.Prime) (hs : s.Prime)
+    (hp3 : 3 ≤ p) (hpq : p < q) (hqs : q < s)
+    (h : ratio p a * ratio q b * ratio s c = 2) :
+    p = 3 ∧ q = 5 ∧ (s = 7 ∨ s = 11 ∨ s = 13) := by
+  have u0 := ratio_pos hp.pos a
+  have v0 := (ratio_pos hq.pos b).le
+  have w0 := (ratio_pos hs.pos c).le
+  have hu := ratio_lt hp (e := a)
+  have hv := ratio_lt hq (e := b)
+  have hw := ratio_lt hs (e := c)
+  -- `q ≥ 7` forces `s ≥ 11`
+  have s11 : 7 ≤ q → 11 ≤ s := fun hq7 => by
+    by_contra hlt
+    interval_cases s <;> first | omega | (norm_num at hs)
+  have key : ∀ P Q S : ℕ, 2 ≤ P → 2 ≤ Q → 2 ≤ S → P ≤ p → Q ≤ q → S ≤ s →
+      (P : ℚ) / (P - 1) * ((Q : ℚ) / (Q - 1)) * ((S : ℚ) / (S - 1)) ≤ 2 → False := by
+    intro P Q S hP hQ hS hPp hQq hSs hle
+    have := mul3_lt u0 v0 w0 (hu.le.trans (div_sub_one_le hP hPp))
+      (hv.le.trans (div_sub_one_le hQ hQq)) (hw.trans_le (div_sub_one_le hS hSs))
+      (by have : (2 : ℚ) ≤ Q := by exact_mod_cast hQ
+          exact div_pos (by linarith) (by linarith))
+    linarith
+  by_cases hp5 : 5 ≤ p
+  · exfalso
+    have hq7 : 7 ≤ q := by
+      by_contra hlt; interval_cases q <;> first | omega | (norm_num at hq)
+    exact key 5 7 11 (by norm_num) (by norm_num) (by norm_num) hp5 hq7 (s11 hq7) (by norm_num)
+  have hp3' : p = 3 := by interval_cases p <;> first | rfl | (exfalso; norm_num at hp)
+  subst hp3'
+  by_cases hq7 : 7 ≤ q
+  · exfalso
+    exact key 3 7 11 (by norm_num) (by norm_num) (by norm_num) le_rfl hq7 (s11 hq7) (by norm_num)
+  have hq5 : q = 5 := by interval_cases q <;> first | rfl | (exfalso; norm_num at hq)
+  subst hq5
+  refine ⟨rfl, rfl, ?_⟩
+  by_cases hs17 : 17 ≤ s
+  · exfalso
+    exact key 3 5 17 (by norm_num) (by norm_num) (by norm_num) le_rfl le_rfl hs17 (by norm_num)
+  interval_cases s <;> first | (left; rfl) | (right; left; rfl) | (right; right; rfl) |
+    (exfalso; norm_num at hs)
+
+/-- Values of the ratio used below. -/
+theorem ratio_val {p e : ℕ} (hp : p.Prime) :
+    ratio p e = ((p : ℚ) ^ (e + 1) - 1) / ((p - 1) * ((p : ℚ) ^ e + 1)) := by
+  have hp1 : (1 : ℚ) < p := by exact_mod_cast hp.one_lt
+  have : (0 : ℚ) < (p : ℚ) ^ e := by positivity
+  rw [ratio_eq hp]
+  have hne1 : (p : ℚ) - 1 ≠ 0 := by linarith
+  have hne3 : (p : ℚ) ^ e + 1 ≠ 0 := by linarith
+  field_simp
+  ring
+
+/-- No core of the form `3^a 5^b s^c` with `s ∈ {7, 11, 13}`. -/
+theorem not_core_three_five {s a b c : ℕ} (hs : s = 7 ∨ s = 11 ∨ s = 13)
+    (ha : 2 ≤ a) (hb : 2 ≤ b) (hc : 2 ≤ c)
+    (h : ratio 3 a * ratio 5 b * ratio s c = 2) : False := by
+  have p3 : Nat.Prime 3 := by norm_num
+  have p5 : Nat.Prime 5 := by norm_num
+  have v3 : ∀ e, ratio 3 e = ((3 : ℚ) ^ (e + 1) - 1) / (2 * ((3 : ℚ) ^ e + 1)) := fun e => by
+    rw [ratio_val p3]; norm_num
+  have v5 : ∀ e, ratio 5 e = ((5 : ℚ) ^ (e + 1) - 1) / (4 * ((5 : ℚ) ^ e + 1)) := fun e => by
+    rw [ratio_val p5]; norm_num
+  have u0 := ratio_pos (by norm_num : 0 < 3) a
+  have v0 := (ratio_pos (by norm_num : 0 < 5) b).le
+  have w0 := (ratio_pos (by rcases hs with rfl | rfl | rfl <;> norm_num : 0 < s) c).le
+  have hu := ratio_lt p3 (e := a)
+  have hv := ratio_lt p5 (e := b)
+  norm_num at hu hv
+  have hu2 := ratio_mono p3 ha
+  have hv2 := ratio_mono p5 hb
+  rw [v3] at hu2; rw [v5] at hv2
+  norm_num at hu2 hv2
+  -- lower and upper bound helpers
+  have lo : ∀ {U V W : ℚ}, 0 ≤ U → 0 ≤ V → 0 ≤ W → U ≤ ratio 3 a → V ≤ ratio 5 b →
+      W ≤ ratio s c → 2 < U * V * W → False := fun hU hV hW h1 h2 h3 hlt => by
+    have := mul3_le hU hV hW h1 h2 h3; linarith
+  have up : ∀ {U V W : ℚ}, ratio 3 a ≤ U → ratio 5 b ≤ V → ratio s c < W → 0 < V →
+      U * V * W ≤ 2 → False := fun h1 h2 h3 hV hle => by
+    have := mul3_lt u0 v0 w0 h1 h2 h3 hV; linarith
+  rcases hs with rfl | rfl | rfl
+  · -- s = 7
+    have p7 : Nat.Prime 7 := by norm_num
+    have hw := ratio_lt p7 (e := c); norm_num at hw
+    have hw2 := ratio_mono p7 hc; rw [ratio_val p7] at hw2; norm_num at hw2
+    rcases (by omega : a = 2 ∨ a = 3 ∨ 4 ≤ a) with rfl | rfl | ha4
+    · exact up (U := 13/10) (V := 5/4) (W := 7/6) (by rw [v3]; norm_num) hv.le hw (by norm_num)
+        (by norm_num)
+    · rcases (by omega : b = 2 ∨ 3 ≤ b) with rfl | hb3
+      · exact up (U := 10/7) (V := 31/26) (W := 7/6) (by rw [v3]; norm_num)
+          (by rw [v5]; norm_num) hw (by norm_num) (by norm_num)
+      · have := ratio_mono p5 hb3; rw [v5] at this; norm_num at this
+        exact lo (U := 10/7) (V := 26/21) (W := 57/50) (by norm_num) (by norm_num) (by norm_num)
+          (by rw [v3]; norm_num) this hw2 (by norm_num)
+    · have := ratio_mono p3 ha4; rw [v3] at this; norm_num at this
+      exact lo (U := 121/82) (V := 31/26) (W := 57/50) (by norm_num) (by norm_num) (by norm_num)
+        this hv2 hw2 (by norm_num)
+  · -- s = 11
+    have p11 : Nat.Prime 11 := by norm_num
+    have hw := ratio_lt p11 (e := c); norm_num at hw
+    have hw2 := ratio_mono p11 hc; rw [ratio_val p11] at hw2; norm_num at hw2
+    rcases (by omega : a = 2 ∨ a = 3 ∨ a = 4 ∨ 5 ≤ a) with rfl | rfl | rfl | ha5
+    · exact up (U := 13/10) (V := 5/4) (W := 11/10) (by rw [v3]; norm_num) hv.le hw
+        (by norm_num) (by norm_num)
+    · exact up (U := 10/7) (V := 5/4) (W := 11/10) (by rw [v3]; norm_num) hv.le hw
+        (by norm_num) (by norm_num)
+    · rcases (by omega : b = 2 ∨ b = 3 ∨ 4 ≤ b) with rfl | rfl | hb4
+      · exact up (U := 121/82) (V := 31/26) (W := 11/10) (by rw [v3]; norm_num)
+          (by rw [v5]; norm_num) hw (by norm_num) (by norm_num)
+      · rcases (by omega : c = 2 ∨ 3 ≤ c) with rfl | hc3
+        · rw [v3, v5, ratio_val p11] at h; norm_num at h
+        · have := ratio_mono p11 hc3; rw [ratio_val p11] at this; norm_num at this
+          exact lo (U := 121/82) (V := 26/21) (W := 122/111) (by norm_num) (by norm_num)
+            (by norm_num) (by rw [v3]; norm_num) (by rw [v5]; norm_num) this (by norm_num)
+      · have := ratio_mono p5 hb4; rw [v5] at this; norm_num at this
+        exact lo (U := 121/82) (V := 781/626) (W := 133/122) (by norm_num) (by norm_num)
+          (by norm_num) (by rw [v3]; norm_num) this hw2 (by norm_num)
+    · have h5 := ratio_mono p3 ha5; rw [v3] at h5; norm_num at h5
+      rcases (by omega : b = 2 ∨ 3 ≤ b) with rfl | hb3
+      · exact up (U := 3/2) (V := 31/26) (W := 11/10) hu.le (by rw [v5]; norm_num) hw
+          (by norm_num) (by norm_num)
+      · have := ratio_mono p5 hb3; rw [v5] at this; norm_num at this
+        exact lo (U := 91/61) (V := 26/21) (W := 133/122) (by norm_num) (by norm_num)
+          (by norm_num) h5 this hw2 (by norm_num)
+  · -- s = 13
+    have p13 : Nat.Prime 13 := by norm_num
+    have hw := ratio_lt p13 (e := c); norm_num at hw
+    have hw2 := ratio_mono p13 hc; rw [ratio_val p13] at hw2; norm_num at hw2
+    rcases (by omega : a = 2 ∨ a = 3 ∨ a = 4 ∨ a = 5 ∨ 6 ≤ a) with rfl | rfl | rfl | rfl | ha6
+    · exact up (U := 13/10) (V := 5/4) (W := 13/12) (by rw [v3]; norm_num) hv.le hw
+        (by norm_num) (by norm_num)
+    · exact up (U := 10/7) (V := 5/4) (W := 13/12) (by rw [v3]; norm_num) hv.le hw
+        (by norm_num) (by norm_num)
+    · exact up (U := 121/82) (V := 5/4) (W := 13/12) (by rw [v3]; norm_num) hv.le hw
+        (by norm_num) (by norm_num)
+    · rcases (by omega : b = 2 ∨ b = 3 ∨ 4 ≤ b) with rfl | rfl | hb4
+      · exact up (U := 91/61) (V := 31/26) (W := 13/12) (by rw [v3]; norm_num)
+          (by rw [v5]; norm_num) hw (by norm_num) (by norm_num)
+      · rcases (by omega : c = 2 ∨ c = 3 ∨ 4 ≤ c) with rfl | rfl | hc4
+        · rw [v3, v5, ratio_val p13] at h; norm_num at h
+        · rw [v3, v5, ratio_val p13] at h; norm_num at h
+        · have := ratio_mono p13 hc4; rw [ratio_val p13] at this; norm_num at this
+          exact lo (U := 91/61) (V := 26/21) (W := 30941/28562) (by norm_num) (by norm_num)
+            (by norm_num) (by rw [v3]; norm_num) (by rw [v5]; norm_num) this (by norm_num)
+      · have := ratio_mono p5 hb4; rw [v5] at this; norm_num at this
+        exact lo (U := 91/61) (V := 781/626) (W := 183/170) (by norm_num) (by norm_num)
+          (by norm_num) (by rw [v3]; norm_num) this hw2 (by norm_num)
+    · have h6 := ratio_mono p3 ha6; rw [v3] at h6; norm_num at h6
+      rcases (by omega : b = 2 ∨ b = 3 ∨ 4 ≤ b) with rfl | rfl | hb4
+      · exact up (U := 3/2) (V := 31/26) (W := 13/12) hu.le (by rw [v5]; norm_num) hw
+          (by norm_num) (by norm_num)
+      · rcases (by omega : c = 2 ∨ 3 ≤ c) with rfl | hc3
+        · exact up (U := 3/2) (V := 26/21) (W := 183/170 + 1/10^9) hu.le
+            (by rw [v5]; norm_num) (by rw [ratio_val p13]; norm_num) (by norm_num) (by norm_num)
+        · have := ratio_mono p13 hc3; rw [ratio_val p13] at this; norm_num at this
+          exact lo (U := 1093/730) (V := 26/21) (W := 170/157) (by norm_num) (by norm_num)
+            (by norm_num) h6 (by rw [v5]; norm_num) this (by norm_num)
+      · have := ratio_mono p5 hb4; rw [v5] at this; norm_num at this
+        exact lo (U := 1093/730) (V := 781/626) (W := 183/170) (by norm_num) (by norm_num)
+          (by norm_num) h6 this hw2 (by norm_num)
+
+/-- Three odd primes `p < q < s` never form a core. -/
+theorem not_core_of_three_odd_primes {p q s a b c : ℕ} (hp : p.Prime) (hq : q.Prime)
+    (hs : s.Prime) (hp3 : 3 ≤ p) (hpq : p < q) (hqs : q < s)
+    (ha : 2 ≤ a) (hb : 2 ≤ b) (hc : 2 ≤ c) (h : ratio p a * ratio q b * ratio s c = 2) :
+    False := by
+  obtain ⟨rfl, rfl, hs'⟩ := odd_three_primes hp hq hs hp3 hpq hqs h
+  exact not_core_three_five hs' ha hb hc h
+
+/-- **No odd core has exactly three prime factors.** If `n` is odd and in the sequence, and
+every prime of `n` occurs at least squared, then `n` does not have exactly three prime
+factors. -/
+theorem card_primeFactors_ne_three_of_odd {n : ℕ} (h : A n) (hodd : Odd n)
+    (hpow : ∀ p ∈ n.primeFactors, 2 ≤ n.factorization p) : n.primeFactors.card ≠ 3 := by
+  intro hcard
+  have hn : n ≠ 0 := h.1.ne'
+  have hprod := (A_iff_prod hn).1 h
+  simp only [Finsupp.prod, Nat.support_factorization] at hprod
+  obtain ⟨x, y, z, hxy, hxz, hyz, hS⟩ := Finset.card_eq_three.1 hcard
+  have mem : ∀ t ∈ ({x, y, z} : Finset ℕ), t ∈ n.primeFactors := fun t ht => hS ▸ ht
+  have pr : ∀ t ∈ ({x, y, z} : Finset ℕ), t.Prime := fun t ht =>
+    Nat.prime_of_mem_primeFactors (mem t ht)
+  have ge3 : ∀ t ∈ ({x, y, z} : Finset ℕ), 3 ≤ t := fun t ht => by
+    have htp := pr t ht
+    have h2 : t ≠ 2 := by
+      rintro rfl
+      exact (Nat.not_even_iff_odd.2 hodd) (even_iff_two_dvd.2 (Nat.dvd_of_mem_primeFactors (mem 2 ht)))
+    have := htp.two_le
+    omega
+  have px := pr x (by simp); have py := pr y (by simp); have pz := pr z (by simp)
+  have x3 := ge3 x (by simp); have y3 := ge3 y (by simp); have z3 := ge3 z (by simp)
+  have ex := hpow x (mem x (by simp)); have ey := hpow y (mem y (by simp))
+  have ez := hpow z (mem z (by simp))
+  have hx : x ∉ ({y, z} : Finset ℕ) := by simp [hxy, hxz]
+  rw [hS, Finset.prod_insert hx, Finset.prod_pair hyz, Finset.prod_insert hx,
+    Finset.prod_pair hyz] at hprod
+  have hr : ratio x (n.factorization x) * ratio y (n.factorization y) *
+      ratio z (n.factorization z) = 2 := by
+    apply ratio_mul_ratio_mul_ratio
+    rw [mul_assoc, hprod]
+    ring
+  set a := n.factorization x
+  set b := n.factorization y
+  set c := n.factorization z
+  rcases Nat.lt_or_gt_of_ne hxy with h1 | h1 <;> rcases Nat.lt_or_gt_of_ne hxz with h2 | h2 <;>
+    rcases Nat.lt_or_gt_of_ne hyz with h3 | h3
+  all_goals first
+    | exact not_core_of_three_odd_primes px py pz x3 (by omega) (by omega) ex ey ez
+        (by linear_combination hr)
+    | exact not_core_of_three_odd_primes px pz py x3 (by omega) (by omega) ex ez ey
+        (by linear_combination hr)
+    | exact not_core_of_three_odd_primes py px pz y3 (by omega) (by omega) ey ex ez
+        (by linear_combination hr)
+    | exact not_core_of_three_odd_primes py pz px y3 (by omega) (by omega) ey ez ex
+        (by linear_combination hr)
+    | exact not_core_of_three_odd_primes pz px py z3 (by omega) (by omega) ez ex ey
+        (by linear_combination hr)
+    | exact not_core_of_three_odd_primes pz py px z3 (by omega) (by omega) ez ey ex
+        (by linear_combination hr)
+
+end OddThreePrimes
 
 end OeisA63880
