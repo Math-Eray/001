@@ -983,3 +983,64 @@ small box, not a search over `n`; it runs in a few minutes.
   That is exactly why `2`-adic and `3`-adic moduli are needed.
 * This is the first unconditional result on the unified conjecture beyond `c = 2`. It is a
   candidate theorem for the paper. The congruence steps are machine-checkable certificates.
+
+## 20. 2a, the case `|F| = 1`: an absorption theorem (pure proof)
+
+**Setting.** A solution at infinity with one exact prime: an odd prime `p` with exponent `e ≥ 2`,
+and a nonempty set `S` of odd primes `s ≠ p`, such that
+
+  `r(p,e) · ∏_S s/(s−1) = 2`,  i.e.  `σ(p^e) K = 2(1+p^e) φ(K)` with `K = ∏_S s`.
+
+**Theorem.** Write `e+1 = 2^t u` with `u` odd. Then:
+
+1. `e` is odd and `t = 2 + Σ_S v₂(s−1)`, so `|S| ≤ t − 2`.
+2. Put `B' = (1+p^e)/(p+1)`. Then `B'` is odd and squarefree, and **every prime factor of `B'`
+   lies in `S`**: `B' | K`.
+3. `B'` has at least `τ(e) − 1` distinct prime factors. Hence `τ(e) − 1 ≤ ω(B') ≤ |S| ≤ t − 2`,
+   that is, **`τ(e) ≤ v₂(e+1) − 1`**.
+4. `S` also contains a prime not dividing `B'`. Writing `K = B'·j`, we have `j > 1` and
+   `φ(B') φ(j) = σ(p^e) j / (2(p+1))`.
+
+*Proof.*
+
+(1) This is Lemma C with `F = {p}`: `W({p}) = 1 + Σ_S v₂(s−1) ≥ 2`. That forces `e` odd and
+`v₂(e+1) − 1 = 1 + Σ_S v₂(s−1)`.
+
+(2) Since `e` is odd, `p+1` divides both `σ(p^e)` and `1+p^e`. With `σ' = σ(p^e)/(p+1)` the
+equation becomes `σ' K = 2B' φ(K)`. Now
+
+  `σ' = ∏_{d | e+1, d ≥ 3} Φ_d(p)`  and  `B' = ∏_{d'' | e, d'' > 1} Φ_{2d''}(p)`.
+
+Two values `Φ_m(p)` and `Φ_n(p)` can share a prime `ℓ` only if `m/n` is a power of `ℓ`. Here
+`gcd(d, d'') = 1` (since `d | e+1` and `d'' | e`), `d ≥ 3` and `d'' > 1`, so no ratio `d/(2d'')` is
+a prime power. Hence `gcd(σ', B') = 1`. The relation `B' | σ' K` then gives `B' | K`. Since `K` is
+squarefree, so is `B'`, and its primes lie in `S`. Finally, `B'` is a sum of `e` odd terms
+(`e` odd), so it is odd.
+
+(3) For each divisor `d'' > 1` of `e`, Zsigmondy's theorem gives a prime of order exactly `2d''`
+modulo `p`. This applies because `p` is odd and `2d'' ≥ 6`, so there is no exception. Such a prime
+divides `Φ_{2d''}(p)`, hence `B'`. Different `d''` give different primes. Now combine with (1)
+and (2).
+
+(4) We have `φ(K)/K = σ'/(2B') = r(p,e)/2 < p/(2(p−1)) ≤ 3/4`. Every prime of `B'` has order
+`2d'' ≥ 6`, so it is `≡ 1 (mod 6)` and at least 7. If `j = 1`, then
+`φ(K)/K = ∏_{ℓ | B'}(1 − 1/ℓ)`. Its primes are distinct and `≡ 1 (mod 6)`, and there are at most
+`t − 2` of them, which is far too few to push the product below `3/4`. Hence `j > 1`.
+The displayed identity is `φ(K) = σ' j/2`. ∎
+
+**Consequences.**
+* `e` must have **few divisors compared with `v₂(e+1)`**. If `e+1 = 2^t` exactly, then
+  `e = 2^t − 1` needs `τ(2^t − 1) ≤ t − 1`. This is why `e = 127 = 2^7 − 1` (a prime) was the
+  first exponent found possible by the search in §8.
+* The whole factor `(1+p^e)/(p+1)`, which has about `(e−1) log p` bits, is "absorbed" by at most
+  `log₂(e+1) − 2` primes of `S`.
+
+**Status.** This is a genuine structural theorem, not a computation. It does **not** settle
+`|F| = 1`. What remains is the exact equation `φ(B')φ(j) = σ' j/2` with `B' | K`. It is a
+Lehmer-type equation in `j`: the relation to Lehmer's problem is **analogy only**.
+
+**Plan for general `F`.** The same argument gives an *absorption graph*. For each `q ∈ F`, the
+primitive primes of `(1+q^e)/(q+1)` must lie in `S` or divide `σ(q'^{e'})` for another `q' ∈ F`.
+Combined with Lemma C, which gives `|S| ≤ W(F) − 1 ≤ Σ_F log₂(e+1)`, the aim is a counting
+contradiction between Zsigmondy primes, which grow like `Σ τ(e)`, and the 2-adic budget, which
+grows like `Σ log e`.
