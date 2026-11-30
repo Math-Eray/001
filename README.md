@@ -49,6 +49,7 @@ Proves the power-of-two direction, a reduction identity, and the prime-power cas
   - 序列中没有无平方因子数（`not_squarefree_of_A`）
 - 计算机辅助（严格，尚未 Lean 化）/ Computer-assisted (exact, not yet in Lean):
   - **不存在只含四个奇素数的核心**（[scripts/a063880_oddk.py](scripts/a063880_oddk.py)）
+  - 分支 v₂ = v₃ = 2（需要比值乘积恰为 100/91）：至少需要 4 个 ≥ 11 的素数（[scripts/a063880_target.py](scripts/a063880_target.py)）
   - 偶数三素数核心 2^a·q^b·s^c：**a ≤ 13 时不存在**
 - 障碍：偶数核心中 r(2,a) → 2，极限方程 2·1·1 = 2 恰好成立，Dickson 型有限性论证失效。
 - Obstacle: for even cores r(2,a) → 2, so the limit equation 2·1·1 = 2 holds and Dickson-type finiteness fails.
