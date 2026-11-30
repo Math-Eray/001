@@ -363,3 +363,36 @@ the remaining product misses `2(1−1/p)` by a nonzero amount `J/(p·D')`, with
 `D' = ∏_{S∖Q}(q−1)` and `J ≥ 1` an integer. This gives `J·Q ≈ 2(p−1)·D'` up to a correction of
 size about `t/h` (notation of §8.1). Turning this into a contradiction needs control of the
 divisibility relations between `Q` (a prime of `(p^e+1)/(p+1)`) and `D'`. Not yet achieved.
+
+### 8.4 `|F| = 1` is a Lehmer-type totient equation (paper proof; identities checked on the user's machine)
+
+Let `u = (p^e+1)/(p+1)` and `w = (p^{e+1}−1)/(p²−1)`, so `σ(p^e) = (p+1)w`. Here `e` is odd. The
+`|F| = 1` equation becomes `w·∏_S q = 2u·∏_S (q−1)`.
+
+1. Modulo `p`: `u ≡ w ≡ 1`, so `p | Δ_S := ∏q − 2∏(q−1)`.
+2. `w − u = pR` with `R = (p^{e−1}−1)/(p²−1)`, which gives `|Δ_S|/p = 2R∏(q−1)/w`.
+3. `gcd(w, R) = 1`, since they are repunits of consecutive lengths in base `p²`. Hence
+   **`w | 2∏(q−1)`**.
+4. Put `k = 2∏(q−1)/w`. Then **`∏_S q = u·k`**.
+
+**Theorem.** Solutions at infinity with `|F| = 1` correspond exactly to triples `(p, e, k)` with:
+* `u` squarefree;
+* `k` odd, squarefree and coprime to `pu`;
+* **`2 φ(u) φ(k) = w·k`**, equivalently `φ(k)/k = w/(2φ(u))`.
+
+Here `S` is the set of primes of `uk`.
+
+**Consequences.**
+* (Primitive prime.) Let `ℓ*` be a primitive prime of `Φ_{e+1}(p)`, so `ℓ* ≡ 1 (mod e+1)`. If
+  `ℓ* ∈ S`, it alone exceeds the 2-adic budget `Σ_S v₂(q−1) = v₂(e+1) − 2` of Lemma C. So
+  `ℓ* ∉ S`, and `ℓ*` divides `q − 1` for some `q ∈ S`.
+* (Graham chain.) The largest prime of `k` divides `φ(u)`, i.e. it divides `ℓ − 1` for some
+  prime `ℓ | u`.
+* (Size.) `φ(k)/k = (r(p,e)/2)·∏_{ℓ|u} ℓ/(ℓ−1)` is just above `1/2`. Equality `φ(k)/k = 1/2`
+  is impossible for odd `k`. Values just above `1/2` arise from Fermat-like structures, e.g.
+  `φ(F₀F₁F₂F₃F₄)/(F₀⋯F₄) = 2^{31}/(2^{32}−1)`.
+
+This places the `|F| = 1` case of 2a in the territory of equations `φ(n)/n = a/b`, i.e. Lehmer's
+totient problem and its relatives. That literature (Lehmer, Cohen–Hagis, Pomerance) has
+finiteness and structure results for fixed `ω(n)`, but no result for all `ω`. Still open, but now
+in a standard form.
