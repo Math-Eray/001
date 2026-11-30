@@ -414,6 +414,63 @@ $k\ge3$ 时，还缺一个在锥面上有界、并且在所有解上取整数值
 \end{enumerate}
 
 %=====================================================================
+\section{第八层：新突破（2026 年 11 月 30 日下午）}\label{sec:new}
+
+本节总结进度报告 §11--§19 的结果。核心思想是：把 2b 中"近似解附近会变小的整数"系统化，并把问题推广到 $\sigma/\sigma^*$ 取所有整数值的情形。
+
+\subsection{三类小整数与非零性}
+设偶核心为 $2^a\prod_{i=1}^k q_i^{e_i}$，$N=2^{a+1}-1$。把奇素数分成三组：$F$（保持精确）、$S$（指数 $\to\infty$）、$L$（素数 $\to\infty$）。令
+\[ Q=N\prod_F\sigma(q^e)\prod_S q-(N+3)\prod_F(1+q^e)\prod_S(q-1). \]
+这个 $Q$ 是整数。只要 $Q\neq0$，就有 $|Q|\ge1$，于是 $q$ 的大小满足一条线性不等式。$Q\ne0$ 有四种保证方式：
+\begin{itemize}
+\item \textbf{T1（奇偶性）}：$F=\varnothing$ 时，$Q=N\prod q-(N+3)\prod(q-1)$ 是奇数。\tagL
+\item \textbf{T2（符号）}：$S=\varnothing$ 时，由 $r>1$ 知 $Q<0$。\tagL
+\item \textbf{T3（符号）}：$L=\varnothing$ 时，由 $r(q,e)<q/(q-1)$ 知 $Q>0$。\tagL
+\item \textbf{T4（2-adic）}：$S$ 与 $L$ 都非空时，若 $W(F)\le|S|$，则由引理 C 知 $Q\ne0$。
+\end{itemize}
+其中 $k=2$ 证明里的关键整数恰好就是 $-Q$（$F=\varnothing$，$S$ 为全体）。
+
+\begin{theorem}[偶核心结构定理，对所有 $k$]\label{thm:structure}\tagP\ 
+\textbf{(A) 无条件。} 若所有奇素数都满足 $q_i\le N^{X}$，则所有指数 $e_i\le 2^{k-1}(1+kX)$。
+
+\textbf{(B)} 按素数大小依次推进：先用 T1 找出一个高度小的素数，再用 T4 逐个剥离，最后用 T2 给出下一个素数的大小上界。这一过程只会在一种情况下失败：遇到一个"偶数无穷远解"，即
+\[ \prod_F r\cdot\prod_S \frac{q}{q-1}=\frac{N+3}{N},\qquad |F\cup S|\le k-1. \]
+因此，当 $N$ 足够大时，偶核心要么满足指数 $\le C(k)$、素数 $\le N^{C(k)}$，要么包含一个偶数无穷远解。$k=3$ 时剥离出的素数指数不超过 $5$，所以 (B) 无条件成立。
+\end{theorem}
+
+\begin{theorem}[$k=3$ 的有限化]\tagC\
+$N$ 足够大时，偶数三奇素数核心的指数组合只剩 $28$ 种。其中 $7$ 种在平衡点（三个素数都约等于 $N$）存活：\[(2,3,3),\ (2,5,7),\ (3,3,4),\ (3,3,6),\ (3,5,5),\ (4,5,7),\ (4,7,9).\]在这 $7$ 种上，Runge 型方法、整除、局部同余和素因子形状都已用尽。
+\end{theorem}
+\noindent 这一结论依赖浮点线性规划，尚待用精确证书认证。
+
+\subsection{精确计算下界：$10^{16}$}
+\begin{theorem}\tagC\
+所有不超过 $10^{16}$ 的 powerful 数中，$\sigma/\sigma^*$ 为 $\ge2$ 的整数的只有 $108$。因此，A063880 猜想的反例，其核心必须大于 $10^{16}$。此前的记录是 $n\le10^6$（OEIS）。
+\end{theorem}
+
+\subsection{统一猜想与第一个无条件结果}
+\paragraph{统一猜想。} 若 $\sigma(n)/\sigma^*(n)$ 为整数，则它只能等于 $1$（$n$ 无平方因子）或 $2$（$n=108k$，$k$ 无平方因子且与 $6$ 互素）。2-adic 恒等式可以推广：右边由 $1$ 换成 $v_2(c)$。
+
+\begin{theorem}[统一猜想：核心至多 3 个素数]\label{thm:unified3}\tagP+\tagC\ 
+若 $n$ 的核心至多有 $3$ 个素因子，且 $\sigma(n)/\sigma^*(n)=c\ge2$ 为整数，则 $c=2$，且核心为 $108$。
+\end{theorem}
+\begin{proof}[证明要点]
+\begin{itemize}
+\item $c=2$：即推论 \ref{cor:le3}。\tagL
+\item $c\ge4$：$\prod p/(p-1)\le 2\cdot\tfrac32\cdot\tfrac54<4$，不可能。
+\item $c=3$：核心必为 $2^a3^bq^e$。记 $A=3(N+3)(M+1)$，$D=4N+9M+9$，$M=3^b$，则方程等价于 $q$ 是 $Dz^{e+1}-Az^e+Az-D$ 的根，且 $q\mid D$。按 $e$ 分三种情况：
+  \begin{itemize}
+  \item $e=2$：需要 $(A-D)^2-4D^2$ 为完全平方数。唯一的平方出现在 $(a,b)=(2,3)$，对应的根是 $q=1$，即 $108$ 本身；其余 $(a,b)$ 都被同余筛排除。
+  \item $e=3$：需要 $A^2-4D^2$ 为完全平方数。$a\ge3$ 时它的 $2$-adic 赋值恒为 $7$；$a=2$ 时用同余筛排除。
+  \item $e\ge4$：由因子分解恒等式 $(3\alpha X-9\beta)(3\alpha Y-4\beta)=36\beta(\beta-\alpha)$ 加上整除条件，得到 $q<200$，再对这个有限范围精确检验。\tagC
+  \end{itemize}
+\end{itemize}
+\end{proof}
+\begin{remark}
+$c=3$ 的同余筛中，唯一筛不掉的剩余类正是 $(a,b)=(2,3)$，即 108 本身，对应退化的根 $q=1$。108 又一次成为唯一的障碍。
+\end{remark}
+
+%=====================================================================
 \section{还差什么}
 
 \begin{center}
@@ -421,13 +478,13 @@ $k\ge3$ 时，还缺一个在锥面上有界、并且在所有解上取整数值
 \toprule
 缺口 & 卡在哪里 & 同类已知难题 \\ \midrule
 2a：对所有 $k$ 排除无穷远解 & 奇偶性在迭代后续步骤失效；$|F|=1$ 已化为 $\varphi(n)/n=r(p,e)/2$ & Lehmer 欧拉函数问题、Steinerberger 猜想 \\
-2b：$k\ge3$ 时界定 $a$ & 边界有 $k+2$ 个分量，不处于一般位置；需要锥面上的 Runge 函数 & 曲面与高维簇上的整数点（Vojta） \\
+2b：偶核心 & 结构定理已把它化为两部分：偶数无穷远解（与 2a 同型），以及 $k=3$ 中 7 种平衡指数组合 & 曲面与高维簇上的整数点；奇完全数型问题 \\
 给 $k$ 定上界 & 需要随底数增长的本原素因子下界，才能形成 Graham 链 & 奇完全数、酉完全数、Ligh–Wall 猜想 \\
 工程 & 定理 \ref{thm:odd6}、\ref{thm:b3} 的 Lean 证书（约 $10^6$ 个节点，规则不允许 native\_decide） & — \\ \bottomrule
 \end{tabular}
 \end{center}
 
-\paragraph{结论。}猜想在小核心范围内成立，并且已形式化验证；在大范围内有强烈的启发式证据。完整证明所需的每一个缺口，都与数论中已知的长期开放问题同族。
+\paragraph{结论。}猜想在小核心范围内成立，并且已形式化验证；反例的核心必须大于 $10^{16}$；推广后的统一猜想对至多 3 个素数的核心已经证明。剩余难点收敛为两类：无穷远解（Lehmer 型），以及平衡指数组合。完整证明所需的每一个缺口，都与数论中已知的长期开放问题同族。
 
 \appendix
 \section{文件索引}
@@ -436,6 +493,7 @@ $k\ge3$ 时，还缺一个在锥面上有界、并且在所有解上取整数值
 \item \texttt{MathProof/A063880.lean}：约化、$p$-adic 工具、小核心
 \item \texttt{MathProof/A063880Even3.lean}：定理 \ref{thm:even3}
 \item \texttt{MathProof/A063880Bounds.lean}：引理 \ref{lem:defect}、\ref{lem:prod}，定理 \ref{thm:radical}
+\item \texttt{MathProof/A063880Structure.lean}：工具 T1--T3（定理 \ref{thm:structure} 中的非零性）
 \item \texttt{Axioms.lean}：公理检查
 \end{itemize}
 \textbf{脚本}（位于 \texttt{scripts/}）
@@ -445,6 +503,9 @@ $k\ge3$ 时，还缺一个在锥面上有界、并且在所有解上取整数值
 \item \texttt{a063880\_spoof\_dfs.py}：伪解
 \item \texttt{a063880\_local\_obstruction.py}：局部障碍
 \item \texttt{a063880\_degeneracy.py}：部分退化
+\item \texttt{a063880\_k3\_polytope.py}：$k=3$ 的指数空间检验
+\item \texttt{a063880\_powerful\_survey.py}：$10^{16}$ 下界
+\item \texttt{sister\_c3\_three\_primes.py}：定理 \ref{thm:unified3}
 \end{itemize}
 \textbf{文档}（位于 \texttt{docs/}）
 \begin{itemize}
