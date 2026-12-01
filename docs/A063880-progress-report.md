@@ -1350,3 +1350,51 @@ configurations are impossible. What remains of 2a is exactly the spread-weight, 
 regime. That regime is where the conjecture itself is hardest, and it is where actual
 counterexamples, if any, would live. Any further progress there needs a new arithmetic input
 (cyclotomic absorption / Zsigmondy counting, §§20–22), not a better limit argument.
+
+## 25. Attempt to construct an odd counterexample in the spread-weight regime (negative so far)
+
+**Setup.** We follow the zero-drift heuristic (`A063880-counterexample-heuristic.md`). Take hits
+`(p, 2)` and `(q, 3)` with `p, q` odd primes such that `Φ₄, Φ₃, Φ₆` at the prime are
+`B`-smooth. Here `r(p,2) = Φ₃(p)/Φ₄(p)` and `r(q,3) = Φ₄(q)/Φ₆(q)`. We want a 0/1 choice, with at
+most one exponent per prime, such that every odd prime's valuation cancels and
+`#(e=3) − #(e=2) = 1`. The core `n = ∏ p^e` would then be an odd counterexample, since `R(n)`
+does not involve the bases' own valuations.
+
+**What was run.**
+* The sieve `a063880_sieve_fast.c` was run on the user's machine and in the cloud.
+  * `X = 10⁹`, `B = 25000`: 6753 hits.
+  * `X = 2·10¹⁰`, `B = 25000`: 7528 hits.
+  * So enlarging `X` adds few columns: smoothness of `p²` becomes rare.
+* `scripts/a063880_cex_build_matrix.py` builds the exact valuation matrix and prunes it. It drops
+  hits containing a prime that occurs only once, or only with one sign. The result is **7291
+  columns × 1983 rows**.
+* `scripts/a063880_cex_cpsat.py`: OR-tools CP-SAT with exact equality constraints. **About 30
+  minutes on 2 cores found no feasible point** (stopped). Long runs on the user's VM were not
+  possible, because background processes are killed when each call ends.
+
+**Structural remarks (rigorous).**
+1. *Decoupling modulo 12.* A prime `ℓ` divides some `x²+1` only if `ℓ ≡ 1 (mod 4)`, and divides
+   some `x² ± x + 1` only if `ℓ = 3` or `ℓ ≡ 1 (mod 3)`. So the rows split into three groups:
+   * `ℓ ≡ 5 (mod 12)`: Gaussian (`Φ₄`) only;
+   * `ℓ = 3` and `ℓ ≡ 7 (mod 12)`: Eisenstein (`Φ₃/Φ₆`) only;
+   * `ℓ ≡ 1 (mod 12)`: both.
+
+   Primes `ℓ ≡ 11 (mod 12)` never occur. The system is a Gaussian norm equation and an Eisenstein
+   norm equation, coupled only through `ℓ ≡ 1 (mod 12)`.
+2. *No parametric families.* If `f_j(t)` are polynomials and `∏ r̃(f_j(t), e_j) ≡ 2` identically,
+   then every `f_j` is constant: as `t → ∞`, every non-constant factor tends to 1. Polynomial
+   identities, such as the telescoping `Φ₃(x) = Φ₆(x+1)` or `Φ₄(t)Φ₄(t+1) = Φ₄(t²+t+1)`, can
+   only pad an existing solution with identically-1 blocks. They cannot create one. Moreover,
+   every such identity with odd linear arguments is impossible 2-adically: a product of `j ≥ 2`
+   Gaussian integers `x + i` with `x` odd is divisible by `2`, but `h + i` with `h` odd is not.
+3. *Why generic solvers fail.* The system is a sparse multi-row 0/1 "market split" problem.
+   Branch-and-bound and CP-SAT are known to fail on such problems far below this size. Lattice
+   methods (Aardal–Lenstra) are the standard tool, but dimension about 7000 is out of reach.
+
+**Status.** No counterexample was found. The heuristic expectation of many solutions at
+`B ≈ 25000` remains untested by any method able to find them. A serious attempt would need one
+of the following:
+* exploiting the Gaussian/Eisenstein structure: building cancellation blocks directly from
+  factorisations in `Z[i]` and `Z[ω]` rather than from integer valuations;
+* large-prime variation, in which hits with one prime `> B` are paired as in factoring sieves;
+* lattice reduction on the `ℓ ≡ 1 (mod 12)` coupling block after solving the decoupled parts.
