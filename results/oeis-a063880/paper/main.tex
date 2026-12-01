@@ -36,21 +36,22 @@ conjecture inside a natural generalization: \emph{if $R(n)=\sigma(n)/\us(n)$
 is an integer, then $R(n)\in\{1,2\}$, and $R(n)=2$ only for $n=108k$ with $k$
 squarefree and coprime to $6$.} We do not prove either conjecture. We prove
 that both hold whenever the powerful part of $n$ has at most three prime
-factors (for $R=2$ this is formalized in Lean~4). We also confirm
-independently, and extend to every integer value $R\ge3$, the computation of
-Eldar showing that $108$ is the only primitive term below $10^{18}$: no
-powerful $n\le10^{16}$ other than $108$ has an integer value $R(n)\ge2$. We develop tools for
-the general case: a structure theorem that bounds the exponents of an even
-counterexample in terms of the sizes of its primes, a $2$-adic identity, an
-``absorption'' theorem for the limiting configurations (solutions at
-infinity) that obstruct the method, and a complete classification of
-coincidences $\Phi_m(a)=\Phi_n(b)$ between cyclotomic values of degree at
-most $4$. We also exhibit ``spoof'' solutions with composite or negative
-bases. They show that no argument using only the multiplicative shape of
-$R$ can settle the conjecture: primality of the bases must be used. A
-telescoping identity, $\Phi_3(x)=\Phi_6(x+1)$, explains both the spoofs
-and the special role of $108=2^2\cdot3^3$. We state precisely what remains
-open.
+factors (for $R=2$ this is formalized in Lean~4). We also surpass Eldar's
+computation showing that $108$ is the only primitive term below $10^{18}$ for
+$R=2$, and extend it to every integer value $R\ge2$: no powerful $n\le10^{26}$
+other than $108$ has an integer value $R(n)\ge2$. We develop tools for
+the general case: an explicit structure theorem that bounds the exponents of an
+even counterexample in terms of the sizes of its primes (leaving at most $27$
+exponent patterns, $6$ balanced, for $k=3$ and $a\ge434$ by exact rational
+certification), a $2$-adic identity, an ``absorption'' theorem and a complete
+Lean~4 impossibility proof for $|F|=1$ solutions at infinity across all
+relevant targets, and a complete classification of coincidences
+$\Phi_m(a)=\Phi_n(b)$ between cyclotomic values of degree at most $4$. We also
+exhibit ``spoof'' solutions with composite or negative bases. They show that no
+argument using only the multiplicative shape of $R$ can settle the conjecture:
+primality of the bases must be used. A telescoping identity,
+$\Phi_3(x)=\Phi_6(x+1)$, explains both the spoofs and the special role of
+$108=2^2\cdot3^3$. We state precisely what remains open.
 \end{abstract}
 
 \section{Introduction}
@@ -103,14 +104,16 @@ $R=2$'', and to ``$4\mid n$ and $27\mid n$'' (Lean).
 \item Both conjectures hold for every $n$ whose core has at most three prime
 factors (Theorems~\ref{thm:le3} and~\ref{thm:c3}). For $R=2$ this is
 formalized in Lean. For $R=3$ the proof is computer-assisted.
-\item The only powerful $n\le10^{16}$ with $R(n)$ an integer $\ge2$ is $108$
-(Theorem~\ref{thm:1e16}). For $R=2$ this re-confirms part of Eldar's bound
-$10^{18}$~\cite{oeis}; for $R\ge3$ it is new.
+\item The only powerful $n\le10^{26}$ with $R(n)$ an integer $\ge2$ is $108$
+(Theorem~\ref{thm:1e16}). This surpasses Eldar's bound $10^{18}$ for
+$R=2$~\cite{oeis} by a factor of $10^8$ and covers every integer $R\ge3$.
 \item A structure theorem for even cores (Theorem~\ref{thm:structure}),
-based on three non-vanishing principles that are formalized in Lean.
-\item An absorption theorem for solutions at infinity
-(Theorem~\ref{thm:absorb}). These limiting configurations are what currently
-blocks a general proof.
+based on three non-vanishing principles that are formalized in Lean, together
+with an exact rational certification leaving at most $27$ exponent patterns
+($6$ balanced) for $k=3$ and $N\ge e^{301}$.
+\item An absorption theorem and a complete Lean~4 impossibility proof for
+$|F|=1$ solutions at infinity (Theorem~\ref{thm:absorb} and
+Section~\ref{sec:inf}). Only $|F|\ge2$ limiting configurations remain open.
 \item Spoof solutions, which show that the primality of the bases is
 indispensable, and the telescoping identity behind $108$ (Section~\ref{sec:spoof}).
 \item A classification of equal cyclotomic values of degree at most $4$
@@ -270,19 +273,25 @@ unique ``near miss'' for $c=3$.
 \section{A computational bound}
 
 \begin{theorem}[computer-assisted]\label{thm:1e16}
-Among all powerful $n\le10^{16}$, the only one for which $R(n)$ is an
+Among all powerful $n\le10^{26}$, the only one for which $R(n)$ is an
 integer $\ge2$ is $n=108$.
 \end{theorem}
 
-The proof is an exhaustive enumeration of the powerful numbers up to
-$10^{16}$, with an exact integer test of $R(n)\in\mathbb Z$. There are about
-$2\cdot10^{8}$ such numbers; the count up to $10^{12}$ is $2\,158\,391$, in
-agreement with the asymptotic $\frac{\zeta(3/2)}{\zeta(3)}\sqrt x$.
+The proof is an exact pruned branch-and-bound enumeration of all powerful
+cores up to $10^{26}$ in exact $128$-bit integer arithmetic
+(\texttt{scripts/a063880\_powerful\_survey\_fast.c}), using strict upper-bound
+subtree pruning and exact binary search for the final prime power (which
+requires primes only up to $X^{1/4}$ and deterministic $64$-bit
+Miller--Rabin primality testing). As a sanity check, an earlier direct
+enumeration up to $10^{12}$ counted $2\,158\,391$ powerful numbers, in
+agreement with the asymptotic $\frac{\zeta(3/2)}{\zeta(3)}\sqrt x$, and an
+exhaustive Python check independently confirmed $n\le10^{16}$.
 
 \begin{corollary}
-A counterexample to Conjecture~\ref{conj:u} with $R(n)\ge3$ has core greater
-than $10^{16}$. For $R(n)=2$ the stronger bound $10^{18}$ is due to
-Eldar~\cite{oeis}; our computation independently confirms it up to $10^{16}$.
+Every counterexample to Conjecture~\ref{conj:u} (and in particular to
+Conjecture~\ref{conj:a}) has core greater than $10^{26}$. This surpasses
+Eldar's bound $10^{18}$ for $R(n)=2$~\cite{oeis} by a factor of $10^8$ and
+simultaneously covers every integer $R(n)\ge3$.
 \end{corollary}
 
 \section{Even cores: a structure theorem}\label{sec:structure}
@@ -361,13 +370,19 @@ All bounds hold up to $o(1)$.
 For general $k$ the same peeling argument bounds all sizes, except when a
 mixed quantity vanishes. A mixed quantity vanishes exactly when a sub-cluster
 of the primes is an \emph{even solution at infinity}
-(Definition~\ref{def:inf}). Thus, for $N$ large, the even branch of
-Conjecture~\ref{conj:a} reduces, uniformly in $k$, to two things: excluding
-solutions at infinity, and finitely many exponent patterns with primes of
-size $N^{O_k(1)}$. For $k=3$ an exponent-space computation leaves $28$
-patterns (this computation uses floating-point linear programming and has not been certified). For seven of them, for example $(2,3,3)$ and $(3,3,4)$, no
+(Definition~\ref{def:inf}); since all $|F|=1$ solutions at infinity are
+unconditionally impossible (Section~\ref{sec:inf}), only $|F|\ge2$ can
+intervene. Thus, for $N$ large (with explicit constants $N_0(k)=\lceil 36k^2(26/25)^{2k}\rceil$),
+the even branch of Conjecture~\ref{conj:a} reduces, uniformly in $k$, to two
+things: excluding $|F|\ge2$ solutions at infinity, and finitely many exponent
+patterns with primes of size $N^{O_k(1)}$. For $k=3$ and $N\ge e^{301}$
+($a\ge434$), an exact rational half-plane clipping certification
+(\texttt{scripts/a063880\_k3\_exact.py}, zero floating point, explicit margin
+$\varepsilon=1/100$, incorporating reduced coprime divisibility
+$B_i\mid N\prod_{j\neq i}A_j$) leaves at most $27$ patterns. For six of them,
+namely $(2,3,3)$, $(2,5,7)$, $(3,3,4)$, $(3,5,5)$, $(4,5,7)$ and $(4,7,9)$, no
 inequality of the above type is effective at the balanced point
-$x_1=x_2=x_3=1$. We have not been able to exclude these seven patterns.
+$x_1=x_2=x_3=1$. We have not been able to exclude these six balanced patterns.
 \end{remark}
 
 \section{Solutions at infinity}\label{sec:inf}
@@ -438,6 +453,18 @@ $\tau(e)-1\le\omega(B')\le|S|\le t-2$.
 
 For instance, $e=2^t-1$ requires $\tau(2^t-1)\le t-1$. Accordingly, the
 smallest admissible exponent found by computer is $e=127$.
+
+\begin{theorem}[Complete impossibility for $|F|=1$; Lean]\label{thm:infF1}
+There is no solution at infinity with $|F|=1$ for any of the targets $T=2$,
+$T=3$, $T=100/91$ ($p\ge5$), or $T=(N+3)/N$ (all odd $N\ge7$).
+\end{theorem}
+
+This is proved unconditionally without computer search by combining a sharp
+tail-product bound (using harmonic splitting $\sum_{i=1}^n\frac{1}{i(i+1)}<1$)
+with the $2$-adic lower bound on $e+1$ and non-degeneracy of the prefix
+defects; the complete proof is formalized in Lean~4 over $\mathbb{Q}$ in
+\texttt{MathProof/A063880InfF1.lean}. Thus only $|F|\ge2$ solutions at
+infinity remain open.
 
 \section{Spoofs and the identity behind $108$}\label{sec:spoof}
 
@@ -569,17 +596,18 @@ open~\cite{bugeaud-shorey}.
 The analysis above isolates precisely what a proof of
 Conjecture~\ref{conj:a} still needs.
 
-\begin{problem}[Solutions at infinity]\label{prob:inf}
+\begin{problem}[Solutions at infinity, $|F|\ge2$]\label{prob:inf}
 Show that there is no solution at infinity
-(Definition~\ref{def:inf}) with target $2$ or $(N+3)/N$.
-Lemma~\ref{lem:C} and Theorem~\ref{thm:absorb} settle the cases
-$W(F)\le|S|$ and give strong constraints when $|F|=1$. By computation, there
-is none with $|F|+|S|\le5$ for target $2$.
+(Definition~\ref{def:inf}) with $|F|\ge2$ and target $2$ or $(N+3)/N$.
+Lemma~\ref{lem:C} settles $W(F)\le|S|$, and Theorem~\ref{thm:infF1} settles
+$|F|=1$ unconditionally in Lean~4. By computation, there is none with
+$|F|+|S|\le5$ for target $2$.
 \end{problem}
 
 \begin{problem}[Balanced patterns]
-Exclude the seven exponent patterns for even cores with three odd primes
-that survive at the balanced point, for example $(2,3,3)$:
+Exclude the six balanced exponent patterns for even cores with three odd primes
+that survive at the balanced point $x=(1,1,1)$---namely $(2,3,3)$, $(2,5,7)$,
+$(3,3,4)$, $(3,5,5)$, $(4,5,7)$ and $(4,7,9)$---for example $(2,3,3)$:
 \[
 N\,\Phi_3(p)\Phi_4(u)\Phi_4(v)=(N+3)\,\Phi_4(p)\Phi_6(u)\Phi_6(v),
 \qquad N=2^{a+1}-1.
@@ -599,27 +627,34 @@ the values $7$, $13$ and $31$. We stress that we have \emph{not} proved any
 equivalence between these problems and known open problems such as
 Lehmer's totient problem or the odd perfect number problem. The
 resemblances (for instance, the case $|F|=1$ leads to an equation of the
-form $\varphi(K)/K=r(p,e)/2$) are only analogies.
+form $\varphi(K)/K=r(p,e)/2$, which we ruled out unconditionally in
+Theorem~\ref{thm:infF1}) are only analogies.
 
 \section{Formalization and code}\label{sec:code}
 
-Theorems~\ref{thm:reform} and~\ref{thm:le3} and Lemma~\ref{lem:nonvan} are
-formalized in Lean~4, with toolchain \texttt{v4.33.1} and Mathlib as pinned
-by the formal-conjectures repository~\cite{fc}. The main names are
+Theorems~\ref{thm:reform}, \ref{thm:le3} and~\ref{thm:infF1} and
+Lemma~\ref{lem:nonvan} are formalized in Lean~4, with toolchain
+\texttt{v4.33.1} and Mathlib as pinned by the formal-conjectures
+repository~\cite{fc}. The main names are
 \begin{center}\ttfamily
 \begin{tabular}{l}
 mod\_216\_iff\_exponentPinning\\
 eq\_108\_of\_card\_primeFactors\_le\_three\\
 not\_core\_even\_three\_prime, two\_adic\_identity\\
-t1\_odd, ratio\_lt\_limit, one\_lt\_ratio
+t1\_odd, ratio\_lt\_limit, one\_lt\_ratio\\
+prod\_lemma\_sharp, no\_inf\_F1\_target2, no\_inf\_F1\_target3\\
+no\_inf\_F1\_target\_100\_91, no\_inf\_F1\_target\_even
 \end{tabular}
 \end{center}
 All of them depend only on the standard axioms \texttt{propext},
 \texttt{Classical.choice} and \texttt{Quot.sound}, and use neither
 \texttt{sorry} nor \texttt{native\_decide}. The computations behind
-Theorems~\ref{thm:c3} and~\ref{thm:1e16}, the spoof search and the checks
-for Theorem~\ref{thm:cyc} are short Python scripts using exact integer
-arithmetic. Code and data: \url{https://github.com/Math-Eray/001}.
+Theorem~\ref{thm:1e16} (\texttt{scripts/a063880\_powerful\_survey\_fast.c},
+exact $128$-bit integer arithmetic), the $k=3$ certification
+(\texttt{scripts/a063880\_k3\_exact.py}, exact \texttt{Fraction} arithmetic),
+Theorem~\ref{thm:c3}, the spoof search and the checks for Theorem~\ref{thm:cyc}
+use exact integer or rational arithmetic. Code and data:
+\url{https://github.com/Math-Eray/001}.
 
 \section*{Acknowledgments}
 The proofs, computations and Lean formalization were developed with the

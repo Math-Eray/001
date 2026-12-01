@@ -12,10 +12,9 @@
  *        and R(n') < R(n) * prod_{j=0}^{max_m-1} P[idx+j]/(P[idx+j]-1).
  *      If this strict upper bound <= target_c, no extension in the subtree can attain an integer >= target_c.
  *
- * Safe without __uint128_t overflow up to X = 10^24 (since num, den <= 20*X and products <= 400*X^2?
- * Wait: check u128 overflow in binary search: num * sigma(p^e) vs c * den * (1 + p^e)!
- * Since num <= 20*n and sigma(p^e) <= 2*p^e, num * sigma(p^e) <= 40 * (n * p^e) <= 40 * X <= 4*10^25 << 3.4*10^38!
- * And in up_num *= P[idx+j], prod P[idx+j] <= sqrt(X/n), so up_num <= 20*n*sqrt(X/n) <= 20*X << 3.4*10^38!).
+ * Safe without __uint128_t overflow up to X = 10^26 (and well beyond, since for n <= 10^26,
+ * den <= 1.52*n, R(n) < 7, num <= 10*n, and sigma(p^e) <= 2*p^e, so every intermediate product
+ * in binary search or suffix upper bounds is <= 40*X = 4*10^27 << 3.4*10^38).
  *
  * Compile: clang -O3 -Wall -Wextra -pthread a063880_powerful_survey_fast.c -o powerful_survey_fast
  * Usage:   ./powerful_survey_fast X_str [threads=8]

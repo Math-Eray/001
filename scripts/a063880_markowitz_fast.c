@@ -15,6 +15,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
+#include <inttypes.h>
 #include <string.h>
 #include <pthread.h>
 #include <time.h>
@@ -468,7 +469,7 @@ int main(int argc, char **argv) {
     int rcap = 65536;
     raw_hits = malloc((size_t)rcap * sizeof(RawHit));
     uint64_t hp; int he;
-    while (fscanf(f, "%llu %d", &hp, &he) == 2) {
+    while (fscanf(f, "%" SCNu64 " %d", &hp, &he) == 2) {
         if (n_raw >= rcap) { rcap *= 2; raw_hits = realloc(raw_hits, (size_t)rcap * sizeof(RawHit)); }
         raw_hits[n_raw++] = (RawHit){hp, he};
     }
