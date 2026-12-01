@@ -19,7 +19,10 @@ STATUS TheoremR: PROVED (conditional on the explicit conditions D_0 + D_R/D″ o
 STATUS LemmaD″: OPEN — weaker than D (9^-2s instead of 9^-s), still an infinite Diophantine condition
 STATUS PropositionC1: PROVED (if L=f(L)∈X exists: a_{s+1}(L) is determined by the explicit number f(r_s^σ) up to relative error 9^-s/3)
 STATUS PropositionG: PROVED (a ghost one-sided fixed point ρ cannot coexist with an irrational fixed point L ∈ I(b_σ(ρ)))
-STATUS LemmaD_0 (no ghosts): OPEN — reduced to a rational-root condition on an explicit cubic; none for t≤1200 (817k candidates)
+STATUS PropInjective: PROVED (f is strictly injective on X=(3,4)\Q => Theorem R' holds for all but countably many x in (3,4), full measure 1, without E)
+STATUS LemmaG3: PROVED (universal sign bias: f(x) < f(ρ^σ) strictly for every ρ ∈ (3,4)∩Q, every side σ, and every x ∈ I(b_σ)∩X)
+STATUS TheoremG4: PROVED (every left ghost f(ρ^-)=ρ must lie in C_{245}, hence q >= q_{245} > 8.2e132)
+STATUS LemmaD_0 (no ghosts): OPEN — left ghosts excluded for q < 8.2e132 (Theorem G4); right ghosts open (0 ghosts among 56.7M candidates for t<=10000)
 STATUS Conjecture: OPEN
 ```
 
@@ -599,3 +602,88 @@ $$f(\rho^\sigma)=\rho\iff cT^3+(d-a)T^2-(b+c)T-d=0\ \ (T=s/t),$$
 
 方向 1 的第一步（排除幽灵）没有完成：三次方程的有理根问题在 $t\le1200$ 内无解，但没有一般证明。
 更重要的是，即使完成了，也只覆盖失败模式 (a)；(b)(c) 仍是不等式型的 $\mathrm D_R$ / D″。核心障碍不变。
+
+---
+
+## 12. 路线 R1：多层自洽递推（Round 16）
+
+**步骤 1（正产出，数值验证至 300 项）**：仅从前缀 $[3;3]$ 出发，反复令 $a_{s+1}=\lfloor\hat\zeta_{s+1}(w_s,r_s)\rfloor$（不迭代 $f$），连续 300 步与 $L^*$ 的偏商**零错位完全一致**（最小到整数距离为 $0.002081$，取于 $s=116$）。
+
+**步骤 2–3（为何无法排除大偏商：精确双层抵消）**：
+1. 若保持 $w_s$ 不变、人为把 $a_{s+1}$ 改为 $N > a_{s+1}^{\text{true}}$，下一层立刻出现方向翻转与 $\hat\zeta_{s+2} < 0$；但这只说明命题 C1 对固定 $w_s$ 唯一决定 $a_{s+1}$，并不能排除“$w_s$ 自身恰好极度接近 $r_s$”的情形。
+2. 设假设存在的不动点 $L=f(L)$ 在第 $s$ 层真正出现极大偏商 $a_{s+1}=N\gg L^{2s}$，即 $L-r_s=(-1)^s/\big(q_s((N+\theta)q_s+q_{s-1})\big)$（$\theta=1/\zeta_{s+2}\in(0,1)$）。
+   - 由 $w_s=\Phi_s(r_s+1/T_{r_s})$、$w_{s+1}=\Phi_s(r_s+1/T_{r_{s+1}})$ 与 $L=\Phi_s(r_s+1/T_{s+1}(L))$，因为 $j\ge s+1$ 时所有 $c_j(L)$ 都挤在 $[r_{s+1},[p_s;N+1]]$（宽度 $O(N^{-2}q_s^{-2})$）内，自动有 $T_{s+1}(L)=T_{r_{s+1}}+O(N^{-2}q_s^{-2})$。
+   - 于是 $L-w_s = -\alpha_s|r_{s+1}-r_s|(1+O(N^{-1}))$（符号恒为负，其中 $\alpha_s=|\Phi_s'(T_{r_s})|/(T_{r_s}^2+1)\asymp L^{-2s}$）与 $w_{s+1}-w_s = -\alpha_s|r_{s+1}-r_s|(1+O(N^{-1}))$ 的主项**精确抵消**！
+   - 抵消后 $w_{s+1}-L=O(L^{-2(s+1)}|L-r_{s+1}|)$，从而 $w_{s+1}-r_{s+1}=(L-r_{s+1})(1+O(L^{-2(s+1)}))$ 必然落在正确一侧并无矛盾地复原任意 $\zeta_{s+2}\ge1$。
+   - 顺带可见：当 $N\gg\alpha_s^{-1}\asymp L^{2s}$ 时，只是单层估计 $\hat\zeta_{s+1}=N+\theta-(-1)^s\alpha_s N+O(1)$ 发生偏移（与命题 C1 的相对误差界一致），并不会在 $s+1$ 或 $s+2$ 层产生自洽矛盾。
+
+**路线 R1：ABANDONED**（触发放弃判据：大偏商在后续层精确抵消、照样自洽）。转 R2。
+
+---
+
+## 13. 全局单射性、单侧符号偏置与左侧幽灵排除（Round 17–18）
+
+### 命题 Inj（$f$ 在 $X=(3,4)\setminus\mathbb Q$ 上严格单射）　**PROVED**
+
+对任意不同的 $x, y \in X$，均有 $f(x) \ne f(y)$。
+
+*证明。* 取最小下标 $k\ge 1$ 使 $a_k(x) \ne a_k(y)$，不妨设 $N := a_k(x) < M := a_k(y)$。
+记公共前缀 $p = (a_0, \dots, a_{k-1})$（$k=1$ 时 $p=(3),\, q_0=1,\, q_{-1}=0$），并令 $u_r := [p; r]$（$r\ge 1$）。
+由于
+$$u_r - u_{r+1} = \frac{(-1)^{k-1}}{(r q_{k-1} + q_{k-2})((r+1) q_{k-1} + q_{k-2})},$$
+数列 $(u_r)$ 严格单调且步长 $|u_r - u_{r+1}|$ 严格递减。对所有 $j\ge k$，$c_j(x) \in I(p, N) = \operatorname{hull}(u_N, u_{N+1})$ 且 $c_j(y) \in I(p, M) = \operatorname{hull}(u_M, u_{M+1})$，故
+$$|\Delta c_j| = |c_j(x) - c_j(y)| \le |u_N - u_{M+1}| = |u_N - u_M| + |u_M - u_{M+1}| < |u_N - u_M| + |u_N - u_{N+1}| \le 2|\Delta c_k|.$$
+令 $D := \sup_{j\ge k+1}|\Delta T_j| < \infty$。由 $\Delta T_j = \Delta c_j - \frac{\Delta T_{j+1}}{T_{j+1}(x)T_{j+1}(y)}$ 及 $\frac{1}{T_{j+1}(x)T_{j+1}(y)} \le \frac{1}{9}$，得 $D \le 2|\Delta c_k| + \frac{1}{9}D \implies D \le \frac{9}{4}|\Delta c_k|$。
+由此在 $j=k$ 处：
+$$|\Delta T_k| \ge |\Delta c_k| - \frac{1}{9}D \ge \frac{3}{4}|\Delta c_k| > 0.$$
+因为 $c_0, \dots, c_{k-1}$ 相同且 $\Phi_k(u) = G(c_0, \dots, c_{k-1}, u)$ 是单射，故 $f(x) \ne f(y)$。∎
+
+**推论（定理 R′ 的余可数加强，无需条件 E）。** 因为 $f|_X$ 单射，对任意 $n\ge 1$，$(f^n)^{-1}(\mathbb Q)\cap X$ 至多可数，从而在某一步命中 $\mathbb Q$ 的全体点集至多可数。于是在定理 R 的条件 $\mathrm D_0 + \mathrm D_R/\mathrm D''$ 下（**不假设 E**），$f^n(x) \to L$ 对 $(3,4)$ 中除至多可数个点之外的**所有实数**（特别地，Lebesgue 测度 1）成立。∎
+
+### 引理 G3（单侧偏置符号定理）　**PROVED**
+
+对任意有理数 $\rho = [b_0;\dots,b_m] \in (3,4)\cap\mathbb Q$（$m\ge 1$），设 $\sigma$ 为柱集 $I(b)$ 所在一侧。则对任意 $x \in I(b)\cap X$，严格有
+$$f(x) < f(\rho^\sigma).$$
+
+*证明。* 记 $\Phi_m(u) = G(c_0, \dots, c_{m-1}, u)$，它是 $m$ 次取倒数的复合，在 $u > 0$ 上严格单调且导数符号为 $(-1)^m$。
+由 E-loc 的展开，对 $\delta_i = T_i(x) - T_\rho$（$i > m$）有 $|\delta_{m+2}| \le \frac{9}{8}|c_{m+1}-\rho|$，且 $\frac{1}{T_{m+2}T_\rho} \le \frac{1}{9}$，故 $\delta_{m+1} = (c_{m+1}-\rho) - \frac{\delta_{m+2}}{T_{m+2}T_\rho}$ 与 $c_{m+1}-\rho$ 同号，符号为 $(-1)^m$。
+于是 $(\rho + 1/T_{m+1}(x)) - (\rho + 1/T_\rho)$ 的符号为 $-(-1)^m = (-1)^{m+1}$。
+作用单调映射 $\Phi_m$ 后，得 $\operatorname{sgn}(f(x) - f(\rho^\sigma)) = (-1)^m\cdot(-1)^{m+1} = -1$，即 $f(x) < f(\rho^\sigma)$。∎
+
+### 定理 G4（左侧幽灵排除定理）　**PROVED（结合定理 A1）**
+
+若 $\rho \in (3,4)\cap\mathbb Q$ 是左侧幽灵不动点（即 $f(\rho^-) = \rho$），则 $\rho \in C_{245}$（定理 A1 的 245 层闭柱集，直径 $\le 3.4\times 10^{-267}$）。特别地，$(3,4)$ 中不存在分母 $q < q_{245}(L^*) \approx 8.23\times 10^{132}$ 的左侧幽灵不动点。
+
+*证明。* 设 $b_-$ 为 $\rho$ 的左侧表示（深度 $m$ 为奇数），取左侧开邻域 $U_- = (\rho-\delta, \rho) \subset I(b_-)$。
+对任意 $x \in U_-\cap X$：由引理 G3 有 $f(x) < f(\rho^-) = \rho$；由引理 S 有 $\rho - f(x) \le \frac{1}{4}9^{-m}(\rho - x) < \delta$。
+故 $f(U_-\cap X) \subset U_-$，且任何前 8 步保持无理的点 $x\in U_-\cap X$ 满足 $|f^8(x) - \rho| < \rho - x$。
+由命题 Inj，前 8 步落入 $\mathbb Q$ 的点至多可数，因此对任意 $\varepsilon \in (0,\delta)$，存在前 8 步保持无理的 $x_\varepsilon \in (\rho-\varepsilon, \rho)\cap X$。由定理 A1，$f^8(x_\varepsilon) \in C_{245}$，同时 $|f^8(x_\varepsilon) - \rho| < \varepsilon$。令 $\varepsilon \to 0^+$，由 $C_{245}$ 闭性得 $\rho \in C_{245}$。
+又 $C_{245}$ 的两个端点为相邻 Farey 分数 $p_{245}/q_{245}$ 与 $(p_{245}+p_{244})/(q_{245}+q_{244})$，故 $C_{245}$ 内任意有理数的分母均 $\ge q_{245}(L^*) > 8.2\times 10^{132}$。∎
+
+**R4 计算与结案（Round 18）**：`ghost_search_fast.c` 用 128-bit 模筛扫描全部 $t\le 10^4$（共 $56{,}739{,}466$ 个候选 $(\rho,\sigma)$），得 $s\mid d$ 共 $16{,}605$ 次、$t\mid c$ 共 $64{,}669$ 次，两者同时成立的共 37 个，精确任意精度检验三次方程**全部非零（0 个幽灵）**。整除同时命中的频次与启发式独立碰撞一致，无一般性的同余障碍；结合定理 G4 已将全部左侧幽灵推至 $q > 8.2\times 10^{132}$，剩余的右侧幽灵一般性证明无结构突破口，R4 按放弃判据标为 ABANDONED（保留定理 G4 与 $t\le 10^4$ 结论）。
+
+---
+
+## 14. 路线 R5：一般区间 $(n, n+1)$（$n \ge 2$）的统一推广与深度-1 幽灵唯一性（Round 19）
+
+设 $n \ge 2$ 为整数，$X_n = (n, n+1)\setminus\mathbb Q$。对任意 $x\in X_n$，所有 $c_i \in [n, n+1]$，故 $T_i(x) \in [n,\, n+1+1/n]$ 且 $\frac{1}{T_{i+1}(x)T_{i+1}(y)} \le \frac{1}{n^2} \le \frac{1}{4}$。第一阶段及 §13 的全部解析结论均统一推广为含参 $n$ 的显式版本：
+
+1. **引理 A($n$)（柱集压缩）**：若 $x, y \in X_n$ 共享前 $k+1$ 个偏商，则
+   $$|f(x) - f(y)| \le \frac{n^2}{n^2-1}\,n^{-2(k+1)}\,|I_k|.$$
+2. **引理 S($n$)（单侧压缩）**：对深度 $m\ge 1$ 的有理点 $\rho = [b_0;\dots,b_m] \in (n,n+1)\cap\mathbb Q$ 及所有 $z\in I(b)\cap X_n$，
+   $$|f(z) - f(\rho^\sigma)| \le \frac{2}{n^2-1}\,n^{-2m}\,|z - \rho|.$$
+3. **E-meas($n$) 与 E-loc($n$)**：$f(X_n)$ 的 Lebesgue 测度为 0；且因 $\frac{1}{n^2} < \frac{1}{2}$，对所有 $x\in I(b)\cap X_n$ 有 $|\delta_{m+1}| \ge \frac{n^2-2}{n^2-1}|c_{m+1}-\rho| > 0$，从而 $f(x) \ne f(\rho^\sigma)$，且同样严格满足单侧偏置符号 $f(x) < f(\rho^\sigma)$（引理 G3($n$)）。
+4. **命题 Inj($n$)（全局单射性）**：因 $\frac{1}{n^2} \le \frac{1}{4} < \frac{1}{3}$，对所有 $x\ne y \in X_n$（首次分歧于 $k\ge 1$）有
+   $$|\Delta T_k| \ge \frac{n^2-3}{n^2-1}|\Delta c_k| > 0,$$
+   故 $f|_{X_n}$ 严格单射，从而定理 R′（条件 $\mathrm D_0 + \mathrm D_R/\mathrm D''$ 下不依赖 E）在 $(n,n+1)$ 上对除至多可数集外的所有实数（测度 1）成立。
+5. **命题 U1（深度-1 幽灵不动点的全局唯一性）**：在全体正区间 $(n, n+1)$（$n\ge 1$）中，深度为 1 的幽灵不动点**有且仅有** $(1,2)$ 内的 $\rho = 3/2 = [1;2]$。
+
+*命题 U1 证明。* 深度为 1 的内点必形如 $\rho = [n; a_1] = n + 1/a_1$（$a_1 \ge 2$），其一侧极限为 $f(\rho^-) = n + 1/T_\rho$。故 $f(\rho^-) = \rho \iff T_\rho = a_1$。
+由引理 G1，$\rho = T_\rho - 1/T_\rho = a_1 - 1/a_1$。联立 $n + 1/a_1 = a_1 - 1/a_1$ 得
+$$a_1 - n = \frac{2}{a_1}.$$
+因为 $a_1 \ge 2$ 且 $2/a_1 \in \mathbb Z_{>0}$，唯一解为 $a_1 = 2$，代回得 $n = 1$、$\rho = 3/2$。∎
+
+*注（$(0,1)$ 区间）*：当 $n=0$ 时 $c_0=0$，但对所有 $i\ge 1$ 有 $c_i \in (0, 1]$，故 $T_i(x)$ 无一致下界 $\ge 1$（靠近 $0^+$ 时 $c_1 = 1/a_1 \to 0$，$T_1 \approx 1/T_2$ 振荡），引理 A($n$) 的统一压缩常数不适用，需像 $(1,2)$ 那样按 $a_1$ 分段处理。
+
+
+
