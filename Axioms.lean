@@ -47,3 +47,9 @@ open OeisA245212
 #print axioms OeisA63880.defect_identity
 #print axioms OeisA63880.prod_lemma
 #print axioms OeisA63880.radical_bound
+#print axioms OeisA63880.prod_lemma_sharp
+#print axioms OeisA63880.inf_F1_master
+#print axioms OeisA63880.no_inf_F1_target2
+#print axioms OeisA63880.no_inf_F1_target3
+#print axioms OeisA63880.no_inf_F1_target_100_91
+#print axioms OeisA63880.no_inf_F1_target_even

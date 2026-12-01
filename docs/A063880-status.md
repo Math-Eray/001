@@ -21,11 +21,11 @@ Equivalent forms (Lean):
 | M3 | The `100/91` branch (block 3) needs at least 5 primes, for all exponents | exact computation; "at least 2" in Lean |
 | M4 | Radical bound: `core < (2·rad)^{2^{2k−1}}`, for every member | paper proof (Nielsen's Lemma 1) |
 | M5 | Even core `2^a q^b s^c` impossible for **every** `a`: the first unconditional result in the degenerate direction | **Lean** (`not_core_even_three_prime`) |
-| M6 | **Structure theorem for even cores, all `k`** (progress report §17). (A) If all primes are `≤ N^X`, then every exponent is `≤ 2^{k−1}(1+kX)`; this part is unconditional. (B) Primes are `≤ N^{C(k)}` unless an *even solution at infinity* occurs. For `k = 3`, (B) is unconditional. | paper proof; non-vanishing tools T1–T3 in **Lean** (`A063880Structure.lean`) |
-| M7 | `k = 3`, large `N`: only 28 exponent patterns survive, 7 of them "balanced" | exact-geometry LP; needs exact certificates |
-| M8 | Every powerful `n ≤ 10^16` with integer `σ/σ* ≥ 2` is `108`. For `R = 2` this is weaker than A. Eldar's bound `10^18` (OEIS, 2024), which we confirm independently. For `R ≥ 3` it is new. | exact computation (`a063880_powerful_survey.py`) |
+| M6 | **Structure theorem for even cores, all `k`** ([`A063880-explicit-structure.md`](A063880-explicit-structure.md)). Explicit `N₀(k) = ⌈36 k² (26/25)^(2k)⌉` (`N₀(3) = 410, N₀(4) = 789`): (A) bounded sizes force explicit exponent bounds unconditionally; (B) primes are `≤ N^{X_k}` unless an *even solution at infinity with `|F| ≥ 2`* occurs (`k = 3` unconditional). | explicit paper proof + audit (`a063880_verify_structure.py`); non-vanishing tools T1–T3 and `|F|=1` in **Lean** |
+| M7 | `k = 3`, `N ≥ e^301` (`a ≥ 434`): **at most 27 exponent patterns survive, 6 of them balanced** (`(2,3,3), (2,5,7), (3,3,4), (3,5,5), (4,5,7), (4,7,9)`) | **exact rational `Fraction` proof** (`a063880_k3_exact.py`, zero floating point, explicit margin `ε = 1/100`) |
+| M8 | **Every counterexample has a core `> 10^26`.** Every powerful `n ≤ 10^26` with integer `σ/σ* ≥ 2` is `108` (surpassing A. Eldar's `10^18` bound for `R = 2`, OEIS 2024, and covering all `R ≥ 3`). | exact 128-bit C computation (`a063880_powerful_survey_fast.c`, 13.6 s on 8 cores) |
 | M9 | **Unified conjecture** (`σ/σ*` integer ⇒ it is 1 or 2) **holds for every core with `≤ 3` primes**. In particular `σ = 3σ*` has no such solution. | paper proof + congruence sieve + finite box (`sister_c3_three_primes.py`) |
-| M10 | **Complete impossibility of `|F| = 1` solutions at infinity** for `T = 2, 3, 100/91`, and `(N+3)/N` (all odd `N ≥ 7`), via a sharp tail-product bound removing the `n`-factor from `prod_lemma` | pure computer-free paper proof ([`A063880-F1-impossibility.md`](A063880-F1-impossibility.md)); audited by `a063880_verify_f1.py` |
+| M10 | **Complete impossibility of `|F| = 1` solutions at infinity** for `T = 2, 3, 100/91`, and `(N+3)/N` (all odd `N ≥ 7`), via `prod_lemma_sharp` (pure `ℚ`, no `Real.log`) | **Lean 4** (`MathProof/A063880InfF1.lean`), zero `sorry`, standard axioms |
 
 ## Smaller results and tools
 

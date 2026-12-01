@@ -1,6 +1,6 @@
 # Complete Impossibility of $|F| = 1$ Solutions at Infinity for A063880
 
-**Status:** ✅ Complete, computer-free proof (verified numerically by [`scripts/a063880_verify_f1.py`](../scripts/a063880_verify_f1.py)).
+**Status:** ✅ Formally verified in Lean 4.33.1 with zero `sorry` and only standard axioms ([`MathProof/A063880InfF1.lean`](../MathProof/A063880InfF1.lean); audited numerically by [`scripts/a063880_verify_f1.py`](../scripts/a063880_verify_f1.py)).
 
 ## Overview
 

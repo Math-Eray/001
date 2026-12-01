@@ -68,34 +68,34 @@ AI-assisted work on math conjectures: Lean 4 formal verification and public writ
 | 偶数三素数核心 2^a·q^b·s^c 对**所有** a 都不存在（`not_core_even_three_prime`） | ✅ Lean |
 | 非零性工具：奇偶性 T1、符号 T2/T3（[A063880Structure.lean](MathProof/A063880Structure.lean)） | ✅ Lean |
 | 根基界：core < (2·rad)^{2^{2k−1}} | ✅ 纸面证明 |
-| 偶核心结构定理（所有 k）：素数大小有界 ⇒ 指数有界；k = 3 时大小也有界 | 🟨 纸面证明，常数 N₀(k) 尚未写明 |
+| 偶核心结构定理（所有 k）：素数大小有界 ⇒ 指数有界；k = 3 时大小也有界（已给出显式常数 N₀(k) = ⌈36 k² (26/25)^(2k)⌉ 与 X_k，[证明](docs/A063880-explicit-structure.md) · [审计](scripts/a063880_verify_structure.py)） | ✅ 纸面证明 |
 | 无穷远解 \|F\| = 1 的吸收定理：(1+p^e)/(p+1) 无平方因子、素因子全在 S 中，且 τ(e) ≤ v₂(e+1) − 1 | ✅ 纸面证明 |
-| **无穷远解 \|F\| = 1 的完全不可能定理**（T = 2、3、100/91 以及任意奇数 N ≥ 7 的 (N+3)/N，基于锐化尾积引理，无计算机依赖；[证明](docs/A063880-F1-impossibility.md) · [数值审计](scripts/a063880_verify_f1.py)） | ✅ 纸面证明 |
+| **无穷远解 \|F\| = 1 的完全不可能定理**（T = 2、3、100/91 以及任意奇数 N ≥ 7 的 (N+3)/N；`prod_lemma_sharp` + `no_inf_F1_target*`，无 `sorry`，[Lean 4](MathProof/A063880InfF1.lean) · [证明](docs/A063880-F1-impossibility.md)） | ✅ Lean |
 
 ### 证明中含有限精确计算的结论
 
 | 结论 | 状态 |
 |---|---|
-| 反例的核心 > 10^18 是 A. Eldar 的结果（OEIS，2024）；我们独立复核到 10^16，并推广到所有整数比值 c ≥ 3（[powerful_survey](scripts/a063880_powerful_survey.py)） | 🔢 |
+| **反例的核心 > 10^26**（含统一猜想所有整数比 R ≥ 2；超越 A. Eldar 2024 在 OEIS 上的 R = 2 的 10^18 下界 10^8 倍，8 线程 C 精确 128-bit 剪枝穷举 13.58s，[powerful_survey_fast.c](scripts/a063880_powerful_survey_fast.c)） | 🔢 |
 | 奇数核心至少 6 个素数（任意指数）（[rigorous_odd](scripts/a063880_rigorous_odd.py)） | 🔢 |
 | 100/91 分支至少 5 个素数（任意指数） | 🔢 |
 | 无穷远解：目标 2 时 ≤ 5 个分量无解，目标 100/91 时 ≤ 4 个分量无解 | 🔢 |
 | **统一猜想（σ/σ* 为整数 ⟹ 取 1 或 2）对至多 3 个素数的核心成立**；特别地 σ = 3σ* 在此范围无解（[sister_c3](scripts/sister_c3_three_primes.py)） | 🔢 纸面化简 + 同余筛 + 有限检验 |
-| k = 3、N 足够大时只剩 28 种指数组合（其中 7 种"平衡"组合） | 🟨 依赖浮点线性规划，尚不严格 |
+| **k = 3、N ≥ e^301（a ≥ 434）时只剩 27 种指数组合（其中 6 种平衡组合）**：纯有理数 `Fraction` 精确 2D 半平面切割 + 互素整除性认证（零浮点误差，显式余量 ε = 1/100，[k3_exact.py](scripts/a063880_k3_exact.py)） | 🔢 精确有理认证 |
 
 ### 未解决
 
 | 卡点 | 状态 |
 |---|---|
 | 无穷远解（2a）：\|F\| ≥ 2 时 ∏_F r · ∏_S q/(q−1) = 2（或 (N+3)/N）是否有解（\|F\| = 1 已彻底排除） | ⬜ 开放 |
-| 平衡指数组合（如 k = 3 的 7 种） | ⬜ 开放 |
+| 平衡指数组合（如 k = 3 剩余的 6 种：(2,3,3), (2,5,7), (3,3,4), (3,5,5), (4,5,7), (4,7,9)） | ⬜ 开放 |
 | 奇数 e ∈ {2, 3} 零漂移启发式与反例搜寻工程（LP / 有限域可行；40 亿 C 筛 + Markowitz 显示 B ≈ 1.6×10⁴–2×10⁴ 相变与 ~2900-bit 子集和壁垒，详见[分析](docs/A063880-counterexample-heuristic.md)） | 🟨 启发式 / 工程 |
 | 计算类结论的 Lean 证书化 | ⬜ |
 | 完整猜想 | ⬜ 开放 |
 
 > 与 Lehmer 欧拉函数问题、奇完全数等问题只有**形式上的相似**，没有证明任何等价或互推关系。
 
-文件 / Files: [MathProof/A063880.lean](MathProof/A063880.lean) · [A063880Even3.lean](MathProof/A063880Even3.lean) · [A063880Bounds.lean](MathProof/A063880Bounds.lean) · [A063880Structure.lean](MathProof/A063880Structure.lean) · [docs/A063880.md](docs/A063880.md) · [文献](docs/A063880-literature.md)
+文件 / Files: [MathProof/A063880.lean](MathProof/A063880.lean) · [A063880Even3.lean](MathProof/A063880Even3.lean) · [A063880Bounds.lean](MathProof/A063880Bounds.lean) · [A063880Structure.lean](MathProof/A063880Structure.lean) · [A063880InfF1.lean](MathProof/A063880InfF1.lean) · [docs/A063880.md](docs/A063880.md) · [文献](docs/A063880-literature.md)
 
 ---
 
