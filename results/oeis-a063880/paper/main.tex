@@ -36,8 +36,10 @@ conjecture inside a natural generalization: \emph{if $R(n)=\sigma(n)/\us(n)$
 is an integer, then $R(n)\in\{1,2\}$, and $R(n)=2$ only for $n=108k$ with $k$
 squarefree and coprime to $6$.} We do not prove either conjecture. We prove
 that both hold whenever the powerful part of $n$ has at most three prime
-factors (for $R=2$ this is formalized in Lean~4), and that a counterexample
-to either must have powerful part larger than $10^{16}$. We develop tools for
+factors (for $R=2$ this is formalized in Lean~4). We also confirm
+independently, and extend to every integer value $R\ge3$, the computation of
+Eldar showing that $108$ is the only primitive term below $10^{18}$: no
+powerful $n\le10^{16}$ other than $108$ has an integer value $R(n)\ge2$. We develop tools for
 the general case: a structure theorem that bounds the exponents of an even
 counterexample in terms of the sizes of its primes, a $2$-adic identity, an
 ``absorption'' theorem for the limiting configurations (solutions at
@@ -71,7 +73,9 @@ The sequence A063880 consists of the $n$ with $\sigma(n)=2\us(n)$, that is,
 $R(n)=2$. It begins $108, 540, 756, 1188, 1404,\dots$. Since
 $R(108)=r(2,2)\,r(3,3)=\tfrac75\cdot\tfrac{10}{7}=2$, every $n=108k$ with
 $k$ squarefree and $\gcd(k,6)=1$ is a term. The OEIS entry records the
-following conjecture, checked numerically to about $10^7$.
+following conjecture (R.~Stephan, 2003), checked numerically to $10^7$ by
+R.~G.~Wilson~v. In 2024 A.~Eldar observed that the primitive terms are
+powerful and that $108$ is the only primitive term below $10^{18}$~\cite{oeis}.
 
 \begin{conjecture}[A063880]\label{conj:a}
 If $\sigma(n)=2\us(n)$, then $n\equiv108\pmod{216}$.
@@ -100,8 +104,8 @@ $R=2$'', and to ``$4\mid n$ and $27\mid n$'' (Lean).
 factors (Theorems~\ref{thm:le3} and~\ref{thm:c3}). For $R=2$ this is
 formalized in Lean. For $R=3$ the proof is computer-assisted.
 \item The only powerful $n\le10^{16}$ with $R(n)$ an integer $\ge2$ is $108$
-(Theorem~\ref{thm:1e16}). Hence a counterexample to either conjecture has
-core $>10^{16}$.
+(Theorem~\ref{thm:1e16}). For $R=2$ this re-confirms part of Eldar's bound
+$10^{18}$~\cite{oeis}; for $R\ge3$ it is new.
 \item A structure theorem for even cores (Theorem~\ref{thm:structure}),
 based on three non-vanishing principles that are formalized in Lean.
 \item An absorption theorem for solutions at infinity
@@ -276,9 +280,9 @@ $2\cdot10^{8}$ such numbers; the count up to $10^{12}$ is $2\,158\,391$, in
 agreement with the asymptotic $\frac{\zeta(3/2)}{\zeta(3)}\sqrt x$.
 
 \begin{corollary}
-Every counterexample to Conjecture~\ref{conj:a} or~\ref{conj:u} has core
-greater than $10^{16}$. In particular every term of A063880 below $10^{16}$
-is $\equiv108\pmod{216}$.
+A counterexample to Conjecture~\ref{conj:u} with $R(n)\ge3$ has core greater
+than $10^{16}$. For $R(n)=2$ the stronger bound $10^{18}$ is due to
+Eldar~\cite{oeis}; our computation independently confirms it up to $10^{16}$.
 \end{corollary}
 
 \section{Even cores: a structure theorem}\label{sec:structure}

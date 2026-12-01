@@ -54,7 +54,7 @@ AI-assisted work on math conjectures: Lean 4 formal verification and public writ
 <a id="a063880"></a>
 ## OEIS A063880 — σ(n) = 2·usigma(n) ⟹ n ≡ 108 (mod 216)
 
-**一句话**：猜想本身**仍开放**。已证明：它等价于"比值 σ/σ* = 2 的核心（n 的 powerful 部分）只有 108"；至多 3 个素数的核心确实只有 108；反例的核心必须大于 10^16。
+**一句话**：猜想本身**仍开放**。已证明：它等价于"比值 σ/σ* = 2 的核心（n 的 powerful 部分）只有 108"；至多 3 个素数的核心确实只有 108；反例的核心必须大于 10^18（A. Eldar，OEIS 2024）。
 
 论文初稿（英文，JIS 格式）：[A063880-en.pdf](results/oeis-a063880/paper/A063880-en.pdf) · 报告：[诚实版总结](docs/A063880-summary.md) · [中文 PDF 报告](docs/report/A063880_report_zh.pdf) · [进度报告（§1–§20）](docs/A063880-progress-report.md) · [总览](docs/A063880-status.md)
 
@@ -76,7 +76,7 @@ AI-assisted work on math conjectures: Lean 4 formal verification and public writ
 
 | 结论 | 状态 |
 |---|---|
-| **反例的核心 > 10^16**（[powerful_survey](scripts/a063880_powerful_survey.py)；OEIS 记录的数值验证为 10^6–10^7） | 🔢 |
+| 反例的核心 > 10^18 是 A. Eldar 的结果（OEIS，2024）；我们独立复核到 10^16，并推广到所有整数比值 c ≥ 3（[powerful_survey](scripts/a063880_powerful_survey.py)） | 🔢 |
 | 奇数核心至少 6 个素数（任意指数）（[rigorous_odd](scripts/a063880_rigorous_odd.py)） | 🔢 |
 | 100/91 分支至少 5 个素数（任意指数） | 🔢 |
 | 无穷远解：目标 2 时 ≤ 5 个分量无解，目标 100/91 时 ≤ 4 个分量无解 | 🔢 |
