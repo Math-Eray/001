@@ -1,14 +1,14 @@
-# NOTES：A228993 计算笔记（v3，2026-11-30 重建）
+# NOTES: A228993 Computation Notes (v3, rebuilt 2026-11-30)
 
-这里所有数字都能用 `python3 verify.py` 复现（mpmath，220 位精度，约 35 秒）。
-早先口头流传的一个版本里有张“直径表”（$k=1$ 时 $6.4\times10^{-2}$，$k=4$ 时 $9.8\times10^{-7}$，“每步缩 40 倍”），
-那张表**没有留下可复现的代码**，和下表也对不上，**以下表为准**。
+All numbers here are reproducible via `python3 verify.py` (mpmath, 220-digit precision, ~35 s).
+An earlier informal version cited a "diameter table" ($6.4\times 10^{-2}$ at $k=1$, $9.8\times 10^{-7}$ at $k=4$, "40× shrinkage per step");
+that table **had no reproducible code** and disagrees with the table below — **use the table below as authoritative**.
 
-## 1. 极限与收敛
+## 1. Limit and Convergence
 
-$L=L(\pi)=3.276503385014424463138697235\ldots$，在 220 位精度下 $f(L)-L=0$。
+$L = L(\pi) = 3.276503385014424463138697235\ldots$; at 220-digit precision $f(L) - L = 0$.
 
-| 起点 | $\lvert f^n(x)-L\rvert$，$n=1..5$ |
+| Start | $\lvert f^n(x)-L\rvert$, $n=1..5$ |
 |---|---|
 | $\pi$ | 0.0147, 2.1e-4, 1.7e-10, … |
 | $\sqrt{11}$ | 3.8e-4, 1.7e-10, 9.8e-23, 1.8e-52, 6.8e-111 |
@@ -16,54 +16,54 @@ $L=L(\pi)=3.276503385014424463138697235\ldots$，在 220 位精度下 $f(L)-L=0$
 | $3.9+\delta$ | 0.041, 6.5e-3, 3.6e-7, 8.5e-18, 1.7e-37 |
 | $3.01+\delta$ | 0.025, 3.0e-4, 1.7e-10, 9.8e-23, 1.8e-52 |
 
-误差的对数每步大约乘 2.2，是**超指数**收敛，不是线性收敛。
-机制：引理 A 给出 $|f(x)-L|\lesssim 9^{-k}|x-L|$，其中 $k\approx\log(1/|x-L|)/(2\log\gamma)$，
-$\gamma\approx2.65$ 是 $L$ 的分母增长率。于是 $|f(x)-L|\approx|x-L|^{1+\log 9/(2\log\gamma)}\approx|x-L|^{2.1}$。
-**这才是“前缀翻倍”的正确版本**：翻倍的是 $\log(\text{距离})$，也就是共同收敛子分母的对数，不是偏商的项数。
+The log-error multiplies by roughly $2.2$ per step — **super-exponential** convergence, not linear.
+Mechanism: Lemma A gives $|f(x)-L| \lesssim 9^{-k}|x-L|$ with $k \approx \log(1/|x-L|)/(2\log\gamma)$,
+where $\gamma \approx 2.65$ is the convergent-denominator growth rate of $L$. Thus $|f(x)-L| \approx |x-L|^{1 + \log 9/(2\log\gamma)} \approx |x-L|^{2.1}$.
+**This is the true version of "prefix doubling"**: what doubles is $\log(\text{distance})$, i.e., the log of the shared convergent denominator, not the count of partial quotients.
 
-其它区间的极限：$L(e)=2.34840747027923\ldots$，$(4,5)$ 为 $4.22347020820989\ldots$，$(5,6)$ 为 $5.18565646992802\ldots$。
+Limits on other intervals: $L(e) = 2.34840747027923\ldots$, $(4,5)$ gives $4.22347020820989\ldots$, $(5,6)$ gives $5.18565646992802\ldots$.
 
-$L$ 的偏商：`3; 3,1,1,1,1,1,1,4,3,1,1,14,1,16,2,8,3,16,1,2,2,1,1,1,1,1,15,3,1,1,3,2,1,26,7,4,68,2,1,…`，
-前 150 项中最大为 480，看起来是“典型”实数。
+Partial quotients of $L$: `3; 3,1,1,1,1,1,1,4,3,1,1,14,1,16,2,8,3,16,1,2,2,1,1,1,1,1,15,3,1,1,3,2,1,26,7,4,68,2,1,…`,
+max among the first 150 terms is 480 — looks like a "typical" real number.
 
-## 2. 两个假路子（都有反例，`verify.py` §3、§5）
+## 2. Two Dead Ends (Both Have Counterexamples, `verify.py` §3, §5)
 
-**v1：按偏商项数算的前缀翻倍是假的。** 存在 $x$ 与 $y$ 共享 5 项 `[3,1,3,3,1]`，
-而 $f(x)$ 与 $f(y)$ 只共享 4 项：`[3,4,3,1,874]` 对 `[3,4,3,1,873]`。但此时 $|f(x)-f(y)|=2.0\times10^{-10}$，非常小。
-原因是像落在一个大偏商附近，偏商差 1 对应的距离极小。**不变量应该用距离或分母，不能用项数。**
+**v1: Prefix doubling by partial-quotient count is false.** There exist $x, y$ sharing 5 terms `[3,1,3,3,1]`,
+while $f(x)$ and $f(y)$ share only 4 terms: `[3,4,3,1,874]` vs. `[3,4,3,1,873]`. Yet $|f(x)-f(y)| = 2.0\times 10^{-10}$, tiny.
+The image landed near a large partial quotient, where differing by 1 in the partial quotient corresponds to a tiny distance. **The invariant must be distance or denominator, not term count.**
 
-**v2：欧氏压缩（Banach）是假的。** $f$ 在有理点处不连续：
+**v2: Euclidean contraction (Banach) is false.** $f$ is discontinuous at rationals:
 
-| $r$ | $f(r^-)$ | $f(r^+)$ | 跳变 |
+| $r$ | $f(r^-)$ | $f(r^+)$ | Jump |
 |---|---|---|---|
 | 7/2 | 3.26556 | 3.23444 | 0.0311 |
 | 10/3 | 3.27698 | 3.26476 | 0.0122 |
 | 13/4 | 3.28304 | 3.27652 | 0.0065 |
 | 36/11 | 3.2765097 | 3.2765034 | 6.3e-6 |
 
-单侧极限有闭式 $G(c_0,\dots,c_{m-1},T_r)$，$T_r=(r+\sqrt{r^2+4})/2$（引理 B）。
-$f(3+1/N)$ 处的跳变约为 0.03，**不随 $N$ 趋于 0**，在 3 处聚集。好在这些点离 $L$ 很远。
+One-sided limits have the closed form $G(c_0,\dots,c_{m-1}, T_r)$ with $T_r = (r+\sqrt{r^2+4})/2$ (Lemma B).
+The jump at $3 + 1/N$ is $\approx 0.03$ and **does not tend to 0 as $N \to \infty$**, accumulating at $3$. Fortunately these points are far from $L$.
 
-## 3. $(1,2)$ 中 $\varphi$ 的对照：骑线卡住
+## 3. Control Experiment on $(1,2)$ with $\varphi$: Straddling Stall
 
-$f(3/2^-)=3/2$（精确），$f(3/2^+)=7/5$。$3/2$ 夹在自己的两个单侧像之间，迭代被困在 $3/2$ 附近，
-偏商里冒出每步约放大 20 倍的项（25, 505, 10102, …），收敛变成代数速度。
-在 $(1,2)$ 里 $c_i\ge1$，引理 A 的因数 $9$ 退化为 $1$，没有压缩可用。
-**这说明 PROOF.md §5 的障碍是真实存在的现象**，只是在 $(3,4)$ 里数值上没有发生。
+$f(3/2^-) = 3/2$ (exact), $f(3/2^+) = 7/5$. Here $3/2$ is trapped between its two one-sided images; iterates stay trapped near $3/2$,
+partial quotients grow by ~20× per step ($25, 505, 10102, \dots$), and convergence slows to geometric speed.
+In $(1,2)$, $c_i \ge 1$, so Lemma A's factor $9$ degenerates to $1$, giving no contraction from Lemma A alone.
+**This confirms that the obstruction in `PROOF.md` §5 is a genuine phenomenon**, which merely does not occur numerically in $(3,4)$.
 
-## 4. 链条件的余量（PROOF 引理 D）
+## 4. Margins of the Chain Condition (PROOF Lemma D)
 
-$\rho_{k+1}/\varepsilon_k$（$\rho_{k+1}$ 是 $L$ 到深度 $k+1$ 柱集边界的距离，$\varepsilon_k$ 是引理 A 的界）：
+$\rho_{k+1}/\varepsilon_k$ (where $\rho_{k+1}$ is the distance from $L$ to the boundary of the depth-$(k+1)$ cylinder, and $\varepsilon_k$ is Lemma A's bound):
 
 | $k$ | 0 | 1 | 2 | 3 | 5 | 10 | 20 | 50 | 100 |
 |---|---|---|---|---|---|---|---|---|---|
-| 余量 | **0.21** | 7.96 | 68.5 | 572 | 2.3e4 | 1.0e9 | 5e18 | 1.1e46 | 2.3e95 |
+| Margin | **0.21** | 7.96 | 68.5 | 572 | 2.3e4 | 1.0e9 | 5e18 | 1.1e46 | 2.3e95 |
 
-只有 $k=0$ 失败，对应 $f(X)$ 跨过 13/4；第二步之后进入 $I(3,3,1)$（引理 C）。
+Only $k = 0$ fails, corresponding to $f(X)$ straddling $13/4$; after step 2 everything enters $I(3,3,1)$ (Lemma C).
 
-采样得到的 $\operatorname{diam} f(I_k(L))$（$I_k$ 为 $L$ 的深度 $k$ 柱集）：
+Sampled $\operatorname{diam} f(I_k(L))$ (where $I_k$ is the depth-$k$ cylinder of $L$):
 
-| $k$ | $q_k$ | $\lvert I_k\rvert$ | diam（采样） | 引理 A 界 |
+| $k$ | $q_k$ | $\lvert I_k\rvert$ | diam (sampled) | Lemma A bound |
 |---|---|---|---|---|
 | 0 | 1 | 1 | 6.8e-2 | 0.125 |
 | 1 | 3 | 8.3e-2 | 4.8e-4 | 1.2e-3 |
@@ -72,142 +72,143 @@ $\rho_{k+1}/\varepsilon_k$（$\rho_{k+1}$ 是 $L$ 到深度 $k+1$ 柱集边界�
 | 4 | 11 | 5.1e-3 | 1.4e-8 | 9.6e-8 |
 | 8 | 217 | 1.7e-5 | 2.0e-15 | 5.1e-14 |
 
-偏商为 1 的那几层，每层大约缩 33 倍，约等于 $L^2\varphi^2\approx28$。
+On levels with partial quotient 1, each level shrinks by ~33×, close to $L^2\varphi^2 \approx 28$.
 
-## 5. 有理点的附加项（PROOF 引理 E）
+## 5. Extra Term at Rationals (PROOF Lemma E)
 
-$f(r)$ 与 $f(r^\pm)$ 不同，例如 $f(7/2)=23/7$。对有理点 $y$，引理 A 多出一项 $\tfrac13 9^{-m}$。
-在 $k=16,35\text{–}41,45,49,\dots$ 处，这一项超出柱集余量。所以必须单独证明无理轨道不会碰到有理点（引理 E）。
+$f(r)$ differs from $f(r^\pm)$, e.g. $f(7/2) = 23/7$. For a rational point $y$, Lemma A picks up an extra term $\tfrac13 9^{-m}$.
+At $k = 16, 35\text{--}41, 45, 49, \dots$, this term exceeds the cylinder margin. Hence one must separately prove that irrational orbits do not hit rationals (Lemma E).
 
-## Round 2（2026-11-30）
+## Round 2 (2026-11-30)
 
-- 有理起点的精确轨道同样超指数收敛到 $L$：$7/2$ 依次差 9.2e-3、1.6e-3、6.4e-8、6.9e-19；$355/113$ 第 4 步差 9.8e-23，分母 48727 位。
-- D′ 扫描：$(3,4)$ 内 $q\le600$ 没有骑线不动有理数，最近的是 $1576/481$（3.9e-6）；对照 $(1,2)$ 恰好找到 $3/2$。
-- $\gamma_L=q_k^{1/k}$：k=50 时 2.92，100 时 3.52，150 时 3.64，290 时 3.29。Lévy 常数为 3.2758，$L=3.2765$。
-  有理点最坏情形的压缩比是 $(\gamma_L/L)^{2m}$，处在临界点上。$L$ 与 Lévy 常数在第 4 位就不同，**目前没有理由认为两者有关系**，只是让最坏估计恰好失效。
-- 命题 C0：$13/4\notin f(X)$ 已证；$23/7\notin f(X)$ 也已证（按 $a_1$ 分情况，每支都与 $T_i\in[3,13/3]$ 矛盾）。
+- Exact orbits of rational starting points also converge super-exponentially to $L$: for $7/2$, distances are $9.2\text{e-}3, 1.6\text{e-}3, 6.4\text{e-}8, 6.9\text{e-}19$; for $355/113$, step 4 is within $9.8\text{e-}23$ with a 48,727-digit denominator.
+- D′ scan: no straddling rational in $(3,4)$ for $q \le 600$; closest is $1576/481$ ($3.9\text{e-}6$); control scan on $(1,2)$ finds precisely $3/2$.
+- $\gamma_L = q_k^{1/k}$: $2.92$ at $k=50$, $3.52$ at $100$, $3.64$ at $150$, $3.29$ at $290$. Lévy's constant is $3.2758$ and $L = 3.2765$.
+  The worst-case rational contraction ratio $(\gamma_L/L)^{2m}$ sits right at criticality. $L$ and Lévy's constant already differ in the 4th digit, so **there is no reason to think they are related**; it merely makes the worst-case bound fail.
+- Proposition C0: $13/4 \notin f(X)$ proved; $23/7 \notin f(X)$ also proved (splitting by $a_1$, each branch contradicts $T_i \in [3, 13/3]$).
 
-## Round 3（2026-11-30）
+## Round 3 (2026-11-30)
 
-- **引理 C 已证**，是一个很短的手算证明（PROOF.md）。第一步 $f(X)\subset[3.2308,3.3095]$，第二步 $f^2(X)\subset[465/142,2643/805]=[3.274647,3.283229]\subset C_2^\circ$（Round 7 更正：之前写成 3.27465 是向上舍入，下界不严格），只用到 $T_i\in[\ell,h+1/\ell]$ 和命题 C0。
-- `verify_rigorous.py`（区间算术）独立复核：$f(X)$ 外包络 763 段，凸包 [3.23439, 3.30279]；$f(X)$ 在 $13/4$ 附近有空隙 $(3.2364,3.2609)$。
-- 修正 Round 2 的说法：$13/4$ 不是 $f(X)$ 的极限点，不需要为区间算术专门排除。
-- 引理 C 的证明对有理点同样成立，所以前两步不依赖 E。剩下的只有 D 和 E。
+- **Lemma C proved** by a short hand proof (`PROOF.md`). Step 1: $f(X) \subset [3.2308, 3.3095]$; Step 2: $f^2(X) \subset [465/142, 2643/805] = [3.274647, 3.283229] \subset C_2^\circ$ (corrected in Round 7: previously rounded up to $3.27465$, which was not a valid lower bound), using only $T_i \in [\ell, h + 1/\ell]$ and Proposition C0.
+- `verify_rigorous.py` (interval arithmetic) independently verifies: outer enclosure of $f(X)$ has 763 intervals, hull $[3.23439, 3.30279]$; $f(X)$ has a gap $(3.2364, 3.2609)$ around $13/4$.
+- Correction to Round 2: $13/4$ is not a limit point of $f(X)$, so no special exclusion is needed for interval arithmetic.
+- The proof of Lemma C also holds for rationals, so the first two steps do not depend on E. Only D and E remain.
 
-## Round 4（2026-11-30）：绕开 D
+## Round 4 (2026-11-30): Bypassing D
 
-- 单侧压缩：在有理数 $r$（深度 $s$）的每一侧，$f$ 是以 $f(r^\sigma)$ 为中心、斜率 $\le\frac94 9^{-s}$ 的压缩。
-- 若 $f(r^\pm)$ 在 $r$ 同侧，且 $\mu_{\min}>\kappa_s\mu_{\max}$（D″），骑线会在有限步内解开（定理 R，目前是草稿）。
-- 但 D″ 失败 ⇔ $|L-r|\lesssim 9^{-2s}|I_{s-1}|$，而 D 失败 ⇔ $|L-r|\lesssim 9^{-s}|I_{s-1}|$。条件只弱了一个 $9^{-s}$ 因子，仍是无穷丢番图条件。
-- 数值：$q\le400$ 的有理数全部同侧，最紧的是 $13/4$（比值/κ = 2.41）。
-- 判断：障碍是稳定的，按验收标准 B 停在这里。
+- One-sided contraction: on each side of a rational $r$ of depth $s$, $f$ is a contraction centered at $f(r^\sigma)$ with slope $\le \frac94 9^{-s}$.
+- If $f(r^\pm)$ lie on the same side of $r$ and $\mu_{\min} > \kappa_s \mu_{\max}$ (D″), straddling resolves in finitely many steps (Theorem R, currently a draft).
+- However, D″ fails $\iff |L - r| \lesssim 9^{-2s}|I_{s-1}|$, whereas D fails $\iff |L - r| \lesssim 9^{-s}|I_{s-1}|$. The condition is only weaker by a $9^{-s}$ factor and remains an infinite Diophantine condition.
+- Numerics: all rationals with $q \le 400$ are same-sided; tightest is $13/4$ (ratio/$\kappa = 2.41$).
+- Assessment: the obstruction is stable; pause here per stopping criterion B.
 
-## Round 5（2026-11-30）：攻引理 E
+## Round 5 (2026-11-30): Attacking Lemma E
 
-- 更正：当 $r^2+4$ 是有理平方时（毕达哥拉斯型，如 $15/4,\ 91/30$），$T_r$ 和 $f(r^\pm)$ 都是有理数。
-- 新证明了 E-loc：$x$ 从 $\sigma$ 侧靠近 $\rho$ 时，$f(x)\ne f(\rho^\sigma)$，因为 $|T_{m+1}(x)-T_\rho|\ge\frac78|c_{m+1}-\rho|$。
-- 新证明了 E-meas：$f(X)$ 的测度为 0。
-- 计算机辅助证明：分母 $\le200$ 的有理数都不在 $f(X)$ 中（单独跑到 $q\le300$：66/66 排除）。
-- 完整的 E 没证出来：它等价于一个瘦 Cantor 集不含有理数，逐个有理数可判定，但没有找到一次性的论证。
+- Correction: when $r^2 + 4$ is a rational square (Pythagorean type, e.g. $15/4, 91/30$), both $T_r$ and $f(r^\pm)$ are rational.
+- Proved E-loc: as $x$ approaches $\rho$ from side $\sigma$, $f(x) \ne f(\rho^\sigma)$ because $|T_{m+1}(x) - T_\rho| \ge \frac78 |c_{m+1} - \rho|$.
+- Proved E-meas: $\operatorname{meas}(f(X)) = 0$.
+- Computer-assisted proof: no rational with denominator $\le 200$ lies in $f(X)$ (separate run to $q \le 300$: 66/66 excluded).
+- Full E remains open: it is equivalent to a thin Cantor-like set containing no rationals; decidable for each rational individually, but no uniform argument found.
 
-## Round 6（2026-11-30）：文献调研 + 路线图
+## Round 6 (2026-11-30): Literature Survey + Roadmap
 
-- 文献：OEIS A228993 与 wiki 上的 “Convergents constant”（约 2011 年）都没有证明；$(1,2)\to3/2$ 只有 Lichtblau 的启发式论证。
-- 最对口的理论是分段压缩映射：CGMU（arXiv:1108.1501）定理 3.1 说，$d(\Lambda,\Delta)>0$ ⇒ 吸引子是有限个周期轨道。但它只处理有限个分段，而我们的间断点处处稠密。
-- 无理性判据（Tietze；Hančl 等，arXiv:1409.1511）都不适用：我们的情形是 $a_n\sim b_{n-1}b_n$。
-- 实测：$f(x)$ 的收敛子化简后分母约为 $\prod q_i\cdot L^n$，没有约分抵消（$\pi$：$n=30$ 时分母 $10^{275}$，误差 $10^{-33}$）。用收敛子逼近证明 E 的路线确定走不通。
-- 写了 ROADMAP.md（9 条路线 + 判据），harness 改为按路线推进（app_spec v2，`ROUTE=` 可指定路线）。
+- Literature: OEIS A228993 and the OEIS wiki "Convergents constant" (~2011) have no proof; $(1,2) \to 3/2$ has only Lichtblau's heuristic.
+- Closest theory is piecewise contracting maps: CGMU (arXiv:1108.1501) Theorem 3.1 proves $d(\Lambda, \Delta) > 0 \implies$ attractor is a finite union of periodic orbits, but only for finitely many pieces, whereas our discontinuities are dense.
+- Irrationality criteria (Tietze; Hančl et al., arXiv:1409.1511) do not apply: here $a_n \sim b_{n-1}b_n$.
+- Measured: reduced convergent denominators of $f(x)$ grow like $\prod q_i \cdot L^n$ with no cancellation ($\pi$: at $n=30$, denominator $10^{275}$, error $10^{-33}$). Proving E via convergent approximation is definitely a dead end.
+- Wrote `ROADMAP.md` (9 routes + criteria) and switched harness to route-based execution (`app_spec` v2, `ROUTE=` override).
 
-## Round 7（2026-11-30，路线 A1）
+## Round 7 (2026-11-30, Route A1)
 
-- 新写了 `chain_rigorous.py`（约 3 秒）：对前 $n-1$ 次迭代都是无理数的轨道，严格证明 $f^n(x)\in C_{d_n}$，其中 $d_n=3,9,17,36,73,125,245$（$n=2..8$），$\operatorname{diam}\le3.4\times10^{-267}$。
-- 修了两个技术问题：
-  - 不变区间改用精确不动点公式。原来迭代 40 次，精度不够，导致包络无法收缩。
-  - 大偏商改成几何式分段。原来逐个拆分，块数呈指数爆炸。
-- 有理点版本放弃，原因是每块里有无穷多个低深度有理数。转交 E 系列路线。
-- 更正：引理 C 的下界应为 $465/142=3.274647\ldots$，原来写的 3.27465 是向上舍入。
-- 观察：$S_6$ 跨过一个深度 74 的有理数，下一步照样收缩，是“骑线可恢复”的实例。
-- 另外跑到 $n=10$：$\operatorname{diam}S_9\le6.1\times10^{-505}$，$\operatorname{diam}S_{10}\le1.9\times10^{-829}$（这次运行中 $d_n$ 被连分数长度上限 400 截断，上限已改为 4000）。
-- 下一轮：路线 B（定理 R 严格化）。
-## Round 8（2026-11-30，路线 B）
+- Wrote `chain_rigorous.py` (~3 s): for orbits whose first $n-1$ iterates are irrational, rigorously proves $f^n(x) \in C_{d_n}$ with $d_n = 3, 9, 17, 36, 73, 125, 245$ ($n = 2..8$), $\operatorname{diam} \le 3.4\times 10^{-267}$.
+- Fixed two technical issues:
+  - Replaced 40-step iteration for invariant intervals with the exact fixed-point formula (40 iterations lacked precision and stalled enclosure shrinkage).
+  - Switched large partial quotients to geometric bisection (splitting one-by-one caused exponential piece blow-up).
+- Abandoned the rational-inclusive version because every piece contains infinitely many low-depth rationals; handed off to the E routes.
+- Correction: Lemma C's lower bound is $465/142 = 3.274647\ldots$; the earlier $3.27465$ was rounded up.
+- Observation: $S_6$ straddles a depth-74 rational and still contracts on the next step — an explicit instance of "recoverable straddling".
+- Separate run to $n = 10$: $\operatorname{diam} S_9 \le 6.1\times 10^{-505}$, $\operatorname{diam} S_{10} \le 1.9\times 10^{-829}$ (in that run $d_n$ was capped by CF length limit 400; limit raised to 4000).
+- Next round: Route B (rigorize Theorem R).
 
-- 引理 S 已证：$|f(z)-f(\rho^\sigma)|\le\frac14 9^{-m}|z-\rho|$（常数比草稿里的 $\frac94$ 好；数值最大比值 0.38）。
-- 定理 R 写成了严格证明（假设 E）。用紧性取一个“始终被骑上”的 $r\in\{[p,j]\}\cup\{[p]\}$，再在 $[p]$ 处用引理 S 一次性处理所有情形。条件变成显式的 $\mathrm D_0+\mathrm D_R$，在 (H) 下也可以改用 $\mathrm D''$。
-- 与 D 比较：失败尺度从 $9^{-d}$ 降到 $\le27^{-d}$（$j$ 大时）或 $81^{-d}$（$j$ 小、用 $\mathrm D''$ 时），严格更弱；而且只涉及显式的数，每个前缀只需有限次检查。但前缀仍有无穷多个，核心障碍不变。
-- 数值：沿 $L^*$ 的前缀，$d=2..199$ 上 $\mathrm D_R$ 的最小比值为 53.7（$d=2$）；$\mathrm D_0$ 的最小值为 $0.0021|I_d|$。
-- 路线 B 判定为 DONE。放弃判据（“D″ 不够、需要更强条件”）只在 (H) 不成立的子情形部分触发，已经用 $\mathrm D_R$ 补上，而 $\mathrm D_R$ 仍严格弱于 D。下一轮：E3。
+## Round 8 (2026-11-30, Route B)
 
-## Round 9（2026-11-30，路线 E3）
+- Proved Lemma S: $|f(z) - f(\rho^\sigma)| \le \frac14 9^{-m}|z - \rho|$ (better constant than $\frac94$ in the draft; numerical max ratio 0.38).
+- Completed rigorous proof of Theorem R (assuming E): by compactness pick a "persistently straddled" $r \in \{[p,j]\} \cup \{[p]\}$, then apply Lemma S at $[p]$ to handle all cases at once. Conditions become explicit $\mathrm D_0 + \mathrm D_R$, or $\mathrm D''$ under (H).
+- Comparison with D: failure scale drops from $9^{-d}$ to $\le 27^{-d}$ (large $j$) or $81^{-d}$ (small $j$ with $\mathrm D''$), strictly weaker; involves only explicit numbers and finitely many checks per prefix, though infinitely many prefixes remain.
+- Numerics: along $L^*$ prefixes for $d = 2..199$, min $\mathrm D_R$ ratio is $53.7$ ($d = 2$); min $\mathrm D_0$ is $0.0021|I_d|$.
+- Route B marked DONE. Abandonment criterion ("D″ insufficient") triggered only partially when (H) fails, patched by $\mathrm D_R$ which remains strictly weaker than D. Next round: E3.
 
-- 测量：$\operatorname{depth}(f(z))/\operatorname{depth}(z)\ge2.25$（4000 个随机有理数），中位数随深度增长；$f(z)$ 的分母约为 $(\prod q_i)^{1.1}$。
-- 放弃 E3：深度的下界等价于 $f(z)$ 的偏商上界，而这是一个关于显式有理数的 D 型丢番图条件，触发了放弃判据。
-- 副产品（已证）：定理 R 不需要 E。对一直保持无理的轨道集合 $A'_n$，嵌套性不依赖 E，§6.7 的证明逐字适用（定理 R′）。E 只影响中途落到有理数上的轨道，且由 E-fin，落点的分母 $>200$。
-- 下一轮：C1（从 $L=f(L)$ 自举出偏商上界）。
+## Round 9 (2026-11-30, Route E3)
 
-## Round 10（2026-11-30，路线 C1）
+- Measurement: $\operatorname{depth}(f(z))/\operatorname{depth}(z) \ge 2.25$ across 4000 random rationals, median growing with depth; denominator of $f(z)$ scales like $(\prod q_i)^{1.1}$.
+- Abandoned E3: a depth lower bound is equivalent to a partial-quotient upper bound for $f(z)$, which is a D-type Diophantine condition on explicit rationals, triggering the abandonment criterion.
+- Side result (proved): Theorem R does not need E. For the set $A'_n$ of orbits staying irrational, nesting is independent of E and the §6.7 proof applies verbatim (Theorem R′). E only affects orbits hitting a rational, which by E-fin must have denominator $> 200$.
+- Next round: C1 (bootstrap a partial-quotient bound from $L = f(L)$).
 
-- 自洽方程有信息量：命题 C1（已证）说，$a_{s+1}(L)=\lfloor\hat\zeta_{s+1}\rfloor$，其中 $\hat\zeta$ 由显式二次无理数 $f(r_s^\sigma)$ 算出，误差 $\le\frac13 9^{-s}(\zeta+1)$。数值上 $s=1..199$ 全部精确，实际相对误差约 $0.07L^{-2s}$。
-- 等价形式：$a_{s+1}\approx3.84/|T_{r_s}-t^*_s|$，其中 $t^*_s=\Phi_s^{-1}(r_s)$ 是有理数，分母约为 $10^{0.2s^2}$。
-- 放弃：要得到偏商上界，需要 $|T_r-t^*|$ 的下界，而 Liouville 只给出 $e^{-O(s^2)}$。下一轮：C2（加权的分段压缩映射理论）。
+## Round 10 (2026-11-30, Route C1)
 
-## Round 11（2026-11-30，路线 C2）
+- Self-consistency IS informative: Proposition C1 (proved) gives $a_{s+1}(L) = \lfloor\hat\zeta_{s+1}\rfloor$, where $\hat\zeta$ is computed from the explicit quadratic irrational $f(r_s^\sigma)$ with error $\le \frac13 9^{-s}(\zeta + 1)$. Numerically exact for $s = 1..199$, actual relative error $\approx 0.07 L^{-2s}$.
+- Equivalent form: $a_{s+1} \approx 3.84 / |T_{r_s} - t^*_s|$, where $t^*_s = \Phi_s^{-1}(r_s)$ is rational with denominator $\approx 10^{0.2 s^2}$.
+- Abandoned: bounding $a_{s+1}$ requires a lower bound on $|T_r - t^*|$ beyond Liouville, which gives only $e^{-O(s^2)}$. Next round: C2 (weighted PCM theory).
 
-- 读了 CGMU 定理 3.1 的证明（引理 A.2：由 $d(\Lambda,\Delta)>0$ 得到一致边距，再用有限个分支取子列）。在我们的情形下，两步都失效：间断点稠密，分支可数无穷。
-- 把定理 R 抽象成定理 HPC：层级压缩 + 单侧压缩 + 加权分离。加权分离正是 $\mathrm D_0+\mathrm D_R$。
-- 放弃 C2：抽象化没有带来新的杠杆。下一轮：E2（结构与同余）。
+## Round 11 (2026-11-30, Route C2)
 
-## Round 12（2026-11-30，路线 E2）
+- Read CGMU Theorem 3.1 proof (Lemma A.2: $d(\Lambda, \Delta) > 0$ gives a uniform margin, then finiteness of branches extracts a subsequence). Both steps fail here: discontinuities are dense and branches are countably infinite.
+- Abstracted Theorem R into Theorem HPC: hierarchical contraction + one-sided contraction + weighted separation. Weighted separation is precisely $\mathrm D_0 + \mathrm D_R$.
+- Abandoned C2: abstraction yields no new leverage. Next round: E2 (structure and congruences).
 
-- 关键观察：从有理数 $r$ 反推的尾项 $T_i$ 自动是有理数，所以“$f(x)$ 有理 ⇒ 尾项有理”是空约束。E 纯粹是度量/动力学问题。
-- Cantor 集式的周期性论证失效：分母每步约乘以 $q_i/\gcd^2$，状态无穷多。
-- 数值：$q\le200$ 的候选，排除搜索的分支只活到深度 2 到 4，看不到同余规律。
-- 放弃 E2。剩余路线 C3、E4 的评估见本轮回复，等用户决定。
+## Round 12 (2026-11-30, Route E2)
 
-## Round 13（2026-11-30，方向 1：幽灵不动点）
+- Key observation: inverting a rational $r$ produces rational tails $T_i$ automatically, so "$f(x)$ rational $\implies$ tails rational" is a vacuous constraint. E is purely metric/dynamical.
+- Cantor-set periodicity arguments fail: denominators multiply by $\sim q_i/\gcd^2$ each step, giving infinitely many states.
+- Numerics: for $q \le 200$ candidates, exclusion branches die at depth 2–4 with no congruence pattern.
+- Abandoned E2. Assessments of remaining routes C3 and E4 reported to user.
 
-- 引理 G1：$f(\rho^\sigma)$ 是有理数 ⇔ $\rho=T-1/T$，$T$ 是有理数。
-- 引理 G2：幽灵方程 ⇔ $T=s/t$ 是显式整系数三次方程的根，因此必须 $t\mid c$ 且 $s\mid d$。
-- 数值：$t\le1200$ 共 817164 个候选，没有幽灵。整除条件同时成立的只有 12 个，三次方程都不成立。
-- 命题 G：幽灵与 $L$ 自己柱集链上的无理不动点互斥（由引理 S）。
-- 认识：失败模式里只有幽灵是精确方程；2-周期等由不等式决定，所以“换成等式”只能处理 $\mathrm D_0$。
+## Round 13 (2026-11-30, Direction 1: Ghost Fixed Points)
 
-## Round 14（2026-11-30，路线 W）
+- Lemma G1: $f(\rho^\sigma)$ is rational $\iff \rho = T - 1/T$ with $T$ rational.
+- Lemma G2: ghost equation $\iff T = s/t$ is a root of an explicit integer cubic, forcing $t \mid c$ and $s \mid d$.
+- Numerics: $t \le 1200$ gives 817,164 candidates, 0 ghosts; only 12 satisfy both divisibilities, none satisfy the cubic.
+- Proposition G: ghosts and irrational fixed points on $L$'s cylinder chain are mutually exclusive (by Lemma S).
+- Insight: among failure modes, only ghosts are exact equations; 2-cycles etc. are inequalities, so "switching to equations" only addresses $\mathrm D_0$.
 
-- 写成论文：`paper/main.tex`（英文，8 页）与 `paper/main-zh.tex`（中文，8 页），编译为 `A228993-en.pdf`、`A228993-zh.pdf`。格式与 A245212 相同。
-- 写论文时发现并修正：引理 C 在“深度为 1 的有理数 $x$”上需要单独处理（$f(x)=[3;3,a_1]$ 落在 $I(3,3)$，深度为 2），论文中已写全。
-- C3、E4 按第 12 轮的评估标为 ABANDONED。按停止条件 B，harness 停止：HARNESS_STOP: all routes done or abandoned; obstruction recorded in PROOF.md §5, §11 and paper §8.
+## Round 14 (2026-11-30, Route W)
 
-## Round 15（2026-12-01，路线 R3）
+- Wrote paper: `paper/main.tex` (English, 8 pages) and `paper/main-zh.tex` (Chinese, 8 pages), compiled to `A228993-en.pdf` and `A228993-zh.pdf`, matching A245212's format.
+- Caught and fixed while writing: Lemma C needs separate handling for depth-1 rationals ($f(x) = [3;3,a_1] \in I(3,3)$ of depth 2), fully written in the paper.
+- Marked C3 and E4 ABANDONED per Round 12 assessment. By Stop Condition B, harness stopped: `HARNESS_STOP: all routes done or abandoned; obstruction recorded in PROOF.md §5, §11 and paper §8.`
 
-- 写成 `PROOF12.md`（纯手算，无 D 型丢番图条件）：$(3/2,2)\setminus\mathbb Q$ 1 步入 $[53/38,129/91]\subset(4/3,3/2)$；$(1,4/3)\setminus\mathbb Q$ 由精确不变尾项区间 $[3/2,2]$ 得 1 步入 $(3/2,5/3)$、2 步入 $(4/3,3/2)$；整个 $(4/3,3/2)\setminus\mathbb Q$ 自映射且严格收缩 $\le 55/348 < 1/6$，渐近收缩比精确为 $1/20$（命题 12.4）。
-- 证明 $(1,2)$ 版 E-loc（$1/(T_{i+1}T_\rho) < 15/32 < 1/2 \implies |\delta_{m+1}|\ge \frac{2}{17}|c_{m+1}-\rho|>0$），隔离有理点（低深度 $[1;2,N]\to 19/13$ 不收缩，$f^3(10/7)>3/2$ 跳出吸引盆）。
-- 新增 `verify12.py`（3.7s 全过）与 `rigorous12.py`（26s 全过：区间算术复核三情形 + $(1,2)$ 版 E-fin 排除 $q\le 200$ 全部 366 个包络内有理数，10 个用到 E-loc）。R3 标为 DONE。
+## Round 15 (2026-12-01, Route R3)
 
-## Round 16（2026-12-01，路线 R1）
+- Wrote `PROOF12.md` (pure hand proof, no D-type Diophantine condition): $(3/2, 2)\setminus\mathbb Q$ enters $[53/38, 129/91] \subset (4/3, 3/2)$ in 1 step; $(1, 4/3)\setminus\mathbb Q$ uses the exact invariant tail interval $[3/2, 2]$ to enter $(3/2, 5/3)$ in 1 step and $(4/3, 3/2)$ in 2 steps; all of $(4/3, 3/2)\setminus\mathbb Q$ maps into itself with strict contraction $\le 55/348 < 1/6$ and exact asymptotic ratio $1/20$ (Proposition 12.4).
+- Proved $(1,2)$ E-loc ($1/(T_{i+1}T_\rho) < 15/32 < 1/2 \implies |\delta_{m+1}| \ge \frac{2}{17}|c_{m+1} - \rho| > 0$) and isolated rationals (low-depth $[1;2,N] \to 19/13$ does not contract, $f^3(10/7) > 3/2$ escapes the basin).
+- Added `verify12.py` (3.7 s, all pass) and `rigorous12.py` (26 s, all pass: interval-arithmetic check of all three cases + $(1,2)$ E-fin excluding all 366 in-enclosure rationals with $q \le 200$, 10 using E-loc). Marked R3 DONE.
 
-- 步骤 1 正产出：仅从 $[3;3]$ 纯递推 $a_{s+1}=\lfloor\hat\zeta_{s+1}\rfloor$ 生成 300 项与 $L^*$ 零错位完全一致（最小整数距离 $0.002081$，$s=116$）；已在 `verify.py` 新增前 80 项纯递推检查。
-- 精确双层分析：虽然对固定 $w_s$ 人为改大 $a_{s+1}$ 立刻翻侧，但若 $L=f(L)$ 真实出现极大偏商 $N\gg L^{2s}$，则 $T_{s+1}(L)=T_{r_{s+1}}+O(N^{-2}q_s^{-2})$，导致 $L-w_s$ 与 $w_{s+1}-w_s$ 的 $-\alpha_s|r_{s+1}-r_s|$ 主项精确抵消，第 $s+1$ 层完全自洽、无矛盾。
-- 触发放弃判据，R1 标为 ABANDONED → 转 R2。
+## Round 16 (2026-12-01, Route R1)
 
-## Round 17（2026-12-01，路线 R2）
+- Step 1 positive output: pure recursion $a_{s+1} = \lfloor\hat\zeta_{s+1}\rfloor$ from $[3;3]$ matches $L^*$ for 300 terms with 0 mismatches (min distance to an integer $0.002081$ at $s = 116$); added 80-term pure recursion check to `verify.py`.
+- Exact two-level analysis: although artificially inflating $a_{s+1}$ for fixed $w_s$ immediately flips sides, if $L = f(L)$ genuinely had a huge partial quotient $N \gg L^{2s}$, then $T_{s+1}(L) = T_{r_{s+1}} + O(N^{-2}q_s^{-2})$, causing the leading $-\alpha_s |r_{s+1} - r_s|$ terms of $L - w_s$ and $w_{s+1} - w_s$ to cancel exactly, leaving level $s+1$ completely self-consistent.
+- Abandonment criterion triggered; R1 marked ABANDONED → switch to R2.
 
-- 1200 位精度迭代算出 $L_2, L_3, L_4, L_5$（验证 $|f(L)-L|=0$ 达 1000+ 位）。
-- 1000 位 PSLQ（系数上界 $10^{12}$）：$L_3$ 与 $T_{L_3}$ 均无次数 $\le 12$ 代数关系；与 15 个线性无关常见常数（$\text{Lévy},\pi,\pi^2,e,\log2,\log3,\zeta(3),\gamma,\sqrt2,\sqrt3,\sqrt5,\sqrt{13}$ 等）无线性关系；450 位 PSLQ 亦排除 $\log L_3,\exp L_3,1/L_3$ 及跨区间 $L_2..L_5$ 的线性/倒数/二次关系。
-- 触发放弃判据，R2 标为 ABANDONED。
+## Round 17 (2026-12-01, Route R2)
 
-## Round 18（2026-12-01，路线 R4 + 单射性加强）
+- Computed $L_2, L_3, L_4, L_5$ to 1200-digit precision (verified $|f(L)-L| = 0$ to 1000+ digits).
+- 1000-digit PSLQ (`maxcoeff` $10^{12}$): neither $L_3$ nor $T_{L_3}$ satisfies any algebraic relation of degree $\le 12$; no linear relation with 15 linearly independent standard constants ($\text{Lévy}, \pi, \pi^2, e, \log 2, \log 3, \zeta(3), \gamma, \sqrt2, \sqrt3, \sqrt5, \sqrt{13}$, etc.); 450-digit PSLQ also ruled out $\log L_3, \exp L_3, 1/L_3$ and cross-interval linear/reciprocal/quadratic relations among $L_2..L_5$.
+- Abandonment criterion triggered; R2 marked ABANDONED.
 
-- 证明命题 Inj：$f$ 在 $X=(3,4)\setminus\mathbb Q$ 上全局严格单射（$|\Delta T_k|\ge\frac34|\Delta c_k|>0$），推论：定理 R′ 在 $(3,4)$ 上对**余可数集（测度 1）**成立而无需条件 E；同法在 $(1,2)$ 上证得 $(4/3,2)$ 除至多可数点外**无条件**收敛到 $3/2^-$（写入 `PROOF12.md` 推论 12.5）。
-- 证明引理 G3（单侧偏置符号：$f(x)<f(\rho^\sigma)$ 对所有 $x\in I(b_\sigma)\cap X$ 严格成立）与定理 G4（结合命题 Inj 与定理 A1：任何左侧幽灵 $f(\rho^-)=\rho$ 必落在 $C_{245}$ 内，故分母 $q\ge q_{245}(L^*)>8.2\times10^{132}$）。已在 `verify.py` 新增 G3 与 Inj 检查并通过。
-- `ghost_search_fast.c`（128-bit 模筛，与 `ghost_search.py` 在 $t\le500$ 逐字一致）扫完 $t\le10^4$ 共 $56{,}739{,}466$ 个候选：37 个同时满足 $s\mid d$ 且 $t\mid c$，任意精度检验三次方程全非零（0 个幽灵）。碰撞数符合随机预期，无一般同余障碍，R4 标为 ABANDONED（保留定理 G4）。
+## Round 18 (2026-12-01, Route R4 + Injectivity Strengthening)
 
-## Round 19（2026-12-01，路线 R5）
+- Proved Proposition Inj: $f$ is globally strictly injective on $X = (3,4)\setminus\mathbb Q$ ($|\Delta T_k| \ge \frac34 |\Delta c_k| > 0$); corollary: Theorem R′ holds on a **co-countable (measure-1) subset** of $(3,4)$ without Condition E; the same method on $(1,2)$ proves **unconditional** convergence to $3/2^-$ for all but countably many points in $(4/3, 2)$ (added as Corollary 12.5 in `PROOF12.md`).
+- Proved Lemma G3 (one-sided bias sign: $f(x) < f(\rho^\sigma)$ strictly for all $x \in I(b_\sigma) \cap X$) and Theorem G4 (combining Proposition Inj with Theorem A1: any left ghost $f(\rho^-) = \rho$ must lie in $C_{245}$, forcing denominator $q \ge q_{245}(L^*) > 8.2\times 10^{132}$). Added G3 and Inj checks to `verify.py` (passing).
+- `ghost_search_fast.c` (128-bit modular sieve, verified identical to `ghost_search.py` for $t \le 500$) scanned all $56{,}739{,}466$ candidates for $t \le 10^4$: 37 satisfied both $s \mid d$ and $t \mid c$, all non-zero in arbitrary-precision cubic check (0 ghosts). Hit count matches random collision rate with no general congruence obstruction; R4 marked ABANDONED (retaining Theorem G4).
 
-- 在 `PROOF.md` §14 给出所有 $n\ge2$ 区间 $(n,n+1)$ 的统一显式常数：引理 A($n$)、S($n$)、E-meas($n$)、E-loc($n$)、G3($n$)、全局单射 Inj($n$)（$|\Delta T_k|\ge\frac{n^2-3}{n^2-1}|\Delta c_k|>0$）。
-- 证明命题 U1：在全体正区间 $(n,n+1)$（$n\ge1$）中，深度为 1 的幽灵不动点有且仅有 $(1,2)$ 内的 $3/2=[1;2]$（由 $a_1-n=2/a_1$ 唯一解得 $a_1=2, n=1$）。R5 标为 DONE。
+## Round 19 (2026-12-01, Route R5)
 
-## Round 20（2026-12-01，路线 R3 升级：全区间 $(1,2)$ 全局单射与无条件测度 1 定理）
+- Added unified explicit constants for all intervals $(n, n+1)$ ($n \ge 2$) in `PROOF.md` §14: Lemmas A($n$), S($n$), E-meas($n$), E-loc($n$), G3($n$), global injectivity Inj($n$) ($|\Delta T_k| \ge \frac{n^2-3}{n^2-1}|\Delta c_k| > 0$).
+- Proved Proposition U1: across all positive intervals $(n, n+1)$ ($n \ge 1$), $3/2 = [1;2]$ in $(1,2)$ is the unique depth-1 ghost fixed point (from $a_1 - n = 2/a_1$, unique solution $a_1 = 2, n = 1$). Marked R5 DONE.
 
-- 证明定理 12.5：$f$ 在整个 $X_1=(1,2)\setminus\mathbb Q$ 上全局严格单射（三主分支像集 $[53/38,129/91]$、$(3077/2088,3/2)$、$(3/2,5/3)$ 两两不交；对 $(1,4/3)$ 利用 $S_{N+1}=5+(2N+1)/(N+2)^2>5 \implies T_i>\varphi$，同分支由同号交替级数得 $|\Delta T_k|\ge(1-2/\sqrt5)|\Delta c_k|>0$，异分支由 $1+3/\sqrt5<\varphi^2$ 严格分离）。
-- 推论 12.6：**不依赖 D 也不依赖 E**，整个区间 $(1,2)$ 除至多可数集外（全 Lebesgue 测度 1）无条件满足 $f^n(x)\to 3/2^-$（渐近比 $1/20$）。
-- 发现 $(1,2)$ 有理深度跌落反例 $77/53=[1;2,4,1,4]\mapsto 130/87=[1;2,43]$（深度 $4\to2$，$q\le250$ 内共 29 个跌落例），确证去除剩余可数例外集本质上等价于 $(1,2)$ 版条件 E。已在 `verify12.py` 追加全部校验。
+## Round 20 (2026-12-01, Route R3 Upgrade: Global Injectivity on All of $(1,2)$ and Unconditional Measure-1 Theorem)
+
+- Proved Theorem 12.5: $f$ is globally strictly injective on all of $X_1 = (1,2)\setminus\mathbb Q$ (the three main branch images $[53/38, 129/91]$, $(3077/2088, 3/2)$, $(3/2, 5/3)$ are pairwise disjoint; on $(1, 4/3)$, $S_{N+1} = 5 + (2N+1)/(N+2)^2 > 5 \implies T_i > \varphi$, giving $|\Delta T_k| \ge (1 - 2/\sqrt5)|\Delta c_k| > 0$ within a branch via same-sign alternating series, and strict separation across branches via $1 + 3/\sqrt5 < \varphi^2$).
+- Corollary 12.6: **with neither D nor E**, all but at most countably many $x$ in the entire interval $(1,2)$ (full Lebesgue measure 1) unconditionally satisfy $f^n(x) \to 3/2^-$ (asymptotic ratio $1/20$).
+- Found a rational depth-drop counterexample in $(1,2)$: $77/53 = [1;2,4,1,4] \mapsto 130/87 = [1;2,43]$ (depth $4 \to 2$, with 29 drop examples for $q \le 250$), confirming that removing the remaining countable exceptional set is essentially equivalent to $(1,2)$ Condition E. Added all checks to `verify12.py`.

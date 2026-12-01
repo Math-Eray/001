@@ -1,34 +1,34 @@
 #!/usr/bin/env python3
 """
-路线 A1：用严格区间算术把链条件推到更深的层（计算机辅助，无条件）。
+Route A1: push the chain condition to deeper levels using rigorous interval arithmetic (computer-assisted, unconditional).
 
-记 A_n = f^n(X)。我们构造一列有限个区间的并 S_n，使得 A_n ⊂ S_n：
-  * S_1 = verify_rigorous.py 步骤 1 的 f(X) 外包络；
-  * 由 S_n 得到 S_{n+1}：覆盖 S_n 中的**所有**实数（A_n 里可能含有理数，这一点由引理 E 是否成立决定，这里不假设）：
-      - 块 P = (前缀 p，长度 k+1；区间 J)。P 中的无理点，以及深度 ≥ k+2 的有理点：
-            T_{k+1} ∈ 不变区间[lo + 1/T_max, hi + 1/T_min]（下界里有 1/T_{k+2}，T_{k+2} ≥ lo）；
-            f = G(c_0..c_k, T_{k+1})，用区间算术求值。
-      - 深度恰为 k 或 k+1 的有理点（[p] 本身，以及 [p, j]）：逐个精确计算 f 的值，作为单点加入。
-        若这样的单点落在主簇之外，就用 exclude_eloc 证明该有理数 ∉ f(X)（于是 ∉ A_n，n≥1），从而丢掉它。
-        如果某个块里这样的有理数有无穷多个（S_n 在 [p] 附近聚集），就继续细分这个块。
-  * 输出每一层 S_n 凸包的直径，以及凸包两端连分数的公共前缀长度 d_n
-    （即 S_n ⊂ C_{d_n}，所以 A_n ⊂ C_{d_n}）。
+Let A_n = f^n(X). We construct finite unions of intervals S_n such that A_n subset S_n:
+  * S_1 = outer enclosure of f(X) from Step 1 of verify_rigorous.py;
+  * S_{n+1} from S_n: cover **all** real numbers in S_n (A_n might contain rationals unless Lemma E holds; we do not assume E):
+      - Piece P = (prefix p of length k+1, interval J). For irrationals in P and rationals of depth >= k+2:
+            T_{k+1} lies in the invariant interval [lo + 1/T_max, hi + 1/T_min] (lower bound uses 1/T_{k+2} with T_{k+2} >= lo);
+            f = G(c_0..c_k, T_{k+1}) is evaluated in interval arithmetic.
+      - Rationals of exact depth k or k+1 ([p] and [p, j]): evaluate f exactly and add as singletons.
+        If such a singleton lies outside the main cluster, prove it is not in f(X) via exclude_eloc (hence not in A_n for n>=1) and drop it.
+        If a piece contains infinitely many such rationals (S_n accumulates near [p]), subdivide the piece further.
+  * Output the diameter of conv(S_n) at each level and the common CF prefix depth d_n of its endpoints
+    (so S_n subset C_{d_n}, hence A_n subset C_{d_n}).
 
-结论形式：对所有 x ∈ X 和 n ≤ N，f^n(x) ∈ C_{d_n}，且 diam A_n ≤ diam S_n。
+Conclusion form: for all x in X and n <= N, f^n(x) in C_{d_n} and diam A_n <= diam S_n.
 
-运行：python3 chain_rigorous.py [N=6]
+Run: python3 chain_rigorous.py [N=8]
 """
 import sys, time, math
 from fractions import Fraction as Fr
 from mpmath import iv, mpf, mp
 
 SRC = open(__file__.replace("chain_rigorous.py", "verify_rigorous.py")).read().split("ok = True")[0]
-exec(SRC)          # 复用 Piece / enclosure / exclude 等定义（见 verify_rigorous.py）
+exec(SRC)          # Reuse Piece / enclosure / exclude definitions from verify_rigorous.py
 
 def tail_box(lo, hi, rational):
-    """覆盖 verify_rigorous.py 中迭代 40 次的版本：直接用不变区间的精确不动点。
-    Ψ([a,b]) = [lo+1/b, hi+1/a] 从 [lo, hi+1/lo] 出发单调收缩，极限是 Ψ 的不动点：
-    b* = (hi + sqrt(hi^2 + 4 hi/lo))/2，a* = lo + 1/b*。真实取值范围包含在每个迭代里，因而包含在 [a*, b*] 里。"""
+    """Override the 40-iteration version in verify_rigorous.py with the exact fixed point of the invariant interval.
+    Psi([a,b]) = [lo+1/b, hi+1/a] shrinks monotonically from [lo, hi+1/lo] to its fixed point:
+    b* = (hi + sqrt(hi^2 + 4 hi/lo))/2, a* = lo + 1/b*. The true range lies in every iterate, hence in [a*, b*]."""
     L_, H_ = ivq(lo), ivq(hi)
     if rational:
         return iv.mpf([L_.a, (H_ + 1 / L_).b])
@@ -37,7 +37,7 @@ def tail_box(lo, hi, rational):
     return iv.mpf([a.a, b.b])
 
 def exclude_eloc(r, maxn=200000):
-    """r ∉ f(X) 的严格证明（与 verify_rigorous.py 步骤 4 相同，含引理 E-loc）"""
+    """Rigorous proof that r not in f(X) (same as verify_rigorous.py Step 4, including Lemma E-loc)."""
     from math import isqrt
     def onesided_rational_limit(pc):
         rho = cf_value(pc.p); m2 = rho.numerator ** 2 + 4 * rho.denominator ** 2; m = isqrt(m2)
@@ -58,7 +58,7 @@ def exclude_eloc(r, maxn=200000):
 def lo_(x): return mp.make_mpf(x._mpi_[0])
 def hi_(x): return mp.make_mpf(x._mpi_[1])
 
-def frac_le(fr, x):   # Fraction ≤ mpf x（严格比较：用区间）
+def frac_le(fr, x):   # Fraction <= mpf x (rigorous interval comparison)
     return ivq(fr).b <= x
 
 def in_set(r, S):
@@ -70,21 +70,21 @@ def meets_set(xr, S):
     return any(not (hi < a or lo > b) for a, b in S)
 
 def boundary_rationals_in(p, jmin, S, JCAP=10**7):
-    """[p, j] (j ≥ jmin) 中落在 S 里的那些；若 S 含 [p] 附近任意小的邻域（无穷多个），返回 None"""
+    """Rationals [p, j] (j >= jmin) lying in S; returns None if S contains an arbitrarily small neighborhood of [p]."""
     c = convergents(p); P_, Q_ = c[-1].numerator, c[-1].denominator
     P0, Q0 = (c[-2].numerator, c[-2].denominator) if len(c) >= 2 else (1, 0)
     rho = Fr(P_, Q_)
-    if in_set(rho, S):   # S 包含 [p] 本身 → 附近的 [p,j] 有无穷多个落在 S 中（保守判断）
+    if in_set(rho, S):   # S contains [p] itself -> infinitely many nearby [p,j] lie in S (conservative)
         return None
     out = []
-    # 直接枚举：j 从 jmin 开始，值单调趋向 rho；一旦越过 S 的所有区间且远离，就停
+    # Direct scan from jmin: values approach rho monotonically; stop once past all intervals of S
     j = jmin; misses = 0
     while j < JCAP:
         v = Fr(P_ * j + P0, Q_ * j + Q0)
         if in_set(v, S): out.append(v); misses = 0
         else: misses += 1
         if misses > 64:
-            # 跳跃式检查：距离 rho 的值以 ~1/j 收敛；用倍增步长检查是否还会再落入 S
+            # Doubling check: distance to rho decays ~1/j; probe with doubling steps for any further hit
             jj = j * 2; hit = False
             while jj < JCAP:
                 if in_set(Fr(P_ * jj + P0, Q_ * jj + Q0), S): hit = True; break
@@ -105,17 +105,17 @@ def common_prefix_depth(a, b, dps):
         return out
     A, B = cfl(a), cfl(b); k = 0
     while k < min(len(A), len(B)) and A[k] == B[k]: k += 1
-    return k - 1, A[:k]          # 深度 d：共享 a_0..a_d
+    return k - 1, A[:k]          # Depth d: shared partial quotients a_0..a_d
 
 def enclosure_deep(pc):
-    """P 中无理点以及深度 ≥ k+2 的有理点：T_{k+2} ∈ [lo, hi+1/lo]，所以 T_{k+1} ∈ [lo + 1/(hi+1/lo), hi + 1/lo]"""
+    """Irrationals in P and rationals of depth >= k+2: T_{k+2} in [lo, hi+1/lo], so T_{k+1} in [lo + 1/(hi+1/lo), hi + 1/lo]."""
     L_, H_ = ivq(pc.J[0]), ivq(pc.J[1])
     T = iv.mpf([(L_ + 1 / (H_ + 1 / L_)).a, (H_ + 1 / L_).b])
     return G_box(convergents(pc.p), T)
 
 def split_geo(pc, M):
-    """几何细分：尾组 a_{k+1} ≥ M 分成 [M,2M) 一段 + a ≥ 2M；一段 [M,M2) 二分，直到单个偏商。
-    段的 J = hull([p,M],[p,M2])，包含 a_{k+1}∈[M,M2) 的点的所有 c_j (j>k)。"""
+    """Geometric subdivision: split tail a_{k+1} >= M into [M, 2M) + a >= 2M; bisect [M, M2) down to single partial quotients.
+    A range piece has J = hull([p,M], [p,M2]), containing all c_j (j>k) for points with a_{k+1} in [M, M2)."""
     if pc.tail is None: return pc.children(M)
     p = pc.p
     if isinstance(pc.tail, tuple):
@@ -134,7 +134,7 @@ def step(S, tol, excluded, M=12, maxpieces=400000, rationals=False):
     while stack:
         pc = stack.pop(); n += 1
         if n > maxpieces: raise RuntimeError("piece budget")
-        if PROGRESS and n % 100 == 0: print(f"   … {n} 块, 栈 {len(stack)}, 前缀长 {len(pc.p)}, tail={pc.tail if not isinstance(pc.tail,int) or pc.tail<10**6 else '2^%d'%pc.tail.bit_length()}, 末项 {pc.p[-3:]}, {time.time()-T0:.0f}s", flush=True)
+        if PROGRESS and n % 100 == 0: print(f"   ... {n} pieces, stack {len(stack)}, prefix len {len(pc.p)}, tail={pc.tail if not isinstance(pc.tail,int) or pc.tail<10**6 else '2^%d'%pc.tail.bit_length()}, last {pc.p[-3:]}, {time.time()-T0:.0f}s", flush=True)
         if not meets_set(pc.xrange(), S): continue
         if rationals:
             s = pc.special()
@@ -158,16 +158,16 @@ def step(S, tol, excluded, M=12, maxpieces=400000, rationals=False):
 def main(N):
     global T0
     t0 = time.time(); T0 = t0; iv.dps = 60
-    # 引理 C（对所有点成立，包括有理点）：A_2 ⊂ [3.27465, 3.28324]；用其中的精确有理端点
-    S = [(ivq(Fr(465, 142)).a, ivq(Fr(2643, 805)).b)]     # 465/142 = 3+1/(10/3+4/13)，2643/805 = 3+1/(13/4+16/57)
+    # Lemma C (holds for all points including rationals): A_2 subset [3.27465, 3.28324] with exact rational endpoints
+    S = [(ivq(Fr(465, 142)).a, ivq(Fr(2643, 805)).b)]     # 465/142 = 3+1/(10/3+4/13), 2643/805 = 3+1/(13/4+16/57)
     excluded = set(); report = []
     hull = S[0]
     d, pre = common_prefix_depth(lo_(hull[0]), hi_(hull[1]), 60)
-    print(f"n=2: S = [465/142, 2643/805]（引理 C）, 公共深度 d={d}", flush=True)
+    print(f"n=2: S = [465/142, 2643/805] (Lemma C), common depth d={d}", flush=True)
     for n in range(2, N):
         mp.dps = iv.dps
         diam = hi_(hull[1]) - lo_(hull[0])
-        # 以引理 A 预测的下一层直径 ε_d 为尺度来设精度：tol = 1e-3·ε_d
+        # Set precision using the next-level diameter eps_d predicted by Lemma A: tol = 1e-3 * eps_d
         Pp, Qp = [pre[0]], [1]; pm, qm = 1, 0
         for t in pre[1:]:
             Pp.append(t * Pp[-1] + pm); Qp.append(t * Qp[-1] + qm); pm, qm = Pp[-2], Qp[-2]
@@ -190,23 +190,23 @@ def main(N):
         S = union(main_ + keep)
         hull = (min(a for a, b in S), max(b for a, b in S))
         d, pre = common_prefix_depth(lo_(hull[0]), hi_(hull[1]), iv.dps)
-        # 严格检查：S 的凸包落在闭柱集 I(pre) 内（端点用精确分数）
+        # Rigorous check: conv(S) lies inside the closed cylinder I(pre) (exact rational endpoints)
         e1 = cf_value(pre); e2 = cf_value(pre[:-1] + [pre[-1] + 1]); clo, chi = min(e1, e2), max(e1, e2)
-        assert ivq(clo).b <= hull[0] and hull[1] <= ivq(chi).a, "凸包不在所声称的柱集内"
-        print(f"n={n+1}: diam S ≤ {iv.nstr(iv.mpf(hull[1]-hull[0]),3)}, 公共深度 d={d}, 段数 {len(S)}, 块 {npcs}, "
-              f"有理单点 {len(points)}（排除 {len(drop)}, 未排除且在主簇外 {len(fail)}）, {time.time()-t0:.0f}s", flush=True)
+        assert ivq(clo).b <= hull[0] and hull[1] <= ivq(chi).a, "convex hull outside claimed cylinder"
+        print(f"n={n+1}: diam S <= {iv.nstr(iv.mpf(hull[1]-hull[0]),3)}, common depth d={d}, intervals {len(S)}, pieces {npcs}, "
+              f"rational singletons {len(points)} (excluded {len(drop)}, unexcluded outside main {len(fail)}), {time.time()-t0:.0f}s", flush=True)
         report.append((n + 1, hull[1] - hull[0], d, fail))
         if fail:
-            print("   未能排除的有理点:", [str(x) for x in fail[:5]]); break
+            print("   unexcluded rationals:", [str(x) for x in fail[:5]]); break
     return report
 
 PROGRESS = False
-RATIONALS = False   # False：只跟踪“前 n-1 次迭代都是无理数”的轨道（不依赖引理 E）
+RATIONALS = False   # False: track only orbits whose first n-1 iterates are irrational (independent of Lemma E)
 if __name__ == "__main__":
     N = int(sys.argv[1]) if len(sys.argv) > 1 else 8
     rep = main(N)
     ds = [r[2] for r in rep]
-    print("\nA1 结论（计算机辅助，严格）：对所有 x∈X，只要 f(x),…,f^{n-1}(x) 都是无理数，就有 f^n(x) ∈ C_{d_n}；"
-          "并且任意两条这样的轨道满足 |f^n(x)-f^n(y)| ≤ diam S_n。")
+    print("\nA1 conclusion (computer-assisted, rigorous): for all x in X, whenever f(x),...,f^{n-1}(x) are irrational, f^n(x) in C_{d_n};"
+          " and any two such orbits satisfy |f^n(x)-f^n(y)| <= diam S_n.")
     for r in rep:
-        print(f"   n={r[0]}: d_n={r[2]}, diam S_n ≤ {mp.nstr(hi_(r[1]) if hasattr(r[1], '_mpi_') else r[1], 3)}")
+        print(f"   n={r[0]}: d_n={r[2]}, diam S_n <= {mp.nstr(hi_(r[1]) if hasattr(r[1], '_mpi_') else r[1], 3)}")
