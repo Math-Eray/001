@@ -134,11 +134,11 @@ P1、P2 是“保底”路线，在 R 系列卡住时穿插着做。
 ## 4. 路线状态表（harness 读写）
 
 ```
-ROUTE2 R3: OPEN
+ROUTE2 R3: DONE (round 15: pure hand proof in PROOF12.md — all irrational-staying orbits in (1,2) enter (4/3,3/2) in <=2 steps and contract by <=55/348, asymptotic ratio 1/20; (1,2) E-loc proved + E-fin q<=200 via rigorous12.py; rational-hit isolated as (1,2)-E)
 ROUTE2 P1: OPEN
-ROUTE2 R1: OPEN
+ROUTE2 R1: ABANDONED (round 16: pure recursion from [3,3] matches L* for 300 terms with 0 mismatches, but for a true huge a_{s+1}=N>>L^{2s}, w_{s+1}-w_s and L-w_s cancel to leading order so layer s+1 stays completely self-consistent) -> R2
 ROUTE2 P2: OPEN
-ROUTE2 R4: OPEN
-ROUTE2 R2: OPEN
-ROUTE2 R5: OPEN
+ROUTE2 R4: ABANDONED (round 18: Theorem G4 excludes ALL left ghosts for q < q_245 ≈ 8.2e132 via global injectivity + Lemma G3 + Theorem A1; C modular sieve verified 0 ghosts among 56.7M candidates for t<=10000; 37 simultaneous s|d & t|c hits match random collision rate, no arithmetic obstruction for right ghosts)
+ROUTE2 R2: ABANDONED (round 17: 1000-dps PSLQ with maxcoeff=10^12 found no algebraic relation of deg<=12 for L3 or T_L3 and no linear relation with 15 standard constants; 450-dps PSLQ found no log/exp or cross-interval linear/quadratic/reciprocal relations among L2..L5)
+ROUTE2 R5: DONE (round 19: unified n>=2 formulas in PROOF.md §14 for Lemmas A(n), S(n), E-meas(n), E-loc(n), G3(n), global injectivity Inj(n), and Prop U1 proving 3/2 in (1,2) is the unique depth-1 ghost across all positive intervals (n,n+1))
 ```

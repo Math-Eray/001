@@ -294,6 +294,29 @@ for s_ in range(1, 81):
     zhat = (1 / (Q[s_] * abs(w_ - r_)) - Q[s_ - 1]) / Q[s_]
     if int(mp.floor(zhat)) != aL[s_ + 1]: miss.append(s_)
 check("命题 C1: s=1..80 时 a_{s+1}(L) = ⌊ζ̂_{s+1}⌋（由 f(r_s^σ) 显式算出）", not miss, "不一致的 s: " + str(miss[:10]))
+# Round 16（路线 R1 步骤 1）：仅从 [3,3] 出发纯递推生成 L 的前 80 个偏商（不依赖 L*）
+gen_ = [3, 3]
+for s_ in range(1, 81):
+    Pg_, Qg_ = pq(gen_); cg_ = [mpf(x) / y for x, y in zip(Pg_, Qg_)]; rg_ = cg_[-1]
+    Trg_ = (rg_ + sqrt(rg_ * rg_ + 4)) / 2; wg_ = G(cg_[:-1] + [rg_ + 1 / Trg_])
+    zh_ = (1 / (Qg_[-1] * abs(wg_ - rg_)) - Qg_[-2]) / Qg_[-1]
+    gen_.append(int(mp.floor(zh_)))
+check("路线 R1: 仅从 [3,3] 纯递推生成前 80 项与 L* 完全一致", gen_ == aL[:len(gen_)],
+      f"一致长度 {len(gen_)}")
+# Round 17-18（命题 Inj 与引理 G3）：全局单射性与单侧偏置符号 f(x) < f(ρ^σ)
+random.seed(11); g3_bad = 0; inj_min = mpf(10)
+for _ in range(150):
+    m_ = random.randint(1, 6); b_ = [3] + [random.randint(1, 5) for _ in range(m_)]
+    Pp, Qq = pq(b_); c_ = [mpf(x) / y for x, y in zip(Pp, Qq)]; rho = c_[-1]
+    Tr = (rho + sqrt(rho * rho + 4)) / 2; w_ = G(c_[:-1] + [Tr])
+    N_ = random.choice([1, 2, 5, 30])
+    z1 = from_cf(b_ + [N_] + [random.randint(1, 6) for _ in range(25)], tail=sqrt(2) + 1)
+    if not (f(z1) < w_): g3_bad += 1
+    z2 = from_cf(b_ + [N_ + random.choice([1, 2, 5])] + [random.randint(1, 6) for _ in range(25)], tail=sqrt(3) + 1)
+    if f(z1) == f(z2): inj_min = mpf(0)
+    else: inj_min = min(inj_min, abs(f(z1) - f(z2)))
+check("引理 G3: 150 个随机 (ρ,σ,x∈I(b_σ)) 均严格满足 f(x) < f(ρ^σ)", g3_bad == 0, f"反例数 {g3_bad}")
+check("命题 Inj: 150 对不同无理点均满足 f(x) ≠ f(y)", inj_min > 0, "最小 |Δf| " + mp.nstr(inj_min, 3))
 print("     L 的前 40 个偏商:", aL[:40])
 print("     max a_k (k<150):", max(aL[1:150]))
 
