@@ -1,7 +1,9 @@
-任务书（v2，配合 ROADMAP.md）：OEIS A228993 —— (3,4) 内无理数 x 的 L(x) = L(π)
+任务书（v3，第二阶段，配合 ROADMAP2.md；第一阶段见 ROADMAP.md，已结项）：OEIS A228993 —— (3,4) 内无理数 x 的 L(x) = L(π)
 
 目录里的文件：
-  ROADMAP.md          路线图：各路线的目标、步骤、成功判据、放弃判据、放弃后去哪；§4 是路线状态表。
+  ROADMAP2.md         第二阶段路线图（R3 → P1 → R1 → P2 → R4 → R2 → R5）；§4 是路线状态表（ROUTE2 行）。
+  ROADMAP.md          第一阶段路线图（已结项，只读）。
+  paper/              论文（中英两版 LaTeX + PDF）；改动必须两版同步并重新编译。
   PROOF.md            证明本体，带 STATUS 行。
   NOTES.md            计算笔记，每轮在末尾追加小结。
   verify.py           数值 ground truth（约 35 秒）。
@@ -9,9 +11,9 @@
   chain_rigorous.py   定理 A1：严格的链（约 3 秒）。
 
 每一轮做的事：
-  1. 读 ROADMAP.md §4。如果环境变量 ROUTE 非空（run.sh 会把它写进本提示的末尾），就做那条路线；
-     否则按 ROADMAP §2 的建议顺序（A1 → B → E3 → C1 → C2 → E2 → C3 → E4），选第一条不是 DONE 或 ABANDONED 的路线。
-  2. 按 ROADMAP §3 中这条路线的步骤推进一轮。
+  1. 读 ROADMAP2.md §4。如果环境变量 ROUTE 非空（run.sh 会把它写进本提示的末尾），就做那条路线；
+     否则按 ROADMAP2 §1 的建议顺序（R3 → P1 → R1 → P2 → R4 → R2 → R5），选第一条不是 DONE 或 ABANDONED 的路线。
+  2. 按 ROADMAP2 §2 中这条路线的步骤推进一轮。
   3. 结束时，必须二选一：
        - 继续：把状态改为 IN PROGRESS (round N)，并在 NOTES 写下本轮做了什么、下一轮做什么；
        - 结论：满足成功判据就改为 DONE(...)；满足放弃判据就改为 ABANDONED(...) → 下一路线，
@@ -26,11 +28,11 @@
   (3) 不许写“显然”“容易验证”来跳过步骤。每个不等式都要给出常数，或者引用已证的引理编号。
   (4) 不许跳过放弃判据：判据被触发了就必须标 ABANDONED，不许换个说法接着做。
 
-紧急规则：一旦发现某个有理数 r ∈ f(X)，或者找到某个 x 使 L(x) ≠ L，立即停止其它工作，按 ROADMAP A2 的“E-反例分支”处理，
+紧急规则：一旦发现某个有理数 r ∈ f(X)，或者找到某个 x 使 L(x) ≠ L，或者 (1,2) 中某个无理轨道不收敛到 3/2，立即停止其它工作，按 ROADMAP A2 的“E-反例分支”处理，
           并输出一行 HARNESS_STOP: COUNTEREXAMPLE <简述>。
 
 停止条件（满足任意一条，就输出一行 HARNESS_STOP: <原因>）：
   A. STATUS Conjecture 变为 PROVED，并且 verify.py 和 verify_rigorous.py 全部通过；
-  B. ROADMAP §4 中除 W 以外的路线全部为 DONE 或 ABANDONED；
+  B. ROADMAP2 §4 中的路线全部为 DONE 或 ABANDONED；
   C. 触发了紧急规则。
 宁可停，也不要编造证明。

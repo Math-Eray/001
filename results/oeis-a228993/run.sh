@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# 用法: ./run.sh [轮数，默认 3]          例如 ROUTE=A1 ./run.sh 3 可以强制走某条路线（路线见 ROADMAP.md）
+# 用法: ./run.sh [轮数，默认 3]          例如 ROUTE=R3 ./run.sh 3 可以强制走某条路线（路线见 ROADMAP2.md）
+#       LEAN=1 ./run.sh 2           每轮结束时额外跑 lake build（P2 路线用）
 # 依赖: python3 + mpmath；Claude Code CLI (`claude`) 已登录，或者在 .env 里提供 ANTHROPIC_API_KEY。
 # .env 查找顺序: $HARNESS_ENV > ./.env > ~/workspace/claude-harness/.env （.env 已被 .gitignore 忽略，不会进仓库）
 set -euo pipefail
@@ -16,14 +17,14 @@ for ((i=1; i<=ROUNDS; i++)); do
   echo "========== Round $i / $ROUNDS =========="
   out=$(claude -p "$(cat app_spec.txt)
 
-这是第 $i 轮。先读 ROADMAP.md、PROOF.md、NOTES.md，再按任务书做一轮。${ROUTE:+指定路线 ROUTE=$ROUTE。}" \
+这是第 $i 轮。先读 ROADMAP2.md、PROOF.md、NOTES.md，再按任务书做一轮。${ROUTE:+指定路线 ROUTE=$ROUTE。}" \
         --permission-mode acceptEdits \
-        --allowedTools "Read" "Edit" "Write" "Bash(python3:*)" "Bash(pip install:*)" "WebSearch" "WebFetch" 2>&1 | tee "round_$i.log")
-  if ! { python3 verify.py && python3 verify_rigorous.py && python3 chain_rigorous.py; } > "verify_$i.log" 2>&1; then
+        --allowedTools "Read" "Edit" "Write" "Bash(python3:*)" "Bash(pip install:*)" "Bash(lake build:*)" "Bash(pdflatex:*)" "Bash(xelatex:*)" "WebSearch" "WebFetch" 2>&1 | tee "round_$i.log")
+  if ! { python3 verify.py && python3 verify_rigorous.py && python3 chain_rigorous.py && { [ ! -f verify12.py ] || python3 verify12.py; } && { [ ! -f rigorous12.py ] || python3 rigorous12.py; } && { [ "${LEAN:-0}" != 1 ] || (cd ../.. && lake build); }; } > "verify_$i.log" 2>&1; then
     echo "[run.sh] Round $i 之后 verify.py 失败，停止。见 verify_$i.log"; exit 2
   fi
   grep -q "HARNESS_STOP" <<<"$out" && { echo "[run.sh] harness 主动停止:"; grep HARNESS_STOP <<<"$out"; break; }
 done
 echo "[run.sh] 结束后 verify:"; python3 verify.py | tail -1
 grep '^STATUS' PROOF.md
-grep '^ROUTE' ROADMAP.md
+grep '^ROUTE2' ROADMAP2.md
