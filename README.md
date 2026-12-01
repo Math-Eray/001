@@ -70,6 +70,7 @@ AI-assisted work on math conjectures: Lean 4 formal verification and public writ
 | 根基界：core < (2·rad)^{2^{2k−1}} | ✅ 纸面证明 |
 | 偶核心结构定理（所有 k）：素数大小有界 ⇒ 指数有界；k = 3 时大小也有界 | 🟨 纸面证明，常数 N₀(k) 尚未写明 |
 | 无穷远解 \|F\| = 1 的吸收定理：(1+p^e)/(p+1) 无平方因子、素因子全在 S 中，且 τ(e) ≤ v₂(e+1) − 1 | ✅ 纸面证明 |
+| **无穷远解 \|F\| = 1 的完全不可能定理**（T = 2、3、100/91 以及任意奇数 N ≥ 7 的 (N+3)/N，基于锐化尾积引理，无计算机依赖；[证明](docs/A063880-F1-impossibility.md) · [数值审计](scripts/a063880_verify_f1.py)） | ✅ 纸面证明 |
 
 ### 证明中含有限精确计算的结论
 
@@ -86,8 +87,9 @@ AI-assisted work on math conjectures: Lean 4 formal verification and public writ
 
 | 卡点 | 状态 |
 |---|---|
-| 无穷远解（2a）：∏_F r · ∏_S q/(q−1) = 2（或 (N+3)/N）是否有解 | ⬜ 开放 |
+| 无穷远解（2a）：\|F\| ≥ 2 时 ∏_F r · ∏_S q/(q−1) = 2（或 (N+3)/N）是否有解（\|F\| = 1 已彻底排除） | ⬜ 开放 |
 | 平衡指数组合（如 k = 3 的 7 种） | ⬜ 开放 |
+| 奇数 e ∈ {2, 3} 零漂移启发式与反例搜寻工程（LP / 有限域可行；40 亿 C 筛 + Markowitz 显示 B ≈ 1.6×10⁴–2×10⁴ 相变与 ~2900-bit 子集和壁垒，详见[分析](docs/A063880-counterexample-heuristic.md)） | 🟨 启发式 / 工程 |
 | 计算类结论的 Lean 证书化 | ⬜ |
 | 完整猜想 | ⬜ 开放 |
 

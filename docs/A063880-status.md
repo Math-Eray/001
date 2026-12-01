@@ -25,6 +25,7 @@ Equivalent forms (Lean):
 | M7 | `k = 3`, large `N`: only 28 exponent patterns survive, 7 of them "balanced" | exact-geometry LP; needs exact certificates |
 | M8 | **Every counterexample has a core `> 10^16`.** Every powerful `n ≤ 10^16` with integer `σ/σ* ≥ 2` is `108`. | exact computation (`a063880_powerful_survey.py`) |
 | M9 | **Unified conjecture** (`σ/σ*` integer ⇒ it is 1 or 2) **holds for every core with `≤ 3` primes**. In particular `σ = 3σ*` has no such solution. | paper proof + congruence sieve + finite box (`sister_c3_three_primes.py`) |
+| M10 | **Complete impossibility of `|F| = 1` solutions at infinity** for `T = 2, 3, 100/91`, and `(N+3)/N` (all odd `N ≥ 7`), via a sharp tail-product bound removing the `n`-factor from `prod_lemma` | pure computer-free paper proof ([`A063880-F1-impossibility.md`](A063880-F1-impossibility.md)); audited by `a063880_verify_f1.py` |
 
 ## Smaller results and tools
 
