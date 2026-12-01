@@ -760,6 +760,15 @@ inequalities, the height of such a prime drops from `e·x` to `(e−1)·x`. Reru
 Seven of them survive at the balanced point: `(2,3,3)`, `(2,5,7)`, `(3,3,4)`, `(3,3,6)`, `(3,5,5)`,
 `(4,5,7)` and `(4,7,9)`.
 
+**Update (exact rational certification, `scripts/a063880_k3_exact.py`).** Replacing the floating-point
+LP with 100% exact `Fraction` 2D half-plane clipping, adding the exact coprime divisibility
+`B_i | N ∏_{j≠i} A_j` (`deg(e_i) x_i ≤ 1 + Σ_{j≠i} deg(e_j) x_j`), and using unconditional `|F|=1`
+non-vanishing (`MathProof/A063880InfF1.lean`) with explicit margin `ε = 1/100` (valid for all
+`N ≥ e^301`, `a ≥ 434`, see `docs/A063880-explicit-structure.md`) reduces the count rigorously to
+**27 surviving patterns** (`(3,3,12)` is eliminated completely) and **6 balanced patterns** at
+`x = (1,1,1)`: `(2,3,3)`, `(2,5,7)`, `(3,3,4)`, `(3,5,5)`, `(4,5,7)`, `(4,7,9)` (`(3,3,6)` is
+excluded at `(1,1,1)` by `6 ≤ 1 + 2 + 2 = 5`, surviving only off-balance).
+
 **Attempt on `(3,3,4)`.** Write `u, v` for the primes with exponent 3 and `w` for the prime with
 exponent 4. The equation is
 
@@ -998,8 +1007,8 @@ and a nonempty set `S` of odd primes `s ≠ p`, such that
    lies in `S`**: `B' | K`.
 3. `B'` has at least `τ(e) − 1` distinct prime factors. Hence `τ(e) − 1 ≤ ω(B') ≤ |S| ≤ t − 2`,
    that is, **`τ(e) ≤ v₂(e+1) − 1`**.
-4. ~~`S` also contains a prime not dividing `B'`.~~ **Retracted:** the argument given below for (4) is invalid. Distinct primes `≡ 1 (mod 6)` *can* push `∏(1 − 1/ℓ)` below `3/4` once there are about a dozen of them, so `j = 1` is not excluded. Writing `K = B'·j`, we have `j > 1` and
-   `φ(B') φ(j) = σ(p^e) j / (2(p+1))`.
+4. ~~`S` also contains a prime not dividing `B'`.~~ **Retracted:** the argument given below for (4) is invalid. Distinct primes `≡ 1 (mod 6)` *can* push `∏(1 − 1/ℓ)` below `3/4` once there are about a dozen of them, so `j = 1` is not excluded. Writing `K = B'·j` (with `j ≥ 1`), we have
+   `φ(B') φ(j) = σ(p^e) j / (2(p+1))`. *(Update: the entire `|F| = 1` case was subsequently proved completely impossible in Lean 4; see `docs/A063880-F1-impossibility.md` and `MathProof/A063880InfF1.lean`.)*
 
 *Proof.*
 
@@ -1181,13 +1190,17 @@ symbolically in `scripts/cyclotomic_coincidences_check.py`.
   Goormaghtigh-type equations, for example `Φ₁₃(2) = Φ₃(90) = 8191`, whose general case is open.
 
 
-## Correction (2026-11-30): the `10^16` bound is not new for `R = 2`
+## Correction & update (2026-11-30): Eldar's `10^18` bound and the subsequent `10^26` survey
 
 The OEIS entry A063880 has a comment by A. Eldar (Aug 31 2024): primitive terms are powerful, and
 **108 is the only primitive term below `10^18`**. So the claim in §18, "previously verified only to
-`10^6` (OEIS)", was wrong. For `R = 2`, our `10^16` survey is an independent re-confirmation of
-part of Eldar's computation. Only the statement for integer values `R ≥ 3` (the sister
-equations `σ = c·σ*`) is new.
+`10^6` (OEIS)", was wrong: our initial `10^16` Python survey was an independent re-confirmation of
+part of Eldar's computation for `R = 2` (while new for `R ≥ 3`).
+
+Subsequently, an exact 128-bit pruned C survey (`scripts/a063880_powerful_survey_fast.c`) pushed
+the exhaustive bound to **`10^26`** for **all integer `R ≥ 2`** (surpassing Eldar's `10^18` bound
+for `R = 2` by `10^8×`), confirming `108` as the unique powerful core `≤ 10^26` with integer
+`R(n) ≥ 2`.
 
 ## 23. Routes 2–6 (σ*-literature directions): results
 
@@ -1288,19 +1301,22 @@ Lemma C says
 
 Call `q^f` a **carrier** if `w(f) ≥ 1`, i.e. `f ≡ 3 (mod 4)`.
 
-**Lemma (parity non-degeneracy for any limit set).** Let `L` be a nonempty set of carriers. Replace
-each `p^e ∈ L` by its limit `p/(p−1)`, keep the rest of `F` exact, and write the resulting target
-for the `S`-part in lowest terms as `b/a`. Suppose
+**Lemma (parity non-degeneracy for any limit set).** Let `L` be a nonempty set of carriers, and
+let `E_{F∖L} = #{q^f ∈ F∖L : f even}`. Replace each `p^e ∈ L` by its limit `p/(p−1)`, keep the rest
+of `F` exact, and write the resulting target for the `S`-part in lowest terms as `b/a`. Suppose
 
-  `Σ_{q^f ∈ F∖L} max(w(f), 0) ≤ 1 + Σ_{p ∈ L} ν₂(p−1)`.   (★)
+  `Σ_{q^f ∈ F∖L} max(w(f), 0) < 1 + E_{F∖L} + Σ_{p ∈ L} ν₂(p−1)`   (equivalently `Σ_{F∖L} w(f) < 1 + Σ_L ν₂(p−1)`).   (★)
 
-Then `a` is odd, and every crossing defect `D_k = bΦ_k − aK_k` with `k ≥ 1` is odd, hence
-non-zero.
+Then `a` is odd, `b` is even, and every crossing defect `D_k = bΦ_k − aK_k` (for all `k ≥ 0`,
+including `D₀ = b − a`) is odd, hence non-zero.
 
-*Proof.* Use reduced factors `r(q,f) = σ'_q/B'_q`, where `B'_q` is odd, and
-`ν₂(σ'_q) = max(w(f),0)` for odd `f` (`σ'_q` is odd for even `f`). Then
-`b = 2∏_{F∖L}B'_q∏_{L}(p−1)` and `a = ∏_{F∖L}σ'_q∏_L p`. Condition (★) says `ν₂(a) ≤ ν₂(b)`, so
-after reduction `a` is odd. For `k ≥ 1`, `Φ_k = ∏(s−1)` is even and `K_k` is odd. ∎
+*Proof.* Write the reduced factors as `r(q,f) = σ'_q / B'_q` for odd `f` (with `B'_q` odd and
+`ν₂(σ'_q) = max(w(f), 0)`), and `r(q,f) = σ'_q / (2 B'_q)` for even `f` (with both `σ'_q = σ(q^f)`
+and `B'_q = (1+q^f)/2` odd). Before cancellation, the numerator of `b/a` has `2`-adic valuation
+`1 + E_{F∖L} + Σ_L ν₂(p−1)` while the denominator has `2`-adic valuation `Σ_{F∖L} max(w(f), 0)`.
+Strict inequality (★) says `ν₂(denom) < ν₂(numer)`, so after reduction to lowest terms `a` is odd
+and `b` is even. Since `K_k` is odd for all `k ≥ 0` and `b` is even, `D_k = bΦ_k − aK_k` is always
+odd, hence non-zero (in particular `D₀ = b − a ≠ 0`). ∎
 
 **Theorem (concentrated weight; uniform in `|F|`).** Let `L` satisfy (★). Put
 `Π = ∏_{F∖L}(1+q^f)`, `P = ∏_L p`, `p₊ = max_L p`, `h = min_{p^e∈L} p^{e+1}`, and
@@ -1312,12 +1328,14 @@ Hence there is **no** solution at infinity whenever
 `2^{t} · log 3 > 2^{m−1} · log(C·1.5^{|F|}P²Π²) + log(2|L|(p₊+1))`.
 
 *Proof.*
-* The case `D₀ = 0` is an exact solution at infinity `(F∖L, L ∪ S)`. Its weight is at most
-  `1 + Σ_L ν₂(p−1)` by (★), which Lemma C forbids.
+* By the Lemma above, `D₀ = b − a` is odd, so `D₀ = 0` is impossible (equivalently, `(F∖L, L)`
+  cannot be an exact solution at infinity because (★) violates Lemma C for `(F∖L, L)`).
 * The case `D₀ < 0` gives `h − 1 ≤ 2|L|(p₊+1)b` directly.
-* The case `D₀ > 0` is the crossing argument. The Lemma above gives non-degeneracy, and the sharp
-  tail-product lemma bounds `Φ_n` with `B = b` and `c₀ ≥ 1/(a+1)`. The upper end uses
-  `∏_L(1+η_p) − 1 ≤ 2|L|·max η_p ≤ 2|L|(p₊+1)/(h−1)`. ∎
+* The case `D₀ > 0` is the crossing argument. The Lemma above gives non-degeneracy for all `k ≥ 1`,
+  and the sharp tail-product lemma bounds `Φ_n` with `B = max(b, 8)` (satisfying `B ≥ 8` and
+  `D_k/(bΦ_k) ≥ 1/(BΦ_k)`) and `c₀ ≥ 1/(a+1)`. The upper end uses
+  `∏_L(1+η_p) − 1 ≤ 2|L|·max η_p ≤ 2|L|(p₊+1)/(h−1)` (when `|L|·max η_p ≤ 1/2`; otherwise
+  `h − 1 < 2|L|(p₊+1)` already holds). ∎
 
 **Corollary (single carrier, every `|F|`).** Suppose `F = {p^e} ∪ F'`, where `p^e` is the only
 carrier, and let `E` be the number of even exponents in `F'`. Then `ν₂(e+1) ≥ m + 2 + E`, and there
@@ -1381,10 +1399,11 @@ does not involve the bases' own valuations.
 
    Primes `ℓ ≡ 11 (mod 12)` never occur. The system is a Gaussian norm equation and an Eisenstein
    norm equation, coupled only through `ℓ ≡ 1 (mod 12)`.
-2. *No parametric families.* If `f_j(t)` are polynomials and `∏ r̃(f_j(t), e_j) ≡ 2` identically,
-   then every `f_j` is constant: as `t → ∞`, every non-constant factor tends to 1. Polynomial
-   identities, such as the telescoping `Φ₃(x) = Φ₆(x+1)` or `Φ₄(t)Φ₄(t+1) = Φ₄(t²+t+1)`, can
-   only pad an existing solution with identically-1 blocks. They cannot create one. Moreover,
+2. *No primitive parametric families.* If `f_j(t)` are polynomials and `∏ r̃(f_j(t), e_j) ≡ 2`
+   identically, then as `t → ∞` every non-constant factor tends to `1`, so the constant factors
+   alone must already multiply to `2` while the non-constant factors multiply identically to `1`.
+   Polynomial identities, such as the telescoping `Φ₃(x) = Φ₆(x+1)` or `Φ₄(t)Φ₄(t+1) = Φ₄(t²+t+1)`,
+   can only pad an existing solution with identically-1 blocks. They cannot create one. Moreover,
    every such identity with odd linear arguments is impossible 2-adically: a product of `j ≥ 2`
    Gaussian integers `x + i` with `x` odd is divisible by `2`, but `h + i` with `h` odd is not.
 3. *Why generic solvers fail.* The system is a sparse multi-row 0/1 "market split" problem.
@@ -1403,16 +1422,21 @@ of the following:
 
 Setting: an odd core `n = ∏ p^e` with `R(n) = 2`, i.e. `∏σ(p^e) = 2∏(1+p^e)`.
 
-**Absorption lemma (rigorous).** Fix a component `p^e` and a prime `ℓ ∤ 2p`. Let `d = ord_ℓ(p)`.
-* `ℓ | 1+p^e` iff `ν₂(d) = ν₂(e)+1` and the odd part of `d` divides `e`.
-* `ℓ | σ(p^e)` (for `ℓ ∤ e+1`) iff `1 < d | e+1`.
-* The same `ℓ` never divides both, by the `Φ_m/Φ_n` coprimality used in §20.
+**Absorption lemma (rigorous).** Fix a component `p^e` and let its reduced numerator and
+denominator be `σ' = σ(p^e)/(p+1)^{e mod 2}` and `B' = (1+p^e)/(p+1)^{e mod 2}` (cancelling the
+common factor `Φ₂(p) = p+1` when `e` is odd). For any odd prime `ℓ ∤ 2p` with `d = ord_ℓ(p)`:
+* `ℓ | B'` iff `ν₂(d) = ν₂(e)+1`, the odd part of `d` divides `e`, and (when `e` is odd) `d ≠ 2`;
+* `ℓ | σ'` (for `ℓ ∤ e+1`) iff `1 < d | e+1` and (when `e` is odd) `d ≠ 2`;
+* The same odd prime `ℓ` never divides both `σ'` and `B'`, by the `Φ_m/Φ_n` coprimality used in
+  §20 (equivalently `gcd(σ', B') = 1`, via `p B' − (p−1) σ' = 1` for odd `e` and
+  `gcd(p^{e+1}−1, p^e+1) = 2` with `σ(p^e)` odd for even `e`).
 
-Hence every prime `ℓ` of `1+p^e` must be *absorbed* by `σ(q^f)` for some other component, and
-vice versa. Zsigmondy's theorem supplies, for each `p^e`:
-* at least `τ(e+1) − 1` distinct primes of `σ(p^e)` (orders `d | e+1`, `d ≥ 2`, excluding the
-  exceptions `p+1 = 2^k`);
-* at least `τ(2e) − τ(e)` distinct primes of `1+p^e`.
+Hence every odd prime `ℓ` of `B'` must be *absorbed* by `σ'` of some other component, and vice
+versa. Zsigmondy's theorem supplies, for each `p^e` (writing `δ = e mod 2`):
+* at least `τ(e+1) − 1 − δ` distinct odd primes of `σ'` (orders `d | e+1`, `d ≥ 3` when `e` is odd
+  and `d ≥ 2` when `e` is even, with no Zsigmondy exception for `d ≥ 3` and odd `p`);
+* at least `τ(2e) − τ(e) − δ` distinct odd primes of `B'` (for odd `e`, this is `τ(e) − 1`,
+  matching §20).
 
 Each of these needs a partner.
 

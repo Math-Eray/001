@@ -438,14 +438,13 @@ $k\ge3$ 时，还缺一个在锥面上有界、并且在所有解上取整数值
 因此，当 $N$ 足够大时，偶核心要么满足指数 $\le C(k)$、素数 $\le N^{C(k)}$，要么包含一个偶数无穷远解。$k=3$ 时剥离出的素数指数不超过 $5$，所以 (B) 无条件成立。
 \end{theorem}
 
-\begin{theorem}[$k=3$ 的有限化]\tagC\
-$N$ 足够大时，偶数三奇素数核心的指数组合只剩 $28$ 种。其中 $7$ 种在平衡点（三个素数都约等于 $N$）存活：\[(2,3,3),\ (2,5,7),\ (3,3,4),\ (3,3,6),\ (3,5,5),\ (4,5,7),\ (4,7,9).\]在这 $7$ 种上，Runge 型方法、整除、局部同余和素因子形状都已用尽。
+\begin{theorem}[$k=3$ 的有限化与精确有理认证]\tagC\
+对 $N\ge e^{301}$（即 $a\ge434$），结合互素约化整除性 $B_i\mid N\prod_{j\neq i}A_j$ 与无条件 $|F|=1$ 非零性，纯有理数 \texttt{Fraction} 半平面切割认证（显式余量 $\varepsilon=1/100$，零浮点误差）表明偶数三奇素数核心的指数组合至多剩 $27$ 种（其中 $(3,3,12)$ 被彻底排除）。其中 $6$ 种在平衡点 $x=(1,1,1)$ 存活：\[(2,3,3),\ (2,5,7),\ (3,3,4),\ (3,5,5),\ (4,5,7),\ (4,7,9).\]（$(3,3,6)$ 在平衡点被整除条件 $6\le 1+2+2=5$ 排除，仅在非平衡点存活。）在这 $6$ 种平衡模式上，Runge 型方法、整除、局部同余和素因子形状都已用尽。
 \end{theorem}
-\noindent 这一结论依赖浮点线性规划，尚待用精确证书认证。
 
-\subsection{精确计算下界：$10^{16}$}
+\subsection{精确计算下界：$10^{26}$}
 \begin{theorem}\tagC\
-所有不超过 $10^{16}$ 的 powerful 数中，$\sigma/\sigma^*$ 为 $\ge2$ 的整数的只有 $108$。对 $R=2$，A.~Eldar（OEIS，2024）已经验证到 $10^{18}$，我们的计算是独立复核；对 $R\ge3$ 的结论是新的。
+所有不超过 $10^{26}$ 的 powerful 数中，$\sigma/\sigma^*$ 为 $\ge2$ 的整数的只有 $108$（精确 128-bit 剪枝穷举，\texttt{scripts/a063880\_powerful\_survey\_fast.c}）。这一结果将 A.~Eldar（OEIS，2024）对 $R=2$ 的 $10^{18}$ 下界推进了 $10^8$ 倍，并且同时覆盖所有整数 $R\ge3$。
 \end{theorem}
 
 \subsection{统一猜想与第一个无条件结果}
@@ -470,6 +469,11 @@ $N$ 足够大时，偶数三奇素数核心的指数组合只剩 $28$ 种。其�
 $c=3$ 的同余筛中，唯一筛不掉的剩余类正是 $(a,b)=(2,3)$，即 108 本身，对应退化的根 $q=1$。108 又一次成为唯一的障碍。
 \end{remark}
 
+\subsection{$|F|=1$ 无穷远解的完全不可能定理}
+\begin{theorem}\tagL\
+对目标 $T=2$、$T=3$、$T=100/91$ 以及任意奇数 $N\ge7$ 的 $T=(N+3)/N$，均不存在 $|F|=1$ 的无穷远解（\texttt{MathProof/A063880InfF1.lean}，无 \texttt{sorry}，纯 $\mathbb{Q}$ 形式化）。因此无穷远解的开放部分仅剩 $|F|\ge2$（且集中权重区域已在进度报告 §24 对所有 $|F|$ 一致排除）。
+\end{theorem}
+
 %=====================================================================
 \section{还差什么}
 
@@ -477,14 +481,14 @@ $c=3$ 的同余筛中，唯一筛不掉的剩余类正是 $(a,b)=(2,3)$，即 10
 \begin{tabular}{@{}p{0.27\textwidth}p{0.36\textwidth}p{0.28\textwidth}@{}}
 \toprule
 缺口 & 卡在哪里 & 形式上相似的已知问题（仅类比） \\ \midrule
-2a：对所有 $k$ 排除无穷远解 & 奇偶性在迭代后续步骤失效；$|F|=1$ 已化为 $\varphi(n)/n=r(p,e)/2$ & Lehmer 欧拉函数问题、Steinerberger 猜想 \\
-2b：偶核心 & 结构定理已把它化为两部分：偶数无穷远解（与 2a 同型），以及 $k=3$ 中 7 种平衡指数组合 & 曲面与高维簇上的整数点；奇完全数型问题 \\
+2a：对所有 $k$ 排除无穷远解（$|F|\ge2$） & $|F|=1$ 已在 Lean 中彻底排除，集中权重区域也已对所有 $|F|$ 排除；剩余的是分散权重、有界指数区域 & Lehmer 欧拉函数问题、奇完全数型方程 \\
+2b：偶核心 & 结构定理已把它化为两部分：$|F|\ge2$ 偶数无穷远解（与 2a 同型），以及 $k=3$ 中 $6$ 种平衡指数组合 & 曲面与高维簇上的整数点；奇完全数型问题 \\
 给 $k$ 定上界 & 需要随底数增长的本原素因子下界，才能形成 Graham 链 & 奇完全数、酉完全数、Ligh–Wall 猜想 \\
 工程 & 定理 \ref{thm:odd6}、\ref{thm:b3} 的 Lean 证书（约 $10^6$ 个节点，规则不允许 native\_decide） & — \\ \bottomrule
 \end{tabular}
 \end{center}
 
-\paragraph{结论。}猜想在小核心范围内成立，并且已形式化验证；反例的核心必须大于 $10^{16}$；推广后的统一猜想对至多 3 个素数的核心已经证明。剩余难点收敛为两类：无穷远解（Lehmer 型），以及平衡指数组合。这些缺口与若干已知开放问题形式相似，但我们\textbf{没有}证明它们之间存在任何等价或互推关系。
+\paragraph{结论。}猜想在小核心范围内成立，并且已形式化验证；反例的核心必须大于 $10^{26}$；推广后的统一猜想对至多 3 个素数的核心已经证明；$|F|=1$ 无穷远解已在 Lean 4 中彻底排除。剩余难点收敛为两类：$|F|\ge2$ 的分散权重无穷远解，以及平衡指数组合（如 $k=3$ 的 $6$ 种模式）。这些缺口与若干已知开放问题形式相似，但我们\textbf{没有}证明它们之间存在任何等价或互推关系。
 
 \appendix
 \section{文件索引}
@@ -494,6 +498,7 @@ $c=3$ 的同余筛中，唯一筛不掉的剩余类正是 $(a,b)=(2,3)$，即 10
 \item \texttt{MathProof/A063880Even3.lean}：定理 \ref{thm:even3}
 \item \texttt{MathProof/A063880Bounds.lean}：引理 \ref{lem:defect}、\ref{lem:prod}，定理 \ref{thm:radical}
 \item \texttt{MathProof/A063880Structure.lean}：工具 T1--T3（定理 \ref{thm:structure} 中的非零性）
+\item \texttt{MathProof/A063880InfF1.lean}：$|F|=1$ 无穷远解完全不可能定理
 \item \texttt{Axioms.lean}：公理检查
 \end{itemize}
 \textbf{脚本}（位于 \texttt{scripts/}）
@@ -503,14 +508,15 @@ $c=3$ 的同余筛中，唯一筛不掉的剩余类正是 $(a,b)=(2,3)$，即 10
 \item \texttt{a063880\_spoof\_dfs.py}：伪解
 \item \texttt{a063880\_local\_obstruction.py}：局部障碍
 \item \texttt{a063880\_degeneracy.py}：部分退化
-\item \texttt{a063880\_k3\_polytope.py}：$k=3$ 的指数空间检验
-\item \texttt{a063880\_powerful\_survey.py}：$10^{16}$ 下界
+\item \texttt{a063880\_k3\_exact.py}：$k=3$ 的纯有理数精确 27/6 模式认证
+\item \texttt{a063880\_powerful\_survey\_fast.c}：$10^{26}$ 精确剪枝穷举下界
 \item \texttt{sister\_c3\_three\_primes.py}：定理 \ref{thm:unified3}
 \end{itemize}
 \textbf{文档}（位于 \texttt{docs/}）
 \begin{itemize}
 \item \texttt{A063880.md}、\texttt{A063880-progress-report.md}
-\item \texttt{A063880-status.md}、\texttt{A063880-literature.md}
+\item \texttt{A063880-status.md}、\texttt{A063880-summary.md}、\texttt{A063880-literature.md}
+\item \texttt{A063880-explicit-structure.md}、\texttt{A063880-F1-impossibility.md}、\texttt{A063880-counterexample-heuristic.md}
 \end{itemize}
 
 \end{document}

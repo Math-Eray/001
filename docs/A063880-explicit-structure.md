@@ -46,7 +46,11 @@ Suppose $N \ge \max(7, 4k)$. Then:
    $$1 \le |Q_{F, S, L}| \le \frac{10}{7} \cdot \frac{5(e - 1)}{4} k \left(\frac{26}{25}\right)^k N \prod_{i \in F} q_i^{d_i} \prod_{i \in S} q_i \cdot \max\Big(\{q_i^{-e_i} : S\} \cup \{q_i^{-1} : L\}\Big).$$
    Since $\frac{50(e - 1)}{28} \approx 3.068 < 6$, taking $\log_N$ yields claim (2).
 
-3. **Reduced divisibility:** For every $j$, $A_j \le \frac{5}{4} q_j^{d_j}$ and $B_i \ge \frac{5}{6} q_i^{d_i}$, so $B_i \le N \prod_{j \neq i} A_j$ gives $q_i^{d_i} \le \frac{6}{5}(5/4)^{k-1} N \prod_{j \neq i} q_j^{d_j}$. Since $\frac{6}{5}(5/4)^{k-1} < 6 k (26/25)^k$ for $k \le 10$ — wait, for large $k$, $(5/4)^{k-1}$ exceeds $(26/25)^k$! Using the sharper universal bound $A_j = \frac{q_j^{e_j+1}-1}{(q_j-1)(q_j+1)^{e_j \bmod 2}} \le \frac{q_j}{q_j-1} q_j^{d_j} \le (1 + \frac{15}{4N}) q_j^{d_j}$ and $B_i \ge (1 - \frac{3}{N}) q_i^{d_i}$: for $N \ge 4k$, $\frac{1}{1 - 3/N}(1 + \frac{15}{4N})^{k-1} \le \frac{4}{1} \cdot e^{15/16} < 10.3 < C_k$ for all $k \ge 2$! (And at $k = 1$, $B_1 \le N$ gives $q_1^{d_1} \le \frac{6}{5} N < C_1 N$.) Thus (3) holds with the **same** constant $C_k$ for **every** $k \ge 1$! $\blacksquare$
+3. **Reduced divisibility:** For every $j$,
+   $$A_j = \frac{q_j^{e_j+1}-1}{(q_j-1)(q_j+1)^{e_j \bmod 2}} \le \frac{q_j}{q_j-1} q_j^{d_j} \le \left(1 + \frac{15}{4N}\right) q_j^{d_j},$$
+   and $B_i \ge (1 - 3/N) q_i^{d_i}$ (since $q_i \ge N/3$, and for odd $e_i$, $B_i = (q_i^{e_i}+1)/(q_i+1) \ge (1 - 1/q_i) q_i^{d_i}$; for even $e_i$, $B_i = q_i^{d_i} + 1 > q_i^{d_i}$). Hence $B_i \le N \prod_{j \neq i} A_j$ gives
+   $$q_i^{d_i} \le \frac{1}{1 - 3/N}\left(1 + \frac{15}{4N}\right)^{k-1} N \prod_{j \neq i} q_j^{d_j}.$$
+   For $k \ge 2$ and $N \ge 4k$, we have $\frac{1}{1 - 3/N}\left(1 + \frac{15}{4N}\right)^{k-1} \le 4 \cdot e^{15/16} < 10.3 < C_k$ (and at $k = 1$, $B_1 \le N$ gives $q_1^{d_1} \le \frac{6}{5} N < C_1 N$). Thus (3) holds with the same constant $C_k$ for every $k \ge 1$. $\blacksquare$
 
 ---
 

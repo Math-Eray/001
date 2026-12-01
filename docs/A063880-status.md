@@ -53,7 +53,7 @@ Equivalent forms (Lean):
 The whole conjecture reduces to two kinds of hard core:
 * **solutions at infinity** of Lehmer type, for both the odd target (2a) and the even target
   `(N+3)/N`;
-* **balanced exponent patterns**, such as the 7 surviving patterns for `k = 3`.
+* **balanced exponent patterns**, such as the 6 surviving balanced patterns for `k = 3`.
 
 Every other configuration is handled uniformly by the structure theorem.
 
