@@ -53,3 +53,15 @@ open OeisA245212
 #print axioms OeisA63880.no_inf_F1_target3
 #print axioms OeisA63880.no_inf_F1_target_100_91
 #print axioms OeisA63880.no_inf_F1_target_even
+open OeisA370630
+#print axioms OeisA370630.maxBit_eq_iff
+#print axioms OeisA370630.fibbin_strictMono
+#print axioms OeisA370630.exists_next
+#print axioms OeisA370630.maxBitUpTo_succ_le
+#print axioms OeisA370630.seqFrom_surjective
+#print axioms OeisA370630.a370630_bijective
+#print axioms OeisA370630.BoundedRunFamily.greedy_surjective
+#print axioms OeisA370630.a370630_effective_bound
+#print axioms OeisA370630.a370630_1
+#print axioms OeisA370630.a370630_2
+#print axioms OeisA370630.a370630_3

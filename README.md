@@ -13,7 +13,7 @@ AI-assisted work on math conjectures: Lean 4 formal verification and public writ
 | [A245212](#a245212) | a(n) = σ(n) ⟺ n = 2^k | 🟨 部分结果（反方向、素数幂情形）；正方向开放 |
 | [A228993](#a228993) | (3,4) 上 L(x) = L(π) | 🟨 条件性结果（⇐ D″ + E）；无条件证明开放 |
 | [A063880](#a063880) | σ(n) = 2·usigma(n) ⟹ n ≡ 108 (mod 216) | 🟨 小核心情形已证明；完整猜想开放 |
-| [A370630](#a370630) | 相邻项 Zeckendorf 展开恰有 1 公共项的贪心序列是正整数的排列 | ✅ 纸面证明完成（含通用定理与有效上界）；Lean 形式化待完成 |
+| [A370630](#a370630) | 相邻项 Zeckendorf 展开恰有 1 公共项的贪心序列是正整数的排列 | ✅ 已完成（Lean 4 无 `sorry` 形式化 + 中英文论文）；渐近与变体开放 |
 
 ---
 
@@ -104,19 +104,19 @@ AI-assisted work on math conjectures: Lean 4 formal verification and public writ
 <a id="a370630"></a>
 ## OEIS A370630 — 相邻项 Zeckendorf 展开恰有 1 个公共项的排列猜想
 
-**猜想**（Rémy Sigrist，2024）：字典序最早的互异正整数序列 $a(n)$，使得相邻两项的 Zeckendorf 展开恰有一个公共项（$1, 4, 3, 11, 8, 9, 6, 5, 7, 2, 10, 12, \dots$），是正整数的一个排列。
+**猜想**（Rémy Sigrist，2024）：字典序最早的互异正整数序列 $a(n)$，使得相邻两项的 Zeckendorf 展开恰有一个公共项（$1, 4, 3, 11, 8, 9, 6, 5, 7, 2, 10, 12, \dots$），是正整数的一个排列。**已完整证明并在 Lean 4 中机器验证（零 `sorry`，仅依赖标准公理）。**
 
 | 内容 | 状态 |
 |---|---|
-| 引理 1–2（Zeckendorf 位掩码保序；无限可延拓性与“字典序最早 = 贪心”；跳步界 $K_{n+1} \le K_n + 2$） | ✅ 纸面证明 |
-| **主定理（排列猜想）**：A370630（及任意正整数初值版本）都是 $\mathbb{Z}_{>0}$ 的排列（核心机制：若 $M$ 永不出现，则 $y(u, t) = F_{t+2} + F_{u+2}$ 形成无穷禁用池，利用 Zeckendorf 无相邻 `1`-位给出 $H - 1 \notin Z(a(n))$，迫使高位单调不增） | ✅ 纸面证明 |
-| 抽象推广定理：覆盖任意 $d$-bonacci（禁 `1^d`）与 $g$-稀疏 Zeckendorf 表示；并精确刻画二进制类比 A226077（全 `1` 块 $2^k - 1$）与 $r \ge 2$ 公共项变体的障碍 | ✅ 纸面证明 |
-| 显式有效上界：$a^{-1}(M) \le F_{s_{\max} + 2M + 3 + 3M \cdot 2^M}$（污染高位计数 $|U| \le M - 1$） | ✅ 纸面证明 |
+| 引理 1–2：Zeckendorf 存在唯一性、最高位刻画、Fibbinary 保序与跳步界 $K_{n+1} \le K_n + 2$（`maxBit_eq_iff`, `fibbin_strictMono`, `maxBitUpTo_succ_le`，Lean） | ✅ Lean |
+| **主定理（排列猜想）**：A370630 及任意正整数初值 $x_0 \ge 1$ 版本均为 $\mathbb{Z}_{>0}$ 的排列（`seqFrom_surjective`, `a370630_bijective`，并核验 `a370630_1/2/3 = 1, 4, 3`，Lean） | ✅ Lean |
+| 抽象推广定理：覆盖任意 $d$-bonacci（禁 `1^d`）与 $g$-稀疏 Zeckendorf 表示（`BoundedRunFamily.greedy_surjective`，Lean）；并精确刻画 A226077 与 $r \ge 2$ 变体的障碍 | ✅ Lean |
+| 显式有效上界：$a^{-1}(M) \le F_{s_{\max} + 2M + 3 + 3M \cdot 2^M}$（`a370630_effective_bound`，Lean） | ✅ Lean |
 | 数值探索（至 $N = 10^6$）：验证前 67 项与 OEIS 一致；发现 Fibonacci 壳层自相似标度（$a^{-1}(F_k)/F_k \to 1.02704\dots$、$\min a(n)/n \to 0.88586\dots$）；$1..10^5$ 起点轨道全部闭合为 280 个有限轮换 | 🔢 |
-| Lean 4 形式化（蓝图见 [docs/A370630.md](docs/A370630.md) §7） | ⬜ 待完成 |
+| 论文 — [英文 PDF](results/oeis-a370630/paper/A370630-en.pdf) · [中文 PDF](results/oeis-a370630/paper/A370630-zh.pdf)（源码：[main.tex](results/oeis-a370630/paper/main.tex) · [main-zh.tex](results/oeis-a370630/paper/main-zh.tex)） | ✅ |
 | 渐近标度（$a(n) = \Theta(n)$、壳层极限存在性）、轮换/不动点无穷性、初值合并、A226077 与 $r \ge 2$ 变体 | ⬜ 开放 |
 
-文件 / Files: [docs/A370630.md](docs/A370630.md) · [scripts/a370630_explore.c](scripts/a370630_explore.c) · [scripts/a370630_verify_variants.py](scripts/a370630_verify_variants.py)
+文件 / Files: [MathProof/A370630.lean](MathProof/A370630.lean) · [docs/A370630.md](docs/A370630.md) · [scripts/a370630_explore.c](scripts/a370630_explore.c) · [scripts/a370630_verify_variants.py](scripts/a370630_verify_variants.py)
 
 ---
 

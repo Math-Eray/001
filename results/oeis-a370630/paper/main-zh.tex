@@ -1,0 +1,521 @@
+\documentclass[11pt]{ctexart}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage[hyphens]{url}
+
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{problem}[theorem]{开放问题}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注记}
+
+\emergencystretch=3em
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{Zeckendorf 单公共项贪心序列是一个排列：\\
+OEIS A370630 猜想的证明、有界游程推广、有效上界与 Lean~4 形式化}
+\author{Ray Tian\\
+滑铁卢大学数学荣誉课程，加拿大安大略省滑铁卢\\
+\texttt{r42tian@uwaterloo.ca}, \texttt{guojelly123@gmail.com}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+设 $a = (a(n))_{n \ge 1}$ 为字典序最早的互异正整数序列，使得任意相邻两项的
+Zeckendorf 展开恰有一个公共 Fibonacci 项（OEIS A370630：$1, 4, 3, 11, 8, 9,
+6, 5, 7, 2, 10, 12, \dots$）。Rémy Sigrist（2024）猜想 $a$ 是正整数的一个排列。
+本文证明了这一猜想，并进一步证明从任意正整数初值 $x_0 \ge 1$ 出发按相同贪心规则
+生成的序列都是 $\Z_{>0}$ 的排列。证明完全初等，核心在于利用 Zeckendorf 表示中
+不含相邻 $1$-位的性质：若某个正整数 $M$ 永不出现，则由两项 Fibonacci 和
+$F_{t+2} + F_{u+2}$ 构成的无穷禁用池会迫使最高 Zeckendorf 位指标单调不增，从而导出
+矛盾。将这一机制抽象化，我们得到一类满足顶部 $1$-游程有界条件的子集族的通用排列
+定理，涵盖所有 $d$-bonacci（$d \ge 2$）与 $g$-稀疏 Zeckendorf（$g \ge 2$）计数制，
+并精确指出了二进制类比（OEIS A226077）在全 $1$ 梅森块 $2^k - 1$ 处破坏单步单调性
+的原因。将反证法有限化后，我们得到显式有效上界
+$a^{-1}(M) \le F_{\max Z(M) + 2M + 3 + 3M \cdot 2^M}$。本文还报告了至 $N = 10^6$
+的计算实验，揭示了 Fibonacci 壳层上的自相似标度律（$a^{-1}(F_k)/F_k \approx
+1.02704$，$\min_{n \in [F_k, F_{k+1})} a(n)/n \approx 0.88586$）。包括 Zeckendorf
+存在唯一性、主排列定理、有界游程推广与有效上界在内的全部理论结果均已在 Lean~4 中
+无 \texttt{sorry} 地完成形式化验证，且仅依赖标准公理。
+（本中文版与英文版内容一致。）
+\end{abstract}
+
+\section{引言}
+
+记 $F_0 = 0, F_1 = 1, F_2 = 1, F_3 = 2, F_4 = 3, F_5 = 5, \dots$ 为 Fibonacci 数列
+（$F_{n+2} = F_{n+1} + F_n$）。由 Zeckendorf 定理 \cite{zeckendorf}，每个正整数
+$m \ge 1$ 都有唯一表示
+\[
+m \;=\; \sum_{j \in Z(m)} F_{j+2},
+\]
+其中 \emph{Zeckendorf 支集} $Z(m) \subset \N_0 := \{0, 1, 2, \dots\}$ 为非空有限集，
+且不含任意两个相邻整数（$j \in Z(m) \implies j + 1 \notin Z(m)$）。对应的整数
+$\mathrm{fibbin}(m) := \sum_{j \in Z(m)} 2^j$ 即为第 $m$ 个正 Fibbinary 数
+（OEIS A003714 \cite{oeis003714}）。
+
+2024 年 5 月，Rémy Sigrist 在 OEIS 中提交了序列 A370630 \cite{oeis370630}：它是
+字典序最早的互异正整数序列 $a(1), a(2), \dots$，使得对一切 $n \ge 1$，$a(n)$ 与
+$a(n+1)$ 的 Zeckendorf 展开恰有一个公共项，即
+\[
+|Z(a(n)) \cap Z(a(n+1))| \;=\; 1 \qquad (\forall\, n \ge 1).
+\]
+序列前若干项为
+\[
+1,\; 4,\; 3,\; 11,\; 8,\; 9,\; 6,\; 5,\; 7,\; 2,\; 10,\; 12,\; 14,\; 13,\; 15,\; 16,\; \dots
+\]
+OEIS 条目提出了如下猜想。
+
+\begin{quote}
+\textbf{猜想（Sigrist，2024）。} \emph{OEIS A370630 是正整数的一个排列。}
+\end{quote}
+
+字典序最早序列的排列猜想是 OEIS 中的经典主题，包括 EKG 序列 A064413、Yellowstone
+序列 A098550 以及各种进制位重叠序列（见 Sloane 综述 \cite{sloane2018}）。对 A370630
+而言，最自然的二进制（base-$2$）对应物是 OEIS A226077 \cite{oeis226077}，其要求
+相邻两项在普通二进制展开下恰有一个公共 $1$-位。
+
+本文完整证明了 Sigrist 猜想，并建立如下四项结果：
+\begin{enumerate}
+\item \textbf{主排列定理（定理~\ref{thm:main}）。} A370630——以及更一般地从任意正整数
+$x_0 \ge 1$ 出发按相同贪心规则生成的序列——都是 $\Z_{>0}$ 的排列。
+\item \textbf{有界游程抽象推广（定理~\ref{thm:abstract}）。} 我们将证明归结为子集族
+$\mathcal{W}$ 上的三条组合公理，一次性涵盖所有 $d$-bonacci 计数制（禁止连续 $d$ 个
+$1$，对任意 $d \ge 2$）及所有 $g$-稀疏 Zeckendorf 计数制（相邻 $1$-位间距 $\ge g$，
+对任意 $g \ge 2$），并精确定位二进制类比 A226077（$d = \infty$）的障碍所在。
+\item \textbf{有效出现位置上界（定理~\ref{thm:effective}）。} 通过对“被污染高位”计数
+将反证有限化，证明每个正整数 $M$ 在 A370630 中的 $1$-基准位置满足
+$a^{-1}(M) \le F_{\max Z(M) + 2M + 3 + 3M \cdot 2^M}$。
+\item \textbf{Lean~4 机器验证（第~\ref{sec:lean} 节）。} 本文全部引理与定理均已在
+Lean~4（\texttt{MathProof/A370630.lean}）中无 \texttt{sorry} 地形式化，仅依赖标准
+公理 \texttt{propext}、\texttt{Classical.choice} 与 \texttt{Quot.sound}。
+\end{enumerate}
+
+第~\ref{sec:prelim} 节建立 Fibbinary 编码的保序性与贪心等价性；第~\ref{sec:main} 节
+证明定理~\ref{thm:main}；第~\ref{sec:abstract} 节给出定理~\ref{thm:abstract} 并分析
+A226077 与 $r \ge 2$ 重叠变体的障碍；第~\ref{sec:effective} 节证明有效上界
+定理~\ref{thm:effective}；第~\ref{sec:comp} 节报告至 $N = 10^6$ 的计算调查；
+第~\ref{sec:lean} 节总结 Lean~4 形式化；第~\ref{sec:open} 节列出开放问题。
+
+\section{预备知识：保序性与贪心等价性}\label{sec:prelim}
+
+对正整数 $m$，记 $H(m) := \max Z(m) \in \N_0$。
+
+\begin{lemma}[最高位刻画与 Fibbinary 保序性]\label{lem:order}
+对任意正整数 $m$ 与任意 $H \in \N_0$：
+\begin{enumerate}
+\item[(i)] $F_{H+2} \le m < F_{H+3}$ 当且仅当 $\max Z(m) = H$；
+\item[(ii)] Fibbinary 映射 $m \mapsto \mathrm{fibbin}(m) = \sum_{j \in Z(m)} 2^j$
+严格递增：$m_1 < m_2 \iff \mathrm{fibbin}(m_1) < \mathrm{fibbin}(m_2)$。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+先对 $H$ 做强归纳，证明任意合法 Zeckendorf 支集 $S \subseteq \{0, \dots, H\}$ 满足
+$\sum_{j \in S} F_{j+2} < F_{H+3}$。当 $H = 0$ 时和至多为 $F_2 = 1 < 2 = F_3$；当
+$H = 1$ 时和至多为 $F_3 = 2 < 3 = F_4$。当 $H \ge 2$ 时，若 $H \notin S$ 则
+$S \subseteq \{0, \dots, H-1\}$，由归纳假设和 $< F_{H+2} < F_{H+3}$；若 $H \in S$
+则由 Zeckendorf 条件知 $H - 1 \notin S$，故 $S \setminus \{H\} \subseteq
+\{0, \dots, H-2\}$ 的和 $< F_{H+1}$，从而总和 $< F_{H+2} + F_{H+1} = F_{H+3}$。
+
+由此立得 (i)，因为 $\max Z(m) = H$ 既蕴含 $m \ge F_{H+2}$ 又蕴含
+$Z(m) \subseteq \{0, \dots, H\}$，且 $F_{H+2}$ 关于 $H$ 严格递增。对 (ii)，若
+$m_1 \ne m_2$，取 $k = \max(Z(m_1) \triangle Z(m_2))$。在所有 $> k$ 的位上两者一致，
+而不含位 $k$ 的那一项在 $< k$ 的位上之和严格小于 $F_{k+2}$，含位 $k$ 的那一项贡献
+至少 $F_{k+2}$，故前者更小；由于 $\sum_{j < k} 2^j < 2^k$，相同的大小关系对
+$\sum_{j \in Z(m)} 2^j$ 亦成立。
+\end{proof}
+
+\begin{lemma}[无限可延拓性、贪心等价性与跳步界]\label{lem:greedy}
+设 $a(1), \dots, a(n)$ 为任意互异正整数有限序列，满足 $|Z(a(i)) \cap Z(a(i+1))| = 1$
+（$1 \le i < n$），并令 $K_n := \max_{1 \le i \le n} \max Z(a(i))$。
+\begin{enumerate}
+\item[(i)] 存在正整数 $w \notin \{a(1), \dots, a(n)\}$，满足
+$|Z(a(n)) \cap Z(w)| = 1$ 且 $\max Z(w) \le K_n + 2$。
+\item[(ii)] 因而任意有限合法前缀均可延拓为无限合法序列，字典序最早的无限合法序列
+与贪心序列完全重合：$a(1) = 1$，且对一切 $n \ge 1$，
+\[
+a(n+1) \;=\; \min\bigl\{x \in \Z_{>0} \setminus \{a(1), \dots, a(n)\} :
+|Z(a(n)) \cap Z(x)| = 1\bigr\}.
+\]
+\item[(iii)] 沿任意贪心延拓，对一切 $n \ge 1$ 有 $K_{n+1} \le K_n + 2$。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+任取 $j \in Z(a(n))$（因 $a(n) \ge 1$ 非空），令 $t := K_n + 2$。由于 $t \ge j + 2$，
+二元集 $\{j, t\}$ 不含相邻整数，故 $w := F_{t+2} + F_{j+2}$ 的 Zeckendorf 支集为
+$Z(w) = \{j, t\}$。因 $\max Z(w) = t > K_n$，由引理~\ref{lem:order}(i) 得
+$w \notin \{a(1), \dots, a(n)\}$ 且 $t \notin Z(a(n))$，故 $Z(a(n)) \cap Z(w) = \{j\}$
+大小为 $1$，此即 (i)。反复应用 (i) 知每一步贪心选择均可无限延拓，从而字典序最早的
+无限合法序列必在每一步取贪心最小项，即得 (ii)。最后由贪心最小性得
+$a(n+1) \le w = F_{K_n+4} + F_{j+2} < F_{K_n+5}$（因 $F_{j+2} \le F_{K_n+2} <
+F_{K_n+3}$），由引理~\ref{lem:order}(i) 知 $\max Z(a(n+1)) \le K_n + 2$，证毕 (iii)。
+\end{proof}
+
+\section{排列猜想的证明}\label{sec:main}
+
+\begin{theorem}\label{thm:main}
+设 $x_0 \ge 1$ 为任意正整数，按 $a(1) = x_0$ 及贪心规则
+\[
+a(n+1) \;=\; \min\bigl\{x \in \Z_{>0} \setminus \{a(1), \dots, a(n)\} :
+|Z(a(n)) \cap Z(x)| = 1\bigr\}
+\]
+定义序列 $(a(n))_{n \ge 1}$。则 $(a(n))_{n \ge 1}$ 是 $\Z_{>0}$ 的一个排列。特别地，
+OEIS A370630（$x_0 = 1$）是正整数的排列。
+\end{theorem}
+
+\begin{proof}
+单射性由定义保证。反设存在正整数 $M \ge 1$ 永不出现在 $(a(n))_{n \ge 1}$ 中。
+记 $S := Z(M)$（非空有限集）及 $s_{\max} := \max S \ge 0$。
+
+\smallskip\noindent
+\emph{第 1 步（禁止与 $S$ 恰交 1 位）。}
+由于 $a(n)$ 各项互异，满足 $a(n+1) \le M$ 的指标 $n \ge 1$ 至多有 $M$ 个。取 $N_1 \ge 1$
+使对一切 $n \ge N_1$ 均有 $a(n+1) > M$。则对一切 $n \ge N_1$ 必有
+\begin{equation}\label{eq:no1}
+|Z(a(n)) \cap S| \;\ne\; 1,
+\end{equation}
+否则未出现过的 $M$ 将是 $a(n+1)$ 的合法候选，由贪心最小性迫使 $a(n+1) \le M$，矛盾。
+
+\smallskip\noindent
+\emph{第 2 步（构造无穷禁用池）。}
+令
+\[
+B \;:=\; \max\Bigl(s_{\max} + 2,\; 1 + \max_{1 \le m < N_1} \max Z(a(m))\Bigr)
+\]
+（若 $N_1 = 1$ 则取 $B := s_{\max} + 2$）。对任意 $u \in S$ 与任意 $t \ge B$，记
+$y(u, t) := F_{t+2} + F_{u+2}$。因 $t \ge B \ge s_{\max} + 2 \ge u + 2$，有
+$Z(y(u, t)) = \{u, t\}$。我们断言 $y(u, t)$ \emph{永不出现}在 $(a(m))_{m \ge 1}$ 中：
+\begin{itemize}
+\item 若 $m < N_1$，则 $\max Z(a(m)) < B \le t = \max Z(y(u, t))$，故 $a(m) \ne y(u, t)$；
+\item 若 $m \ge N_1$，因 $t > s_{\max}$ 故 $t \notin S$，从而
+$Z(y(u, t)) \cap S = \{u\}$ 大小为 $1$，由~\eqref{eq:no1} 知 $a(m) \ne y(u, t)$。
+\end{itemize}
+
+\smallskip\noindent
+\emph{第 3 步（最高位单调不增）。}
+因各项互异，仅有有限个指标满足 $a(n) < F_{B+3}$。取 $N_2 \ge N_1$ 使对一切 $n \ge N_2$
+有 $a(n) \ge F_{B+3}$；由引理~\ref{lem:order}(i) 得 $\max Z(a(n)) \ge B + 1$。
+
+固定任意 $n \ge N_2$ 并记 $H := \max Z(a(n)) \ge B + 1$，分两种情形讨论：
+\begin{itemize}
+\item \emph{情形 A：$Z(a(n)) \cap S = \emptyset$。} 任取 $u \in S$ 并考察
+$y(u, H) = F_{H+2} + F_{u+2}$。由第 2 步，$y(u, H)$ 未被使用；又 $H \in Z(a(n))$
+且 $u \notin Z(a(n))$，故 $Z(a(n)) \cap Z(y(u, H)) = \{H\}$ 大小为 $1$。由贪心最小性得
+\[
+a(n+1) \;\le\; y(u, H) \;=\; F_{H+2} + F_{u+2} \;\le\; F_{H+2} + F_H
+\;<\; F_{H+2} + F_{H+1} \;=\; F_{H+3},
+\]
+由引理~\ref{lem:order}(i) 得 $\max Z(a(n+1)) \le H$。
+\item \emph{情形 B：$Z(a(n)) \cap S \ne \emptyset$。} 任取
+$u \in Z(a(n)) \cap S$ 并考察 $y(u, H - 1) = F_{H+1} + F_{u+2}$。因 $H - 1 \ge B$，
+第 2 步保证 $y(u, H - 1)$ 未被使用。由于 $H \in Z(a(n))$ 且 Zeckendorf 支集不含相邻
+整数，必有 $H - 1 \notin Z(a(n))$。于是 $Z(a(n)) \cap Z(y(u, H - 1)) = \{u\}$ 大小为 $1$。
+由贪心最小性得
+\[
+a(n+1) \;\le\; y(u, H - 1) \;=\; F_{H+1} + F_{u+2} \;\le\; F_{H+1} + F_{H-1}
+\;<\; F_{H+1} + F_H \;=\; F_{H+2} \;<\; F_{H+3},
+\]
+由引理~\ref{lem:order}(i) 得 $\max Z(a(n+1)) \le H - 1 < H$。
+\end{itemize}
+
+\smallskip\noindent
+\emph{第 4 步（导出矛盾）。}
+无论哪种情形，对一切 $n \ge N_2$ 都有 $\max Z(a(n+1)) \le \max Z(a(n))$。归纳得
+对一切 $n \ge N_2$ 有 $\max Z(a(n)) \le H_2 := \max Z(a(N_2))$，从而
+$a(n) < F_{H_2 + 3}$。这与 $\{a(n) : n \ge N_2\}$ 为无穷互异正整数集合矛盾。
+\end{proof}
+
+\section{有界游程子集族的抽象推广与边界障碍}\label{sec:abstract}
+
+定理~\ref{thm:main} 的证明只用到 Zeckendorf 支集的三条组合性质。
+
+\begin{theorem}[有界游程子集族定理]\label{thm:abstract}
+设 $\mathcal{W}$ 为 $\N_0$ 的非空有限子集构成的一族集合，配有关系 $\preceq$，满足：
+\begin{itemize}
+\item[\textup{(O1)}] \emph{最高位主导与有限层：} $A \preceq B$ 蕴含 $\max A \le \max B$；
+对每个 $B \in \mathcal{W}$，主初段 $\{A \in \mathcal{W} : A \preceq B\}$ 有限；对每个
+$H \in \N_0$，层 $\{A \in \mathcal{W} : \max A \le H\}$ 有限。
+\item[\textup{(W1)}] \emph{稀疏二元集完备：} 存在 $g \ge 1$，使得只要 $u, t \in \N_0$
+满足 $t \ge u + g$，就有 $\{u, t\} \in \mathcal{W}$。
+\item[\textup{(W2)}] \emph{顶部 $1$-游程有界：} 存在 $d \ge 2$，使得对每个满足
+$H := \max A \ge d - 1$ 的 $A \in \mathcal{W}$，存在 $t \in \{H - d + 1, \dots, H - 1\}$
+满足 $t \notin A$。
+\end{itemize}
+则 $\mathcal{W}$ 中任意满足贪心最小性规则
+\[
+\bigl(X \in \mathcal{W} \setminus \{a(1), \dots, a(n)\} \text{ 且 }
+|a(n) \cap X| = 1\bigr) \;\implies\; a(n+1) \preceq X
+\]
+的单射序列 $(a(n))_{n \ge 1}$ 必满射到 $\mathcal{W}$（因而是 $\mathcal{W}$ 的一个排列）。
+\end{theorem}
+
+\begin{proof}
+论证与定理~\ref{thm:main} 完全平行。反设 $M \in \mathcal{W}$ 永不出现，记
+$s_{\max} := \max M$。由 (O1) 与单射性，仅有有限个 $n$ 满足 $a(n+1) \preceq M$，故存在
+$N_1$ 使对一切 $n \ge N_1$ 有 $|a(n) \cap M| \ne 1$。取
+$B := \max(s_{\max} + g,\, 1 + \max_{m < N_1} \max a(m))$；由 (W1)，对一切 $u \in M$
+与 $t \ge B$，二元集 $Y(u, t) := \{u, t\}$ 均属于 $\mathcal{W}$ 且永不出现在 $a$ 中。
+再由 (O1) 取 $N_2 \ge N_1$ 使一切 $n \ge N_2$ 满足 $\max a(n) \ge B + d - 1$。对
+$n \ge N_2$ 记 $H := \max a(n)$：若 $a(n) \cap M = \emptyset$，用 $Y(u, H)$（$u \in M$）
+得 $a(n+1) \preceq Y(u, H)$，从而 $\max a(n+1) \le H$；若 $a(n) \cap M \ne \emptyset$，
+取 $u \in a(n) \cap M$ 并由 (W2) 取 $t \in \{H - d + 1, \dots, H - 1\} \setminus a(n)$
+（此时 $t \ge B$），用 $Y(u, t)$ 得 $a(n+1) \preceq Y(u, t)$，从而 $\max a(n+1) \le t < H$。
+于是对一切 $n \ge N_2$ 有 $\max a(n) \le \max a(N_2)$，将无穷多个互异元素困在有限层中，矛盾。
+\end{proof}
+
+\begin{corollary}
+在自然位掩码序 $\sum_{j \in A} 2^j$ 下，下列计数制的单公共项贪心序列都是 $\Z_{>0}$ 的排列：
+\begin{enumerate}
+\item[(a)] Zeckendorf / Fibonacci 表示（$g = 2, d = 2$；OEIS A370630）；
+\item[(b)] 任意 $d$-bonacci 贪心表示（$g = 2$，禁止连续 $d$ 个 $1$-位，如 Tribonacci
+$d = 3$、Tetranacci $d = 4$）；
+\item[(c)] 任意 $g$-稀疏 Zeckendorf 表示（$d = 2$，要求任意两个 $1$-位间距 $\ge g$，
+如 Narayana 牛数列计数制 $g = 3$）。
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}[二进制类比 A226077 为何落在定理~\ref{thm:abstract} 之外]
+在普通二进制表示（OEIS A226077 \cite{oeis226077}）中，允许任意长度的连续 $1$-位，
+因此公理 (W2) 失效（$d = \infty$）。具体而言，当 $a(n)$ 落入情形 B 且同时将区间
+$[B, H]$ 中的全部位都置为 $1$ 时，任何 $t \in [B, H]$ 对应的禁用对 $\{u, t\}$ 都与
+$a(n)$ 交于两位而非一位；最接近的合法禁用对 $\{u, H+1\}$ 只给出
+$\max \mathrm{bin}(a(n+1)) \le H + 1$，无法阻止最高位增长。这一机制在数值上清晰可见：
+在 A226077 的前 $20{,}000$ 项中，延迟最长的数正是全 $1$ 梅森数 $8191 = 2^{13} - 1$
+（迟至 $n = 17{,}971$ 才出现，延迟 $9{,}780$），而 A370630 同范围的最大延迟仅为 $2{,}064$。
+\end{remark}
+
+\begin{remark}[多公共项变体 $|Z(a(n)) \cap Z(a(n+1))| = r \ge 2$]
+在限定定义域 $\{m \ge 1 : |Z(m)| \ge r\}$ 上，上述证明不能直接照搬：当
+$0 < |Z(a(n)) \cap S| = c < r$ 且 $Z(a(n))$ 在 $[B, \infty)$ 中不足 $r - c$ 个位时，
+为凑足与 $a(n)$ 相交 $r$ 位的禁用候选数，需借用 $Z(a(n))$ 的低位，这些低位可能与 $S$ 中
+元素相邻而破坏 Zeckendorf 合法性。数值上 $r = 2$ 的序列甚至比 $r = 1$ 更加紧凑
+（见第~\ref{sec:comp} 节），但其满射性仍开放。
+\end{remark}
+
+\section{$a^{-1}(M)$ 的显式有效上界}\label{sec:effective}
+
+将定理~\ref{thm:main} 的反证法有限化，可消去非构造阈值 $N_1, N_2$，得到任意正整数 $M$
+在 A370630 中出现位置的显式上界。
+
+\begin{theorem}\label{thm:effective}
+对 OEIS A370630（$a(1) = 1$）与任意正整数 $M \ge 1$，记 $s_{\max} := \max Z(M)$，则
+$M$ 的 $1$-基准出现位置 $a^{-1}(M)$ 满足
+\[
+a^{-1}(M) \;\le\; F_{s_{\max} + 2M + 3 + 3M \cdot 2^M}.
+\]
+\end{theorem}
+
+\begin{proof}
+令 $N := F_{s_{\max} + 2M + 3 + 3M \cdot 2^M}$，反设 $M \notin \{a(1), \dots, a(N)\}$。
+记 $S := Z(M)$，定义在末步之前被“污染”的高位集合
+\[
+U \;:=\; \bigl\{t \ge s_{\max} + 2 : \exists\, u \in S,\;
+y(u, t) \in \{a(1), \dots, a(N - 1)\}\bigr\},
+\]
+其中 $y(u, t) = F_{t+2} + F_{u+2}$。
+
+\smallskip\noindent
+\emph{第 1 步（$|U| \le M - 1$）。}
+对每个 $t \in U$，取 $u_t \in S$ 与 $m_t \in \{1, \dots, N - 1\}$ 满足
+$a(m_t) = y(u_t, t)$。因 $\max Z(a(m_t)) = t$，各 $m_t$ 互异。在步 $m_t$ 处，
+$|Z(a(m_t)) \cap S| = |\{u_t\}| = 1$ 且 $M$ 尚未出现，故贪心最小性给出
+$a(m_t + 1) \le M$；又 $M \notin \{a(1), \dots, a(N)\}$，故
+$a(m_t + 1) \in \{1, \dots, M - 1\}$。由 $a$ 的单射性即得 $|U| \le M - 1$。
+
+\smallskip\noindent
+\emph{第 2 步（历史最高位增长的必要条件）。}
+记 $K_n := \max_{1 \le i \le n} \max Z(a(i))$ 与 $L := s_{\max} + 2M + 1$。设
+$1 \le n \le N - 1$ 满足 $K_n \ge L$ 且 $K_{n+1} > K_n$。
+\begin{itemize}
+\item 必有 $Z(a(n)) \cap S = \emptyset$。否则任取 $u \in Z(a(n)) \cap S$，将 $2M$ 个
+连续位 $I = \{s_{\max} + 2, \dots, s_{\max} + 2M + 1\}$ 划分为 $M$ 个不相交相邻对
+$\{s_{\max} + 2 + 2j, s_{\max} + 3 + 2j\}$（$0 \le j < M$）。因 $Z(a(n))$ 无相邻位，
+每对中至少有一个位不在 $Z(a(n))$ 中，故 $|I \setminus Z(a(n))| \ge M$。结合
+$|U| \le M - 1$，存在未被污染的 $t^* \in (I \setminus Z(a(n))) \setminus U$。此时
+$y(u, t^*)$ 在步 $n$ 未使用且 $Z(a(n)) \cap Z(y(u, t^*)) = \{u\}$，得
+$a(n+1) \le y(u, t^*) < F_{t^*+3}$，即 $\max Z(a(n+1)) \le t^* \le L \le K_n$，与
+$K_{n+1} > K_n$ 矛盾。
+\item 每个满足 $t \ge s_{\max} + 2$ 的 $t \in Z(a(n))$ 必属于 $U$。否则任取 $u \in S$，
+未使用的 $y(u, t)$ 满足 $Z(a(n)) \cap Z(y(u, t)) = \{t\}$，从而
+$\max Z(a(n+1)) \le t \le K_n$，与 $K_{n+1} > K_n$ 矛盾。
+\end{itemize}
+综上必有 $Z(a(n)) \subseteq \{0, 1, \dots, s_{\max} + 1\} \cup U$。
+
+\smallskip\noindent
+\emph{第 3 步（增长步数上界）。}
+由引理~\ref{lem:order}(i)，$\{0, \dots, s_{\max} + 1\}$ 的合法 Zeckendorf 子集单射到
+$\{0, 1, \dots, F_{s_{\max}+4} - 1\}$，故个数至多为 $F_{s_{\max}+4}$。又由
+$M \ge F_{s_{\max}+2}$ 及 $F_{k+4} = 2F_{k+2} + F_{k+1} \le 3F_{k+2}$ 得
+$F_{s_{\max}+4} \le 3M$。再结合 $Z(a(n)) \cap U$ 至多有 $2^{|U|} \le 2^{M-1}$ 种选择
+并排除空集，集合
+$J := \{n \in \{1, \dots, N-1\} : K_n \ge L \text{ 且 } K_{n+1} > K_n\}$ 满足
+\[
+|J| \;\le\; 3M \cdot 2^{M-1} - 1.
+\]
+
+\smallskip\noindent
+\emph{第 4 步（鸽巢矛盾）。}
+由引理~\ref{lem:greedy}(iii)，每步有 $K_{n+1} \le K_n + 2$，且 $K_1 = \max Z(1) = 0 < L$。
+对 $m \in \{1, \dots, N\}$ 归纳立得
+\[
+K_m \;\le\; (L + 1) + 2\,|\{n < m : K_n \ge L \text{ 且 } K_{n+1} > K_n\}|.
+\]
+特别地，
+\[
+K_N \;\le\; (s_{\max} + 2M + 2) + 2(3M \cdot 2^{M-1} - 1)
+\;=\; s_{\max} + 2M + 3M \cdot 2^M.
+\]
+于是 $a(1), \dots, a(N)$ 全部严格小于 $F_{K_N + 3} \le
+F_{s_{\max} + 2M + 3 + 3M \cdot 2^M} = N$，即 $N$ 个互异正整数落入
+$\{1, \dots, N - 1\}$，矛盾。
+\end{proof}
+
+\begin{remark}
+定理~\ref{thm:effective} 的界在 $M$ 上是双指数级的（$F_{\Theta(M 2^M)} \asymp
+\varphi^{\Theta(M 2^M)}$），远松于第~\ref{sec:comp} 节观测到的线性行为
+$a^{-1}(M) \approx M$。要将该界改进到多项式级，似乎需要刻画小位在各个 Fibonacci
+壳层间的消耗动力学。
+\end{remark}
+
+\section{至 $N = 10^6$ 的计算调查}\label{sec:comp}
+
+我们用缓存友好的 $64$-bit 未用位图 C 程序（\texttt{scripts/a370630\_explore.c}，
+计算 $N = 10^6$ 耗时约 $12$ 秒）及 Python 变体检验脚本
+（\texttt{scripts/a370630\_verify\_variants.py}）核对了 OEIS A370630 的前 $67$ 项，
+并统计了至 $N = 10^6$ 的多项指标。
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{rrrrcccc}
+\toprule
+$k$ & $F_k$ & $a^{-1}(F_k)$ & $a^{-1}(F_k)/F_k$ &
+$\min \frac{a(n)}{n}$ & $\max \frac{a(n)}{n}$ &
+$\max \frac{n-a(n)}{F_k}$ & $\max \frac{a(n)-n}{F_k}$ \\
+\midrule
+18 &   2,584 &   2,656 & 1.027864 & 0.885833 & 1.100462 & 0.117260 & 0.146285 \\
+20 &   6,765 &   6,946 & 1.026755 & 0.886377 & 1.105736 & 0.116630 & 0.141759 \\
+22 &  17,711 &  18,180 & 1.026481 & 0.886456 & 1.105964 & 0.116538 & 0.156287 \\
+24 &  46,368 &  47,625 & 1.027109 & 0.885853 & 1.103655 & 0.117236 & 0.153964 \\
+26 & 121,393 & 124,673 & 1.027020 & 0.885908 & 1.101973 & 0.117173 & 0.132957 \\
+27 & 196,418 & 201,716 & 1.026973 & 0.885942 & 1.101908 & 0.117133 & 0.148978 \\
+28 & 317,811 & 326,402 & 1.027032 & 0.885888 & 1.102763 & 0.117195 & 0.132956 \\
+29 & 514,229 & 528,145 & 1.027062 & 0.885860 & 1.105167 & 0.117228 & 0.142829 \\
+30 & 832,040 & 854,542 & 1.027044 & --- & --- & --- & --- \\
+\bottomrule
+\end{tabular}
+\caption{A370630 在 Fibonacci 壳层 $n \in [F_k, F_{k+1}-1]$ 上的统计数据。}
+\label{tab:shells}
+\end{table}
+
+计算揭示了四项显著经验特征：
+\begin{enumerate}
+\item \textbf{Fibonacci 壳层自相似标度。} 如表~\ref{tab:shells} 所示，$a^{-1}(F_k)/F_k$
+在连续 12 个壳层中稳定在 $\alpha \approx 1.02704$。进一步地，每个壳层延迟最大的数
+始终遵循相同的高位模板 $m_k = F_{k-1} + F_{k-3} + F_{k-6}$，且恰在 $a^{-1}(F_k)$ 之前
+出现（例如 $m_{30} = 757{,}015$ 出现在 $n = 854{,}540 = a^{-1}(F_{30}) - 2$），由此
+预言
+\[
+\min_{n \in [F_k, F_{k+1})} \frac{a(n)}{n} \;\approx\;
+\frac{\varphi^{-1} + \varphi^{-3} + \varphi^{-6}}{\alpha} \;\approx\;
+\frac{0.909830}{1.027044} \;\approx\; 0.88587,
+\]
+与表~\ref{tab:shells} 的观测值吻合至五位小数。
+\item \textbf{不动点与前缀完备点。} 在 $n \le 10^6$ 内共有 $63$ 个不动点 $a(n) = n$（起始为
+$1, 3, 12, 15, 16, 21,\allowbreak 22, 27, 30, 61, \dots$）与 $29$ 个前缀完备点
+（$\{a(1), \dots, a(n)\} = \{1, \dots, n\}$），观测到的最后一个为 $n = 1084$。
+\item \textbf{轮换结构。} 从 $s \in \{1, \dots, 10^5\}$ 出发的每条置换轨道在
+$\{1, \dots, 10^6\}$ 内均已闭合，共分解为 $280$ 个有限轮换（含 $54$ 个不动点，最大
+轮换长度 $126{,}794$，无逃逸轨道）。
+\item \textbf{不同初值的尾端合并。} 从 $x_0 \in \{2, 3, 4, 5, 6, 7, 8, 10, 20, 50, 100\}$
+出发的贪心序列最晚在 $n = 213$ 处全部与 A370630 逐项重合（分别自 $n = 11, 74, 12,
+16, 18, 18, 12, 74, 74, 74, 213$ 起完全一致）。
+\end{enumerate}
+
+作为横向对比，在 $N = 3{,}000$ 处各变体的“最小未用数 / 最大已见数”分别为：
+A370630（$2{,}905 / 3{,}197$）、Tribonacci $d=3$（$2{,}780 / 3{,}221$）、$3$-稀疏
+Zeckendorf $g=3$（$2{,}973 / 3{,}065$）、Zeckendorf $r=2$ 重叠（合法数中
+$3{,}006 / 3{,}029$），以及二进制类比 A226077（$2{,}031 / 4{,}192$）。
+
+\section{Lean~4 形式化}\label{sec:lean}
+
+第~\ref{sec:prelim}--\ref{sec:effective} 节的全部理论结果均已在 Lean~4（工具链
+\texttt{leanprover/lean4:v4.33.1}，Mathlib 版本 \texttt{0df444a3}）中完成形式化验证，
+代码位于 \texttt{MathProof/A370630.lean}（命名空间 \texttt{OeisA370630}）。主要声明
+汇总于表~\ref{tab:lean}。
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{ll}
+\toprule
+Lean 声明 & 对应数学命题 \\
+\midrule
+\texttt{maxBit\_eq\_iff}, \texttt{fibbin\_strictMono} & 引理~\ref{lem:order}（最高位刻画与 Fibbinary 保序） \\
+\texttt{exists\_next}, \texttt{maxBitUpTo\_succ\_le} & 引理~\ref{lem:greedy}（无限可延拓与 $K_{n+1} \le K_n + 2$） \\
+\texttt{seqFrom\_surjective} & 定理~\ref{thm:main}（任意初值 $x_0 > 0$ 的满射性） \\
+\texttt{a370630\_bijective} & 主猜想：\texttt{a370630} 为 $\N^+$ 上的双射 \\
+\texttt{BoundedRunFamily.greedy\_surjective} & 定理~\ref{thm:abstract}（有界游程子集族推广） \\
+\texttt{a370630\_effective\_bound} & 定理~\ref{thm:effective}（$a^{-1}(M) \le F_{s_{\max}+2M+3+3M\cdot 2^M}$） \\
+\texttt{a370630\_1}, \texttt{a370630\_2}, \texttt{a370630\_3} & 初项核验：$a(1)=1,\, a(2)=4,\, a(3)=3$ \\
+\bottomrule
+\end{tabular}
+\caption{\texttt{MathProof/A370630.lean} 中的主要机器验证声明。}
+\label{tab:lean}
+\end{table}
+
+\noindent 模块 \texttt{MathProof.A370630} 经 \texttt{lake build MathProof.A370630}（以及
+整个工程 \texttt{lake build}）零错误、零警告、零 \texttt{sorry} 编译通过。运行
+\texttt{lake env lean Axioms.lean} 确认表~\ref{tab:lean} 中所有定理仅依赖标准公理
+\texttt{propext}、\texttt{Classical.choice} 与 \texttt{Quot.sound}。全部 Lean 代码
+与计算脚本公开于 \url{https://github.com/Math-Eray/001}。
+
+\section{开放问题}\label{sec:open}
+
+\begin{problem}
+证明对 A370630 有 $a(n) = \Theta(n)$；更进一步，证明极限
+$\lim_{k \to \infty} a^{-1}(F_k)/F_k$ 存在（数值约为 $1.02704$），且 $a(n)/n$ 关于
+$\log_\varphi n$ 渐近对数周期。
+\end{problem}
+
+\begin{problem}
+A370630 是否有无穷多个不动点、无穷多个有限轮换，以及是否存在无穷轮换？是否存在大于
+$1084$ 的前缀完备点？
+\end{problem}
+
+\begin{problem}
+从任意正整数 $x_0 \ge 1$ 出发的 Zeckendorf 单公共项贪心序列，是否必在有限步后与
+A370630 逐项合并？
+\end{problem}
+
+\begin{problem}
+证明二进制类比 OEIS A226077 以及 $r \ge 2$ 公共项 Zeckendorf 变体在各自定义域上
+都是排列。
+\end{problem}
+
+\begin{thebibliography}{9}
+\bibitem{oeis370630} OEIS Foundation, \emph{The On-Line Encyclopedia of Integer
+Sequences}, 序列 A370630（R.~Sigrist，2024 年 5 月提交）.
+\url{https://oeis.org/A370630}
+\bibitem{oeis003714} OEIS Foundation, 序列 A003714（Fibbinary 数）.
+\url{https://oeis.org/A003714}
+\bibitem{oeis226077} OEIS Foundation, 序列 A226077（二进制单公共位贪心序列）.
+\url{https://oeis.org/A226077}
+\bibitem{sloane2018} N.~J.~A.~Sloane, \emph{The On-Line Encyclopedia of Integer
+Sequences}, Notices Amer.\ Math.\ Soc.\ \textbf{65} (2018), 1062--1074;
+arXiv:1805.10343.
+\bibitem{zeckendorf} E.~Zeckendorf, \emph{Représentation des nombres naturels par
+une somme de nombres de Fibonacci ou de nombres de Lucas}, Bull.\ Soc.\ Roy.\ Sci.\
+Liège \textbf{41} (1972), 179--182.
+\end{thebibliography}
+
+\end{document}

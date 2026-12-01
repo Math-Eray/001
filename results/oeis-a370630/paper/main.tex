@@ -1,0 +1,587 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage[hyphens]{url}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Open Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\emergencystretch=3em
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{The Zeckendorf Single-Overlap Greedy Sequence Is a Permutation:\\
+Proof of the OEIS A370630 Conjecture,\\
+a Bounded-Run Generalization, an Effective Bound, and a Lean~4 Formalization}
+\author{Ray Tian\\
+Honours Mathematics, University of Waterloo, Waterloo, Ontario, Canada\\
+\texttt{r42tian@uwaterloo.ca}, \texttt{guojelly123@gmail.com}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $a = (a(n))_{n \ge 1}$ be the lexicographically earliest sequence of distinct
+positive integers such that the Zeckendorf expansions of every two consecutive terms
+share exactly one Fibonacci summand (OEIS A370630: $1, 4, 3, 11, 8, 9, 6, 5, 7, 2,
+10, 12, \dots$). Rémy Sigrist (2024) conjectured that $a$ is a permutation of the
+positive integers. We prove this conjecture, and show more generally that the greedy
+sequence starting from any positive integer $x_0 \ge 1$ is a permutation of
+$\Z_{>0}$. The proof is elementary and hinges on the absence of adjacent ones in
+Zeckendorf representations: if an integer $M$ never appears, an infinite forbidden
+pool of two-term Fibonacci sums $F_{t+2} + F_{u+2}$ traps the maximum Zeckendorf
+bit index into a non-increasing sequence, yielding a contradiction. Abstracting this
+mechanism yields a general permutation theorem for subset families with bounded top
+$1$-runs, covering all $d$-bonacci ($d \ge 2$) and $g$-sparse Zeckendorf ($g \ge 2$)
+numeration systems, while pinpointing why the base-$2$ analogue (OEIS A226077)
+breaks single-step monotonicity at Mersenne all-ones blocks $2^k - 1$. Finitizing
+the contradiction yields an explicit upper bound
+$a^{-1}(M) \le F_{\max Z(M) + 2M + 3 + 3M \cdot 2^M}$. We also report a numerical
+study up to $N = 10^6$, uncovering self-similar Fibonacci-shell scaling
+($a^{-1}(F_k)/F_k \approx 1.02704$, $\min_{n \in [F_k, F_{k+1})} a(n)/n \approx
+0.88586$). All theoretical results---including Zeckendorf existence and uniqueness,
+the main permutation theorem, the bounded-run generalization, and the effective
+bound---are completely formalized in Lean~4 without \texttt{sorry}, depending only
+on the standard axioms.
+\end{abstract}
+
+\section{Introduction}
+
+Let $F_0 = 0, F_1 = 1, F_2 = 1, F_3 = 2, F_4 = 3, F_5 = 5, \dots$ denote the
+Fibonacci sequence ($F_{n+2} = F_{n+1} + F_n$). By Zeckendorf's theorem, every
+positive integer $m \ge 1$ has a unique representation
+\[
+m \;=\; \sum_{j \in Z(m)} F_{j+2},
+\]
+where the \emph{Zeckendorf support} $Z(m) \subset \N_0 := \{0, 1, 2, \dots\}$ is
+finite, nonempty, and contains no two consecutive integers ($j \in Z(m) \implies
+j + 1 \notin Z(m)$). The integer $\mathrm{fibbin}(m) := \sum_{j \in Z(m)} 2^j$ is
+the $m$-th positive Fibbinary number (OEIS A003714 \cite{oeis003714}).
+
+In May 2024, Rémy Sigrist introduced OEIS sequence A370630 \cite{oeis370630},
+defined as the lexicographically earliest sequence $a(1), a(2), \dots$ of distinct
+positive integers such that for every $n \ge 1$, the Zeckendorf expansions of $a(n)$
+and $a(n+1)$ have exactly one common term:
+\[
+|Z(a(n)) \cap Z(a(n+1))| \;=\; 1 \qquad (\forall\, n \ge 1).
+\]
+Its initial terms are
+\[
+1,\; 4,\; 3,\; 11,\; 8,\; 9,\; 6,\; 5,\; 7,\; 2,\; 10,\; 12,\; 14,\; 13,\; 15,\; 16,\; \dots
+\]
+The OEIS entry states the following conjecture.
+
+\begin{quote}
+\textbf{Conjecture (Sigrist, 2024).} \emph{OEIS A370630 is a permutation of the
+positive integers.}
+\end{quote}
+
+Lexicographically earliest permutation conjectures form a recurring theme in the
+OEIS, including the EKG sequence A064413, the Yellowstone sequence A098550, and
+base-$b$ digit-overlap sequences (see Sloane's survey \cite{sloane2018}). For
+A370630, the natural base-$2$ counterpart is OEIS A226077 \cite{oeis226077}, where
+consecutive terms share exactly one $1$-bit in ordinary binary.
+
+In this paper we settle Sigrist's conjecture completely and establish three
+companion results:
+\begin{enumerate}
+\item \textbf{Main Permutation Theorem (Theorem~\ref{thm:main}).} A370630---and
+more generally the greedy single-overlap Zeckendorf sequence starting from any
+positive integer $x_0 \ge 1$---is a permutation of $\Z_{>0}$.
+\item \textbf{Bounded-Run Generalization (Theorem~\ref{thm:abstract}).} We extract
+three combinatorial axioms on a family $\mathcal{W}$ of finite subsets of $\N_0$
+that guarantee surjectivity of the greedy single-overlap sequence. This covers
+every $d$-bonacci numeration system (forbidding $d$ consecutive $1$-bits, $d \ge 2$)
+and every $g$-sparse Zeckendorf system (minimum gap $g \ge 2$ between $1$-bits),
+and pinpoints the exact obstruction in the base-$2$ analogue A226077 ($d = \infty$).
+\item \textbf{Effective Appearance Bound (Theorem~\ref{thm:effective}).} By
+finitizing the contradiction through a count of ``tainted'' high bit levels, we
+prove that every positive integer $M$ appears in A370630 at position
+$a^{-1}(M) \le F_{\max Z(M) + 2M + 3 + 3M \cdot 2^M}$.
+\item \textbf{Machine-Checked Verification (Section~\ref{sec:lean}).} All lemmas
+and theorems are formalized in Lean~4 (\texttt{MathProof/A370630.lean}) with zero
+\texttt{sorry}, depending only on the standard axioms
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+\end{enumerate}
+
+Section~\ref{sec:prelim} establishes the order-preservation of Fibbinary encodings
+and the equivalence between the lexicographically earliest and greedy definitions.
+Section~\ref{sec:main} proves Theorem~\ref{thm:main}. Section~\ref{sec:abstract}
+presents Theorem~\ref{thm:abstract} and analyzes the boundary obstructions for
+A226077 and $r \ge 2$ overlaps. Section~\ref{sec:effective} proves
+Theorem~\ref{thm:effective}. Section~\ref{sec:comp} reports our computational survey
+up to $N = 10^6$, and Section~\ref{sec:lean} describes the Lean~4 formalization.
+
+\section{Preliminaries: Order-Preservation and Greedy Equivalence}\label{sec:prelim}
+
+For a positive integer $m$, write $H(m) := \max Z(m) \in \N_0$.
+
+\begin{lemma}[Max-bit characterization and Fibbinary order-preservation]\label{lem:order}
+For every positive integer $m$ and every $H \in \N_0$:
+\begin{enumerate}
+\item[(i)] $F_{H+2} \le m < F_{H+3}$ if and only if $\max Z(m) = H$.
+\item[(ii)] The Fibbinary map $m \mapsto \mathrm{fibbin}(m) = \sum_{j \in Z(m)} 2^j$
+is strictly increasing: $m_1 < m_2 \iff \mathrm{fibbin}(m_1) < \mathrm{fibbin}(m_2)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We first prove by strong induction on $H$ that every valid Zeckendorf support
+$S \subseteq \{0, \dots, H\}$ satisfies $\sum_{j \in S} F_{j+2} < F_{H+3}$.
+For $H = 0$, the sum is at most $F_2 = 1 < 2 = F_3$; for $H = 1$, at most
+$F_3 = 2 < 3 = F_4$. For $H \ge 2$, if $H \notin S$ then $S \subseteq \{0, \dots, H-1\}$
+and the induction hypothesis yields a sum $< F_{H+2} < F_{H+3}$; if $H \in S$ then
+$H - 1 \notin S$ by the Zeckendorf condition, so $S \setminus \{H\} \subseteq \{0, \dots, H-2\}$
+has sum $< F_{H+1}$ by the induction hypothesis, giving total sum
+$< F_{H+2} + F_{H+1} = F_{H+3}$.
+
+Part~(i) follows immediately since $H = \max Z(m)$ implies both $m \ge F_{H+2}$ and
+$Z(m) \subseteq \{0, \dots, H\}$, while $F_{H+2}$ is strictly increasing in $H$.
+For part~(ii), if $m_1 \ne m_2$, let $k = \max(Z(m_1) \triangle Z(m_2))$. Since
+$Z(m_1)$ and $Z(m_2)$ agree on all bits $> k$, the smaller integer is the one
+without bit $k$: the sum of its terms below $k$ is strictly less than $F_{k+2}$ by
+the bound above, whereas the other integer contributes at least $F_{k+2}$ at bit $k$.
+The exact same comparison holds for $\sum_{j \in Z(m)} 2^j$ because
+$\sum_{j < k} 2^j < 2^k$.
+\end{proof}
+
+\begin{lemma}[Infinite extendability, greedy equivalence, and jump bound]\label{lem:greedy}
+Let $a(1), \dots, a(n)$ be any finite sequence of distinct positive integers
+satisfying $|Z(a(i)) \cap Z(a(i+1))| = 1$ for $1 \le i < n$, and set
+$K_n := \max_{1 \le i \le n} \max Z(a(i))$.
+\begin{enumerate}
+\item[(i)] There exists a positive integer $w \notin \{a(1), \dots, a(n)\}$ with
+$|Z(a(n)) \cap Z(w)| = 1$ and $\max Z(w) \le K_n + 2$.
+\item[(ii)] Consequently, every finite valid prefix extends to an infinite valid
+sequence, so the lexicographically earliest infinite valid sequence coincides with
+the greedy sequence: $a(1) = 1$, and for every $n \ge 1$,
+\[
+a(n+1) \;=\; \min\bigl\{x \in \Z_{>0} \setminus \{a(1), \dots, a(n)\} :
+|Z(a(n)) \cap Z(x)| = 1\bigr\}.
+\]
+\item[(iii)] Along any greedy continuation, $K_{n+1} \le K_n + 2$ for all $n \ge 1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Pick any $j \in Z(a(n))$ (nonempty since $a(n) \ge 1$) and set $t := K_n + 2$.
+Because $t \ge j + 2$, the pair $\{j, t\}$ contains no consecutive integers, so
+$w := F_{t+2} + F_{j+2}$ has Zeckendorf support $Z(w) = \{j, t\}$. Since
+$\max Z(w) = t > K_n$, Lemma~\ref{lem:order}(i) implies $w \notin \{a(1), \dots, a(n)\}$
+and $t \notin Z(a(n))$, whence $Z(a(n)) \cap Z(w) = \{j\}$ has cardinality $1$.
+This proves~(i). Applying~(i) inductively shows that any greedy choice can be
+extended indefinitely, which forces the lexicographically earliest infinite valid
+sequence to make the greedy choice at every step, giving~(ii). Finally, greedy
+minimality gives $a(n+1) \le w = F_{K_n+4} + F_{j+2} < F_{K_n+5}$ (since
+$F_{j+2} \le F_{K_n+2} < F_{K_n+3}$), so $\max Z(a(n+1)) \le K_n + 2$ by
+Lemma~\ref{lem:order}(i), proving~(iii).
+\end{proof}
+
+\section{Proof of the Permutation Conjecture}\label{sec:main}
+
+\begin{theorem}\label{thm:main}
+Let $x_0 \ge 1$ be any positive integer, and define $(a(n))_{n \ge 1}$ by $a(1) = x_0$
+and the greedy rule
+\[
+a(n+1) \;=\; \min\bigl\{x \in \Z_{>0} \setminus \{a(1), \dots, a(n)\} :
+|Z(a(n)) \cap Z(x)| = 1\bigr\}.
+\]
+Then $(a(n))_{n \ge 1}$ is a permutation of $\Z_{>0}$. In particular, OEIS A370630
+($x_0 = 1$) is a permutation of the positive integers.
+\end{theorem}
+
+\begin{proof}
+Injectivity holds by construction. Suppose for contradiction that some positive
+integer $M \ge 1$ never appears in $(a(n))_{n \ge 1}$. Let $S := Z(M)$ (nonempty
+and finite) and $s_{\max} := \max S \ge 0$.
+
+\smallskip\noindent
+\emph{Step 1 (Avoiding single-bit overlap with $S$).}
+Since the terms $a(n)$ are pairwise distinct positive integers, there are at most
+$M$ indices $n \ge 1$ with $a(n+1) \le M$. Choose $N_1 \ge 1$ such that
+$a(n+1) > M$ for all $n \ge N_1$. Then for every $n \ge N_1$,
+\begin{equation}\label{eq:no1}
+|Z(a(n)) \cap S| \;\ne\; 1,
+\end{equation}
+because otherwise $M$ (which never appears) would be an admissible candidate for
+$a(n+1)$, forcing $a(n+1) \le M$, a contradiction.
+
+\smallskip\noindent
+\emph{Step 2 (An infinite forbidden pool).}
+Define
+\[
+B \;:=\; \max\Bigl(s_{\max} + 2,\; 1 + \max_{1 \le m < N_1} \max Z(a(m))\Bigr)
+\]
+(taking $B := s_{\max} + 2$ if $N_1 = 1$). For every $u \in S$ and every $t \ge B$,
+set $y(u, t) := F_{t+2} + F_{u+2}$. Since $t \ge B \ge s_{\max} + 2 \ge u + 2$, the
+pair $\{u, t\}$ is non-consecutive, so $Z(y(u, t)) = \{u, t\}$. We claim that
+$y(u, t)$ \emph{never appears} in $(a(m))_{m \ge 1}$:
+\begin{itemize}
+\item For $m < N_1$, we have $\max Z(a(m)) < B \le t = \max Z(y(u, t))$, so
+$a(m) \ne y(u, t)$.
+\item For $m \ge N_1$, since $t > s_{\max}$ we have $t \notin S$, hence
+$Z(y(u, t)) \cap S = \{u\}$ has size $1$; by~\eqref{eq:no1}, $a(m) \ne y(u, t)$.
+\end{itemize}
+
+\smallskip\noindent
+\emph{Step 3 (Monotonicity of the leading bit).}
+Since the terms $a(n)$ are pairwise distinct, only finitely many indices satisfy
+$a(n) < F_{B+3}$. Choose $N_2 \ge N_1$ such that $a(n) \ge F_{B+3}$ for all
+$n \ge N_2$; by Lemma~\ref{lem:order}(i), $\max Z(a(n)) \ge B + 1$ for all
+$n \ge N_2$.
+
+Fix any $n \ge N_2$ and let $H := \max Z(a(n)) \ge B + 1$. We distinguish two cases:
+\begin{itemize}
+\item \emph{Case A: $Z(a(n)) \cap S = \emptyset$.} Pick any $u \in S$ and consider
+$y(u, H) = F_{H+2} + F_{u+2}$. By Step~2, $y(u, H)$ is unused. Since
+$H \in Z(a(n))$ and $u \notin Z(a(n))$, we have
+$Z(a(n)) \cap Z(y(u, H)) = \{H\}$ of size $1$. By greedy minimality,
+\[
+a(n+1) \;\le\; y(u, H) \;=\; F_{H+2} + F_{u+2} \;\le\; F_{H+2} + F_H
+\;<\; F_{H+2} + F_{H+1} \;=\; F_{H+3},
+\]
+so $\max Z(a(n+1)) \le H$ by Lemma~\ref{lem:order}(i).
+\item \emph{Case B: $Z(a(n)) \cap S \ne \emptyset$.} Pick any
+$u \in Z(a(n)) \cap S$ and consider $y(u, H - 1) = F_{H+1} + F_{u+2}$. Since
+$H - 1 \ge B$, Step~2 guarantees that $y(u, H - 1)$ is unused. Because
+$H \in Z(a(n))$ and Zeckendorf supports contain no consecutive integers, we have
+$H - 1 \notin Z(a(n))$. Thus $Z(a(n)) \cap Z(y(u, H - 1)) = \{u\}$ has size $1$.
+By greedy minimality,
+\[
+a(n+1) \;\le\; y(u, H - 1) \;=\; F_{H+1} + F_{u+2} \;\le\; F_{H+1} + F_{H-1}
+\;<\; F_{H+1} + F_H \;=\; F_{H+2} \;<\; F_{H+3},
+\]
+so $\max Z(a(n+1)) \le H - 1 < H$ by Lemma~\ref{lem:order}(i).
+\end{itemize}
+
+\smallskip\noindent
+\emph{Step 4 (Contradiction).}
+In both cases, $\max Z(a(n+1)) \le \max Z(a(n))$ for every $n \ge N_2$. By induction,
+$\max Z(a(n)) \le H_2 := \max Z(a(N_2))$ for all $n \ge N_2$, whence
+$a(n) < F_{H_2 + 3}$ for all $n \ge N_2$. This contradicts the fact that
+$\{a(n) : n \ge N_2\}$ is an infinite set of pairwise distinct positive integers.
+\end{proof}
+
+\section{Abstract Generalization and Boundary Obstructions}\label{sec:abstract}
+
+The proof of Theorem~\ref{thm:main} uses only three structural properties of
+Zeckendorf supports.
+
+\begin{theorem}[Bounded-run subset families]\label{thm:abstract}
+Let $\mathcal{W}$ be a family of nonempty finite subsets of $\N_0$, equipped with
+a relation $\preceq$ satisfying:
+\begin{itemize}
+\item[\textup{(O1)}] \emph{Max-dominance and finite levels:} $A \preceq B$ implies
+$\max A \le \max B$; for every $B \in \mathcal{W}$, the initial segment
+$\{A \in \mathcal{W} : A \preceq B\}$ is finite; and for every $H \in \N_0$, the
+level $\{A \in \mathcal{W} : \max A \le H\}$ is finite.
+\item[\textup{(W1)}] \emph{Sparse two-element sets:} there exists $g \ge 1$ such that
+$\{u, t\} \in \mathcal{W}$ whenever $u, t \in \N_0$ satisfy $t \ge u + g$.
+\item[\textup{(W2)}] \emph{Bounded top $1$-runs:} there exists $d \ge 2$ such that
+for every $A \in \mathcal{W}$ with $H := \max A \ge d - 1$, there exists
+$t \in \{H - d + 1, \dots, H - 1\}$ with $t \notin A$.
+\end{itemize}
+Then any injective sequence $(a(n))_{n \ge 1}$ in $\mathcal{W}$ satisfying the
+greedy minimality rule
+\[
+\bigl(X \in \mathcal{W} \setminus \{a(1), \dots, a(n)\} \text{ and }
+|a(n) \cap X| = 1\bigr) \;\implies\; a(n+1) \preceq X
+\]
+is surjective onto $\mathcal{W}$ (hence a permutation of $\mathcal{W}$).
+\end{theorem}
+
+\begin{proof}
+The argument mirrors Theorem~\ref{thm:main}. If $M \in \mathcal{W}$ never appears,
+set $s_{\max} := \max M$. By~(O1) and injectivity, only finitely many $n$ satisfy
+$a(n+1) \preceq M$, yielding $N_1$ such that $|a(n) \cap M| \ne 1$ for all
+$n \ge N_1$. Put $B := \max(s_{\max} + g,\, 1 + \max_{m < N_1} \max a(m))$; by~(W1),
+every pair $Y(u, t) := \{u, t\}$ with $u \in M$ and $t \ge B$ belongs to
+$\mathcal{W}$ and never appears in $a$. By~(O1), pick $N_2 \ge N_1$ such that
+$\max a(n) \ge B + d - 1$ for all $n \ge N_2$. For $n \ge N_2$ with
+$H := \max a(n)$: if $a(n) \cap M = \emptyset$, take $Y(u, H)$ ($u \in M$) to get
+$a(n+1) \preceq Y(u, H)$ and hence $\max a(n+1) \le H$; if $a(n) \cap M \ne \emptyset$,
+pick $u \in a(n) \cap M$ and use~(W2) to choose
+$t \in \{H - d + 1, \dots, H - 1\} \setminus a(n)$ (so $t \ge B$), then $Y(u, t)$
+gives $a(n+1) \preceq Y(u, t)$ and hence $\max a(n+1) \le t < H$. Thus $\max a(n)$
+is non-increasing for $n \ge N_2$, trapping an infinite subset of $\mathcal{W}$
+inside the finite level $\{A \in \mathcal{W} : \max A \le \max a(N_2)\}$, a
+contradiction.
+\end{proof}
+
+\begin{corollary}
+With the natural bitmask order $\sum_{j \in A} 2^j$, the greedy single-overlap
+sequence is a permutation of $\Z_{>0}$ for:
+\begin{enumerate}
+\item[(a)] Zeckendorf / Fibonacci representations ($g = 2, d = 2$; OEIS A370630);
+\item[(b)] every $d$-bonacci greedy numeration system ($g = 2$, forbidding $d$
+consecutive $1$-bits, e.g.\ Tribonacci $d = 3$, Tetranacci $d = 4$);
+\item[(c)] every $g$-sparse Zeckendorf system ($d = 2$, requiring gap $\ge g$
+between $1$-bits, e.g.\ Narayana's cows system $g = 3$).
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}[Why the base-$2$ analogue A226077 escapes Theorem~\ref{thm:abstract}]
+In ordinary binary (OEIS A226077 \cite{oeis226077}), arbitrarily long runs of
+$1$-bits are allowed, so axiom~(W2) fails ($d = \infty$). Specifically, when $a(n)$
+hits Case~B and simultaneously has all bits $B, B+1, \dots, H$ equal to $1$, no
+forbidden pair $\{u, t\}$ with $t \in [B, H]$ avoids intersecting $a(n)$ in two
+bits; the cheapest forbidden pair $\{u, H+1\}$ allows $\max \mathrm{bin}(a(n+1))$
+to increase from $H$ to $H + 1$. This mechanism is visible empirically: among the
+first $20{,}000$ terms of A226077, the most delayed integer is the Mersenne
+all-ones number $8191 = 2^{13} - 1$ (appearing at $n = 17{,}971$, lag $9{,}780$),
+whereas A370630 has maximum lag only $2{,}064$ on the same range.
+\end{remark}
+
+\begin{remark}[Multi-overlap variants $|Z(a(n)) \cap Z(a(n+1))| = r \ge 2$]
+For $r \ge 2$ on the restricted domain $\{m \ge 1 : |Z(m)| \ge r\}$, our proof does
+not transfer directly: if $0 < |Z(a(n)) \cap S| = c < r$ and $Z(a(n))$ contains
+fewer than $r - c$ bits above $B$, forming a forbidden candidate sharing $r$ bits
+with $a(n)$ would require reusing low bits of $Z(a(n))$ that may be adjacent to
+elements of $S$, violating the Zeckendorf condition. Numerically, the $r = 2$
+sequence behaves even more tightly than $r = 1$ (Section~\ref{sec:comp}), but its
+surjectivity remains open.
+\end{remark}
+
+\section{An Explicit Effective Bound on $a^{-1}(M)$}\label{sec:effective}
+
+Finitizing the proof of Theorem~\ref{thm:main} eliminates the non-constructive
+thresholds $N_1, N_2$ and yields an explicit upper bound on the position $a^{-1}(M)$
+at which any integer $M$ appears in A370630.
+
+\begin{theorem}\label{thm:effective}
+For OEIS A370630 ($a(1) = 1$) and every positive integer $M \ge 1$, let
+$s_{\max} := \max Z(M)$. Then $M$ appears at a $1$-based position $a^{-1}(M)$
+satisfying
+\[
+a^{-1}(M) \;\le\; F_{s_{\max} + 2M + 3 + 3M \cdot 2^M}.
+\]
+\end{theorem}
+
+\begin{proof}
+Set $N := F_{s_{\max} + 2M + 3 + 3M \cdot 2^M}$ and suppose for contradiction that
+$M \notin \{a(1), \dots, a(N)\}$. Let $S := Z(M)$, and define the set of
+\emph{tainted} high bit levels appearing before the last step:
+\[
+U \;:=\; \bigl\{t \ge s_{\max} + 2 : \exists\, u \in S,\;
+y(u, t) \in \{a(1), \dots, a(N - 1)\}\bigr\},
+\]
+where $y(u, t) = F_{t+2} + F_{u+2}$ as before.
+
+\smallskip\noindent
+\emph{Step 1 ($|U| \le M - 1$).}
+For each $t \in U$, pick $u_t \in S$ and $m_t \in \{1, \dots, N - 1\}$ with
+$a(m_t) = y(u_t, t)$. The indices $m_t$ are pairwise distinct because
+$\max Z(a(m_t)) = t$. At step $m_t$, we have $|Z(a(m_t)) \cap S| = |\{u_t\}| = 1$
+and $M$ is unused, so greedy minimality forces $a(m_t + 1) \le M$; since
+$M \notin \{a(1), \dots, a(N)\}$, in fact $a(m_t + 1) \in \{1, \dots, M - 1\}$.
+Injectivity of $a$ therefore gives $|U| \le M - 1$.
+
+\smallskip\noindent
+\emph{Step 2 (Necessary condition for a jump of the running maximum).}
+Let $K_n := \max_{1 \le i \le n} \max Z(a(i))$ and $L := s_{\max} + 2M + 1$.
+Suppose $1 \le n \le N - 1$ satisfies $K_n \ge L$ and $K_{n+1} > K_n$.
+\begin{itemize}
+\item We must have $Z(a(n)) \cap S = \emptyset$. Indeed, suppose
+$u \in Z(a(n)) \cap S$. Partition the $2M$ consecutive indices
+$I = \{s_{\max} + 2, \dots, s_{\max} + 2M + 1\}$ into $M$ disjoint adjacent pairs
+$\{s_{\max} + 2 + 2j, s_{\max} + 3 + 2j\}$ ($0 \le j < M$). Because $Z(a(n))$ has no
+consecutive bits, at least one index in each pair lies outside $Z(a(n))$, giving
+$|I \setminus Z(a(n))| \ge M$. Since $|U| \le M - 1$, there exists an untainted
+$t^* \in (I \setminus Z(a(n))) \setminus U$. Then $y(u, t^*)$ is unused at step $n$
+and $Z(a(n)) \cap Z(y(u, t^*)) = \{u\}$, so
+$a(n+1) \le y(u, t^*) < F_{t^*+3}$ and $\max Z(a(n+1)) \le t^* \le L \le K_n$,
+contradicting $K_{n+1} > K_n$.
+\item Every $t \in Z(a(n))$ with $t \ge s_{\max} + 2$ must lie in $U$. Otherwise,
+picking any $u \in S$, the unused integer $y(u, t)$ satisfies
+$Z(a(n)) \cap Z(y(u, t)) = \{t\}$, yielding $\max Z(a(n+1)) \le t \le K_n$,
+contradicting $K_{n+1} > K_n$.
+\end{itemize}
+Hence $Z(a(n)) \subseteq \{0, 1, \dots, s_{\max} + 1\} \cup U$.
+
+\smallskip\noindent
+\emph{Step 3 (Counting the jumps).}
+By Lemma~\ref{lem:order}(i), valid Zeckendorf subsets of $\{0, \dots, s_{\max} + 1\}$
+inject into $\{0, 1, \dots, F_{s_{\max}+4} - 1\}$, so there are at most
+$F_{s_{\max}+4}$ of them. Since $M \ge F_{s_{\max}+2}$ and
+$F_{k+4} = 2F_{k+2} + F_{k+1} \le 3F_{k+2}$, we have $F_{s_{\max}+4} \le 3M$.
+Combined with at most $2^{|U|} \le 2^{M-1}$ choices for $Z(a(n)) \cap U$ and
+excluding the empty set, the set
+$J := \{n \in \{1, \dots, N-1\} : K_n \ge L \text{ and } K_{n+1} > K_n\}$
+satisfies
+\[
+|J| \;\le\; 3M \cdot 2^{M-1} - 1.
+\]
+
+\smallskip\noindent
+\emph{Step 4 (Pigeonhole contradiction).}
+By Lemma~\ref{lem:greedy}(iii), $K_{n+1} \le K_n + 2$ for every $n$, and
+$K_1 = \max Z(1) = 0 < L$. An immediate induction on $m \in \{1, \dots, N\}$ gives
+\[
+K_m \;\le\; (L + 1) + 2\,|\{n < m : K_n \ge L \text{ and } K_{n+1} > K_n\}|.
+\]
+In particular,
+\[
+K_N \;\le\; (s_{\max} + 2M + 2) + 2(3M \cdot 2^{M-1} - 1)
+\;=\; s_{\max} + 2M + 3M \cdot 2^M.
+\]
+Hence every term $a(1), \dots, a(N)$ is strictly less than
+$F_{K_N + 3} \le F_{s_{\max} + 2M + 3 + 3M \cdot 2^M} = N$. That places $N$
+pairwise distinct positive integers inside $\{1, \dots, N - 1\}$, a contradiction.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:effective} is double-exponential in $M$
+($F_{\Theta(M 2^M)} \asymp \varphi^{\Theta(M 2^M)}$), far weaker than the empirical
+linear behavior $a^{-1}(M) \approx M$ observed in Section~\ref{sec:comp}. Tightening
+this to even a polynomial bound in $M$ appears to require understanding the
+dynamics of small-bit consumption across Fibonacci shells.
+\end{remark}
+
+\section{Computational Survey up to $N = 10^6$}\label{sec:comp}
+
+Using a cache-friendly $64$-bit unused-bitset implementation in C
+(\path{scripts/a370630_explore.c}, running in roughly $12\text{ s}$ for
+$N = 10^6$) and a Python variant harness
+(\path{scripts/a370630_verify_variants.py}), we verified the first $67$ terms
+against OEIS A370630 and measured the sequence through $N = 10^6$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{rrrrcccc}
+\toprule
+$k$ & $F_k$ & $a^{-1}(F_k)$ & $a^{-1}(F_k)/F_k$ &
+$\min \frac{a(n)}{n}$ & $\max \frac{a(n)}{n}$ &
+$\max \frac{n-a(n)}{F_k}$ & $\max \frac{a(n)-n}{F_k}$ \\
+\midrule
+18 &   2,584 &   2,656 & 1.027864 & 0.885833 & 1.100462 & 0.117260 & 0.146285 \\
+20 &   6,765 &   6,946 & 1.026755 & 0.886377 & 1.105736 & 0.116630 & 0.141759 \\
+22 &  17,711 &  18,180 & 1.026481 & 0.886456 & 1.105964 & 0.116538 & 0.156287 \\
+24 &  46,368 &  47,625 & 1.027109 & 0.885853 & 1.103655 & 0.117236 & 0.153964 \\
+26 & 121,393 & 124,673 & 1.027020 & 0.885908 & 1.101973 & 0.117173 & 0.132957 \\
+27 & 196,418 & 201,716 & 1.026973 & 0.885942 & 1.101908 & 0.117133 & 0.148978 \\
+28 & 317,811 & 326,402 & 1.027032 & 0.885888 & 1.102763 & 0.117195 & 0.132956 \\
+29 & 514,229 & 528,145 & 1.027062 & 0.885860 & 1.105167 & 0.117228 & 0.142829 \\
+30 & 832,040 & 854,542 & 1.027044 & --- & --- & --- & --- \\
+\bottomrule
+\end{tabular}
+\caption{Shell statistics of A370630 on Fibonacci intervals $n \in [F_k, F_{k+1}-1]$.}
+\label{tab:shells}
+\end{table}
+
+Four empirical features stand out:
+\begin{enumerate}
+\item \textbf{Self-similar Fibonacci-shell scaling.} As Table~\ref{tab:shells}
+shows, $a^{-1}(F_k)/F_k$ stabilizes to $\alpha \approx 1.02704$ across twelve
+consecutive shells. Moreover, the worst-case lag in each shell occurs at the same
+high-bit template $m_k = F_{k-1} + F_{k-3} + F_{k-6}$ appearing right before
+$a^{-1}(F_k)$ (e.g.\ $m_{30} = 757{,}015$ at $n = 854{,}540 = a^{-1}(F_{30}) - 2$),
+predicting
+\[
+\min_{n \in [F_k, F_{k+1})} \frac{a(n)}{n} \;\approx\;
+\frac{\varphi^{-1} + \varphi^{-3} + \varphi^{-6}}{\alpha} \;\approx\;
+\frac{0.909830}{1.027044} \;\approx\; 0.88587,
+\]
+matching Table~\ref{tab:shells} to five decimal places.
+\item \textbf{Fixed points and prefix-complete indices.} Up to $N = 10^6$, there
+are $63$ fixed points $a(n) = n$ (beginning $1, 3, 12, 15, 16, 21, 22, 27, 30, 61,
+\dots$) and $29$ prefix-complete indices ($\{a(1), \dots, a(n)\} = \{1, \dots, n\}$),
+the last observed being $n = 1084$.
+\item \textbf{Cycle structure.} Every orbit starting at $s \in \{1, \dots, 10^5\}$
+closes within $\{1, \dots, 10^6\}$ into one of $280$ finite cycles ($54$ fixed
+points, maximum cycle length $126{,}794$, zero escaping orbits).
+\item \textbf{Coalescence of starting values.} Greedy sequences initialized at
+$x_0 \in \{2, 3, 4, 5, 6,\allowbreak 7, 8, 10, 20, 50, 100\}$ all merge identically with
+A370630 by $n = 213$ (specifically from $n = 11, 74, 12,\allowbreak 16, 18, 18, 12,
+74, 74, 74, 213$ onward, respectively).
+\end{enumerate}
+
+For comparison at $N = 3{,}000$, the smallest unused / largest seen integers are:
+A370630 ($2{,}905 / 3{,}197$), Tribonacci $d=3$ ($2{,}780 / 3{,}221$), $3$-sparse
+Zeckendorf $g=3$ ($2{,}973 / 3{,}065$), Zeckendorf $r=2$ overlap ($3{,}006 / 3{,}029$
+among valid integers), and base-$2$ A226077 ($2{,}031 / 4{,}192$).
+
+\section{Formalization in Lean~4}\label{sec:lean}
+
+All theoretical results in Sections~\ref{sec:prelim}--\ref{sec:effective} have been
+formally verified in Lean~4 (toolchain \texttt{leanprover/lean4:v4.33.1}, Mathlib
+commit \texttt{0df444a3}) in \texttt{MathProof/A370630.lean} under the namespace
+\texttt{OeisA370630}. Table~\ref{tab:lean} summarizes the principal declarations.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{ll}
+\toprule
+Lean declaration & Mathematical statement \\
+\midrule
+\texttt{maxBit\_eq\_iff}, \texttt{fibbin\_strictMono} & Lemma~\ref{lem:order} (max-bit bounds \& Fibbinary order) \\
+\texttt{exists\_next}, \texttt{maxBitUpTo\_succ\_le} & Lemma~\ref{lem:greedy} (extendability \& $K_{n+1} \le K_n + 2$) \\
+\texttt{seqFrom\_surjective} & Theorem~\ref{thm:main} (arbitrary start $x_0 > 0$) \\
+\texttt{a370630\_bijective} & Main conjecture: \texttt{a370630} is a bijection on $\N^+$ \\
+\texttt{BoundedRunFamily.greedy\_surjective} & Theorem~\ref{thm:abstract} (bounded-run generalization) \\
+\texttt{a370630\_effective\_bound} & Theorem~\ref{thm:effective} ($a^{-1}(M) \le F_{s_{\max}+2M+3+3M\cdot 2^M}$) \\
+\texttt{a370630\_1}, \texttt{a370630\_2}, \texttt{a370630\_3} & Initial-value check: $a(1)=1,\, a(2)=4,\, a(3)=3$ \\
+\bottomrule
+\end{tabular}
+\caption{Principal machine-checked declarations in \texttt{MathProof/A370630.lean}.}
+\label{tab:lean}
+\end{table}
+
+\noindent The module builds (\texttt{lake build MathProof.A370630}, as well as the
+full project \texttt{lake build}) with zero errors, zero warnings, and zero
+\texttt{sorry} in \texttt{A370630.lean}. Running \texttt{lake env lean Axioms.lean}
+confirms that every theorem in Table~\ref{tab:lean} depends solely on the three
+standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+The Lean source and computational scripts are publicly available at
+\url{https://github.com/Math-Eray/001}.
+
+\section{Open Problems}
+
+\begin{problem}
+Prove that $a(n) = \Theta(n)$ for A370630, or more sharply that
+$\lim_{k \to \infty} a^{-1}(F_k)/F_k$ exists (numerically $\approx 1.02704$) and
+that $a(n)/n$ is asymptotically log-periodic in $\log_\varphi n$.
+\end{problem}
+
+\begin{problem}
+Does A370630 have infinitely many fixed points, infinitely many finite cycles, or
+any infinite cycle? Do any prefix-complete indices exist beyond $n = 1084$?
+\end{problem}
+
+\begin{problem}
+Does the greedy single-overlap Zeckendorf sequence starting from any $x_0 \ge 1$
+eventually coalesce with A370630?
+\end{problem}
+
+\begin{problem}
+Prove that the base-$2$ analogue OEIS A226077 and the $r$-overlap Zeckendorf
+variants ($r \ge 2$) are permutations of their respective domains.
+\end{problem}
+
+\begin{thebibliography}{9}
+\bibitem{oeis370630} OEIS Foundation, \emph{The On-Line Encyclopedia of Integer
+Sequences}, sequence A370630 (submitted by R.~Sigrist, May 2024).
+\url{https://oeis.org/A370630}
+\bibitem{oeis003714} OEIS Foundation, sequence A003714 (Fibbinary numbers).
+\url{https://oeis.org/A003714}
+\bibitem{oeis226077} OEIS Foundation, sequence A226077 (base-$2$ single-overlap
+greedy sequence). \url{https://oeis.org/A226077}
+\bibitem{sloane2018} N.~J.~A.~Sloane, \emph{The On-Line Encyclopedia of Integer
+Sequences}, Notices Amer.\ Math.\ Soc.\ \textbf{65} (2018), 1062--1074;
+arXiv:1805.10343.
+\bibitem{zeckendorf} E.~Zeckendorf, \emph{Représentation des nombres naturels par
+une somme de nombres de Fibonacci ou de nombres de Lucas}, Bull.\ Soc.\ Roy.\ Sci.\
+Liège \textbf{41} (1972), 179--182.
+\end{thebibliography}
+
+\end{document}
