@@ -13,7 +13,7 @@ Conjecture: `σ(n) = 2σ*(n) ⇒ n ≡ 108 (mod 216)`. **Open.**
    Using a sharp tail-product bound (removing the `n`-factor from Nielsen's `prod_lemma`), there is **no** `|F| = 1` solution at infinity for `T = 2`, `T = 3`, `T = 100/91`, or `T = (N+3)/N` (all odd `N ≥ 7`). All `|F| = 1` mixed defects `Q_{{i},S,L}` are unconditionally nonzero for every `k`.
 
 ## 2. Proved with a finite computation as part of the proof
-* Counterexample cores are `> 10^16`. This is a finite statement, checked exactly.
+* Counterexample cores are `> 10^18`; this is A. Eldar's computation (OEIS, 2024). We independently confirmed it up to `10^16`, and extended it to every integer value `c ≥ 3` of `σ/σ*`.
 * Odd cores have at least 6 primes; the `100/91` branch has at least 5 primes.
 * Unified conjecture (`σ/σ*` integer ⇒ it is 1 or 2) for cores with at most 3 primes: a paper
   reduction, then a congruence sieve and a finite box.

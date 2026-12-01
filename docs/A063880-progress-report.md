@@ -1179,3 +1179,12 @@ symbolically in `scripts/cyclotomic_coincidences_check.py`.
 * **Extension.** Degree 6 (`Φ₇, Φ₉, Φ₁₄, Φ₁₈`) is needed for exponents 6, 7 and 9. The same
   Runge sandwich applies when degrees differ by an even factor. Beyond that one meets
   Goormaghtigh-type equations, for example `Φ₁₃(2) = Φ₃(90) = 8191`, whose general case is open.
+
+
+## Correction (2026-11-30): the `10^16` bound is not new for `R = 2`
+
+The OEIS entry A063880 has a comment by A. Eldar (Aug 31 2024): primitive terms are powerful, and
+**108 is the only primitive term below `10^18`**. So the claim in §18, "previously verified only to
+`10^6` (OEIS)", was wrong. For `R = 2`, our `10^16` survey is an independent re-confirmation of
+part of Eldar's computation. Only the statement for integer values `R ≥ 3` (the sister
+equations `σ = c·σ*`) is new.
