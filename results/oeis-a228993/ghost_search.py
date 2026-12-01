@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Round 13：搜索幽灵不动点 f(ρ^σ)=ρ（ρ=T-1/T，T=s/t）。用法：python3 ghost_search.py 1200（约 5 秒）
+# Round 13: search for ghost fixed points f(ρ^σ)=ρ (ρ=T-1/T, T=s/t). Usage: python3 ghost_search.py 1200 (~5s)
 from math import gcd
 import sys, time
 def cfr(n,d):
@@ -35,6 +35,6 @@ for t in range(1,N+1):
                 both+=1
                 val=C*s**3+(D-A)*s*s*t-(B+C)*s*t*t-D*t**3
                 ex.append((s,t,rep,val==0))
-print(f't≤{N}: {cnt} 个候选；s|d: {sd}，t|c: {tc}，两者都成立: {both}')
-print('  两者都成立的例子（s,t,表示,三次方程是否成立）:', ex[:8])
+print(f't<={N}: {cnt} candidates; s|d: {sd}, t|c: {tc}, both: {both}')
+print('  examples where both hold (s, t, rep, cubic==0):', ex[:8])
 print(f'  ({time.time()-t0:.0f}s)')

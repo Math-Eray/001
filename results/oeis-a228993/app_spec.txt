@@ -1,39 +1,39 @@
-任务书（v3，第二阶段，配合 ROADMAP2.md；第一阶段见 ROADMAP.md，已结项）：OEIS A228993 —— (3,4) 内无理数 x 的 L(x) = L(π)
+Task specification (v3, Phase 2, paired with ROADMAP2.md; Phase 1 is in ROADMAP.md, completed): OEIS A228993 — L(x) = L(π) for irrational x in (3,4)
 
-目录里的文件：
-  ROADMAP2.md         第二阶段路线图（R3 → P1 → R1 → P2 → R4 → R2 → R5）；§4 是路线状态表（ROUTE2 行）。
-  ROADMAP.md          第一阶段路线图（已结项，只读）。
-  paper/              论文（中英两版 LaTeX + PDF）；改动必须两版同步并重新编译。
-  PROOF.md            证明本体，带 STATUS 行。
-  NOTES.md            计算笔记，每轮在末尾追加小结。
-  verify.py           数值 ground truth（约 35 秒）。
-  verify_rigorous.py  严格区间算术的检查（约 10 秒）。
-  chain_rigorous.py   定理 A1：严格的链（约 3 秒）。
-  PROOF12.md / verify12.py / rigorous12.py  R3 路线（$(1,2)$ 区间）的证明与检查脚本（按需新建）。
+Files in this directory:
+  ROADMAP2.md         Phase 2 roadmap (R3 → P1 → R1 → P2 → R4 → R2 → R5); §4 is the route status table (ROUTE2 lines).
+  ROADMAP.md          Phase 1 roadmap (completed, read-only).
+  paper/              Paper (English and Chinese LaTeX + PDF); keep versions in sync and recompile when editing.
+  PROOF.md            Main proof document, with STATUS lines.
+  NOTES.md            Computation notes; append a short summary at the end of each round.
+  verify.py           Numerical ground truth (~35s).
+  verify_rigorous.py  Rigorous interval-arithmetic checks (~10s).
+  chain_rigorous.py   Theorem A1: rigorous chain computation (~3s).
+  PROOF12.md / verify12.py / rigorous12.py  Proof and verification scripts for Route R3 (the (1,2) interval).
 
-每一轮做的事：
-  1. 读 ROADMAP2.md §4。如果环境变量 ROUTE 非空（run.sh 会把它写进本提示的末尾），就做那条路线；
-     否则按 ROADMAP2 §1 的建议顺序（R3 → P1 → R1 → P2 → R4 → R2 → R5），选第一条不是 DONE 或 ABANDONED 的路线。
-  2. 按 ROADMAP2 §2 中这条路线的步骤推进一轮。
-  3. 结束时，必须二选一：
-       - 继续：把状态改为 IN PROGRESS (round N)，并在 NOTES 写下本轮做了什么、下一轮做什么；
-       - 结论：满足成功判据就改为 DONE(...)；满足放弃判据就改为 ABANDONED(...) → 下一路线，
-         并写明是哪一条放弃判据被触发的，附上证据。
-  4. 新的数值断言或严格结论，都要在 verify.py / verify_rigorous.py / chain_rigorous.py（或 R3 的 verify12.py / rigorous12.py）中新增检查。
-  5. 在 NOTES.md 末尾追加 “Round N (route X)” 小结，5 行以内。
+What to do in each round:
+  1. Read ROADMAP2.md §4. If the environment variable ROUTE is non-empty (run.sh appends it to this prompt), work on that route;
+     otherwise follow the recommended order in ROADMAP2 §1 (R3 → P1 → R1 → P2 → R4 → R2 → R5) and pick the first route that is neither DONE nor ABANDONED.
+  2. Advance that route by one round following its steps in ROADMAP2 §2.
+  3. At the end of the round, choose one of:
+       - Continue: set status to IN PROGRESS (round N), and record in NOTES what was done and what to do next round;
+       - Conclude: if the success criterion is met, set DONE(...); if an abandonment criterion is met, set ABANDONED(...) → next route,
+         stating which abandonment criterion was triggered along with the evidence.
+  4. Any new numerical claim or rigorous result must have a corresponding new check added to verify.py / verify_rigorous.py / chain_rigorous.py (or verify12.py / rigorous12.py for R3).
+  5. Append a "Round N (route X)" summary at the end of NOTES.md, at most 5 lines.
 
-四条禁令：
-  (1) 不许为了让检查通过而修改或删除已有的 check，只能新增。
-      如果已有的 check 本身有错，先在 NOTES 里写明理由，再单独修改，并在 STATUS 里标注。
-  (2) 不许把数值证据当作对无穷多个情形的证明。
-  (3) 不许写“显然”“容易验证”来跳过步骤。每个不等式都要给出常数，或者引用已证的引理编号。
-  (4) 不许跳过放弃判据：判据被触发了就必须标 ABANDONED，不许换个说法接着做。
+Four prohibitions:
+  (1) Never modify or delete an existing check to make verification pass; only add new checks.
+      If an existing check itself has a bug, document the reason in NOTES first, fix it separately, and note it in STATUS.
+  (2) Never treat numerical evidence as a proof for infinitely many cases.
+  (3) Never write "obvious" or "easy to check" to skip steps. Every inequality must give explicit constants or cite a proved lemma.
+  (4) Never bypass an abandonment criterion: once triggered, mark ABANDONED — do not rephrase and keep going.
 
-紧急规则：一旦发现某个有理数 r ∈ f(X)，或者找到某个 x 使 L(x) ≠ L，或者 (1,2) 中某个无理轨道不收敛到 3/2，立即停止其它工作，按 ROADMAP A2 的“E-反例分支”处理，
-          并输出一行 HARNESS_STOP: COUNTEREXAMPLE <简述>。
+Emergency rule: If you ever find a rational r ∈ f(X), or an x with L(x) ≠ L, or an irrational orbit in (1,2) that does not converge to 3/2, stop all other work immediately, follow the "E-counterexample branch" in ROADMAP A2,
+                and output a line: HARNESS_STOP: COUNTEREXAMPLE <brief description>.
 
-停止条件（满足任意一条，就输出一行 HARNESS_STOP: <原因>）：
-  A. STATUS Conjecture 变为 PROVED，并且 verify.py 和 verify_rigorous.py 全部通过；
-  B. ROADMAP2 §4 中的路线全部为 DONE 或 ABANDONED；
-  C. 触发了紧急规则。
-宁可停，也不要编造证明。
+Stop conditions (if any holds, output a line HARNESS_STOP: <reason>):
+  A. STATUS Conjecture becomes PROVED, and both verify.py and verify_rigorous.py pass completely;
+  B. Every route in ROADMAP2 §4 is either DONE or ABANDONED;
+  C. The emergency rule is triggered.
+Better to stop than to fabricate a proof.

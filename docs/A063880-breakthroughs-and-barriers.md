@@ -1,90 +1,90 @@
-# OEIS A063880：阶段性成果、方法论突破与本质壁垒总结
+# OEIS A063880: Milestone Results, Methodological Breakthroughs, and Essential Barriers
 
-**更新日期：** 2026-11-30  
-**研究对象：** OEIS A063880 猜想（$\sigma(n) = 2\sigma^*(n) \implies n \equiv 108 \pmod{216}$）及其推广**统一猜想**（$R(n) := \sigma(n)/\sigma^*(n) \in \mathbb{Z} \implies R(n) \in \{1, 2\}$，且 $R(n)=2$ 仅当核心为 $108$）。
+**Last updated:** 2026-11-30  
+**Subject:** The OEIS A063880 conjecture ($\sigma(n) = 2\sigma^*(n) \implies n \equiv 108 \pmod{216}$) and its generalized **Unified Conjecture** ($R(n) := \sigma(n)/\sigma^*(n) \in \mathbb{Z} \implies R(n) \in \{1, 2\}$, with $R(n) = 2$ only when the core is $108$).
 
-> **诚实声明：** 两个猜想本身**仍未证明**。本文档系统汇总目前在 5 条主线上已严格证明的结论、其中 **4 套可向其他数论与形式化问题迁移的方法论突破**，以及 **5 道已被严格定位和刻画的本质壁垒**，供后续研究或同行直接借鉴。
+> **Honesty statement:** Both conjectures **remain open**. This document systematically summarizes the rigorously proved results across 5 main lines of attack, **4 transferable methodological breakthroughs** applicable to other number-theoretic and formalization problems, and **5 rigorously located and characterized essential barriers**, for direct reference by future work and peers.
 
 ---
 
-## 一、五条主线阶段性成果总览
+## 1. Overview of Milestone Results Across Five Main Lines
 
-| 主线 | 核心成果 | 认证级别 | 主要文档与代码 |
+| Line | Core Results | Certification Level | Key Docs & Code |
 |---|---|---|---|
-| **1. 等价化简、小核心与统一猜想** | 猜想 $\iff$ 唯一核心为 `108` $\iff$ `4 \| n` 且 `27 \| n`；$\le 3$ 个素因子的核心只有 `108`；偶三素数核心 $2^a q^b s^c$（$k=2$）对**所有** $a$ 无解；奇核心至少 **6 个**素因子、$100/91$ 分支至少 **5 个**素因子；**统一猜想**对 $\le 3$ 个素因子的核心成立（$\sigma = 3\sigma^*$ 无解） | ✅ Lean 4（零 `sorry`）+ 🔢 精确计算 | [`A063880.lean`](../MathProof/A063880.lean), [`A063880Even3.lean`](../MathProof/A063880Even3.lean), [`a063880_rigorous_odd.py`](../scripts/a063880_rigorous_odd.py), [`sister_c3_three_primes.py`](../scripts/sister_c3_three_primes.py) |
-| **2. 大计算下界与障碍诊断** | 所有 $\le 10^{26}$ 的 powerful 数中 $R(n) \in \mathbb{Z}_{\ge 2}$ 仅有 `108`（超越 A. Eldar 2024 对 $R=2$ 的 $10^{18}$ 下界 $10^8$ 倍，且同步覆盖所有 $R \ge 3$）；构造合数/负底数伪解并分类次数 $\le 4$ 的 $\Phi_m(a)=\Phi_n(b)$ 素数重合（仅 $7, 13, 31$） | 🔢 精确 128-bit C（13.6 s）+ ✅ 纸面证明 | [`a063880_powerful_survey_fast.c`](../scripts/a063880_powerful_survey_fast.c), [`A063880-counterexample-heuristic.md`](A063880-counterexample-heuristic.md) |
-| **3. 偶核心结构理论与 $k = 3$ 深度收紧** | 全 $k$ 显式结构定理（$N_0(k) = \lceil 36k^2(26/25)^{2k}\rceil$ 与显式上界 $X_k$）；$k = 3$ 全指数扫除全部 **$a \le 15$**（使 $a \ge 16$ 与锐利常数 $C_3^{\mathrm{sharp}} = 7$ 无条件成立）；普适次小素数界 $q_{\mathrm{mid}} < N(N+3)$；$a \ge 280$ 压至 **$\le 21$ 种**指数组合（6 种平衡）；分圆禁素数定理无条件排除无穷多等差数列上的**全部** $k = 3$ 偶核心（$[280,2000]$ 的 32.8%）及 `(2,3,3)` 在 $[15,120]$ 的 67.9% | ✅ 纸面 + Lean 4（T1–T3）+ 🔢 零浮点 C+GMP & `Fraction` | [`A063880-explicit-structure.md`](A063880-explicit-structure.md), [`A063880-k3-small-a-and-233.md`](A063880-k3-small-a-and-233.md), [`a063880_k3_small_a.c`](../scripts/a063880_k3_small_a.c), [`a063880_k3_exact.py`](../scripts/a063880_k3_exact.py), [`a063880_verify_k3_algebraic.py`](../scripts/a063880_verify_k3_algebraic.py) |
-| **4. 无穷远解（Lehmer 型极限方程）** | 证明 $\|F\| = 1$ 吸收定理；在 Lean 4 中纯有理数（零 `Real.log`）彻底排除 $T = 2, 3, 100/91$ 及任意奇数 $N \ge 7$ 的 $T = (N+3)/N$ 下全部 $\|F\| = 1$ 无穷远解；集中权重区域对所有 $\|F\|$ 一致排除 | ✅ Lean 4（零 `sorry`）+ ✅ 纸面证明 | [`A063880InfF1.lean`](../MathProof/A063880InfF1.lean), [`A063880-F1-impossibility.md`](A063880-F1-impossibility.md) |
-| **5. 全 $k$ 无条件稀疏性（Route 3）** | 对所有 $k \ge 1$ 与任意整数 $R(n) \ge 2$，证明次指数零密度上界 $E(x) \le x^{1/2}\exp\bigl(-(\frac{1}{\sqrt{2}} - o(1))\sqrt{\log x\log\log x}\bigr)$（初等单调性给出 $1/2$，模 12 解耦 + 2 维 Selberg 筛提升至 $1/\sqrt{2}$） | ✅ 纸面证明 + 审计脚本 | [`A063880-sparsity.md`](A063880-sparsity.md), [`a063880_verify_sparsity.py`](../scripts/a063880_verify_sparsity.py) |
+| **1. Equivalent Reductions, Small Cores, and Unified Conjecture** | Conjecture $\iff$ unique core is `108` $\iff$ `4 \| n` and `27 \| n`; the only core with $\le 3$ prime factors is `108`; even three-prime cores $2^a q^b s^c$ ($k=2$) have no solution for **any** $a$; any odd core has at least **6** prime factors and the $100/91$ branch has at least **5**; the **Unified Conjecture** holds for cores with $\le 3$ prime factors ($\sigma = 3\sigma^*$ has no solution) | ✅ Lean 4 (zero `sorry`) + 🔢 Exact computation | [`A063880.lean`](../MathProof/A063880.lean), [`A063880Even3.lean`](../MathProof/A063880Even3.lean), [`a063880_rigorous_odd.py`](../scripts/a063880_rigorous_odd.py), [`sister_c3_three_primes.py`](../scripts/sister_c3_three_primes.py) |
+| **2. Large Computational Lower Bounds and Obstruction Diagnostics** | Among all powerful numbers $\le 10^{26}$, `108` is the only one with $R(n) \in \mathbb{Z}_{\ge 2}$ ($10^8\times$ beyond A. Eldar's 2024 bound of $10^{18}$ for $R = 2$, simultaneously covering all $R \ge 3$); constructed composite/negative-base spoof solutions and classified prime coincidences $\Phi_m(a) = \Phi_n(b)$ of degree $\le 4$ (only $7, 13, 31$) | 🔢 Exact 128-bit C (13.6 s) + ✅ Paper proof | [`a063880_powerful_survey_fast.c`](../scripts/a063880_powerful_survey_fast.c), [`A063880-counterexample-heuristic.md`](A063880-counterexample-heuristic.md) |
+| **3. Even-Core Structure Theory and Deep Tightening for $k = 3$** | All-$k$ explicit structure theorem ($N_0(k) = \lceil 36k^2(26/25)^{2k}\rceil$ and explicit upper bound $X_k$); $k = 3$ all-exponent sweep eliminates all **$a \le 15$** (making $a \ge 16$ and the sharp constant $C_3^{\mathrm{sharp}} = 7$ unconditional); universal middle-prime bound $q_{\mathrm{mid}} < N(N+3)$; $a \ge 280$ compressed to **$\le 21$** exponent tuples (6 balanced); cyclotomic forbidden-prime theorem unconditionally eliminates **all** $k = 3$ even cores on infinitely many arithmetic progressions (32.8% of $[280, 2000]$) and 67.9% of $[15, 120]$ for `(2,3,3)` | ✅ Paper + Lean 4 (T1–T3) + 🔢 Zero-float C+GMP & `Fraction` | [`A063880-explicit-structure.md`](A063880-explicit-structure.md), [`A063880-k3-small-a-and-233.md`](A063880-k3-small-a-and-233.md), [`a063880_k3_small_a.c`](../scripts/a063880_k3_small_a.c), [`a063880_k3_exact.py`](../scripts/a063880_k3_exact.py), [`a063880_verify_k3_algebraic.py`](../scripts/a063880_verify_k3_algebraic.py) |
+| **4. Solutions at Infinity (Lehmer-Type Limit Equations)** | Proved the $|F| = 1$ absorption theorem; in Lean 4 using pure rationals (zero `Real.log`), completely ruled out all $|F| = 1$ solutions at infinity for $T = 2, 3, 100/91$ and $T = (N+3)/N$ for every odd $N \ge 7$; concentrated-weight regime uniformly ruled out for all $|F|$ | ✅ Lean 4 (zero `sorry`) + ✅ Paper proof | [`A063880InfF1.lean`](../MathProof/A063880InfF1.lean), [`A063880-F1-impossibility.md`](A063880-F1-impossibility.md) |
+| **5. Unconditional All-$k$ Sparsity (Route 3)** | For all $k \ge 1$ and every integer $R(n) \ge 2$, proved the subexponential zero-density upper bound $E(x) \le x^{1/2}\exp\bigl(-(\frac{1}{\sqrt{2}} - o(1))\sqrt{\log x\log\log x}\bigr)$ (elementary monotonicity gives $1/2$; mod-12 decoupling + 2-dimensional Selberg sieve improves it to $1/\sqrt{2}$) | ✅ Paper proof + audit script | [`A063880-sparsity.md`](A063880-sparsity.md), [`a063880_verify_sparsity.py`](../scripts/a063880_verify_sparsity.py) |
 
 ---
 
-## 二、四大可迁移的方法论突破
+## 2. Four Transferable Methodological Breakthroughs
 
-以下四套技术不仅推进了 A063880，而且具有清晰的通用结构，可以直接迁移到其他乘性数论方程与 Lean 4 形式化项目中：
+The following four techniques not only advanced A063880, but also possess clean general structures that can be transferred directly to other multiplicative number theory equations and Lean 4 formalization projects:
 
-### 突破 1：退化乘积方程的“对数多面体 + 精确有理半平面切割”框架
-* **针对的经典痛点**：Dickson / Nielsen / Heath-Brown 型有限性论证依赖目标远离 $1$；一旦进入**退化参数区间**（如 $N = 2^{a+1}-1 \to \infty$、乘积目标 $(N+3)/N \to 1^+$，导致全部奇素因子 $q_i \ge N/3$ 随 $N$ 发散），常规枚举与大小剪枝完全失效。
-* **核心做法**：
-  1. 将素数尺度投影到对数空间 $x_i = \log q_i / \log N$，通过三划分 $(F, S, L)$ 构造整数集群缺陷 $Q_{F, S, L}$，配合互素约化整除 $B_i \mid N\prod_{j\neq i} A_j$、**交叉整除** $q_{i_2} \mid (K_{i_3} c_{i_3} - Q_{\{i_1\},\{i_3\},\{i_2\}}) \neq 0$ 与**模 $q_i$ 缺陷同余** $q_i \mid (Q_{F,S,L} - Q_{F\setminus\{i\},S,L\cup\{i\}}) \neq 0$，把高度非线性乘积方程转化为有限维线性不等式（凸多面体）；
-  2. 用纯有理数 `Fraction` 做精确 2D 半平面切割（零浮点误差，显式余量 $\varepsilon = \log C_3^{\mathrm{sharp}} / \log N$），将 592 种组合自动压缩至 21 种（其中仅 6 种在平衡点 $(1,1,1)$ 存活）；
-  3. 再用精确 $O(1)$ 唯一奇 $q_3$ 尾段锁定算法（[`a063880_k3_small_a.c`](../scripts/a063880_k3_small_a.c)）扫除小 $a$（$a \le 15$），把原本需要“$a \ge 13$”侧条件的锐利常数 $C_3^{\mathrm{sharp}} = 7$ 升级为**全范围无条件成立**。
-* **可迁移场景**：一切形如 $\prod_{i=1}^k f(q_i, e_i) = 1 + c/N$（$N \to \infty$）的乘性算术函数退化方程（多重酉完全数、bi-unitary / infinitary 除数函数比值等）。
+### Breakthrough 1: "Log-Polytope + Exact Rational Half-Plane Cutting" for Degenerate Product Equations
+* **Classical pain point addressed**: Dickson / Nielsen / Heath-Brown style finiteness arguments rely on the target staying bounded away from $1$; once inside a **degenerate parameter regime** (such as $N = 2^{a+1} - 1 \to \infty$, product target $(N+3)/N \to 1^+$, forcing all odd prime factors $q_i \ge N/3$ to diverge with $N$), standard enumeration and size pruning break down completely.
+* **Core method**:
+  1. Project prime scales into log space $x_i = \log q_i / \log N$, construct integer cluster defects $Q_{F, S, L}$ via tripartitions $(F, S, L)$, and combine reduced coprime divisibility $B_i \mid N\prod_{j\neq i} A_j$, **cross-divisibility** $q_{i_2} \mid (K_{i_3} c_{i_3} - Q_{\{i_1\},\{i_3\},\{i_2\}}) \neq 0$, and **mod-$q_i$ defect congruence** $q_i \mid (Q_{F,S,L} - Q_{F\setminus\{i\},S,L\cup\{i\}}) \neq 0$ to turn a highly nonlinear product equation into finite-dimensional linear inequalities (a convex polytope);
+  2. Perform exact 2D half-plane cutting with pure `Fraction` arithmetic (zero floating-point error, explicit slack $\varepsilon = \log C_3^{\mathrm{sharp}} / \log N$), automatically compressing 592 tuples down to 21 (of which only 6 survive at the balanced point $(1,1,1)$);
+  3. Sweep small $a$ ($a \le 15$) with an exact $O(1)$ unique-odd-$q_3$ tail-locking algorithm ([`a063880_k3_small_a.c`](../scripts/a063880_k3_small_a.c)), upgrading the sharp constant $C_3^{\mathrm{sharp}} = 7$ (which previously required the side condition $a \ge 13$) to **unconditional validity across the entire range**.
+* **Transferable domains**: Any degenerate multiplicative arithmetic equation of the form $\prod_{i=1}^k f(q_i, e_i) = 1 + c/N$ ($N \to \infty$) (multi-unitary perfect numbers, bi-unitary / infinitary divisor-function ratios, etc.).
 
-### 突破 2：“$n$ 不整除等式任一侧”时的模 12 解耦 + 2 维 Selberg 筛稀疏性框架
-* **针对的经典痛点**：奇完全数（$\sigma(n)=2n$）与酉完全数（$\sigma^*(n)=2n$）的 Hornfeck–Wirsing $O(x^\varepsilon)$ 稀疏证明强依赖 **$n$ 本身整除等式一侧**（形成下闭素因子树）。而在 $\sigma(n) = c\,\sigma^*(n)$ 以及大量一般比值方程 $f(n)=c\,g(n)$ 中，**$n$ 哪一侧都不整除**，Wirsing 体系完全无法套用。
-* **核心做法**：
-  1. 将 powerful 数唯一分解为 $n = u^2 m$（$u$ 奇无平方因子，$m$ 奇部 cubefull），利用二次剩余律发现 $\sigma(u^2) = \prod(p^2+p+1)$ 与 $\sigma^*(u^2) = \prod(p^2+1)$ 的素因子按模 12 **天然解耦**，推出 $D_5(u) \mid \sigma(m)$ 与 $D_7(u) \mid c\,\sigma^*(m)$（配合 powerful 数满足 $\sigma^*(m) \ll m$ 得 $D_5(u)D_7(u) \ll m^2(\log\log x)^2$），把未知大素数的素因子强行“甩”到小得多的 cubefull 部分 $m$ 上；
-  2. 结合 Hensel 根数 $2^{\omega(A)+\omega(B)}$、2 维 Selberg 筛、双权重 Rankin 技巧与收敛 cubefull 级数（指数 $-13/12 < -1$），把无条件全 $k$ 稀疏指数从初等单调性的 $1/2$ 提升 $\sqrt{2}$ 倍至 $1/\sqrt{2}$。
-* **可迁移场景**：任何满足 $f(p^2)$ 与 $g(p^2)$ 在某个模 $M$ 的剩余类上存在互不相交二次剩余律的算术函数比值方程（如 $\sigma_k/\sigma_k^*$、$\sigma/\psi$ 等）。
+### Breakthrough 2: Mod-12 Decoupling + 2D Selberg Sieve Sparsity When "$n$ Divides Neither Side"
+* **Classical pain point addressed**: The Hornfeck–Wirsing $O(x^\varepsilon)$ sparsity proofs for odd perfect numbers ($\sigma(n) = 2n$) and unitary perfect numbers ($\sigma^*(n) = 2n$) rely heavily on **$n$ itself dividing one side of the equation** (forming a downward-closed prime-factor tree). In $\sigma(n) = c\,\sigma^*(n)$ and many general ratio equations $f(n) = c\,g(n)$, **$n$ divides neither side**, so the Wirsing framework cannot be applied at all.
+* **Core method**:
+  1. Uniquely factor any powerful number as $n = u^2 m$ ($u$ odd squarefree, $m$ with odd part cubefull), and use quadratic reciprocity to observe that the prime factors of $\sigma(u^2) = \prod(p^2+p+1)$ and $\sigma^*(u^2) = \prod(p^2+1)$ **naturally decouple mod 12**, yielding $D_5(u) \mid \sigma(m)$ and $D_7(u) \mid c\,\sigma^*(m)$ (combined with $\sigma^*(m) \ll m$ for powerful $m$, giving $D_5(u)D_7(u) \ll m^2(\log\log x)^2$), forcibly pushing prime factors of unknown large primes onto the much smaller cubefull part $m$;
+  2. Combine Hensel root counts $2^{\omega(A)+\omega(B)}$, a 2-dimensional Selberg sieve, a double-weighted Rankin trick, and a convergent cubefull series (exponent $-13/12 < -1$) to improve the unconditional all-$k$ sparsity exponent by a factor of $\sqrt{2}$, from the elementary monotonicity value $1/2$ to $1/\sqrt{2}$.
+* **Transferable domains**: Any arithmetic-function ratio equation where $f(p^2)$ and $g(p^2)$ satisfy disjoint quadratic reciprocity laws on residue classes modulo some $M$ (e.g., $\sigma_k/\sigma_k^*$, $\sigma/\psi$, etc.).
 
-### 突破 3：纯有理数 $\mathbb{Q}$ 证明 $\|F\| = 1$ 无穷远解不可能（Lean 4 零 `sorry`）
-* **针对的经典痛点**：Lehmer / Egyptian-fraction 型极限方程 $r(q, e)\prod_{s\in S}\frac{p_s}{p_s-1} = T$（任意多极限素数 $|S|$）通常依赖对数展开与实分析估计，既难拿显式常数，又极难在证明助手中形式化。
-* **核心做法**：证明极简的纯有理数尖锐乘积引理 `prod_lemma_sharp`（完全不用 `Real.log` 与实分析），在 [`A063880InfF1.lean`](../MathProof/A063880InfF1.lean) 中以零 `sorry`、零 `native_decide` 一次性封死 4 类目标（含全体奇数 $N \ge 7$ 的退化目标 $(N+3)/N$）。
-* **可迁移场景**：涉及 $\prod p/(p-1)$ 逼近有理目标的乘性数论问题，以及在 Lean 4 / Mathlib 中绕开实对数做精确有理界定的形式化工程。
+### Breakthrough 3: Pure-Rational $\mathbb{Q}$ Proof of $|F| = 1$ Impossibility at Infinity (Lean 4, Zero `sorry`)
+* **Classical pain point addressed**: Lehmer / Egyptian-fraction type limit equations $r(q, e)\prod_{s\in S}\frac{p_s}{p_s-1} = T$ (with arbitrarily many limit primes $|S|$) typically rely on logarithmic expansions and real-analytic estimates, which are hard to make explicit and painful to formalize in a proof assistant.
+* **Core method**: Prove a minimal pure-rational sharp product lemma `prod_lemma_sharp` (avoiding `Real.log` and real analysis altogether), closing 4 families of targets at once in [`A063880InfF1.lean`](../MathProof/A063880InfF1.lean) with zero `sorry` and zero `native_decide` (including the degenerate family $(N+3)/N$ for all odd $N \ge 7$).
+* **Transferable domains**: Multiplicative number theory problems approximating rational targets by $\prod p/(p-1)$, and Lean 4 / Mathlib formalizations seeking exact rational bounds without real logarithms.
 
-### 突破 4：有限模式集合向“分圆禁素数类”的转化（无条件排除无穷多等差数列）
-* **核心做法**：一旦对固定 $k$（如 $k = 3, a \ge 280$）把存活指数压入有限集 $E$，方程两侧的分圆多项式指标 $d \ge 3$ 也被限制在有限集 $D(E)$ 内，从而任何满足 $\ell > \max_{d\in D(E)} P^+(d)$ 且 $\forall d \in D(E),\; \ell \not\equiv 1 \pmod d$ 的素数均被**同时禁止**整除 $(2^{a+1}-1)(2^a+1)$。
-* **威力**：仅此一步就在 $a \ge 280$ 下对 $k = 3$ 给出了正 Dirichlet 密度（12.89%）的禁素数集 $\mathcal{F}_{21} = \{47, 59, 83, 107, 167, \dots\}$，首次**无条件排除了无穷多显式等差数列上的全部 $k = 3$ 偶核心**（覆盖 $[280, 2000]$ 的 32.8%）；对 `(2,3,3)` 更是给出 25% 密度的禁素数类 $\ell \equiv 11 \pmod{12}$。同时在 $k = 2$ 上用 `w-trick` 整数三明治直接消去无界参数 $N$（[`A063880Even3.lean`](../MathProof/A063880Even3.lean)），免除了所有“充分大 $a$”假设。
+### Breakthrough 4: Turning Finite Pattern Sets into "Cyclotomic Forbidden-Prime Classes" (Unconditionally Eliminating Infinitely Many Arithmetic Progressions)
+* **Core method**: Once surviving exponents for a fixed $k$ (e.g., $k = 3, a \ge 280$) are compressed into a finite set $E$, the cyclotomic polynomial indices $d \ge 3$ appearing on either side are likewise restricted to a finite set $D(E)$. Consequently, every prime $\ell > \max_{d\in D(E)} P^+(d)$ satisfying $\forall d \in D(E),\; \ell \not\equiv 1 \pmod d$ is **simultaneously forbidden** from dividing $(2^{a+1}-1)(2^a+1)$.
+* **Impact**: This single observation yields a positive Dirichlet density (12.89%) set of forbidden primes $\mathcal{F}_{21} = \{47, 59, 83, 107, 167, \dots\}$ for $k = 3, a \ge 280$, for the first time **unconditionally ruling out all $k = 3$ even cores on infinitely many explicit arithmetic progressions** (covering 32.8% of $[280, 2000]$); for `(2,3,3)` it gives the 25%-density forbidden class $\ell \equiv 11 \pmod{12}$. Meanwhile, for $k = 2$, the `w-trick` integer sandwich eliminates the unbounded parameter $N$ directly ([`A063880Even3.lean`](../MathProof/A063880Even3.lean)), removing all "sufficiently large $a$" assumptions.
 
 ---
 
-## 三、五道已被严格刻画的本质壁垒
+## 3. Five Rigorously Characterized Essential Barriers
 
-比起笼统地说“猜想很难”，我们把**真正卡住完全证明的五道壁垒**逐一做了定量/代数刻画，避免了后续在无效路线上继续消耗算力或推演：
+Rather than saying vaguely that "the conjecture is hard", we have quantitatively and algebraically characterized the **five barriers that actually block a complete proof**, preventing future effort or compute from being wasted on dead ends:
 
-### 壁垒 1：素性不可绕过壁垒（伪解与望远镜恒等式）
-* **已证事实**：允许合数或负底数时，存在大量满足完全相同乘性代数方程的“伪解”（spoof solutions），其底层机制来自望远镜恒等式 $\Phi_3(x) = \Phi_6(x + 1)$（该恒等式同样解释了 $108 = 2^2 \cdot 3^3$ 的唯一特殊性）。
-* **含义**：任何仅用到 $r(p, e)$ 的乘性代数形式、而不深度动用底数**素性**的论证，都不可能证明原猜想。
+### Barrier 1: Unavoidable Primality Barrier (Spoof Solutions and Telescoping Identity)
+* **Proved fact**: Allowing composite or negative bases produces abundant "spoof solutions" satisfying the exact same multiplicative algebraic equation, driven by the telescoping identity $\Phi_3(x) = \Phi_6(x + 1)$ (the same identity that explains the unique specialness of $108 = 2^2 \cdot 3^3$).
+* **Implication**: Any argument using only the multiplicative algebraic form of $r(p, e)$ without deeply invoking **primality** of the bases cannot prove the conjecture.
 
-### 壁垒 2：纯局部同余无效壁垒
-* **已证事实**：对模 $16, 9, 25$ 的单位特征与各素数 $p$-adic 赋值做系统检查后，不存在对任意大 $k$ 生效的纯局部同余矛盾。
-* **含义**：不能指望靠构造“全 $k$ 同余筛”直接一击毙命；任何有效推进必须将阿基米德尺度估计与精确整数算术（或全局素因子耦合）结合起来。
+### Barrier 2: Ineffectiveness of Pure Local Congruences
+* **Proved fact**: Systematic checks of unit characters mod $16, 9, 25$ and $p$-adic valuations show that no pure local congruence contradiction works for arbitrarily large $k$.
+* **Implication**: One cannot hope for a single "all-$k$ congruence sieve" knock-out; any effective advance must combine Archimedean scale estimates with exact integer arithmetic (or global prime-factor coupling).
 
-### 壁垒 3：$k = 3$ 平衡组合的梅森素数 / 高维丢番图曲面壁垒
-* **已证事实**：
-  1. 在 $k = 3$ 剩余的 6 种平衡模式 `(2,3,3), (2,5,7), (3,3,4), (3,5,5), (4,5,7), (4,7,9)` 上，所有基于尺度、缺陷整数、约化整除、交叉整除和模 $q_i$ 缺陷同余的线性不等式在平衡点 $(x_1, x_2, x_3) = (1, 1, 1)$ 处全部退化失效；
-  2. 即使对其中最简单的 `(2, 3, 3)`，我们虽用模 12 解耦与 3-adic LTE 排除了 $[15, 120]$ 的 67.9%，但**每当 $M_p = 2^p - 1$ 是梅森素数时，取偶数 $a = p - 1$ 必然自动通过全部局部与分圆素因子检验**（$2^{a+1}-1 = M_p \equiv 7 \pmod{12}$，$2^a + 1 = (2^{(p-1)/2})^2 + 1$ 素因子全 $\equiv 1 \pmod 4$，且 $v_3 = 0$），同时实曲面 $\frac{1}{q_1}+\frac{1}{q_2}+\frac{1}{q_3} = \frac{3}{N} - \Theta(N^{-2})$ 上有 $\Theta(N^2)$ 个格点，不存在阿基米德矛盾。
-* **含义**：想彻底消灭这 6 种平衡组合（以及 $16 \le a < 280$ 区间），无法再靠局部同余或简单尺度不等式，必须引入**全局丢番图曲面方法**（如利用 $N + 1 = 2^{a+1}$ 的 Baker 对数线性形式，或针对特定二次分圆曲面的全局算术/下降法）。
+### Barrier 3: Mersenne-Prime / Higher-Dimensional Diophantine Surface Barrier for $k = 3$ Balanced Tuples
+* **Proved fact**:
+  1. On the 6 surviving $k = 3$ balanced patterns `(2,3,3), (2,5,7), (3,3,4), (3,5,5), (4,5,7), (4,7,9)`, all linear inequalities derived from scales, defect integers, reduced divisibility, cross-divisibility, and mod-$q_i$ defect congruences degenerate at the balanced point $(x_1, x_2, x_3) = (1, 1, 1)$;
+  2. Even for the simplest of them, `(2, 3, 3)`, although mod-12 decoupling and 3-adic LTE eliminate 67.9% of $[15, 120]$, **whenever $M_p = 2^p - 1$ is a Mersenne prime, taking even $a = p - 1$ automatically passes every local and cyclotomic prime-factor check** ($2^{a+1}-1 = M_p \equiv 7 \pmod{12}$, $2^a + 1 = (2^{(p-1)/2})^2 + 1$ has all prime factors $\equiv 1 \pmod 4$, and $v_3 = 0$), while the real surface $\frac{1}{q_1}+\frac{1}{q_2}+\frac{1}{q_3} = \frac{3}{N} - \Theta(N^{-2})$ contains $\Theta(N^2)$ lattice points with no Archimedean contradiction.
+* **Implication**: Completely eliminating these 6 balanced tuples (and the $16 \le a < 280$ range) cannot be done via local congruences or simple scale inequalities; it requires **global Diophantine surface methods** (e.g., Baker's linear forms in logarithms exploiting $N + 1 = 2^{a+1}$, or global arithmetic/descent on specific quadratic cyclotomic surfaces).
 
-### 壁垒 4：$|F| \ge 2$ 分散权重无穷远解壁垒
-* **已证事实**：$|F| = 1$ 的全部无穷远解已在 Lean 4 彻底排除，集中权重区域也已对所有 $|F|$ 排除；目前卡住偶核心结构定理（$k \ge 4$）和奇核心有限化的，是**分散权重、有界指数的 $|F| \ge 2$ 无穷远解**：
+### Barrier 4: Dispersed-Weight $|F| \ge 2$ Solutions at Infinity
+* **Proved fact**: All $|F| = 1$ solutions at infinity are completely ruled out in Lean 4, and the concentrated-weight regime is ruled out for all $|F|$; what currently blocks the even-core structure theorem for $k \ge 4$ and finiteness of odd cores is **dispersed-weight, bounded-exponent $|F| \ge 2$ solutions at infinity**:
   $$\prod_{q \in F} r(q, e_q) \prod_{s \in S} \frac{s}{s - 1} = T \qquad (|F| \ge 2,\; S \neq \emptyset,\; T \in \{2,\, 100/91,\, (N+3)/N\}).$$
-* **诚实边界**：该问题在形式上类似 Lehmer 欧拉函数问题，但我们**没有**证明二者之间的等价或互推关系（“无无穷远解”只是我们结构定理的充分条件，而非原猜想的必要条件）。
+* **Honest boundary**: This problem formally resembles Lehmer's totient problem, but we have **not** proved any equivalence or implication between the two ("no solutions at infinity" is only a sufficient condition for our structure theorem, not a necessary condition for the original conjecture).
 
-### 壁垒 5：全 $k$ 幂次稀疏性 $O(x^{1/2-\delta})$ 与有限性壁垒
-* **已证事实**：
-  1. 在 Route 3 的模 12 框架下，对任意固定 $k \ge 1$，满足 $(p_i^2+1)_{(5)} = (p_i^2+p_i+1)_{(7)} = 1$ 的 $k$-素数乘积 $u = p_1\cdots p_k \le x^{1/2}$ 仍有 $\asymp x^{1/2} / (\log x)^{2k}$ 个——仅是对数级节省而非幂次节省；
-  2. 根源在于 $\sigma(n) = 2\sigma^*(n)$ 中 **$n$ 不整除等式任一侧**（每个 $p \mid n$ 都与 $\sigma(p^e)$ 和 $1 + p^e$ 互素），素因子之间仅通过 $\ell \equiv 1 \pmod{12}$ 素因子间接耦合。要突破到 $O(x^{1/2-\delta})$ 乃至给出 $k$ 的上界，必须全局控制跨全部 $k$ 个分量的 $\ell \equiv 1 \pmod{12}$ **二分吸收图**；
-  3. 另一方面，针对奇核心 $e \in \{2, 3\}$ 族的启发式反例搜索（[`A063880-counterexample-heuristic.md`](A063880-counterexample-heuristic.md)）表明该族零素数指数漂移且通过 LP 与 $\mathbb{F}_2/\mathbb{F}_3/\mathbb{F}_5/\mathbb{F}_7$ 可行性，但在无损 Markowitz 约化后于 $B \approx 1.6\times 10^4\text{–}2\times 10^4$ 处遇到约 $2900$-bit 子集和计算相变壁垒（启发式证据，非证伪）。
+### Barrier 5: All-$k$ Power-Saving Sparsity $O(x^{1/2-\delta})$ and Finiteness Barrier
+* **Proved fact**:
+  1. Within the Route 3 mod-12 framework, for any fixed $k \ge 1$, the number of $k$-prime products $u = p_1\cdots p_k \le x^{1/2}$ satisfying $(p_i^2+1)_{(5)} = (p_i^2+p_i+1)_{(7)} = 1$ is still $\asymp x^{1/2} / (\log x)^{2k}$ — a logarithmic saving rather than a power saving;
+  2. The root cause is that in $\sigma(n) = 2\sigma^*(n)$, **$n$ divides neither side** (each $p \mid n$ is coprime to both $\sigma(p^e)$ and $1 + p^e$), so primes couple only indirectly through $\ell \equiv 1 \pmod{12}$ prime factors. Breaking through to $O(x^{1/2-\delta})$ or bounding $k$ requires global control of the **bipartite absorption graph** of $\ell \equiv 1 \pmod{12}$ primes across all $k$ components;
+  3. On the other hand, our heuristic counterexample search for the odd-core $e \in \{2, 3\}$ family ([`A063880-counterexample-heuristic.md`](A063880-counterexample-heuristic.md)) shows zero prime-exponent drift and passes LP and $\mathbb{F}_2/\mathbb{F}_3/\mathbb{F}_5/\mathbb{F}_7$ feasibility, but after lossless Markowitz reduction hits a ~2900-bit subset-sum computational phase-transition barrier around $B \approx 1.6\times 10^4\text{--}2\times 10^4$ (heuristic evidence, not a disproof).
 
 ---
 
-## 四、后续可继续推进的具体方向
+## 4. Concrete Next Directions
 
-如果后续继续推进本项目，建议在以下四条路径中按优先级选择：
+If this project is continued, we recommend choosing from the following four paths in priority order:
 
-1. **论文定稿与投稿**：中英双语论文已定稿并编译（[英文 PDF](../results/oeis-a063880/paper/A063880-en.pdf) · [中文 PDF](../results/oeis-a063880/paper/A063880-zh.pdf)，源码 [`main.tex`](../results/oeis-a063880/paper/main.tex) · [`main-zh.tex`](../results/oeis-a063880/paper/main-zh.tex)），已同步全部 5 条主线成果，下一步是选择期刊投稿。
-2. **推进 M3（$100/91$ 分支）与 M2（奇核心）素因子下界**：用与 [`a063880_k3_small_a.c`](../scripts/a063880_k3_small_a.c) 同级别的 128-bit+GMP 精确尾段锁定 C 程序，将 M3 从 $\ge 5$ 素因子推至 $\ge 6$（甚至 $\ge 7$），将 M2 从 $\ge 6$ 推至 $\ge 7$。
-3. **攻克 $k = 4$ 偶核心结构定理中的 $|F| = 2, |S| = 1$ 无穷远解**：把 M6 的无条件化从 $k = 3$ 推进到 $k = 4$。
-4. **推进统一猜想 M9（$R(n) \ge 3$）至 4 个素因子**，以及将 M2/M3/M11 的关键引理进一步形式化进 Lean 4。
+1. **Journal submission of the finalized paper**: The bilingual paper is finalized and compiled ([English PDF](../results/oeis-a063880/paper/A063880-en.pdf) · [Chinese PDF (optional)](../results/oeis-a063880/paper/A063880-zh.pdf), source [`main.tex`](../results/oeis-a063880/paper/main.tex) · [`main-zh.tex`](../results/oeis-a063880/paper/main-zh.tex)), incorporating all 5 main lines; the next step is selecting a journal for submission.
+2. **Push prime-factor lower bounds for M3 ($100/91$ branch) and M2 (odd cores)**: Use a 128-bit+GMP exact tail-locking C program of the same caliber as [`a063880_k3_small_a.c`](../scripts/a063880_k3_small_a.c) to push M3 from $\ge 5$ to $\ge 6$ (or even $\ge 7$) prime factors, and M2 from $\ge 6$ to $\ge 7$.
+3. **Attack $|F| = 2, |S| = 1$ solutions at infinity for the $k = 4$ even-core structure theorem**: Advance unconditional M6 from $k = 3$ to $k = 4$.
+4. **Advance the Unified Conjecture M9 ($R(n) \ge 3$) to 4 prime factors**, and formalize further key lemmas from M2/M3/M11 in Lean 4.
