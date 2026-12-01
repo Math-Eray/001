@@ -19,12 +19,13 @@ for ((i=1; i<=ROUNDS; i++)); do
 
 这是第 $i 轮。先读 ROADMAP2.md、PROOF.md、NOTES.md，再按任务书做一轮。${ROUTE:+指定路线 ROUTE=$ROUTE。}" \
         --permission-mode acceptEdits \
-        --allowedTools "Read" "Edit" "Write" "Bash(python3:*)" "Bash(pip install:*)" "Bash(lake build:*)" "Bash(pdflatex:*)" "Bash(xelatex:*)" "WebSearch" "WebFetch" 2>&1 | tee "round_$i.log")
-  if ! { python3 verify.py && python3 verify_rigorous.py && python3 chain_rigorous.py && { [ ! -f verify12.py ] || python3 verify12.py; } && { [ ! -f rigorous12.py ] || python3 rigorous12.py; } && { [ "${LEAN:-0}" != 1 ] || (cd ../.. && lake build); }; } > "verify_$i.log" 2>&1; then
-    echo "[run.sh] Round $i 之后 verify.py 失败，停止。见 verify_$i.log"; exit 2
+        --allowedTools "Read" "Edit" "Write" "Grep" "Glob" "Bash(python3:*)" "Bash(pip install:*)" "Bash(lake build:*)" "Bash(lake env lean:*)" "Bash(pdflatex:*)" "Bash(xelatex:*)" "WebSearch" "WebFetch" 2>&1 | tee "round_$i.log")
+  if ! { python3 verify.py && python3 verify_rigorous.py && python3 chain_rigorous.py && { [ ! -f verify12.py ] || python3 verify12.py; } && { [ ! -f rigorous12.py ] || python3 rigorous12.py; } && { [ "${LEAN:-0}" != 1 ] || (cd ../.. && lake build && lake env lean Axioms.lean); }; } > "verify_$i.log" 2>&1; then
+    echo "[run.sh] Round $i 之后 verify 失败，停止。见 verify_$i.log"; exit 2
   fi
   grep -q "HARNESS_STOP" <<<"$out" && { echo "[run.sh] harness 主动停止:"; grep HARNESS_STOP <<<"$out"; break; }
 done
 echo "[run.sh] 结束后 verify:"; python3 verify.py | tail -1
 grep '^STATUS' PROOF.md
+[ ! -f PROOF12.md ] || grep '^STATUS' PROOF12.md || true
 grep '^ROUTE2' ROADMAP2.md
