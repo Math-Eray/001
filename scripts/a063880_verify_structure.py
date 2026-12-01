@@ -55,8 +55,8 @@ def main():
     assert math.log2(math.exp(301.0) + 1) - 1 < 434.5
     print(f"  PASS general k=3: log(C_3) = {log_C3:.6f} < 3.01 => eps_3(N) < 1/100 for all N >= e^301 (a >= 434)!")
 
-    print("=== 4. Audit sharp k = 3 constant C_3^sharp = 7 for a >= 13 ===")
-    N_min = 2**14 - 1  # a = 13 => N = 16383
+    print("=== 4. Audit sharp k = 3 constant C_3^sharp = 7 (a >= 13; unconditional since a <= 15 eliminated) ===")
+    N_min = 2**14 - 1  # a = 13 => N = 16383 (and a >= 16 => N >= 131071 unconditionally!)
     q_min = N_min // 3  # 5461
     # Product of (1 + 1/(q_min - 1)) over <= 3 primes and 1 + 3/N_min:
     # From Proposition 1(2) at q >= 5461:
@@ -76,7 +76,7 @@ def main():
         N_thr = (1 << (a_thr + 1)) - 1
         eps_val = log_C3_sharp / math.log(N_thr)
         assert eps_val < eps_thr, f"a={a_thr}: eps={eps_val} >= {eps_thr}"
-    print(f"  PASS sharp k=3 (a >= 13): c_Q={c_Q:.4f}, c_K={c_K:.4f}, c_cross={c_cross:.4f}, c_mod_q={c_mod_q:.4f} < 7;")
+    print(f"  PASS sharp k=3 (unconditional via a >= 16): c_Q={c_Q:.4f}, c_K={c_K:.4f}, c_cross={c_cross:.4f}, c_mod_q={c_mod_q:.4f} < 7;")
     print(f"  PASS thresholds: log(7)={log_C3_sharp:.6f} < 1.95 => a >= 280 (eps<1/100), a >= 56 (eps<1/20), a >= 28 (eps<1/10)!")
 
     print("\nALL STRUCTURE-THEOREM AUDITS PASSED.")

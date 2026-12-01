@@ -56,7 +56,7 @@ AI-assisted work on math conjectures: Lean 4 formal verification and public writ
 
 **一句话**：猜想本身**仍开放**。已证明：它等价于"比值 σ/σ* = 2 的核心（n 的 powerful 部分）只有 108"；至多 3 个素数的核心确实只有 108；反例的核心必须大于 10^26（含所有整数比 R ≥ 2，超越 A. Eldar 2024 在 OEIS 上对 R = 2 的 10^18 下界）。
 
-论文初稿（英文，JIS 格式）：[A063880-en.pdf](results/oeis-a063880/paper/A063880-en.pdf) · 报告：[诚实版总结](docs/A063880-summary.md) · [中文 PDF 报告](docs/report/A063880_report_zh.pdf) · [进度报告（§1–§28）](docs/A063880-progress-report.md) · [总览](docs/A063880-status.md)
+论文初稿（英文，JIS 格式）：[A063880-en.pdf](results/oeis-a063880/paper/A063880-en.pdf) · 报告：[诚实版总结](docs/A063880-summary.md) · [中文 PDF 报告](docs/report/A063880_report_zh.pdf) · [进度报告（§1–§30）](docs/A063880-progress-report.md) · [总览](docs/A063880-status.md)
 
 ### 已证明的结论
 
@@ -82,7 +82,7 @@ AI-assisted work on math conjectures: Lean 4 formal verification and public writ
 | 100/91 分支至少 5 个素数（任意指数） | 🔢 |
 | 无穷远解：目标 2 时 ≤ 5 个分量无解，目标 100/91 时 ≤ 4 个分量无解 | 🔢 |
 | **统一猜想（σ/σ* 为整数 ⟹ 取 1 或 2）对至多 3 个素数的核心成立**；特别地 σ = 3σ* 在此范围无解（[sister_c3](scripts/sister_c3_three_primes.py)） | 🔢 纸面化简 + 同余筛 + 有限检验 |
-| **k = 3、a ≥ 280（N ≥ e^195）时至多剩 21 种指数组合（其中 6 种平衡组合）**：交叉整除 + 模 q_i 缺陷同余 + 纯有理数 `Fraction` 精确 2D 半平面切割（零浮点误差，锐利常数 C₃^sharp = 7，ε = 1/100；a ≥ 56 至多 27 种，a ≥ 28 至多 34 种，[k3_exact.py](scripts/a063880_k3_exact.py)） | 🔢 精确有理认证 |
+| **k = 3 偶核心深度收紧**：① C+GMP 精确尾段锁定扫除全部 **`a ≤ 15`**（全指数，使 `a ≥ 16` 与 `C₃^sharp = 7` 无条件成立，[k3_small_a.c](scripts/a063880_k3_small_a.c)）；② 无条件次小素数界 `q_mid < N(N+3)`（将 `(2,3,3)` 压至 `(N, N², N^{7/2})`）；③ `a ≥ 280` 至多剩 **21 种**组合（6 种平衡，[k3_exact.py](scripts/a063880_k3_exact.py)）；④ 分圆素因子障碍无条件排除无穷多等差数列上的**全部** k = 3 偶核心（`a ≥ 280` 且 `a ≡ 22 mod 23`、`29,57 mod 58` 等，排除 `[280,2000]` 的 32.8%）并排除 `(2,3,3)` 在 `[15,120]` 的 67.9%（[证明](docs/A063880-k3-small-a-and-233.md) · [审计](scripts/a063880_verify_k3_algebraic.py)） | 🔢 精确认证 + 纸面证明 |
 
 ### 未解决
 
