@@ -1277,3 +1277,76 @@ Goal: `#{exceptional cores ≤ x} = O(x^{1/2 − δ})`.
   absorbed, which is a Pratt-tree condition. It must then be counted with a Ford-type
   "downward-closed prime set" bound, as in the 2026 Subbarao–Warren bounded-box paper. This is
   the next substantial project. It is the right tool for a uniform-in-`k` theorem.
+
+## 24. Solutions at infinity for all `|F|`: the concentrated-weight theorem and the dichotomy
+
+Target `T = 2`, odd primes. For a solution at infinity `(F, S)` with `m = |S| ≥ 1`, define the
+**2-adic weight** of `q^f ∈ F` by `w(f) = ν₂(f+1) − 1` for odd `f`, and `w(f) = −1` for even `f`.
+Lemma C says
+
+  `Σ_{F} w(f) = 1 + Σ_{S} ν₂(s−1)  (≥ 1 + m)`.
+
+Call `q^f` a **carrier** if `w(f) ≥ 1`, i.e. `f ≡ 3 (mod 4)`.
+
+**Lemma (parity non-degeneracy for any limit set).** Let `L` be a nonempty set of carriers. Replace
+each `p^e ∈ L` by its limit `p/(p−1)`, keep the rest of `F` exact, and write the resulting target
+for the `S`-part in lowest terms as `b/a`. Suppose
+
+  `Σ_{q^f ∈ F∖L} max(w(f), 0) ≤ 1 + Σ_{p ∈ L} ν₂(p−1)`.   (★)
+
+Then `a` is odd, and every crossing defect `D_k = bΦ_k − aK_k` with `k ≥ 1` is odd, hence
+non-zero.
+
+*Proof.* Use reduced factors `r(q,f) = σ'_q/B'_q`, where `B'_q` is odd, and
+`ν₂(σ'_q) = max(w(f),0)` for odd `f` (`σ'_q` is odd for even `f`). Then
+`b = 2∏_{F∖L}B'_q∏_{L}(p−1)` and `a = ∏_{F∖L}σ'_q∏_L p`. Condition (★) says `ν₂(a) ≤ ν₂(b)`, so
+after reduction `a` is odd. For `k ≥ 1`, `Φ_k = ∏(s−1)` is even and `K_k` is odd. ∎
+
+**Theorem (concentrated weight; uniform in `|F|`).** Let `L` satisfy (★). Put
+`Π = ∏_{F∖L}(1+q^f)`, `P = ∏_L p`, `p₊ = max_L p`, `h = min_{p^e∈L} p^{e+1}`, and
+`t = min_{p^e∈L} ν₂(e+1)`. Then, with an absolute constant `C`,
+
+  `h − 1 < 2|L|(p₊+1)·(C·1.5^{|F|}·P²·Π²)^{2^{m−1}}`,  while  `h ≥ 3^{2^{t}}`.
+
+Hence there is **no** solution at infinity whenever
+`2^{t} · log 3 > 2^{m−1} · log(C·1.5^{|F|}P²Π²) + log(2|L|(p₊+1))`.
+
+*Proof.*
+* The case `D₀ = 0` is an exact solution at infinity `(F∖L, L ∪ S)`. Its weight is at most
+  `1 + Σ_L ν₂(p−1)` by (★), which Lemma C forbids.
+* The case `D₀ < 0` gives `h − 1 ≤ 2|L|(p₊+1)b` directly.
+* The case `D₀ > 0` is the crossing argument. The Lemma above gives non-degeneracy, and the sharp
+  tail-product lemma bounds `Φ_n` with `B = b` and `c₀ ≥ 1/(a+1)`. The upper end uses
+  `∏_L(1+η_p) − 1 ≤ 2|L|·max η_p ≤ 2|L|(p₊+1)/(h−1)`. ∎
+
+**Corollary (single carrier, every `|F|`).** Suppose `F = {p^e} ∪ F'`, where `p^e` is the only
+carrier, and let `E` be the number of even exponents in `F'`. Then `ν₂(e+1) ≥ m + 2 + E`, and there
+is no solution at infinity as soon as
+
+  `18 · 1.5^{|F'|} · ∏_{F'}(1+q^f)² ≤ p^{2^{3+E} − 3}`.
+
+This contains the `|F| = 1` theorem and the `|F| = 2` partial theorem of §23. The allowed size of
+the rest of `F` grows **doubly exponentially** in the number of its even exponents.
+
+### The dichotomy: why a plain induction on `|F|` cannot close
+
+The total 2-adic weight `1 + Σ_S ν₂(s−1) ≥ 1 + m` must be carried by the carriers in `F`.
+* **Concentrated weight.** Some carriers have weight `≳ m`. Their exponents are then
+  `≥ 2^{m}`, so they are *near limits*. The theorem above excludes this regime, uniformly in
+  `|F|`, because their heights beat the doubly exponential Heath-Brown bound `X^{2^{m−1}}`. This is
+  the "limit" mechanism. Its base cases are `|F| = 0` (parity), `|F| = 1` (Gemini), and `|F| = 2`
+  with one even exponent (§23).
+* **Spread weight.** The weight is spread over many carriers of small weight (for example many
+  cubes, `e = 3`, `w = 1`). Then **no exponent is large**. Every component is a genuinely finite
+  factor, and the equation is a fixed-shape Lehmer/odd-perfect-type equation in many primes.
+  * Heath-Brown's method gives finiteness for each fixed size, but not non-existence.
+  * Compactness (Pollack's limit argument) gives the same: limits of spread configurations can
+    be genuine solutions, so the induction is circular.
+  * This is the **same regime** as the zero-drift counterexample heuristic (exponents in
+    `{2, 3}`).
+
+**Conclusion.** The "limit" half of 2a is now settled uniformly in `|F|`: near-limit
+configurations are impossible. What remains of 2a is exactly the spread-weight, bounded-exponent
+regime. That regime is where the conjecture itself is hardest, and it is where actual
+counterexamples, if any, would live. Any further progress there needs a new arithmetic input
+(cyclotomic absorption / Zsigmondy counting, §§20–22), not a better limit argument.
