@@ -84,7 +84,7 @@
 
 如果后续继续推进本项目，建议在以下四条路径中按优先级选择：
 
-1. **论文定稿与投稿（立即可做）**：英文论文 [`results/oeis-a063880/paper/main.tex`](../results/oeis-a063880/paper/main.tex) 与中文报告 [`docs/report/A063880_report_zh.tex`](../docs/report/A063880_report_zh.tex) 源码已完整同步全部 5 条主线成果，只需在带 TeX 环境的机器上重编 PDF、统一版式即可投稿。
+1. **论文定稿与投稿**：中英双语论文已定稿并编译（[英文 PDF](../results/oeis-a063880/paper/A063880-en.pdf) · [中文 PDF](../results/oeis-a063880/paper/A063880-zh.pdf)，源码 [`main.tex`](../results/oeis-a063880/paper/main.tex) · [`main-zh.tex`](../results/oeis-a063880/paper/main-zh.tex)），已同步全部 5 条主线成果，下一步是选择期刊投稿。
 2. **推进 M3（$100/91$ 分支）与 M2（奇核心）素因子下界**：用与 [`a063880_k3_small_a.c`](../scripts/a063880_k3_small_a.c) 同级别的 128-bit+GMP 精确尾段锁定 C 程序，将 M3 从 $\ge 5$ 素因子推至 $\ge 6$（甚至 $\ge 7$），将 M2 从 $\ge 6$ 推至 $\ge 7$。
 3. **攻克 $k = 4$ 偶核心结构定理中的 $|F| = 2, |S| = 1$ 无穷远解**：把 M6 的无条件化从 $k = 3$ 推进到 $k = 4$。
 4. **推进统一猜想 M9（$R(n) \ge 3$）至 4 个素因子**，以及将 M2/M3/M11 的关键引理进一步形式化进 Lean 4。

@@ -1,0 +1,897 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC Bold}]
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip = 0pt plus 1pt
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{url}
+\linespread{1.3}
+\setlength{\parindent}{2em}
+\setlength{\emergencystretch}{3em}
+\sloppy
+
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{conjecture}[theorem]{猜想}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{problem}[theorem]{开放问题}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注}
+\renewcommand{\proofname}{证明}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\contentsname}{目录}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+
+\newcommand{\us}{\sigma^{*}}
+\newcommand{\vt}{\nu_2}
+
+\title{$\sigma(n)/\sigma^{*}(n)$ 的整数值、数 $108$\\
+与 OEIS A063880 猜想}
+\author{Eric Zuo\\
+滑铁卢大学（University of Waterloo）\\
+\texttt{ezuo@uwaterloo.ca}}
+\date{2026 年 12 月}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+设 $\sigma(n)$ 为 $n$ 的因子和，$\us(n)$ 为 $n$ 的酉因子和。OEIS A063880
+收录满足 $\sigma(n)=2\us(n)$ 的 $n$，并猜想它们都满足 $n\equiv108\pmod{216}$。
+我们把这一猜想放进一个自然的推广之中：\emph{若 $R(n)=\sigma(n)/\us(n)$ 是整数，
+则 $R(n)\in\{1,2\}$，且 $R(n)=2$ 当且仅当 $n=108k$，其中 $k$ 无平方因子且与 $6$
+互素。}两个猜想本文都没有证明。我们证明：当 $n$ 的 powerful 部分至多含三个素因子时，
+两个猜想都成立（$R=2$ 的情形已在 Lean~4 中形式化）；奇反例的 powerful 部分至少含六个素因子；
+并通过精确计算证明，除 $108$ 外不存在 $n\le10^{26}$ 的 powerful 数使 $R(n)$ 为
+$\ge2$ 的整数，这把 Eldar 对 $R=2$ 的界 $10^{18}$ 向前推进。对一般情形，我们证明：
+满足 $R(n)\in\mathbb Z_{\ge2}$ 的 powerful 数 $n\le x$ 的个数至多为
+$x^{1/2}\exp(-(1/\sqrt2-o(1))\sqrt{\log x\log\log x})$，且对素因子个数一致成立；
+偶反例的显式结构定理，对三个奇素数的情形排除 $a\le15$（$2^a\parallel n$），并在
+$a\ge280$ 时只剩至多 $21$ 种指数模式；以及对极限情形“无穷远解”的研究：我们排除了所有
+只含一个精确分量的构型（已在 Lean~4 中形式化），以及所有 $2$-adic 权重集中的构型。
+此外，我们完全分类了次数不超过 $4$ 的分圆值重合 $\Phi_m(a)=\Phi_n(b)$，并给出底数为合数或
+负数的“伪解”，说明任何证明都必须用到底数的素性。望远镜恒等式 $\Phi_3(x)=\Phi_6(x+1)$
+同时解释了伪解与 $108=2^2\cdot3^3$ 的特殊地位。最后我们精确列出尚未解决的部分。
+\end{abstract}
+
+\section{引言}
+
+对正整数 $n$，记 $\sigma(n)=\sum_{d\mid n}d$，并记
+\[
+\us(n)=\sum_{\substack{d\mid n\\ \gcd(d,n/d)=1}} d
+\]
+为 $n$ 的酉因子和（OEIS A034448）。两者都是积性函数，且
+$\sigma(p^e)=1+p+\dots+p^e$，$\us(p^e)=1+p^e$。令
+\[
+R(n)=\frac{\sigma(n)}{\us(n)}=\prod_{p^e\parallel n} r(p,e),\qquad
+r(p,e)=\frac{1+p+\dots+p^e}{1+p^e}.
+\]
+由于 $r(p,1)=1$，$R(n)$ 只依赖于 $n$ 的\emph{核}，即 powerful 部分
+$\prod_{p^e\parallel n,\,e\ge2}p^e$。另外，$R(n)=1$ 当且仅当 $n$ 无平方因子。
+
+A063880 由满足 $\sigma(n)=2\us(n)$（即 $R(n)=2$）的 $n$ 组成，前几项为
+$108, 540, 756, 1188, 1404,\dots$。由于
+$R(108)=r(2,2)\,r(3,3)=\tfrac75\cdot\tfrac{10}{7}=2$，所有 $n=108k$（$k$ 无平方因子且
+$\gcd(k,6)=1$）都属于该序列。OEIS 条目记载了如下猜想（R.~Stephan，2003），
+R.~G.~Wilson~v 数值验证到 $10^7$。2024 年 A.~Eldar 指出本原项都是 powerful 数，
+且 $10^{18}$ 以下唯一的本原项是 $108$~\cite{oeis}。
+
+\begin{conjecture}[A063880]\label{conj:a}
+若 $\sigma(n)=2\us(n)$，则 $n\equiv108\pmod{216}$。
+\end{conjecture}
+
+在猜想~\ref{conj:a} 成立的前提下，序列的项恰为 $108k$，其中 $k$ 无平方因子且与 $6$ 互素
+（参见 A097702 与 A276378）。我们在下面这个自然的推广中研究该猜想。
+
+\begin{conjecture}[$\sigma/\us$ 的整数值；统一猜想]\label{conj:u}
+若 $R(n)$ 是整数，则要么 $R(n)=1$ 且 $n$ 无平方因子，要么 $R(n)=2$ 且 $n=108k$，
+其中 $k$ 无平方因子且 $\gcd(k,6)=1$。
+\end{conjecture}
+
+猜想~\ref{conj:u} 蕴含猜想~\ref{conj:a}，并额外断言：对任意整数 $c\ge3$，
+$\sigma(n)=c\,\us(n)$ 无解。这与多重完全数问题（$\sigma(n)/n$ 能取哪些整数）类似。
+
+\paragraph{主要结果。} 本文没有证明任何一个猜想。我们的结果如下，每一条都注明是纯证明、
+Lean 形式化，还是计算机辅助证明（精确计算构成证明的一部分）。
+\begin{enumerate}
+\item 猜想~\ref{conj:a} 等价于“$108$ 是唯一满足 $R=2$ 的核”，也等价于
+“$4\mid n$ 且 $27\mid n$”（Lean）。
+\item 对核至多含三个素因子的 $n$，两个猜想都成立（定理~\ref{thm:le3} 与
+定理~\ref{thm:c3}）。$R=2$ 的情形已在 Lean 中形式化；$R=3$ 的证明为计算机辅助。
+\item A063880 的奇数项，其核至少含六个素因子；在 $4\mid n$、$v_3(n)=2$ 的分支中，
+核除 $2,3$ 外至少还含五个素因子（定理~\ref{thm:odd6}，计算机辅助）。
+\item 在所有 $n\le10^{26}$ 的 powerful 数中，使 $R(n)$ 为 $\ge2$ 的整数的只有 $108$
+（定理~\ref{thm:1e26}，计算机辅助）。这把 Eldar 对 $R=2$ 的界 $10^{18}$~\cite{oeis}
+提高了 $10^8$ 倍，并同时覆盖所有整数 $R\ge3$。
+\item 满足 $R(n)\in\mathbb Z_{\ge2}$ 的 powerful 数 $n\le x$ 的个数 $E(x)$ 满足
+$E(x)\le x^{1/2}\exp\bigl(-(\frac{1}{\sqrt2}-o(1))\sqrt{\log x\log\log x}\bigr)$，
+对素因子个数一致成立（定理~\ref{thm:sparsity}）。
+\item 偶核的结构定理（定理~\ref{thm:structure}），其基础是三条已在 Lean 中形式化的
+非零性原理。对三个奇素数的情形：不存在 $a\le15$ 的核；第二小的素数 $<N(N+3)$；
+$a\ge280$ 时只剩至多 $21$ 种指数模式（其中 $6$ 种为平衡模式）；并且对显式的无穷多个
+剩余类中的 $a$ 不存在核（定理~\ref{thm:k3}）。
+\item 无穷远解：吸收定理、单个精确分量情形的完全不可能性证明（Lean），以及对精确分量
+个数一致成立的集中权重定理（定理~\ref{thm:absorb}、\ref{thm:infF1}、\ref{thm:conc}）。
+剩下的恰是“分散权重”区域，我们在其中证明了精确的计数律（命题~\ref{prop:laws}）。
+\item 伪解：说明底数的素性不可或缺；以及 $108$ 背后的望远镜恒等式（第~\ref{sec:spoof} 节）。
+\item 次数不超过 $4$ 的分圆值相等的完全分类（定理~\ref{thm:cyc}）。对不同的素数自变量，
+公共值只有 $7$、$13$、$31$。
+\item $\sigma=2\us$ 的双酉与无穷因子类比完全无解（定理~\ref{thm:sister}）。
+\end{enumerate}
+第~\ref{sec:open} 节精确列出尚缺的部分。
+
+\section{预备知识}
+
+\begin{lemma}\label{lem:r}
+设 $p$ 为素数，$e\ge1$。
+\begin{enumerate}
+\item $r(p,1)=1$；当 $e\ge2$ 时 $1<r(p,e)<\frac{p}{p-1}$。
+\item $r(p,e)$ 关于 $e$ 严格递增，且 $r(p,e)\to p/(p-1)$。
+\item （亏量恒等式）$\dfrac{p}{p-1}=r(p,e)\Bigl(1+\dfrac{p+1}{p^{e+1}-1}\Bigr)$。
+\item 固定 $e\ge2$，$q\mapsto r(q,e)$ 在 $(1,\infty)$ 上严格递减。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(3) 用 $(p-1)\sigma(p^e)=p^{e+1}-1$ 直接计算即得，它给出 (1) 中的上界与 (2) 中的极限。
+当 $e\ge2$ 时，$r(p,e)>1$ 等价于 $p+\dots+p^{e-1}>0$。关于 $e$ 的单调性由 (3) 得到，
+因为 $(p+1)/(p^{e+1}-1)$ 关于 $e$ 递减。对 (4)，令 $t=1/q$，
+$f(t)=r(q,e)-1=(t+\dots+t^{e-1})/(1+t^e)$，直接计算得
+$(1+t^e)^2f'(t)=\sum_{k=1}^{e-1}k\,t^{k-1}(1-t^{2(e-k)})>0$（$0<t<1$）。
+\end{proof}
+
+\begin{theorem}[等价化简；Lean]\label{thm:reform}
+设 $\sigma(n)=2\us(n)$，则下列条件等价：
+\begin{itemize}
+\item $n\equiv108\pmod{216}$；
+\item $n$ 的 $2$-adic 赋值为 $2$ 且 $27\mid n$；
+\item $4\mid n$ 且 $27\mid n$。
+\end{itemize}
+因此猜想~\ref{conj:a} 等价于“$108$ 是唯一满足 $R=2$ 的核”。此外，若 $4\mid n$ 且
+$9\mid n$，则自动有 $v_2(n)=2$ 与 $v_3(n)\le3$。
+\end{theorem}
+
+于是猜想~\ref{conj:a} 分为三个命题：没有奇数项；偶数项的核含 $3$；满足 $4\mid n$
+的偶数项不会有 $v_3(n)=2$。在最后一种情形，
+$r(2,2)\,r(3,2)=\frac75\cdot\frac{13}{10}=\frac{91}{50}$，所以其余素数必须满足
+$\prod r(p,e)=\frac{100}{91}$。
+
+\begin{theorem}[$\ell$-adic 恒等式]\label{thm:2adic}
+设 $c$ 为整数，$n$ 为满足 $R(n)=c$ 的核，则
+\[
+\sum_{\substack{p\mid n,\ p\text{ 奇}\\ e_p\text{ 奇}}}\bigl(\vt(e_p+1)-1\bigr)
+-\#\{p\mid n:\ p\text{ 奇},\ e_p\text{ 偶}\}=\vt(c),
+\]
+其中 $e_p$ 是 $p$ 在 $n$ 中的指数，$\vt$ 为 $2$-adic 赋值。更一般地，对每个奇素数
+$\ell$，$\sum_{p^e\parallel n}\bigl(v_\ell(\sigma(p^e))-v_\ell(1+p^e)\bigr)=v_\ell(c)$。
+\end{theorem}
+\begin{proof}
+当 $p=2$ 时，$\sigma(2^e)$ 与 $1+2^e$ 都是奇数。设 $p$ 为奇数。若 $e$ 为偶数，则
+$\sigma(p^e)$ 为奇数且 $1+p^e\equiv2\pmod 4$。若 $e$ 为奇数，由升幂引理
+$\vt(\sigma(p^e))=\vt(p+1)+\vt(e+1)-1$，且 $\vt(1+p^e)=\vt(p+1)$。把各因子 $r(p,e)$
+的赋值相加即得。一般情形就是比较 $\prod\sigma(p^e)=c\prod(1+p^e)$ 两边的 $\ell$-adic 赋值。
+\end{proof}
+$c=2$ 时的 $2$-adic 恒等式已形式化为 \texttt{two\_adic\_identity}。
+
+\section{至多含三个素因子的核}
+
+\begin{theorem}[Lean]\label{thm:le3}
+若 $\sigma(n)=2\us(n)$ 且 $n$ 的核至多含三个素因子，则核为 $108$。
+\end{theorem}
+
+证明已形式化为
+\[\texttt{eq\_108\_of\_card\_primeFactors\_le\_three}.\]
+证明分情形进行。至多两个素数的核是初等的。三个素数的奇核用定理~\ref{thm:2adic}
+与大小估计排除。困难情形是 $a$ 无界的偶核 $2^aq^bs^c$。令 $N=2^{a+1}-1$，则
+$r(2,a)=2N/(N+3)$，方程化为 $r(q,b)\,r(s,c)=1+3/N$，由一个精确的“三明治”论证解决：
+它结合了一个显式的多项式恒等式、一个覆盖引理和一次有限的二次检验。
+Lean 代码见第~\ref{sec:code} 节所引仓库中的 \texttt{MathProof/A063880Even3.lean}。
+
+\begin{theorem}[计算机辅助]\label{thm:c3}
+若 $n$ 的核至多含三个素因子且 $R(n)=c\ge2$ 为整数，则 $c=2$ 且核为 $108$。
+特别地，对这样的核，$\sigma(n)=3\us(n)$ 无解。
+\end{theorem}
+
+\begin{proof}
+$c=2$ 即定理~\ref{thm:le3}。
+
+\emph{排除 $c\ge4$。} 对任意三个不同素数，
+$R<\prod p/(p-1)\le2\cdot\frac32\cdot\frac54<4$。
+
+\emph{把 $c=3$ 化为单一族。} 不是 $\{2,3,q\}$ 形式的任意三个素数给出
+$\prod p/(p-1)\le2\cdot\frac54\cdot\frac76<3$；两个素数至多给出 $2\cdot\frac32=3$，
+且严格不能取到。所以核为 $2^a3^bq^e$，$q\ge5$，$a,b,e\ge2$。
+
+\emph{精确改写。} 令 $N=2^{a+1}-1$，$M=3^b$，
+\[
+A=3(N+3)(M+1),\qquad D=A-N(3M-1)=4N+9M+9.
+\]
+利用 $r(2,a)=2N/(N+3)$、$r(3,b)=(3M-1)/(2(M+1))$ 以及
+$(q-1)\sigma(q^e)=q^{e+1}-1$，方程 $R=3$ 化为 $P(q)=0$，其中
+\[
+P(z)=Dz^{e+1}-Az^e+Az-D.
+\]
+由于 $\gcd(q,q^{e+1}-1)=1$ 且 $Aq(q^{e-1}-1)=D(q^{e+1}-1)$，得 $q\mid D$。
+由定理~\ref{thm:2adic}（$\vt(3)=0$）：若 $e=2$ 则 $b\equiv3\pmod4$；若 $e=3$ 则 $b$ 为偶数。
+
+\emph{情形 $e=2$。} 此时 $P(z)=(z-1)(Dz^2-(A-D)z+D)$，所以
+$\Delta_2=(A-D)^2-4D^2$ 必须是完全平方数。
+\begin{itemize}
+\item 在 $a<400$、$b<260$ 范围内直接检验，只有 $(a,b)=(2,3)$ 给出平方数，
+而此时的根是 $q=1$；这个退化根对应的正是 $108$ 本身。
+\item 其余所有 $(a,b)$ 都被同余排除：对 $(a,b)$ 的每个剩余类，都存在一个由 $2^{12}$、
+$3^9$ 与 $1300$ 以下素数构成的模，使 $\Delta_2$ 在该模下不是平方剩余。
+\end{itemize}
+
+\emph{情形 $e=3$。} 此时 $P(z)=(z-1)(z+1)(Dz^2-Az+D)$，所以 $\Delta_3=A^2-4D^2$
+必须是平方数。
+\begin{itemize}
+\item 当 $a\ge3$ 时，记 $M+1=2\mu$。由于 $b$ 为偶数，$\mu\equiv1\pmod4$。直接计算得
+$\Delta_3=16(\alpha-\delta)(\alpha+\delta)$，其中
+\[
+\alpha-\delta=2\bigl(1-3\mu+2^{a-1}(3\mu-4)\bigr),\qquad
+\alpha+\delta=2\bigl(6\mu-1+2^{a-1}(3\mu+4)\bigr).
+\]
+于是 $\vt(\Delta_3)=4+2+1=7$ 为奇数，$\Delta_3$ 不是平方数。
+\item 当 $a=2$ 时，同余排除 $b\ge9$，$b<9$ 直接检验。
+\end{itemize}
+
+\emph{情形 $e\ge4$。} 令 $X=N+3$，$Y=M+1$，$\alpha=q^e-q$，$\beta=q^{e+1}-1$。
+方程等价于
+\[
+(3\alpha X-9\beta)(3\alpha Y-4\beta)=36\beta(\beta-\alpha).
+\]
+两个因子都为正：若都为负，则 $X<3$。由于 $\beta=q\alpha+q^2-1$，有
+\[
+3\alpha X-9\beta\equiv-9(q^2-1)\pmod{3\alpha},\qquad
+3\alpha Y-4\beta\equiv\alpha\ \text{或}\ 2\alpha\ \text{减去}\ 4(q^2-1)\pmod{3\alpha}.
+\]
+因为 $\alpha\ge 8(q^2-1)$，两个因子分别至少为 $3\alpha/2$ 与 $\alpha/2$。由此
+$X\le24q(q+1)+3(q+1)$，$Y\le8q(q+1)+\tfrac43(q+1)$，从而当 $q\ge7$ 时
+$D=4X+9Y-12\le200q^2$。另一方面 $q\mid D$，且
+$(q^{e-1}-1)/(q^{\gcd(e-1,2)}-1)$ 整除 $D/q$，所以 $D>q^3$ 且 $D\ge q^{e-2}$。
+因此 $q<200$，$e\le7$，$a\le18$，$b\le11$。对盒子 $q<200$、$e\le12$、$a\le22$、
+$b\le14$ 精确检验，无解。
+\end{proof}
+
+\begin{remark}
+在 $e=2$ 的同余筛中，包含 $(a,b)=(2,3)$ 的剩余类能通过所有奇模，因为它带有退化根
+$q=1$；只有 $2$-adic 与 $3$-adic 的模能把它分开。在这个意义下，$108$ 是 $c=3$
+唯一的“险些成立”的情形。
+\end{remark}
+
+\section{奇核与 $v_3(n)=2$ 分支}\label{sec:odd}
+
+\begin{theorem}[计算机辅助]\label{thm:odd6}
+\leavevmode
+\begin{enumerate}
+\item 不存在至多含五个素因子且 $R=2$ 的奇核。因此 A063880 的奇数项，其核至少含六个素因子。
+\item 不存在至多四个互不相同的素数 $p\ge5$（指数 $e_p\ge2$ 任意）使
+$\prod r(p,e_p)=100/91$。因此满足 $4\mid n$ 且 $v_3(n)=2$ 的项，其核除 $2$ 与 $3$
+外至少还含五个素因子。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[方法]
+按素数递增顺序做深度优先搜索，全程使用精确有理数运算。每个分量要么是精确分量
+$(p,e)$，$2\le e\le4$，要么是\emph{大指数类} $(p,\ge E)$，用区间
+$[r(p,E),\,p/(p-1))$ 表示（引理~\ref{lem:r}）。若乘积区间的下端超过目标，或其上确界
+不超过目标，则剪去该节点；若区间包含目标，则把 $(p,\ge E)$ 拆成 $(p,E)$ 与
+$(p,\ge E+1)$ 继续细分。只剩一个素数时，剩余因子落在一个显式区间内，从而把这个素数
+限制在显式的有限范围。素数事先没有上界，它们由 $(y/(y-1))^m>t$ 界定，其中 $t$ 为剩余
+目标，$m$ 为剩余素数个数。只要没有节点的区间上确界恰好等于目标（这样的节点将是一个
+无穷远解，见第~\ref{sec:inf} 节），搜索就会终止；这种退化情形从未出现。
+(1) 的五素数搜索访问了 $2\,257\,793$ 个节点，(2) 的四素数搜索访问了 $1\,342\,391$
+个节点，均无解（\texttt{scripts/a063880\_rigorous\_odd.py}）。程序能找回预先植入的
+大指数构型，例如 $3^{23}\cdot7^2\cdot19^5$，也能从目标 $10/7$ 找回 $108$。
+\end{proof}
+
+\section{计算下界与稀疏性}
+
+\begin{theorem}[计算机辅助]\label{thm:1e26}
+在所有 $n\le10^{26}$ 的 powerful 数中，使 $R(n)$ 为 $\ge2$ 的整数的只有 $n=108$。
+\end{theorem}
+
+证明是对 $10^{26}$ 以内所有 powerful 核的精确剪枝分支定界枚举，使用精确的 $128$ 位
+整数运算（\texttt{scripts/a063880\_powerful\_survey\_fast.c}）。当严格上界
+$\prod p/(p-1)$ 不可能达到整数时剪去子树；最后一个素数幂由引理~\ref{lem:r}(4)
+用精确二分查找定位，因此只需枚举到 $X^{1/4}$ 的素数；素性用确定性 $64$ 位
+Miller--Rabin 判定。到 $10^{26}$ 的运行不到半分钟。作为独立检验，早先到 $10^{12}$
+的直接枚举数出 $2\,158\,391$ 个 powerful 数，与渐近式
+$\frac{\zeta(3/2)}{\zeta(3)}\sqrt x$ 一致；另有一个独立的 Python 程序确认了
+$n\le10^{16}$ 的范围。
+
+\begin{corollary}
+猜想~\ref{conj:u}（特别是猜想~\ref{conj:a}）的任何反例，其核都大于 $10^{26}$。
+\end{corollary}
+
+\begin{theorem}[对素因子个数一致的稀疏性]\label{thm:sparsity}
+令 $E(x)=\#\{n\le x : n\text{ 为 powerful 数且 }R(n)\in\mathbb{Z}_{\ge2}\}$，则当
+$x\to\infty$ 时
+\[
+E(x)\le x^{1/2}\exp\!\left(-\Bigl(\frac{1}{\sqrt{2}}-o(1)\Bigr)\sqrt{\log x\log\log x}\right).
+\]
+\end{theorem}
+
+作为对比，$n\le x$ 的 powerful 数个数渐近于 $\frac{\zeta(3/2)}{\zeta(3)}x^{1/2}$。
+下面给出证明概要，完整细节见 \texttt{docs/A063880-sparsity.md}。
+
+\emph{指数 $\frac12$。} 令 $y=\exp(\sqrt{\log x\log\log x})$。若存在 $q^e\parallel n$
+满足 $q^e>y$，则去掉它：$n'=n/q^e$ 是 powerful 数且 $n'\le x/y$；给定
+$(n',c,e)$（其中 $c=R(n)\ll\log\log x$），由引理~\ref{lem:r}(4) 素数 $q$ 唯一。这样的
+$n$ 至多 $\ll(x/y)^{1/2}\log x\log\log x$ 个。否则 $n$ 是 $y^{1/2}$-光滑数，
+de~Bruijn 的光滑数界~\cite{debruijn} 给出同阶的界。
+
+\emph{指数 $\frac1{\sqrt2}$。} 写 $n=u^2m$，其中 $u$ 为奇的无平方因子数，$m$ 的每个
+奇素因子指数 $\ge3$。对 $r\in\{5,7\}$，记 $k_{(r)}$ 为 $k$ 的由 $\equiv r\pmod{12}$
+的素数组成的最大因子。$q^2+q+1$ 的每个奇素因子是 $3$ 或 $\equiv1\pmod3$；
+$q^2+1$ 的每个奇素因子 $\equiv1\pmod4$。比较
+$\sigma(u^2)\sigma(m)=c\,\us(u^2)\us(m)$ 两边，得到\emph{模 $12$ 解耦}
+\[
+\prod_{p\mid u}(p^2+1)_{(5)}\ \Big|\ \sigma(m),\qquad
+\prod_{p\mid u}(p^2+p+1)_{(7)}\ \Big|\ c\,\us(m),
+\]
+于是 $u$ 的素数被小得多的数 $m$ 所约束。二维 Selberg 上界筛~\cite{hr} 给出：满足
+$(p^2+1)_{(5)}=A$ 与 $(p^2+p+1)_{(7)}=B$ 的素数 $p\le T$ 至多
+$\ll 2^{\omega(AB)}\prod_{\ell\mid AB}(1+3/\ell)\,T/(AB(\log T)^2)$ 个。把它代入
+Rankin 方法（对 $u$ 与解耦部分分别加权），再对 $m$ 求和（cubefull 数的计数函数为
+$\ll M^{1/3}$，使对 $m$ 的和收敛），即得所述指数。
+
+\begin{remark}
+由这些论证得不到幂次节省 $E(x)=O(x^{1/2-\delta})$。模 $12$ 解耦之后，仍有
+$\asymp x^{1/2}/(\log x)^{2k}$ 个由 $k$ 个模 $12$ 部分平凡的素数组成的乘积。根本原因在于
+$n$ 不整除 $\sigma(n)=2\us(n)$ 的任何一边：每个 $p\mid n$ 都与 $\sigma(p^e)$ 和
+$1+p^e$ 互素。对奇完全数与酉完全数，$n$ 整除其中一边，这正是 Wirsing 型界得以成立的原因。
+\end{remark}
+
+\section{偶核：结构定理}\label{sec:structure}
+
+设 $n=2^a\prod_{i=1}^kq_i^{e_i}$ 为满足 $R(n)=2$ 的偶核，$q_i$ 为奇素数，$e_i\ge2$。
+令 $N=2^{a+1}-1$，则
+\begin{equation}\label{eq:even}
+\prod_{i=1}^k r(q_i,e_i)=\frac{N+3}{N}.
+\end{equation}
+由于每个因子都大于 $1+1/(q_i+1)$，每个 $q_i>N/3-1$。又
+$\prod q_i/(q_i-1)>1+3/N$ 迫使 $\min q_i\le kN/3+k$。记 $q_i=N^{x_i}$，则对固定的 $k$，
+当 $N\to\infty$ 时 $x_i\ge1-o(1)$ 且 $\min x_i\le1+o(1)$。称 $h_i=e_ix_i$ 为 $q_i$
+的\emph{高度}。
+
+对划分 $\{1,\dots,k\}=F\sqcup S\sqcup L$，考虑整数
+\[
+Q=N\prod_{F}\sigma(q^e)\prod_S q-(N+3)\prod_F(1+q^e)\prod_S(q-1).
+\]
+这里 $F$ 保持精确，$S$ 的指数趋于无穷（由引理~\ref{lem:r}(3)），$L$ 的素数趋于无穷。
+由 \eqref{eq:even} 与引理~\ref{lem:r} 得
+\[
+|Q|\le C_k\,N^{g},\qquad
+g=1+\sum_F h_i+\sum_S x_i+\max\bigl(\{-h_i:i\in S\}\cup\{-x_i:i\in L\}\bigr).
+\]
+
+\begin{lemma}[非零性；Lean]\label{lem:nonvan}
+设 \eqref{eq:even} 成立，则下列各情形中 $Q\ne0$：
+\begin{itemize}
+\item[(T1)] $F=\varnothing\ne S$：此时 $Q=N\prod_Sq-(N+3)\prod_S(q-1)$ 为奇数。
+\item[(T2)] $S=\varnothing$，$F\neq\varnothing\neq L$：此时 $Q<0$。
+\item[(T3)] $L=\varnothing\ne S$：此时 $Q>0$。
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(T1) $N\prod q$ 为奇数，$(N+3)\prod(q-1)$ 为偶数。(T2)(T3) 由引理~\ref{lem:r}(1) 得到。
+\end{proof}
+
+当 $Q\ne0$ 时 $|Q|\ge1$，从而 $g\ge-O_k(1/\log N)$。于是每个可用的划分都给出高度与
+大小之间的一个线性不等式。
+
+\begin{theorem}[结构定理]\label{thm:structure}
+固定 $k$ 与 $X\ge1$。存在 $N_0(k,X)$ 使得：若 $N\ge N_0$ 且所有 $q_i\le N^{X}$，则
+\[
+e_i\le2^{k-1}(1+kX)+1\qquad\text{对所有 } i.
+\]
+当 $k=3$ 时大小假设自动成立：$N\ge N_0(3)$ 时每个 $q_i\le N^{16}$。因此当 $N$ 充分大时，
+含三个奇素数的偶核只有有限多种指数模式。
+\end{theorem}
+\begin{proof}
+\emph{指数。} 取 $S$ 为全体，(T1) 给出 $\min_ih_i\le1+kX$。把高度从小到大排序。
+取 $F$ 为最小的 $m$ 个高度、$S$ 为其余，(T3) 给出
+$h_{(m+1)}\le1+kX+\sum_{j\le m}h_{(j)}$。归纳得
+$\sum_{j\le m}h_{(j)}\le(2^m-1)(1+kX)$（相差 $o(1)$）。由于 $x_i\ge1-o(1)$，
+得到 $e_i$ 的界。
+
+\emph{$k=3$ 的大小。} 按大小排序 $x_1\le x_2\le x_3$。
+\begin{itemize}
+\item 取 $S=\{1\}$、$L=\{2,3\}$，(T1) 给出 $x_2\le2$ 或 $h_1\le2$；在后一情形，取
+$F=\{1\}$，(T2) 给出 $x_2\le3$。
+\item 取 $S=\{1,2\}$，(T1) 给出 $x_3\le5$，或某个 $i\le2$ 有 $h_i\le5$。在后一情形
+$e_i\le5$，此时 $F=\{i\}$、$S=\{1,2\}\setminus\{i\}$、$L=\{3\}$ 的混合量由下文
+引理~\ref{lem:C} 非零（因为 $\vt(e_i+1)-1\le1$），这给出 $x_3$ 或另一个高度不超过 $9$；
+在后一情形，取 $F=\{1,2\}$，(T2) 给出 $x_3\le15$。
+\end{itemize}
+所有界都相差 $o(1)$。
+\end{proof}
+
+\begin{remark}
+所有常数都可以显式化；关于大小的估计可取 $N_0(k)=\lceil36k^2(26/25)^{2k}\rceil$
+（\texttt{docs/A063880-explicit-structure.md}）。对一般的 $k$，同样的剥离论证能界定
+所有大小，除非某个混合量为零；而混合量为零恰好意味着某一簇素数构成一个\emph{偶无穷远解}
+（定义~\ref{def:inf}）。由于 $|F|=1$ 的无穷远解都不可能（定理~\ref{thm:infF1}），
+只有 $|F|\ge2$ 的情形会出现。因此当 $N$ 充分大时，猜想~\ref{conj:a} 的偶数分支
+对 $k$ 一致地归结为两件事：排除 $|F|\ge2$ 的无穷远解，以及有限多种素数大小为
+$N^{O_k(1)}$ 的指数模式。
+\end{remark}
+
+\subsection{三个奇素数}
+
+$3\nmid n$ 且含三个奇素数是定理~\ref{thm:le3} 未覆盖的第一种情形。记约化因子
+$A_i=\sigma(q_i^{e_i})/(q_i+1)^{e_i\bmod2}$ 与 $B_i=(1+q_i^{e_i})/(q_i+1)^{e_i\bmod2}$，
+则 \eqref{eq:even} 化为 $(2^{a+1}-1)A_1A_2A_3=2(2^a+1)B_1B_2B_3$。回忆
+\[
+A=\prod_{d\mid e+1,\ d>2}\Phi_d(q),\qquad
+B=\prod_{d\mid 2e,\ d\nmid e,\ d>2}\Phi_d(q),
+\]
+对奇偶 $e$ 都成立（$e$ 为偶数时 $B=1+q^e$）。
+
+\begin{theorem}[$k=3$]\label{thm:k3}
+设 $n=2^aq_1^{e_1}q_2^{e_2}q_3^{e_3}$，$3\nmid n$，$q_i$ 为互不相同的奇素数，$e_i\ge2$，
+且 $R(n)=2$。把素数排序为 $q_{\min}<q_{\mathrm{mid}}<q_{\max}$。
+\begin{enumerate}
+\item （计算机辅助）$a\ge16$。
+\item $q_{\min}<N+2$，且 $q_{\mathrm{mid}}<N(N+3)$。
+\item （计算机辅助）若 $a\ge280$，则 $(e_1,e_2,e_3)$（不计顺序）属于 $21$ 种显式模式之一，
+所有指数都在 $\{2,\dots,11,13,15\}$ 中。其中恰有六种，即 $(2,3,3)$、$(2,5,7)$、
+$(3,3,4)$、$(3,5,5)$、$(4,5,7)$、$(4,7,9)$，在平衡点 $x_1=x_2=x_3=1$ 处存活。
+\item 若 $a\ge280$，则不存在满足“对所有 $m\in\{3,4,5,7,11,13\}$ 都有
+$\ell\not\equiv1\pmod m$”的素数 $\ell>13$ 整除 $(2^{a+1}-1)(2^a+1)$。特别地，当
+$a\equiv22\pmod{23}$、$a\equiv29,57\pmod{58}$、$a\equiv41,81\pmod{82}$ 以及无穷多个
+其他剩余类中时，不存在这样的核；这覆盖了 $a\in[280,2000]$ 的 $32.8\%$。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 用 $128$ 位与 GMP 运算的精确搜索（\texttt{scripts/a063880\_k3\_small\_a.c}），
+不做任何浮点判断。对固定的 $(q_1,e_1,q_2,e_2)$，若 $P=r(q_1,e_1)r(q_2,e_2)<T=(N+3)/N$，
+记 $T/P=U/V$，$\Delta=U-V$。不等式
+$\frac1{q_3+1}<\frac{q_3}{q_3^2+1}\le\frac{\Delta}{V}<\frac1{q_3-1}$ 把 $q_3$ 锁定为
+$\{\lfloor V/\Delta\rfloor,\lfloor V/\Delta\rfloor+1\}$ 中唯一的奇数，然后 $e_3$ 由一个
+线性方程确定。$(e_1,e_2)$ 的无穷尾部用分支定界处理，直到 $q_3$ 被锁定；终止性用到
+引理~\ref{lem:nonvan}(T1) 与定理~\ref{thm:infF1}。程序覆盖 $a=2,\dots,15$
+（$N\le65\,535$），用时约一分钟，未找到解；它也通过了植入解的自检。
+
+(2) 由于 $r(q,e)<q/(q-1)$，需要 $(q_{\min}/(q_{\min}-1))^3>1+3/N$；直接比较可知当
+$q_{\min}-1\ge N+1$ 时这不成立，故 $q_{\min}\le N+1$。现在固定 $i$，令 $q=q_i$，
+$\{j,k\}$ 为其余两个下标。我们断言 $T/r(q,e_i)\ge1+\delta$，其中 $e_i\ge3$ 时
+$\delta=2/(Nq)$，$e_i=2$ 时 $\delta=(2q+3)/(N(q^2+q+1))$。
+
+若 $e_i\ge3$，则 $r(q,3)\le r(q,e_i)<T$ 给出
+$(N+3)(q^2-q+1)-N(q^2+1)=(3q-N-3)q+3>0$，故 $3q\ge N+3$。整数 $3q-N-3$ 为奇数，
+且因 $3\nmid2^{a+1}$ 它不等于 $1$，所以 $3q-N-3\ge3$，从而
+$T/r(q,e_i)>T(q-1)/q=1+(3q-N-3)/(Nq)\ge1+2/(Nq)$。
+
+若 $e_i=2$，则 $T/r(q,2)=1+\frac{(3q-N)q+3}{N(q^2+q+1)}$，且 $(3q-N)q+3>0$，故
+$3q\ge N$。实际上 $3q\ge N+2$：$a$ 为偶数时因为 $N\equiv1\pmod3$；$a$ 为奇数时因为
+$N/3=(2^m-1)(2^m+1)/3$（$a+1=2m\ge6$）是合数，且 $N+1\equiv1\pmod 3$。因此
+$(3q-N)q+3\ge2q+3$。
+
+令 $M=\min(q_j,q_k)$，另一个素数至少为 $M+2$，所以
+$r(q_j,e_j)r(q_k,e_k)<\bigl(1+\frac1{M-1}\bigr)\bigl(1+\frac1{M+1}\bigr)=1+\frac{2M+1}{M^2-1}$。
+该量关于 $M$ 递减；在 $M=N(q+1)$ 处交叉相乘可知，两种情形下它都小于 $1+\delta$
+（$e_i=2$ 时首项之差为 $N^2(q+1)(3q+1)$；$e_i\ge3$ 时为 $2N^2(q+1)-Nq-2$）。故
+$M<N(q+1)$。取 $q=q_{\min}$ 即得 $q_{\mathrm{mid}}<N(N+2)<N(N+3)$。
+
+(3) 由定理~\ref{thm:structure} 及其显式形式，指数落在 $592$ 种可行模式的有限集合中。
+对每种模式，引理~\ref{lem:nonvan} 的非零性不等式、约化整除 $B_i\mid N\prod_{j\ne i}A_j$、
+交叉整除以及亏量 $Q$ 之间的模 $q_i$ 同余，给出关于 $(x_1,x_2,x_3)$ 的线性不等式，
+并带有对 $a\ge280$ 有效的显式误差余量。精确有理数半平面切割
+（\texttt{scripts/a063880\_k3\_exact.py}）表明，除 $21$ 种模式外可行域均为空。
+
+(4) 由 $\{2,\dots,11,13,15\}$ 中的指数产生的每个指标 $d>2$ 都整除 $e+1\le16$ 或
+$2e\le30$，所以它的素因子不超过 $13$，并且 $d$ 被 $3,4,5,7,11,13$ 之一整除（若 $d$
+没有奇素因子，则它是不小于 $4$ 的 $2$ 的幂）。$\Phi_d(q)$ 的素因子 $\ell$ 要么整除 $d$，
+要么 $\equiv1\pmod d$。设 $\ell>13$ 如定理所述。由于 $2(2^a+1)-(2^{a+1}-1)=3$ 且
+$\ell\ne3$，$\ell$ 不能同时整除 $2^{a+1}-1$ 与 $2(2^a+1)$。若 $\ell\mid2^{a+1}-1$，
+方程 $(2^{a+1}-1)A_1A_2A_3=2(2^a+1)B_1B_2B_3$ 迫使 $\ell\mid B_1B_2B_3$；若
+$\ell\mid2^a+1$，则迫使 $\ell\mid A_1A_2A_3$。无论哪种情形，$\ell$ 都整除某个
+$\Phi_d(q_i)$（$d>2$）且 $\ell\nmid d$，于是 $\ell\equiv1\pmod d$，从而对某个
+$m\in\{3,4,5,7,11,13\}$ 有 $\ell\equiv1\pmod m$，矛盾。所列剩余类来自
+$\ell=47,59,83$，$2$ 模它们的乘法阶分别为 $23$、$58$、$82$。百分比是用
+$\ell\le50\,000$ 的素数算出的（\texttt{scripts/a063880\_verify\_k3\_algebraic.py}）。
+\end{proof}
+
+(4) 中被禁止的素数的 Dirichlet 密度为
+$\frac12\cdot\frac12\cdot\frac34\cdot\frac56\cdot\frac9{10}\cdot\frac{11}{12}\approx12.9\%$。
+对单一模式 $(2,3,3)$，只出现指标 $3,4,6$，所以每个 $\ell\equiv11\pmod{12}$ 的素数都被禁止。
+方程为
+\[
+N\,\Phi_3(q_1)\,\Phi_4(q_2)\,\Phi_4(q_3)=2(2^a+1)\,\Phi_4(q_1)\,\Phi_6(q_2)\,\Phi_6(q_3),
+\]
+比较 $3$-adic 赋值（升幂引理）可知，$a$ 为奇数时须 $9\nmid a$ 且 $27\nmid a+1$。
+两者合起来，对 $(2,3,3)$ 排除了 $a\in[15,120]$ 的 $106$ 个值中的 $72$ 个。
+
+\begin{remark}[一道壁垒]
+仅靠关于 $a$ 的局部条件无法解决 $(2,3,3)$。若 $2^p-1$ 是梅森素数（$p\ge5$）且
+$a=p-1$，则 $2^{a+1}-1\equiv7\pmod{12}$，$2^a+1=(2^{(p-1)/2})^2+1$ 的每个素因子都
+$\equiv1\pmod4$，且所有 $3$-adic 条件都成立。此外，实曲面
+$\frac1{q_1}+\frac1{q_2}+\frac1{q_3}=\frac3N-\Theta(N^{-2})$ 上有 $\Theta(N^2)$
+个格点，也不存在阿基米德矛盾。
+\end{remark}
+
+\section{无穷远解}\label{sec:inf}
+
+\begin{definition}\label{def:inf}
+目标为 $T$ 的\emph{无穷远解}是指一对不相交的有限奇素数集 $F$ 与 $S\ne\varnothing$，
+以及 $q\in F$ 的指数 $e_q\ge2$，满足
+\[
+\prod_{q\in F}r(q,e_q)\prod_{s\in S}\frac{s}{s-1}=T.
+\]
+相关的目标是 $T=2$（奇核）、$T=(N+3)/N$（偶核）以及 $T=100/91$（$v_3(n)=2$ 分支）。
+\end{definition}
+
+无穷远解是假想反例在部分指数趋于无穷时的极限，恰好是 Dickson、Pomerance 与
+Heath-Brown 关于奇完全数的方法~\cite{dickson,hb,nielsen}失效的构型。对其他目标，无穷远解
+确实存在，例如 $r(3,2)\cdot\frac76=r(3,5)\cdot\frac{61}{60}=\frac{91}{60}$。对奇完全数，
+类似的极限可以用一个 $2$-adic 论证一次排除，因为每个精确因子 $\sigma(p^e)/p^e$
+的分母都是奇数~\cite{byu}。这里分母 $1+q^e$ 是偶数，该论证只以下面这种减弱的形式保留下来。
+
+\begin{lemma}[$2$-adic 约束]\label{lem:C}
+对目标为 $2$ 或 $(N+3)/N$ 的无穷远解，
+\[
+W(F):=\sum_{q\in F,\ e_q\ \text{奇}}\bigl(\vt(e_q+1)-1\bigr)-\#\{q\in F: e_q\ \text{偶}\}
+=1+\sum_{s\in S}\vt(s-1)\ \ge\ 1+|S|.
+\]
+特别地，不存在 $W(F)\le|S|$ 的无穷远解。
+\end{lemma}
+\begin{proof}
+与定理~\ref{thm:2adic} 一样比较 $2$-adic 赋值。注意 $\vt(s/(s-1))=-\vt(s-1)$，
+且两个目标的赋值都是 $1$。
+\end{proof}
+
+\begin{theorem}[吸收定理]\label{thm:absorb}
+设 $r(p,e)\prod_{s\in S}\frac{s}{s-1}=2$ 是 $|F|=1$ 的无穷远解，记 $e+1=2^tu$，$u$
+为奇数。则：
+\begin{enumerate}
+\item $e$ 为奇数，且 $t=2+\sum_S\vt(s-1)$；特别地 $|S|\le t-2$。
+\item $B'=(1+p^e)/(p+1)$ 为奇的无平方因子数，且 $B'$ 的每个素因子都属于 $S$。
+\item $\tau(e)\le\vt(e+1)-1$。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) 即引理~\ref{lem:C}。
+
+(2) 令 $K=\prod_S s$。方程为 $\sigma'K=2B'\varphi(K)$，其中
+$\sigma'=\sigma(p^e)/(p+1)$。我们有
+\[
+\sigma'=\prod_{d\mid e+1,\ d\ge3}\Phi_d(p),\qquad
+B'=\prod_{d\mid e,\ d>1}\Phi_{2d}(p).
+\]
+$\Phi_m(p)$ 与 $\Phi_n(p)$ 有公共素因子 $\ell$ 仅当 $m/n$ 是 $\ell$ 的幂。由于
+$\gcd(e,e+1)=1$，这里不会出现这样的比值，所以 $\gcd(\sigma',B')=1$，从而 $B'\mid K$。
+由于 $K$ 无平方因子，$B'$ 也无平方因子，且其素因子都在 $S$ 中。$B'$ 是 $e$ 个奇数项之和而
+$e$ 为奇数，故 $B'$ 为奇数。
+
+(3) 对 $e$ 的每个因子 $d>1$，Zsigmondy 定理~\cite{zsig} 给出一个模 $p$ 阶恰为 $2d$
+的素数；由于 $p$ 为奇数且 $2d\ge6$，没有例外。不同的 $d$ 给出不同的素数，且都整除 $B'$。
+因此 $\tau(e)-1\le\omega(B')\le|S|\le t-2$。
+\end{proof}
+
+例如，$e=2^t-1$ 要求 $\tau(2^t-1)\le t-1$。
+
+\begin{theorem}[单个精确分量；Lean]\label{thm:infF1}
+对目标 $T=2$、$T=3$、$T=100/91$（$p\ge5$）以及 $T=(N+3)/N$（所有奇数 $N\ge7$），
+都不存在 $|F|=1$ 的无穷远解。
+\end{theorem}
+
+证明结合了三个要素。其一是尖锐的尾乘积引理：把 $S$ 的素数从小到大排列，设 $n$ 是部分乘积
+首次越过目标的下标，则调和拆分 $\sum_{i\le n}\frac1{i(i+1)}<1$ 界定下一个素数，并归纳地
+用亏量的双重指数函数界定全部素数。其二是引理~\ref{lem:C} 给出的 $2$-adic 下界：对目标
+$2$，$2^{|S|+2}$ 整除 $e+1$，其他目标有类似的界。其三是前缀亏量的非零性。由此得到的不等式
+$p^{e+1}<(\ldots)^{2^{n-1}}$ 与 $2$-adic 下界矛盾。证明已在 Lean~4 中完全在 $\mathbb Q$
+上形式化，不使用实对数（\texttt{MathProof/A063880InfF1.lean}）。
+
+对 $|F|\ge2$，只要引理~\ref{lem:C} 所要求的 $2$-adic 权重由大指数的分量承担，同样的机制
+仍然有效。对 $q^f\in F$，$f$ 为奇数时令 $w(f)=\vt(f+1)-1$，$f$ 为偶数时令 $w(f)=-1$，
+于是引理~\ref{lem:C} 写作 $\sum_F w(f)=1+\sum_S\vt(s-1)$。若 $w(f)\ge1$，即
+$f\equiv3\pmod4$，则称 $q^f$ 为\emph{承载者}。
+
+\begin{theorem}[集中权重；目标 $2$]\label{thm:conc}
+设 $(F,S)$ 是目标为 $2$ 的无穷远解，$m=|S|$。设 $L\subseteq F$ 是非空的承载者集合，满足
+\[
+\sum_{q^f\in F\setminus L}w(f)<1+\sum_{p^e\in L}\vt(p-1).\tag{$\star$}
+\]
+令 $\Pi=\prod_{F\setminus L}(1+q^f)$，$P=\prod_L p$，$p_+=\max_L p$，
+$h=\min_{p^e\in L}p^{e+1}$，$t=\min_{p^e\in L}\vt(e+1)$。则存在绝对常数 $C$ 使
+\[
+h-1<2|L|(p_++1)\bigl(C\cdot1.5^{|F|}P^2\Pi^2\bigr)^{2^{m-1}},\qquad
+h\ge3^{2^t}.
+\]
+特别地，一旦
+$2^t\log3>2^{m-1}\log\bigl(C\cdot1.5^{|F|}P^2\Pi^2\bigr)+\log\bigl(2|L|(p_++1)\bigr)$，
+就不存在无穷远解。
+\end{theorem}
+
+\begin{proof}[证明概要]
+把每个 $p^e\in L$ 换成其极限 $p/(p-1)$，$F\setminus L$ 保持精确，并把 $S$ 部分所需的
+目标写成既约分数 $b/a$。$2$-adic 计数表明 ($\star$) 蕴含 $a$ 为奇数、$b$ 为偶数。于是每个
+越界亏量 $D_k=b\Phi_k-aK_k$（$K_k$ 为奇素数之积）都是奇数，因而非零；这取代了 $|F|=1$
+时需要单独给出的非退化论证。然后以 $B=\max(b,8)$ 应用尖锐尾乘积引理，而 $L$ 偏离其极限的
+量至多为 $2|L|(p_++1)/(h-1)$。下界 $h\ge3^{2^t}$ 是显然的。细节见
+\texttt{docs/A063880-progress-report.md} 第 24 节。
+\end{proof}
+
+\begin{corollary}[单个承载者]
+设 $F=\{p^e\}\cup F'$，其中 $p^e$ 是唯一的承载者，$E$ 为 $F'$ 中偶指数的个数。则
+$\vt(e+1)\ge m+2+E$，并且存在绝对常数 $C_0$，使得当
+$C_0\cdot1.5^{|F'|}\prod_{F'}(1+q^f)^2\le p^{2^{3+E}-3}$ 时不存在无穷远解。
+\end{corollary}
+
+因此，$2$-adic 权重集中在少数大指数分量上的无穷远解都不可能，且对 $|F|$ 一致。剩下的是
+\emph{分散}区域：权重分散在许多小权重的承载者上（例如许多立方，$w(3)=1$），没有大指数，
+Pollack 式的紧性论证~\cite{pollack} 变成循环论证。在这一区域我们有精确的计数律。
+
+\begin{proposition}[计数律]\label{prop:laws}
+设 $n$ 是满足 $R(n)=2$ 的奇核，且所有指数都在 $\{2,3\}$ 中。记 $A_j$（相应地 $C_j$）为
+满足 $p\equiv j\pmod3$、$p\ne3$ 且指数为 $2$（相应地为 $3$）的素数个数。则在不计素数 $3$
+本身贡献的情况下，
+\[
+C_1+C_2-A_1-A_2=1,\qquad A_1=C_2,\qquad\text{从而}\qquad C_1=A_2+1.
+\]
+\end{proposition}
+\begin{proof}
+第一个等式是 $c=2$ 时的定理~\ref{thm:2adic}。对第二个等式，应用定理~\ref{thm:2adic}
+中的 $3$-adic 恒等式。若 $p\equiv1\pmod3$，则
+$v_3(\sigma(p^e))-v_3(1+p^e)=v_3(e+1)$，$e=2$ 时为 $1$，$e=3$ 时为 $0$。若
+$p\equiv2\pmod3$ 且 $e$ 为奇数，它等于 $v_3(e+1)-v_3(e)$，$e=3$ 时为 $-1$；$e$ 为偶数时
+为 $0$。求和得 $A_1-C_2=v_3(2)=0$。
+\end{proof}
+
+Zsigmondy 计数并不能给出承载者个数的下界：一个分量的所有本原素数都可以被另一个分量全部
+吸收，而上述局部恒等式对任意大小的构型都能满足。
+
+\section{伪解与 $108$ 背后的恒等式}\label{sec:spoof}
+
+仿照 Dittmer~\cite{dittmer} 与 BYU 小组~\cite{byu}，若一组互不相同的整数 $x_i$
+（$|x_i|\ge2$）与指数 $a_i\ge2$ 满足
+\[
+\prod_i\tilde r(x_i,a_i)=2,\qquad
+\tilde r(x,a)=\frac{1+x+\dots+x^a}{1+x^a},
+\]
+则称之为\emph{伪解}。我们所知的唯一底数全为素数的伪解是 $\{2^2,3^3\}$，即 $108$。
+
+\begin{proposition}\label{prop:spoof}
+下列都是伪解：
+\[
+3^2\cdot4^2\cdot12^2\cdot13^3\cdot17^3,\qquad
+4^2\cdot5^3\cdot8^2\cdot13^3\cdot27^2\cdot28^3,\qquad
+(-9)^3\cdot2^3\cdot4^5,\qquad(-5)^3\cdot2^4\cdot4^3.
+\]
+特别地，任何只用到 $R$ 在指数 $\ge2$ 的不同正整数底数上的乘积公式的论证，都不可能证明
+猜想~\ref{conj:a}。任何证明都必须用到底数是素数，至少是两两互素。
+\end{proposition}
+\begin{proof}
+第一个伪解的各因子为 $\frac{13}{10},\frac{21}{17},\frac{157}{145},\frac{170}{157},
+\frac{290}{273}$，乘积为 $2$。其余同样验证。
+\end{proof}
+
+计算机找到的正伪解，其底数都有公共素因子，例如 $4$ 与 $12$。在以下两个范围内的搜索没有
+找到底数两两互素的伪解：
+\begin{itemize}
+\item $|x|\le120$，指数 $\le10$，至多四个底数；
+\item 正的 $x\le40$，指数 $\le8$，至多六个底数。
+\end{itemize}
+这与奇完全数形成对比：Descartes 的伪解 $3^2\cdot7^2\cdot11^2\cdot13^2\cdot22021$
+的底数是两两互素的正整数~\cite{dittmer,byu}。这些伪解以及 $108$ 背后的机制是多项式恒等式
+$\Phi_3(x)=\Phi_6(x+1)$，它给出
+\begin{equation}\label{eq:tele}
+\tilde r(x,2)\,\tilde r(x+1,3)=\frac{(x+1)^2+1}{x^2+1}.
+\end{equation}
+它等于 $2$ 仅当 $x=2$，对应分解 $108=2^2\cdot3^3$。伪解反复利用不同底数处分圆值之间的
+这种重合，例如 $\Phi_3(12)=\Phi_6(13)=157$。对素数底数，$x$ 与 $x+1$ 必须都是素数，
+这迫使 $x=2$。下一节表明，在低次数时这种刚性是完全的。
+
+\section{分圆值的重合}\label{sec:cyc}
+
+\begin{theorem}\label{thm:cyc}
+设 $m,n\in\{3,4,5,6,8,10,12\}$（从而 $\varphi(m),\varphi(n)\le4$），整数 $a,b\ge2$
+满足 $(m,a)\ne(n,b)$ 且 $\Phi_m(a)=\Phi_n(b)$。则在对称意义下，下列之一成立：
+\begin{enumerate}
+\item $\Phi_3(a)=\Phi_6(a+1)$；
+\item $\Phi_8(a)=\Phi_4(a^2)$；
+\item $\Phi_{12}(a)=\Phi_6(a^2)$；
+\item $\Phi_{12}(a)=\Phi_3(a^2-1)$；
+\item $\Phi_5(2)=\Phi_3(5)=\Phi_6(6)=31$。
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:cyc}
+若 $a\ne b$ 为素数，且 $\Phi_m(a)=\Phi_n(b)$，$\varphi(m),\varphi(n)\le4$，则公共值为
+\[
+7=\Phi_3(2)=\Phi_6(3),\qquad 13=\Phi_{12}(2)=\Phi_3(3),\qquad\text{或}\qquad
+31=\Phi_5(2)=\Phi_3(5).
+\]
+\end{corollary}
+\begin{proof}
+族 1 中 $a$ 与 $a+1$ 都是素数，故 $a=2$。族 2、3 会使 $a^2$ 为素数，不可能。族 4 中
+$a^2-1$ 为素数仅当 $a=2$。
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:cyc} 的证明]
+每个 $\Phi_m$（$m\ge3$）在 $[1,\infty)$ 上严格递增，所以指标相同则自变量相同。
+
+\emph{二次对二次。}
+\begin{itemize}
+\item $\Phi_3(a)=\Phi_6(b)$ 即 $(b-a-1)(b+a)=0$，这是族 1。
+\item $\Phi_3(a)=\Phi_4(b)$ 给出 $(2a+1)^2-(2b)^2=1$，不可能。
+\item $\Phi_4(a)=\Phi_6(b)$ 给出 $(2b-1)^2-(2a)^2=1$，不可能。
+\end{itemize}
+
+\emph{四次对二次。} 写 $4\Phi_3(b)=(2b+1)^2+3$，$4\Phi_4(b)=(2b)^2+4$，
+$4\Phi_6(b)=(2b-1)^2+3$。则 $4\Phi_n(a)-c$ 必须是平方数，$c\in\{3,4\}$。
+\begin{itemize}
+\item 可以验证 $a\ge3$ 时 $(2a^2+a)^2<4\Phi_5(a)-c<(2a^2+a+1)^2$，$a\ge2$ 时
+$(2a^2-a)^2<4\Phi_{10}(a)-c<(2a^2-a+1)^2$，所以二者都不是平方数。
+\item $4\Phi_8(a)-4=(2a^2)^2$，这是族 2；而 $4\Phi_8(a)-3$ 不是平方数。
+\item $4\Phi_{12}(a)-3=(2a^2-1)^2$，给出族 3 与族 4；而 $4\Phi_{12}(a)-4$ 不是平方数。
+\item $\Phi_5$ 在 $a=2$ 处取值 $31$，这是族 5。
+\end{itemize}
+
+\emph{四次对四次。} 我们有
+\begin{align*}
+(4a^2+2a+1)^2&<16\Phi_5(a)<(4a^2+2a+2)^2\quad(a\ge4),\\
+(4a^2-2a+1)^2&<16\Phi_{10}(a)<(4a^2-2a+2)^2,\\
+(4a^2)^2&<16\Phi_8(a)<(4a^2+1)^2,\\
+(4a^2-2)^2&<16\Phi_{12}(a)<(4a^2-1)^2 .
+\end{align*}
+每个值都严格位于相邻两个平方数之间，所以相等的值有相同的下端点。由此得到的每个二次方程
+都无解：或者模 $2$、模 $4$ 矛盾，或者（$\Phi_5$ 对 $\Phi_{10}$）化为 $2(b-a)=1$。
+最后，$\Phi_5$ 在 $a\in\{2,3\}$ 处取值 $31$ 与 $121$，直接检验。
+\end{proof}
+
+上述所有恒等式与不等式也都经过符号验证，并且对 $a,b\le3000$ 的暴力检验没有发现其他情形。
+次数超过 $4$ 时，问题包含 Goormaghtigh 方程，例如
+$\Phi_{13}(2)=\Phi_3(90)=8191$，其一般情形尚未解决~\cite{bugeaud-shorey}。
+
+\section{其他因子类}\label{sec:sister}
+
+记 $\sigma^{**}$ 为双酉因子和，$\sigma_\infty$ 为无穷因子和。在素数幂上，$e$ 为奇数时
+$\sigma^{**}(p^e)=\sigma(p^e)$，$e$ 为偶数时 $\sigma^{**}(p^e)=\sigma(p^e)-p^{e/2}$；
+$\sigma_\infty(p^e)=\prod_{i}(1+p^{2^i})$，乘积取遍 $e$ 的二进制展开中的各位 $2^i$。
+
+\begin{theorem}\label{thm:sister}
+对每个 $n$，$\vt\bigl(\sigma(n)/\sigma^{**}(n)\bigr)\le0$ 且
+$\vt\bigl(\sigma(n)/\sigma_\infty(n)\bigr)\le0$。特别地，$\sigma(n)=2\sigma^{**}(n)$
+与 $\sigma(n)=2\sigma_\infty(n)$ 都无解。
+\end{theorem}
+\begin{proof}
+逐个素数考察。$p=2$ 时所有因子都是奇数。设 $p$ 为奇数。双酉情形：$e$ 为奇数时因子为 $1$；
+$e$ 为偶数时 $\sigma(p^e)$ 为奇数而 $\sigma(p^e)-p^{e/2}$ 为偶数。无穷情形：
+$\vt(1+p)=\vt(p+1)$，且 $i\ge1$ 时 $\vt(1+p^{2^i})=1$。所以 $e$ 为奇数时因子的赋值为
+$\vt(e+1)-s(e)\le0$，其中 $s(e)$ 是 $e$ 的二进制中 $1$ 的个数（$e$ 末尾的连续 $1$ 都计入
+其中）；$e$ 为偶数时为 $-s(e)<0$。
+\end{proof}
+因此在这些经典因子类中，只有酉因子类允许一个素数幂贡献正的 $2$-adic 赋值，即
+$e\equiv3\pmod4$ 时 $\vt(r(p,e))=\vt(e+1)-1>0$。这正是 $\sigma=2\us$ 有解 $108$
+（用到 $3^3$）的原因。
+
+\section{尚未解决的问题}\label{sec:open}
+
+上述分析精确地分离出证明猜想~\ref{conj:a} 仍然需要的东西。
+
+\begin{problem}[无穷远解，分散权重]\label{prob:inf}
+证明不存在目标为 $2$、$100/91$ 或 $(N+3)/N$ 且 $|F|\ge2$ 的无穷远解
+（定义~\ref{def:inf}）。引理~\ref{lem:C} 解决了 $W(F)\le|S|$，定理~\ref{thm:infF1}
+解决了 $|F|=1$，定理~\ref{thm:conc} 解决了所有权重集中的构型。计算表明，目标 $2$ 下不存在
+$|F|+|S|\le5$ 的无穷远解，目标 $100/91$ 下不存在 $|F|+|S|\le4$ 的无穷远解。
+\end{problem}
+
+\begin{problem}[平衡模式]
+对含三个奇素数的偶核，排除定理~\ref{thm:k3}(3) 中的六种平衡指数模式，以及
+$16\le a<280$ 的范围。例如对 $(2,3,3)$：
+\[
+N\,\Phi_3(p)\Phi_4(u)\Phi_4(v)=2(2^a+1)\,\Phi_4(p)\Phi_6(u)\Phi_6(v),
+\qquad N=2^{a+1}-1.
+\]
+\end{problem}
+
+\begin{problem}[乘性重合]
+把定理~\ref{thm:cyc} 从值相等推广到不同素数处低次分圆值之间的乘性关系，并允许额外的因子
+$N$、$N+3$ 与 $2$。
+\end{problem}
+
+\begin{problem}[幂次节省]
+证明存在 $\delta>0$ 使 $E(x)=O(x^{1/2-\delta})$。
+\end{problem}
+
+第~\ref{sec:spoof} 节表明证明必须用到底数的素性，至少是互素性；第~\ref{sec:cyc} 节表明素性
+如何起作用：它消去了分圆重合的多项式族，只留下 $7$、$13$、$31$ 这几个值。我们强调，
+本文\emph{没有}证明这些问题与 Lehmer 欧拉函数问题、奇完全数问题等已知开放问题之间存在任何
+等价关系。它们之间的相似（例如 $|F|=1$ 的情形导出形如 $\varphi(K)/K=r(p,e)/2$ 的方程，
+而定理~\ref{thm:infF1} 已排除它）只是类比。还要注意，不存在无穷远解只是我们方法的
+\emph{充分}条件，并不是猜想的推论。
+
+\section{形式化与代码}\label{sec:code}
+
+定理~\ref{thm:reform}、\ref{thm:le3}、\ref{thm:infF1} 与引理~\ref{lem:nonvan} 已在
+Lean~4 中形式化，工具链为 \texttt{v4.33.1}，Mathlib 版本与 formal-conjectures 仓库
+~\cite{fc} 固定的版本一致。主要定理名为
+\begin{center}\ttfamily
+\begin{tabular}{l}
+mod\_216\_iff\_exponentPinning\\
+eq\_108\_of\_card\_primeFactors\_le\_three\\
+not\_core\_even\_three\_prime, two\_adic\_identity\\
+t1\_odd, ratio\_lt\_limit, one\_lt\_ratio\\
+prod\_lemma\_sharp, no\_inf\_F1\_target2, no\_inf\_F1\_target3\\
+no\_inf\_F1\_target\_100\_91, no\_inf\_F1\_target\_even
+\end{tabular}
+\end{center}
+它们都只依赖标准公理 \texttt{propext}、\texttt{Classical.choice} 与
+\texttt{Quot.sound}，既不使用 \texttt{sorry}，也不使用 \texttt{native\_decide}。
+所有计算都使用精确的整数或有理数运算：
+\texttt{a063880\_powerful\_survey\_fast.c}（定理~\ref{thm:1e26}）、
+\texttt{a063880\_rigorous\_odd.py}（定理~\ref{thm:odd6}）、
+\texttt{a063880\_k3\_small\_a.c}、\texttt{a063880\_k3\_exact.py} 与
+\texttt{a063880\_verify\_k3\_algebraic.py}（定理~\ref{thm:k3}）、
+\texttt{a063880\_verify\_sparsity.py}（定理~\ref{thm:sparsity} 背后的数值引理）、
+\texttt{sister\_c3\_three\_primes.py}（定理~\ref{thm:c3}）、
+\texttt{cyclotomic\_coincidences\_check.py}（定理~\ref{thm:cyc}）以及伪解搜索，均位于
+\url{https://github.com/Math-Eray/001} 的 \texttt{scripts/} 目录中。
+
+\section*{致谢}
+作者感谢 RayT 完成定理~\ref{thm:infF1} 的 Lean 形式化、定理~\ref{thm:1e26} 背后的计算、
+定理~\ref{thm:k3} 中的精确认证以及稀疏性论证。本文的证明、计算与形式化是在作者指导下借助
+AI 系统（Anthropic 的 Claude 与 Google 的 Gemini）完成的。作者已核查全部论证，并对其负责。
+
+\begin{thebibliography}{99}
+\bibitem{oeis} OEIS Foundation, \emph{The On-Line Encyclopedia of Integer
+Sequences}, sequences A063880, A097702, A276378, A034448.
+\url{https://oeis.org}.
+\bibitem{debruijn} N.~G.~de~Bruijn, On the number of positive integers
+$\le x$ and free of prime factors $>y$, \emph{Indag. Math.} \textbf{13}
+(1951), 50--60.
+\bibitem{bugeaud-shorey} Y.~Bugeaud and T.~N.~Shorey, On the Diophantine
+equation $\frac{x^m-1}{x-1}=\frac{y^n-1}{y-1}$, \emph{Pacific J. Math.}
+\textbf{207} (2002), 61--75.
+\bibitem{dickson} L.~E.~Dickson, Finiteness of the odd perfect and primitive
+abundant numbers with $n$ distinct prime factors, \emph{Amer. J. Math.}
+\textbf{35} (1913), 413--422.
+\bibitem{dittmer} S.~J.~Dittmer, Spoof odd perfect numbers, \emph{Math.
+Comp.} \textbf{83} (2014), 2575--2582.
+\bibitem{byu} BYU Computational Number Theory Group, Odd, spoof perfect
+factorizations, preprint, 2020. arXiv:2006.10697.
+\bibitem{fc} Google DeepMind, \emph{formal-conjectures} repository.
+\url{https://github.com/google-deepmind/formal-conjectures}.
+\bibitem{hr} H.~Halberstam and H.-E.~Richert, \emph{Sieve Methods},
+Academic Press, London, 1974.
+\bibitem{hb} D.~R.~Heath-Brown, Odd perfect numbers, \emph{Math. Proc.
+Cambridge Philos. Soc.} \textbf{115} (1994), 191--196.
+\bibitem{nielsen} P.~P.~Nielsen, An upper bound for odd perfect numbers,
+\emph{Integers} \textbf{3} (2003), A14.
+\bibitem{ochem-rao} P.~Ochem and M.~Rao, Odd perfect numbers are greater
+than $10^{1500}$, \emph{Math. Comp.} \textbf{81} (2012), 1869--1877.
+\bibitem{pollack} P.~Pollack, Finiteness theorems for perfect numbers and
+their kin, \emph{Amer. Math. Monthly} \textbf{119} (2012), 670--681.
+\bibitem{pomerance-rs} C.~Pomerance and S.~Rubinstein-Salzedo, Cyclotomic
+coincidences, preprint, 2019. arXiv:1903.01962.
+\bibitem{subbarao} M.~V.~Subbarao and L.~J.~Warren, Unitary perfect numbers,
+\emph{Canad. Math. Bull.} \textbf{9} (1966), 147--153.
+\bibitem{zsig} K.~Zsigmondy, Zur Theorie der Potenzreste, \emph{Monatsh.
+Math. Phys.} \textbf{3} (1892), 265--284.
+\end{thebibliography}
+
+\bigskip
+\hrule
+\bigskip
+\noindent 2020 \emph{数学主题分类}：主要 11A25；次要 11D61, 11N36, 11Y50。
+
+\noindent \emph{关键词}：因子和，酉因子，分圆多项式，伪解，筛法，Lean。
+
+\bigskip
+\hrule
+\bigskip
+\noindent （涉及序列 A034448、A063880、A097702 与 A276378。）
+
+\end{document}

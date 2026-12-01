@@ -57,7 +57,7 @@ AI-assisted work on math conjectures: Lean 4 formal verification and public writ
 
 **一句话**：猜想本身**仍开放**。已证明：它等价于"比值 σ/σ* = 2 的核心（n 的 powerful 部分）只有 108"；至多 3 个素数的核心确实只有 108；反例的核心必须大于 10^26（含所有整数比 R ≥ 2，超越 A. Eldar 2024 在 OEIS 上对 R = 2 的 10^18 下界）。
 
-论文初稿（英文，JIS 格式）：[A063880-en.pdf](results/oeis-a063880/paper/A063880-en.pdf) · 报告：[突破与壁垒总览](docs/A063880-breakthroughs-and-barriers.md) · [诚实版总结](docs/A063880-summary.md) · [中文 PDF 报告](docs/report/A063880_report_zh.pdf) · [进度报告（§1–§30）](docs/A063880-progress-report.md) · [总览](docs/A063880-status.md)
+论文（中英双语，作者 Eric Zuo）：[英文 PDF](results/oeis-a063880/paper/A063880-en.pdf) · [中文 PDF](results/oeis-a063880/paper/A063880-zh.pdf)（源码：[main.tex](results/oeis-a063880/paper/main.tex) · [main-zh.tex](results/oeis-a063880/paper/main-zh.tex)） · 报告：[突破与壁垒总览](docs/A063880-breakthroughs-and-barriers.md) · [诚实版总结](docs/A063880-summary.md) · [中文 PDF 报告](docs/report/A063880_report_zh.pdf) · [进度报告（§1–§30）](docs/A063880-progress-report.md) · [总览](docs/A063880-status.md)
 
 ### 已证明的结论
 

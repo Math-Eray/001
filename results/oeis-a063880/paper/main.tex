@@ -20,41 +20,40 @@
 
 \title{Integer values of $\sigma(n)/\sigma^{*}(n)$, the number $108$,\\
 and the conjecture of OEIS A063880}
-\author{AUTHOR NAME\\
-AFFILIATION\\
-\texttt{EMAIL}}
-\date{}
+\author{Eric Zuo\\
+University of Waterloo\\
+\texttt{ezuo@uwaterloo.ca}}
+\date{December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
 Let $\sigma(n)$ be the sum of the divisors of $n$ and $\us(n)$ the sum of its
-unitary divisors. OEIS A063880 lists the $n$ with $\sigma(n)=2\us(n)$; it is
-conjectured that all of them satisfy $n\equiv108\pmod{216}$. We place this
+unitary divisors. OEIS A063880 lists the $n$ with $\sigma(n)=2\us(n)$, and it
+is conjectured that all of them satisfy $n\equiv108\pmod{216}$. We place this
 conjecture inside a natural generalization: \emph{if $R(n)=\sigma(n)/\us(n)$
 is an integer, then $R(n)\in\{1,2\}$, and $R(n)=2$ only for $n=108k$ with $k$
 squarefree and coprime to $6$.} We do not prove either conjecture. We prove
 that both hold whenever the powerful part of $n$ has at most three prime
-factors (for $R=2$ this is formalized in Lean~4). We also surpass Eldar's
-computation showing that $108$ is the only primitive term below $10^{18}$ for
-$R=2$, and extend it to every integer value $R\ge2$: no powerful $n\le10^{26}$
-other than $108$ has an integer value $R(n)\ge2$. We develop tools for
-the general case: an explicit structure theorem that bounds the exponents of an
-even counterexample in terms of the sizes of its primes (leaving at most $21$
-exponent patterns, $6$ balanced, for $k=3$ and $a\ge280$ by exact rational
-certification with mod-$q_i$ defect congruences), an unconditional
-uniform-in-$k$ sparsity bound
-$E(x)\le x^{1/2}\exp(-(\frac{1}{\sqrt2}-o(1))\sqrt{\log x\log\log x})$ for
-all powerful cores $n\le x$ with integer $R(n)\ge2$, a $2$-adic identity, an
-``absorption'' theorem and a complete Lean~4 impossibility proof for $|F|=1$
-solutions at infinity across all relevant targets, and a complete
-classification of coincidences $\Phi_m(a)=\Phi_n(b)$ between cyclotomic values
-of degree at most $4$. We also exhibit ``spoof'' solutions with composite or
-negative bases. They show that no argument using only the multiplicative shape
-of $R$ can settle the conjecture: primality of the bases must be used. A
-telescoping identity, $\Phi_3(x)=\Phi_6(x+1)$, explains both the spoofs and
-the special role of $108=2^2\cdot3^3$. We state precisely what remains open.
+factors (for $R=2$ this is formalized in Lean~4); that an odd counterexample
+has at least six primes in its powerful part; and, by an exact computation,
+that no powerful $n\le10^{26}$ other than $108$ has an integer value
+$R(n)\ge2$, extending Eldar's bound $10^{18}$ for $R=2$. For the general case
+we prove an unconditional bound
+$x^{1/2}\exp(-(1/\sqrt2-o(1))\sqrt{\log x\log\log x})$ for the number of
+powerful $n\le x$ with integer $R(n)\ge2$, uniformly in the number of prime
+factors; an explicit structure theorem for even counterexamples, which for
+three odd primes excludes $a\le15$ (where $2^a\parallel n$) and leaves at most
+$21$ exponent patterns when $a\ge280$; and a study of the limiting
+``solutions at infinity'', of which we exclude every configuration with one
+exact component (formalized in Lean~4) and every configuration whose $2$-adic
+weight is concentrated. We also classify coincidences $\Phi_m(a)=\Phi_n(b)$
+of cyclotomic values of degree at most $4$, and exhibit ``spoof'' solutions
+with composite or negative bases, which show that any proof must use the
+primality of the bases. A telescoping identity, $\Phi_3(x)=\Phi_6(x+1)$,
+explains both the spoofs and the special role of $108=2^2\cdot3^3$. We state
+precisely what remains open.
 \end{abstract}
 
 \section{Introduction}
@@ -100,32 +99,45 @@ In the same way, the multiply perfect problem asks which integers
 $\sigma(n)/n$ can be.
 
 \paragraph{Results.} Neither conjecture is proved here. Our results are the
-following.
+following. Each is labelled as a pure proof, a Lean formalization, or a
+computer-assisted proof (an exact computation forming part of the proof).
 \begin{enumerate}
 \item Conjecture~\ref{conj:a} is equivalent to ``$108$ is the only core with
 $R=2$'', and to ``$4\mid n$ and $27\mid n$'' (Lean).
 \item Both conjectures hold for every $n$ whose core has at most three prime
 factors (Theorems~\ref{thm:le3} and~\ref{thm:c3}). For $R=2$ this is
-formalized in Lean. For $R=3$ the proof is computer-assisted.
+formalized in Lean; for $R=3$ the proof is computer-assisted.
+\item An odd member of A063880 has at least six primes in its core, and in
+the branch $4\mid n$, $v_3(n)=2$ the core has at least five primes other than
+$2$ and $3$ (Theorem~\ref{thm:odd6}, computer-assisted).
 \item The only powerful $n\le10^{26}$ with $R(n)$ an integer $\ge2$ is $108$
-(Theorem~\ref{thm:1e16}). This surpasses Eldar's bound $10^{18}$ for
-$R=2$~\cite{oeis} by a factor of $10^8$ and covers every integer $R\ge3$.
-\item Unconditional full-$k$ sparsity (Theorem~\ref{thm:sparsity}): the count
-$E(x)$ of powerful $n\le x$ with integer $R(n)\ge2$ satisfies
-$E(x)\le x^{1/2}\exp\bigl(-(\frac{1}{\sqrt2}-o(1))\sqrt{\log x\log\log x}\bigr)$.
-\item A structure theorem for even cores (Theorem~\ref{thm:structure}),
-based on three non-vanishing principles that are formalized in Lean, together
-with an exact rational certification (using cross-divisibility and mod-$q_i$
-defect congruences) leaving at most $21$ exponent patterns ($6$ balanced) for
-$k=3$ and $a\ge280$.
-\item An absorption theorem and a complete Lean~4 impossibility proof for
-$|F|=1$ solutions at infinity (Theorem~\ref{thm:absorb} and
-Theorem~\ref{thm:infF1}). Only $|F|\ge2$ limiting configurations remain open.
+(Theorem~\ref{thm:1e26}, computer-assisted). This extends Eldar's bound
+$10^{18}$ for $R=2$~\cite{oeis} by a factor of $10^8$ and covers every integer
+$R\ge3$.
+\item The number $E(x)$ of powerful $n\le x$ with integer $R(n)\ge2$
+satisfies
+$E(x)\le x^{1/2}\exp\bigl(-(\frac{1}{\sqrt2}-o(1))\sqrt{\log x\log\log x}\bigr)$,
+uniformly in the number of prime factors (Theorem~\ref{thm:sparsity}).
+\item A structure theorem for even cores (Theorem~\ref{thm:structure}), based
+on three non-vanishing principles formalized in Lean. For three odd primes:
+no core with $a\le15$, the second prime is $<N(N+3)$, at most $21$ exponent
+patterns ($6$ of them balanced) survive when $a\ge280$, and there is no core
+for $a$ in explicit infinite families of residue classes
+(Theorem~\ref{thm:k3}).
+\item Solutions at infinity: an absorption theorem, a complete
+impossibility proof for one exact component (Lean), and a
+concentrated-weight theorem that is uniform in the number of exact
+components (Theorems~\ref{thm:absorb}, \ref{thm:infF1}
+and~\ref{thm:conc}). What remains is precisely the ``spread-weight'' regime,
+where we prove exact counting laws (Proposition~\ref{prop:laws}).
 \item Spoof solutions, which show that the primality of the bases is
-indispensable, and the telescoping identity behind $108$ (Section~\ref{sec:spoof}).
+indispensable, and the telescoping identity behind $108$
+(Section~\ref{sec:spoof}).
 \item A classification of equal cyclotomic values of degree at most $4$
 (Theorem~\ref{thm:cyc}). For distinct prime arguments, the only common values
 are $7$, $13$ and $31$.
+\item The bi-unitary and infinitary analogues of $\sigma=2\us$ have no
+solutions at all (Theorem~\ref{thm:sister}).
 \end{enumerate}
 Section~\ref{sec:open} lists precisely what is missing.
 
@@ -137,13 +149,16 @@ Let $p$ be prime and $e\ge1$.
 \item $r(p,1)=1$, and $1<r(p,e)<\frac{p}{p-1}$ for $e\ge2$.
 \item $r(p,e)$ is strictly increasing in $e$, and $r(p,e)\to p/(p-1)$.
 \item (Defect identity) $\dfrac{p}{p-1}=r(p,e)\Bigl(1+\dfrac{p+1}{p^{e+1}-1}\Bigr)$.
+\item For fixed $e\ge2$, $q\mapsto r(q,e)$ is strictly decreasing on $(1,\infty)$.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
 (3) is a direct computation using $(p-1)\sigma(p^e)=p^{e+1}-1$. It gives the
 upper bound in (1) and the limit in (2). For $e\ge2$,
-$r(p,e)>1$ is equivalent to $p+\dots+p^{e-1}>0$. Monotonicity follows from
-(3), since $(p+1)/(p^{e+1}-1)$ decreases in $e$.
+$r(p,e)>1$ is equivalent to $p+\dots+p^{e-1}>0$. Monotonicity in $e$ follows
+from (3), since $(p+1)/(p^{e+1}-1)$ decreases in $e$. For (4), put $t=1/q$ and
+$f(t)=r(q,e)-1=(t+\dots+t^{e-1})/(1+t^e)$. A direct computation gives
+$(1+t^e)^2f'(t)=\sum_{k=1}^{e-1}k\,t^{k-1}(1-t^{2(e-k)})>0$ on $(0,1)$.
 \end{proof}
 
 \begin{theorem}[Reformulation; Lean]\label{thm:reform}
@@ -154,26 +169,35 @@ For $n$ with $\sigma(n)=2\us(n)$, the following are equivalent:
 \item $4\mid n$ and $27\mid n$.
 \end{itemize}
 Hence Conjecture~\ref{conj:a} is equivalent to the statement that $108$ is
-the only core with $R=2$.
+the only core with $R=2$. Moreover, if $4\mid n$ and $9\mid n$, then
+$v_2(n)=2$ and $v_3(n)\le3$ automatically.
 \end{theorem}
 
-\begin{theorem}[$2$-adic identity]\label{thm:2adic}
+Consequently Conjecture~\ref{conj:a} splits into three statements: there is
+no odd member; an even member has $3$ in its core; and an even member with
+$4\mid n$ does not have $v_3(n)=2$. In the last case
+$r(2,2)\,r(3,2)=\frac75\cdot\frac{13}{10}=\frac{91}{50}$, so the remaining
+primes must satisfy $\prod r(p,e)=\frac{100}{91}$.
+
+\begin{theorem}[$\ell$-adic identities]\label{thm:2adic}
 Let $c$ be an integer and let $n$ be a core with $R(n)=c$. Then
 \[
 \sum_{\substack{p\mid n,\ p\text{ odd}\\ e_p\text{ odd}}}\bigl(\vt(e_p+1)-1\bigr)
 -\#\{p\mid n:\ p\text{ odd},\ e_p\text{ even}\}=\vt(c),
 \]
 where $e_p$ is the exponent of $p$ in $n$ and $\vt$ is the $2$-adic
-valuation.
+valuation. More generally, for every odd prime $\ell$,
+$\sum_{p^e\parallel n}\bigl(v_\ell(\sigma(p^e))-v_\ell(1+p^e)\bigr)=v_\ell(c)$.
 \end{theorem}
 \begin{proof}
 For $p=2$, both $\sigma(2^e)$ and $1+2^e$ are odd. Now let $p$ be odd. If $e$
 is even, then $\sigma(p^e)$ is odd and $1+p^e\equiv2\pmod 4$. If $e$ is odd,
 then $\vt(\sigma(p^e))=\vt(p+1)+\vt(e+1)-1$ by the lifting-the-exponent
 lemma, and $\vt(1+p^e)=\vt(p+1)$. Summing the valuations of the factors
-$r(p,e)$ gives the identity.
+$r(p,e)$ gives the identity. The general statement is the comparison of
+$\ell$-adic valuations in $\prod\sigma(p^e)=c\prod(1+p^e)$.
 \end{proof}
-For $c=2$ this identity is formalized as \texttt{two\_adic\_identity}.
+For $c=2$ the $2$-adic identity is formalized as \texttt{two\_adic\_identity}.
 
 \section{Cores with at most three primes}
 
@@ -184,8 +208,7 @@ then the core is $108$.
 
 The proof is formalized as
 \[\texttt{eq\_108\_of\_card\_primeFactors\_le\_three}.\]
-It
-splits into cases. Cores with at most two primes are elementary. Odd cores
+It splits into cases. Cores with at most two primes are elementary. Odd cores
 with three primes are excluded with Theorem~\ref{thm:2adic} and size
 estimates. The hard case is an even core $2^aq^bs^c$ with $a$ unbounded.
 Put $N=2^{a+1}-1$, so that $r(2,a)=2N/(N+3)$. The equation becomes
@@ -277,31 +300,66 @@ Only $2$-adic and $3$-adic moduli separate it. In this sense $108$ is the
 unique ``near miss'' for $c=3$.
 \end{remark}
 
-\section{A computational bound}
+\section{Odd cores and the branch $v_3(n)=2$}\label{sec:odd}
 
-\begin{theorem}[computer-assisted]\label{thm:1e16}
+\begin{theorem}[computer-assisted]\label{thm:odd6}
+\leavevmode
+\begin{enumerate}
+\item There is no odd core with at most five prime factors and $R=2$. Hence an
+odd member of A063880 has at least six primes in its core.
+\item There is no set of at most four distinct primes $p\ge5$, with arbitrary
+exponents $e_p\ge2$, such that $\prod r(p,e_p)=100/91$. Hence a member with
+$4\mid n$ and $v_3(n)=2$ has at least five primes other than $2$ and $3$ in
+its core.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Method]
+A depth-first search over the primes in increasing order, in exact rational
+arithmetic. Each component is either exact, $(p,e)$ with $2\le e\le4$, or a
+\emph{large-exponent class} $(p,\ge E)$, represented by the interval
+$[r(p,E),\,p/(p-1))$ (Lemma~\ref{lem:r}). A node is discarded when the lower
+end of the product interval exceeds the target, or when its supremum is at
+most the target; a node whose interval contains the target is refined by
+splitting the class $(p,\ge E)$ into $(p,E)$ and $(p,\ge E+1)$. When one prime
+is left, the remaining factor lies in an explicit interval, which pins that
+prime to an explicit finite range. Primes are unbounded a priori; they are
+bounded by $(y/(y-1))^m>t$, where $t$ is the remaining target and $m$ the
+number of remaining primes. The search terminates provided no node has an
+interval with supremum exactly equal to the target (such a node would be a
+solution at infinity, Section~\ref{sec:inf}); this degenerate case never
+occurs. For (1) the search with five primes visits $2\,257\,793$ nodes; for
+(2) with four primes it visits $1\,342\,391$ nodes; neither finds a solution
+(\texttt{scripts/a063880\_rigorous\_odd.py}). The program recovers planted
+configurations with large exponents, such as $3^{23}\cdot7^2\cdot19^5$, and
+recovers $108$ from the target $10/7$.
+\end{proof}
+
+\section{A computational bound and sparsity}
+
+\begin{theorem}[computer-assisted]\label{thm:1e26}
 Among all powerful $n\le10^{26}$, the only one for which $R(n)$ is an
 integer $\ge2$ is $n=108$.
 \end{theorem}
 
 The proof is an exact pruned branch-and-bound enumeration of all powerful
 cores up to $10^{26}$ in exact $128$-bit integer arithmetic
-(\texttt{scripts/a063880\_powerful\_survey\_fast.c}), using strict upper-bound
-subtree pruning and exact binary search for the final prime power (which
-requires primes only up to $X^{1/4}$ and deterministic $64$-bit
-Miller--Rabin primality testing). As a sanity check, an earlier direct
-enumeration up to $10^{12}$ counted $2\,158\,391$ powerful numbers, in
-agreement with the asymptotic $\frac{\zeta(3/2)}{\zeta(3)}\sqrt x$, and an
-exhaustive Python check independently confirmed $n\le10^{16}$.
+(\texttt{scripts/a063880\_powerful\_survey\_fast.c}). Subtrees are pruned when
+the strict upper bound $\prod p/(p-1)$ cannot reach an integer, and the final
+prime power is located by exact binary search, using Lemma~\ref{lem:r}(4), so
+that primes need only be enumerated up to $X^{1/4}$; primality is decided by
+deterministic $64$-bit Miller--Rabin. The run to $10^{26}$ takes under half a
+minute. As independent checks, an earlier direct enumeration up to $10^{12}$
+counted $2\,158\,391$ powerful numbers, in agreement with the asymptotic
+$\frac{\zeta(3/2)}{\zeta(3)}\sqrt x$, and an independent Python program
+confirmed the range $n\le10^{16}$.
 
 \begin{corollary}
 Every counterexample to Conjecture~\ref{conj:u} (and in particular to
-Conjecture~\ref{conj:a}) has core greater than $10^{26}$. This surpasses
-Eldar's bound $10^{18}$ for $R(n)=2$~\cite{oeis} by a factor of $10^8$ and
-simultaneously covers every integer $R(n)\ge3$.
+Conjecture~\ref{conj:a}) has core greater than $10^{26}$.
 \end{corollary}
 
-\begin{theorem}[Unconditional full-$k$ sparsity]\label{thm:sparsity}
+\begin{theorem}[Sparsity, uniform in the number of primes]\label{thm:sparsity}
 Let $E(x)=\#\{n\le x : n\text{ is powerful and }R(n)\in\mathbb{Z}_{\ge2}\}$.
 Then as $x\to\infty$,
 \[
@@ -309,15 +367,45 @@ E(x)\le x^{1/2}\exp\!\left(-\Bigl(\frac{1}{\sqrt{2}}-o(1)\Bigr)\sqrt{\log x\log\
 \]
 \end{theorem}
 
-The elementary bound with exponent $\frac12$ follows in a few lines from
-strict monotonicity of $q\mapsto r(q,e)$ (removing the largest prime power
-$q^e>y$ uniquely determines $q$ from $(n/q^e,R(n),e)$, while the remaining
-cores are $y^{1/2}$-smooth powerful numbers). Decomposing $n=u^2m$ ($u$ odd
-squarefree, $m$ cubefull on odd primes) and exploiting mod-$12$ decoupling
-($\prod_{p\mid u}(p^2+1)_{(5)}\mid\sigma(m)$ and
-$\prod_{p\mid u}(p^2+p+1)_{(7)}\mid R(n)\us(m)$) together with a
-dimension-$2$ Selberg upper-bound sieve upgrades the exponent to
-$1/\sqrt2$; full details appear in \texttt{docs/A063880-sparsity.md}.
+For comparison, the number of powerful $n\le x$ is asymptotic to
+$\frac{\zeta(3/2)}{\zeta(3)}x^{1/2}$. We outline the proof; full details are
+in \texttt{docs/A063880-sparsity.md}.
+
+\emph{The exponent $\frac12$.} Put $y=\exp(\sqrt{\log x\log\log x})$. If some
+$q^e\parallel n$ has $q^e>y$, remove it: $n'=n/q^e$ is powerful and
+$n'\le x/y$, and given $(n',c,e)$ with $c=R(n)\ll\log\log x$, the prime $q$ is
+unique by Lemma~\ref{lem:r}(4). This gives $\ll(x/y)^{1/2}\log x\log\log x$
+values. Otherwise $n$ is $y^{1/2}$-smooth, and the bound of de~Bruijn for
+smooth numbers gives the same order.
+
+\emph{The exponent $\frac1{\sqrt2}$.} Write $n=u^2m$, where $u$ is odd and
+squarefree and every odd prime of $m$ has exponent $\ge3$. For $r\in\{5,7\}$
+let $k_{(r)}$ denote the largest divisor of $k$ composed of primes
+$\equiv r\pmod{12}$. Every odd prime factor of $q^2+q+1$ is $3$ or
+$\equiv1\pmod3$, and every odd prime factor of $q^2+1$ is $\equiv1\pmod4$.
+Comparing the two sides of $\sigma(u^2)\sigma(m)=c\,\us(u^2)\us(m)$ therefore
+gives the \emph{mod-$12$ decoupling}
+\[
+\prod_{p\mid u}(p^2+1)_{(5)}\ \Big|\ \sigma(m),\qquad
+\prod_{p\mid u}(p^2+p+1)_{(7)}\ \Big|\ c\,\us(m),
+\]
+so the primes of $u$ are constrained by the much smaller number $m$. A
+dimension-$2$ Selberg upper-bound sieve bounds the number of primes $p\le T$
+with prescribed parts $(p^2+1)_{(5)}=A$ and $(p^2+p+1)_{(7)}=B$ by
+$\ll 2^{\omega(AB)}\prod_{\ell\mid AB}(1+3/\ell)\,T/(AB(\log T)^2)$. Feeding
+this into Rankin's method, with weights on $u$ and on the decoupled parts,
+and summing over $m$ (the cubefull numbers have counting function
+$\ll M^{1/3}$, which makes the sum over $m$ converge) gives the stated
+exponent.
+
+\begin{remark}
+A power saving $E(x)=O(x^{1/2-\delta})$ does not follow from these
+arguments. The decoupling leaves $\asymp x^{1/2}/(\log x)^{2k}$ products of
+$k$ primes with trivial mod-$12$ parts. The underlying reason is that
+$n$ divides neither side of $\sigma(n)=2\us(n)$: every $p\mid n$ is coprime to
+$\sigma(p^e)$ and to $1+p^e$. For odd perfect and unitary perfect numbers $n$
+divides one side, which is what makes Wirsing-type bounds possible.
+\end{remark}
 
 \section{Even cores: a structure theorem}\label{sec:structure}
 
@@ -392,40 +480,138 @@ All bounds hold up to $o(1)$.
 \end{proof}
 
 \begin{remark}
-For general $k$ the same peeling argument bounds all sizes, except when a
-mixed quantity vanishes. A mixed quantity vanishes exactly when a sub-cluster
-of the primes is an \emph{even solution at infinity}
-(Definition~\ref{def:inf}); since all $|F|=1$ solutions at infinity are
-unconditionally impossible (Theorem~\ref{thm:infF1}), only $|F|\ge2$ can
-intervene. Thus, for $N$ large (with explicit constants $N_0(k)=\lceil 36k^2(26/25)^{2k}\rceil$),
-the even branch of Conjecture~\ref{conj:a} reduces, uniformly in $k$, to two
-things: excluding $|F|\ge2$ solutions at infinity, and finitely many exponent
-patterns with primes of size $N^{O_k(1)}$. For $k=3$, an exact
-zero-floating-point C+GMP tail-pinning certification
-(\texttt{scripts/a063880\_k3\_small\_a.c}) excludes every $a\in\{2,\dots,15\}$
-($N\le65{,}535$) across all exponents $e_1,e_2,e_3\ge2$, making $a\ge16$
-($N\ge131{,}071$) and the sharp constant $C_3^{\mathrm{sharp}}=7$
-unconditional; moreover every $k=3$ even core satisfies the universal
-second-prime bound $q_{\mathrm{mid}}<N(N+3)$ (shrinking $(2,3,3)$ to
-$(N,N^2,N^{7/2})$). For $a\ge280$ ($N\ge e^{195}$), an exact rational
-half-plane clipping certification (\texttt{scripts/a063880\_k3\_exact.py}, zero
-floating point, explicit margin $\varepsilon=1/100$, incorporating reduced
-coprime divisibility $B_i\mid N\prod_{j\neq i}A_j$, cross-divisibility
-$q_{i_2}\mid(K_{i_3}c_{i_3}-Q_{\{i_1\},\{i_3\},\{i_2\}})\ne0$, and
-mod-$q_i$ defect congruences) leaves at most $21$ patterns ($a\ge56$ leaves at
-most $27$; $a\ge28$ leaves at most $34$). Combining this with cyclotomic
-prime-class obstructions (\texttt{docs/A063880-k3-small-a-and-233.md}), no
-$k=3$ even core exists for any $a\ge280$ such that $(2^{a+1}-1)(2^a+1)$ is
-divisible by a prime $\ell>13$ with $\ell\not\equiv1\pmod{3,4,5,7,11,13}$
-(density $12.89\%$: $\ell=47,59,83,107,167,\dots$, eliminating infinite
-progressions such as $a\equiv22\pmod{23}$ and $a\equiv29,57\pmod{58}$, or
-$32.8\%$ of $a\in[280,2000]$ using $\ell\le50{,}000$). For six balanced
-patterns, namely $(2,3,3)$, $(2,5,7)$, $(3,3,4)$, $(3,5,5)$, $(4,5,7)$ and
-$(4,7,9)$, no scale/defect inequality is effective at $x_1=x_2=x_3=1$; for
-$(2,3,3)$, mod-$12$ decoupling ($(2^{a+1}-1)_{(11)}=(2^a+1)_{(11)}=1$) and
-$3$-adic LTE ($9\nmid a, 27\nmid a+1$ for odd $a$) eliminate $67.9\%$ of
-$a\in[15,120]$, while Mersenne-prime values $a=p-1$ show that purely local or
-cyclotomic prime obstructions on $a$ cannot settle $(2,3,3)$ for all $a$.
+All constants can be made explicit; one may take
+$N_0(k)=\lceil36k^2(26/25)^{2k}\rceil$ for the size estimates
+(\texttt{docs/A063880-explicit-structure.md}). For general $k$ the same
+peeling argument bounds all sizes, except when a mixed quantity vanishes. A
+mixed quantity vanishes exactly when a sub-cluster of the primes is an
+\emph{even solution at infinity} (Definition~\ref{def:inf}). Since all
+solutions at infinity with $|F|=1$ are impossible (Theorem~\ref{thm:infF1}),
+only $|F|\ge2$ can intervene. Thus, for $N$ large, the even branch of
+Conjecture~\ref{conj:a} reduces, uniformly in $k$, to two things: excluding
+solutions at infinity with $|F|\ge2$, and finitely many exponent patterns
+with primes of size $N^{O_k(1)}$.
+\end{remark}
+
+\subsection{Three odd primes}
+
+The case $3\nmid n$ with three odd primes is the first one that is not
+covered by Theorem~\ref{thm:le3}. We write the reduced factors as
+$A_i=\sigma(q_i^{e_i})/(q_i+1)^{e_i\bmod2}$ and
+$B_i=(1+q_i^{e_i})/(q_i+1)^{e_i\bmod2}$, so that \eqref{eq:even} reads
+$(2^{a+1}-1)A_1A_2A_3=2(2^a+1)B_1B_2B_3$. Recall
+\[
+A=\prod_{d\mid e+1,\ d>2}\Phi_d(q),\qquad
+B=\prod_{d\mid 2e,\ d\nmid e,\ d>2}\Phi_d(q),
+\]
+for $e$ odd as well as even (for even $e$, $B=1+q^e$).
+
+\begin{theorem}[$k=3$]\label{thm:k3}
+Let $n=2^aq_1^{e_1}q_2^{e_2}q_3^{e_3}$ with $3\nmid n$, distinct odd primes
+$q_i$ and $e_i\ge2$, and suppose $R(n)=2$. Order the primes as
+$q_{\min}<q_{\mathrm{mid}}<q_{\max}$.
+\begin{enumerate}
+\item \textup{(computer-assisted)} $a\ge16$.
+\item $q_{\min}<N+2$ and $q_{\mathrm{mid}}<N(N+3)$.
+\item \textup{(computer-assisted)} If $a\ge280$, then $(e_1,e_2,e_3)$, up to
+order, is one of $21$ explicit patterns, with all exponents in
+$\{2,\dots,11,13,15\}$. Exactly six of them, namely $(2,3,3)$, $(2,5,7)$,
+$(3,3,4)$, $(3,5,5)$, $(4,5,7)$ and $(4,7,9)$, survive at the balanced point
+$x_1=x_2=x_3=1$.
+\item If $a\ge280$, then no prime $\ell>13$ with
+$\ell\not\equiv1\pmod m$ for all $m\in\{3,4,5,7,11,13\}$ divides
+$(2^{a+1}-1)(2^a+1)$. In particular there is no such core when
+$a\equiv22\pmod{23}$, $a\equiv29,57\pmod{58}$, $a\equiv41,81\pmod{82}$,
+and in infinitely many further residue classes; this covers $32.8\%$ of
+$a\in[280,2000]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) An exact search (\texttt{scripts/a063880\_k3\_small\_a.c}) in $128$-bit
+and GMP arithmetic, with no floating-point decisions. For fixed
+$(q_1,e_1,q_2,e_2)$ with $P=r(q_1,e_1)r(q_2,e_2)<T=(N+3)/N$, write
+$T/P=U/V$ and $\Delta=U-V$. The inequalities
+$\frac1{q_3+1}<\frac{q_3}{q_3^2+1}\le\frac{\Delta}{V}<\frac1{q_3-1}$ pin $q_3$
+to the unique odd integer in $\{\lfloor V/\Delta\rfloor,\lfloor
+V/\Delta\rfloor+1\}$, and $e_3$ is then determined by a linear equation. The
+remaining infinite tails in $(e_1,e_2)$ are handled by branch-and-bound until
+$q_3$ is pinned; termination uses Lemma~\ref{lem:nonvan}(T1) and
+Theorem~\ref{thm:infF1}. The run covers $a=2,\dots,15$ ($N\le65\,535$) in
+about a minute and finds no solution. It passes self-tests with planted
+solutions.
+
+(2) Since $r(q,e)<q/(q-1)$, we need $(q_{\min}/(q_{\min}-1))^3>1+3/N$, and
+a direct comparison shows that this fails for $q_{\min}-1\ge N+1$; hence
+$q_{\min}\le N+1$. Now fix $i$, let $q=q_i$, and let $\{j,k\}$ be the other
+indices. We claim that $T/r(q,e_i)\ge1+\delta$, where
+$\delta=2/(Nq)$ if $e_i\ge3$ and $\delta=(2q+3)/(N(q^2+q+1))$ if $e_i=2$.
+
+If $e_i\ge3$, then $r(q,3)\le r(q,e_i)<T$ gives
+$(N+3)(q^2-q+1)-N(q^2+1)=(3q-N-3)q+3>0$, so $3q\ge N+3$. The integer
+$3q-N-3$ is odd, and it is not $1$ because $3\nmid2^{a+1}$; hence
+$3q-N-3\ge3$, and $T/r(q,e_i)>T(q-1)/q=1+(3q-N-3)/(Nq)\ge1+2/(Nq)$.
+
+If $e_i=2$, then $T/r(q,2)=1+\frac{(3q-N)q+3}{N(q^2+q+1)}$ and
+$(3q-N)q+3>0$, so $3q\ge N$. In fact $3q\ge N+2$: for even $a$ because
+$N\equiv1\pmod3$, and for odd $a$ because $N/3=(2^m-1)(2^m+1)/3$ with
+$a+1=2m\ge6$ is composite and $N+1\equiv1\pmod 3$. Hence
+$(3q-N)q+3\ge2q+3$.
+
+Let $M=\min(q_j,q_k)$; the other prime is at least $M+2$, so
+$r(q_j,e_j)r(q_k,e_k)<\bigl(1+\frac1{M-1}\bigr)\bigl(1+\frac1{M+1}\bigr)=1+\frac{2M+1}{M^2-1}$.
+This quantity decreases in $M$, and at $M=N(q+1)$ cross-multiplication shows
+that it is smaller than $1+\delta$ in both cases (for $e_i=2$ the difference
+of the leading terms is $N^2(q+1)(3q+1)$; for $e_i\ge3$ it is
+$2N^2(q+1)-Nq-2$). Hence $M<N(q+1)$. Applying this with $q=q_{\min}$ gives
+$q_{\mathrm{mid}}<N(N+2)<N(N+3)$.
+
+(3) By Theorem~\ref{thm:structure} and its explicit form, the exponents lie
+in a finite set of $592$ admissible patterns. For each pattern, the
+non-vanishing inequalities of Lemma~\ref{lem:nonvan}, the reduced
+divisibilities $B_i\mid N\prod_{j\ne i}A_j$, cross-divisibilities and
+congruences modulo $q_i$ between the defects $Q$ give linear inequalities in
+$(x_1,x_2,x_3)$, with an explicit error margin valid for $a\ge280$. Exact
+half-plane clipping in rational arithmetic
+(\texttt{scripts/a063880\_k3\_exact.py}) shows that the feasible region is
+empty for all but $21$ patterns.
+
+(4) Every index $d>2$ arising from an exponent in
+$\{2,\dots,11,13,15\}$ divides $e+1\le16$ or $2e\le30$, so its prime factors
+are at most $13$, and $d$ is divisible by one of $3,4,5,7,11,13$ (if $d$ has
+no odd prime factor it is a power of $2$ at least $4$). A prime factor $\ell$
+of $\Phi_d(q)$ either divides $d$ or is $\equiv1\pmod d$. Let $\ell>13$ be as
+in the statement. Since $2(2^a+1)-(2^{a+1}-1)=3$ and $\ell\ne3$, the prime
+$\ell$ cannot divide both $2^{a+1}-1$ and $2(2^a+1)$. If $\ell\mid2^{a+1}-1$,
+the equation $(2^{a+1}-1)A_1A_2A_3=2(2^a+1)B_1B_2B_3$ forces
+$\ell\mid B_1B_2B_3$; if $\ell\mid2^a+1$, it forces $\ell\mid A_1A_2A_3$. In
+either case $\ell$ divides some $\Phi_d(q_i)$ with $d>2$, and $\ell\nmid d$. Then
+$\ell\equiv1\pmod d$, hence $\ell\equiv1\pmod m$ for some
+$m\in\{3,4,5,7,11,13\}$, a contradiction. The listed residue classes come from
+$\ell=47,59,83$, which have multiplicative orders of $2$ equal to $23$, $58$
+and $82$. The percentage was computed with the primes $\ell\le50\,000$
+(\texttt{scripts/a063880\_verify\_k3\_algebraic.py}).
+\end{proof}
+
+The forbidden primes in (4) have Dirichlet density
+$\frac12\cdot\frac12\cdot\frac34\cdot\frac56\cdot\frac9{10}\cdot\frac{11}{12}\approx12.9\%$.
+For the single pattern $(2,3,3)$ only the indices $3,4,6$ occur, so every
+prime $\ell\equiv11\pmod{12}$ is forbidden. The equation reads
+\[
+N\,\Phi_3(q_1)\,\Phi_4(q_2)\,\Phi_4(q_3)=2(2^a+1)\,\Phi_4(q_1)\,\Phi_6(q_2)\,\Phi_6(q_3),
+\]
+and comparing $3$-adic valuations (by lifting the exponent) shows that for
+odd $a$ we need $9\nmid a$ and $27\nmid a+1$. Together these exclude $72$ of
+the $106$ values $a\in[15,120]$ for $(2,3,3)$.
+
+\begin{remark}[A barrier]
+Local conditions on $a$ alone cannot finish $(2,3,3)$. If $2^p-1$ is a
+Mersenne prime with $p\ge5$ and $a=p-1$, then $2^{a+1}-1\equiv7\pmod{12}$,
+every prime factor of $2^a+1=(2^{(p-1)/2})^2+1$ is $\equiv1\pmod4$, and all
+the $3$-adic conditions hold. Moreover, the real surface
+$\frac1{q_1}+\frac1{q_2}+\frac1{q_3}=\frac3N-\Theta(N^{-2})$ carries
+$\Theta(N^2)$ lattice points, so there is no archimedean contradiction
+either.
 \end{remark}
 
 \section{Solutions at infinity}\label{sec:inf}
@@ -444,11 +630,12 @@ $T=100/91$ (the branch $v_3(n)=2$).
 Solutions at infinity are the limits of hypothetical counterexamples in which
 some exponents tend to infinity. They are exactly the configurations where
 the method of Dickson, Pomerance and Heath-Brown~\cite{dickson,hb,nielsen}
-for odd perfect numbers stops giving information. For odd perfect numbers
-the analogous limits are excluded by a single $2$-adic argument, because
-every exact factor $\sigma(p^e)/p^e$ has odd denominator~\cite{byu}. Here
-the denominators $1+q^e$ are even, and the argument survives only in the
-following weakened form.
+for odd perfect numbers stops giving information. They do exist for other
+targets: for example $r(3,2)\cdot\frac76=r(3,5)\cdot\frac{61}{60}=\frac{91}{60}$.
+For odd perfect numbers the analogous limits are excluded by a single $2$-adic
+argument, because every exact factor $\sigma(p^e)/p^e$ has odd
+denominator~\cite{byu}. Here the denominators $1+q^e$ are even, and the
+argument survives only in the following weakened form.
 
 \begin{lemma}[$2$-adic constraint]\label{lem:C}
 For a solution at infinity with target $2$ or $(N+3)/N$,
@@ -488,26 +675,103 @@ so $\gcd(\sigma',B')=1$. Hence $B'\mid K$. As $K$ is squarefree, so is $B'$,
 and its prime factors lie in $S$. $B'$ is odd because it is a sum of $e$ odd
 terms and $e$ is odd.
 
-(3) For each divisor $d>1$ of $e$, Zsigmondy's theorem gives a prime of
-order exactly $2d$ modulo $p$. No exception occurs, since $p$ is odd and
-$2d\ge6$. Distinct $d$ give distinct primes, all dividing $B'$. Hence
+(3) For each divisor $d>1$ of $e$, Zsigmondy's theorem~\cite{zsig} gives a
+prime of order exactly $2d$ modulo $p$. No exception occurs, since $p$ is odd
+and $2d\ge6$. Distinct $d$ give distinct primes, all dividing $B'$. Hence
 $\tau(e)-1\le\omega(B')\le|S|\le t-2$.
 \end{proof}
 
-For instance, $e=2^t-1$ requires $\tau(2^t-1)\le t-1$. Accordingly, the
-smallest admissible exponent found by computer is $e=127$.
+For instance, $e=2^t-1$ requires $\tau(2^t-1)\le t-1$.
 
-\begin{theorem}[Complete impossibility for $|F|=1$; Lean]\label{thm:infF1}
+\begin{theorem}[One exact component; Lean]\label{thm:infF1}
 There is no solution at infinity with $|F|=1$ for any of the targets $T=2$,
-$T=3$, $T=100/91$ ($p\ge5$), or $T=(N+3)/N$ (all odd $N\ge7$).
+$T=3$, $T=100/91$ (with $p\ge5$), or $T=(N+3)/N$ (all odd $N\ge7$).
 \end{theorem}
 
-This is proved unconditionally without computer search by combining a sharp
-tail-product bound (using harmonic splitting $\sum_{i=1}^n\frac{1}{i(i+1)}<1$)
-with the $2$-adic lower bound on $e+1$ and non-degeneracy of the prefix
-defects; the complete proof is formalized in Lean~4 over $\mathbb{Q}$ in
-\texttt{MathProof/A063880InfF1.lean}. Thus only $|F|\ge2$ solutions at
-infinity remain open.
+The proof combines three ingredients. First, a sharp tail-product lemma: if
+the primes of $S$ are listed increasingly and $n$ is the first index at which
+the partial products cross the target, then the harmonic splitting
+$\sum_{i\le n}\frac1{i(i+1)}<1$ bounds the next prime, and inductively all of
+them, by a doubly exponential function of the defect. Second, the $2$-adic
+lower bound from Lemma~\ref{lem:C}: for target $2$, $2^{|S|+2}$ divides
+$e+1$, and analogous bounds hold for the other targets. Third, the
+non-vanishing of the prefix defects. The resulting inequality
+$p^{e+1}<(\ldots)^{2^{n-1}}$ contradicts the $2$-adic lower bound. The proof is
+formalized in Lean~4 entirely over $\mathbb Q$, without real logarithms
+(\texttt{MathProof/A063880InfF1.lean}).
+
+For $|F|\ge2$ the same mechanism works whenever the $2$-adic weight required
+by Lemma~\ref{lem:C} is carried by components with large exponents. For
+$q^f\in F$ put $w(f)=\vt(f+1)-1$ if $f$ is odd and $w(f)=-1$ if $f$ is even,
+so that Lemma~\ref{lem:C} reads $\sum_F w(f)=1+\sum_S\vt(s-1)$. Call $q^f$ a
+\emph{carrier} if $w(f)\ge1$, that is, $f\equiv3\pmod4$.
+
+\begin{theorem}[Concentrated weight; target $2$]\label{thm:conc}
+Let $(F,S)$ be a solution at infinity with target $2$ and $m=|S|$. Let
+$L\subseteq F$ be a nonempty set of carriers with
+\[
+\sum_{q^f\in F\setminus L}w(f)<1+\sum_{p^e\in L}\vt(p-1).\tag{$\star$}
+\]
+Put $\Pi=\prod_{F\setminus L}(1+q^f)$, $P=\prod_L p$, $p_+=\max_L p$,
+$h=\min_{p^e\in L}p^{e+1}$ and $t=\min_{p^e\in L}\vt(e+1)$. Then, for an
+absolute constant $C$,
+\[
+h-1<2|L|(p_++1)\bigl(C\cdot1.5^{|F|}P^2\Pi^2\bigr)^{2^{m-1}},\qquad
+h\ge3^{2^t}.
+\]
+In particular no solution at infinity exists once
+$2^t\log3>2^{m-1}\log\bigl(C\cdot1.5^{|F|}P^2\Pi^2\bigr)+\log\bigl(2|L|(p_++1)\bigr)$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Replace each $p^e\in L$ by its limit $p/(p-1)$, keep $F\setminus L$ exact, and
+write the resulting target for the $S$-part in lowest terms as $b/a$. A
+$2$-adic count shows that ($\star$) is exactly the condition that $a$ is odd
+and $b$ is even. Then every crossing defect $D_k=b\Phi_k-aK_k$, where $K_k$
+is a product of odd primes, is odd and hence non-zero; this replaces the
+separate non-degeneracy argument needed when $|F|=1$. The sharp tail-product
+lemma then applies with $B=\max(b,8)$, and the deviation of $L$ from its
+limit is at most $2|L|(p_++1)/(h-1)$. The lower bound $h\ge3^{2^t}$ is
+immediate. Details are in Section~24 of
+\texttt{docs/A063880-progress-report.md}.
+\end{proof}
+
+\begin{corollary}[A single carrier]
+Suppose $F=\{p^e\}\cup F'$, where $p^e$ is the only carrier, and let $E$ be
+the number of even exponents in $F'$. Then $\vt(e+1)\ge m+2+E$, and there is
+an absolute constant $C_0$ such that no solution at infinity exists when
+$C_0\cdot1.5^{|F'|}\prod_{F'}(1+q^f)^2\le p^{2^{3+E}-3}$.
+\end{corollary}
+
+Thus solutions at infinity in which the $2$-adic weight is concentrated on
+few components with large exponents are impossible, uniformly in $|F|$. What
+remains is the \emph{spread} regime: the weight is spread over many carriers
+of small weight (for example many cubes, $w(3)=1$), no exponent is large, and
+compactness arguments in the style of Pollack~\cite{pollack} become circular.
+In that regime we have exact counting laws.
+
+\begin{proposition}[Counting laws]\label{prop:laws}
+Let $n$ be an odd core with $R(n)=2$ whose exponents all lie in $\{2,3\}$,
+and let $A_j$ (resp.\ $C_j$) be the number of primes $p\ne3$ with
+$p\equiv j\pmod3$ and exponent $2$ (resp.\ $3$). Then, up to the
+contribution of the prime $3$ itself,
+\[
+C_1+C_2-A_1-A_2=1,\qquad A_1=C_2,\qquad\text{hence}\qquad C_1=A_2+1.
+\]
+\end{proposition}
+\begin{proof}
+The first identity is Theorem~\ref{thm:2adic} with $c=2$. For the second,
+apply the $3$-adic identity of Theorem~\ref{thm:2adic}. If $p\equiv1\pmod3$,
+then $v_3(\sigma(p^e))-v_3(1+p^e)=v_3(e+1)$, which is $1$ for $e=2$ and $0$
+for $e=3$. If $p\equiv2\pmod3$ and $e$ is odd, it equals
+$v_3(e+1)-v_3(e)$, which is $-1$ for $e=3$; for even $e$ it is $0$. Summing
+gives $A_1-C_2=v_3(2)=0$.
+\end{proof}
+
+Zsigmondy counting does not give a lower bound on the number of carriers:
+the primitive primes of one component can all be absorbed by a single other
+component, and the local identities above are satisfied by configurations of
+every size.
 
 \section{Spoofs and the identity behind $108$}\label{sec:spoof}
 
@@ -634,25 +898,55 @@ problem contains Goormaghtigh's equation, for example
 $\Phi_{13}(2)=\Phi_3(90)=8191$, whose general case is
 open~\cite{bugeaud-shorey}.
 
+\section{Other divisor classes}\label{sec:sister}
+
+Let $\sigma^{**}$ be the bi-unitary and $\sigma_\infty$ the infinitary
+divisor sum. On prime powers, $\sigma^{**}(p^e)=\sigma(p^e)$ for odd $e$,
+$\sigma^{**}(p^e)=\sigma(p^e)-p^{e/2}$ for even $e$, and
+$\sigma_\infty(p^e)=\prod_{i}(1+p^{2^i})$, the product over the binary digits
+$2^i$ of $e$.
+
+\begin{theorem}\label{thm:sister}
+For every $n$, $\vt\bigl(\sigma(n)/\sigma^{**}(n)\bigr)\le0$ and
+$\vt\bigl(\sigma(n)/\sigma_\infty(n)\bigr)\le0$. In particular
+$\sigma(n)=2\sigma^{**}(n)$ and $\sigma(n)=2\sigma_\infty(n)$ have no
+solutions.
+\end{theorem}
+\begin{proof}
+Work prime by prime. For $p=2$ all factors are odd. Let $p$ be odd. In the
+bi-unitary case the factor is $1$ for odd $e$; for even $e$, $\sigma(p^e)$ is
+odd and $\sigma(p^e)-p^{e/2}$ is even. In the infinitary case,
+$\vt(1+p)=\vt(p+1)$ and $\vt(1+p^{2^i})=1$ for $i\ge1$. For odd $e$ the
+valuation of the factor is therefore $\vt(e+1)-s(e)\le0$, where $s(e)$ is
+the number of binary digits $1$ of $e$, because the trailing ones of $e$ are
+among them; for even $e$ it is $-s(e)<0$.
+\end{proof}
+So among these classical divisor classes the unitary one is the only one in
+which a prime power can contribute a positive $2$-adic valuation, namely
+$\vt(r(p,e))=\vt(e+1)-1>0$ for $e\equiv3\pmod4$. This is why $\sigma=2\us$
+has the solution $108$, which uses $3^3$.
+
 \section{What remains open}\label{sec:open}
 
 The analysis above isolates precisely what a proof of
 Conjecture~\ref{conj:a} still needs.
 
-\begin{problem}[Solutions at infinity, $|F|\ge2$]\label{prob:inf}
+\begin{problem}[Solutions at infinity, spread weight]\label{prob:inf}
 Show that there is no solution at infinity
-(Definition~\ref{def:inf}) with $|F|\ge2$ and target $2$ or $(N+3)/N$.
-Lemma~\ref{lem:C} settles $W(F)\le|S|$, and Theorem~\ref{thm:infF1} settles
-$|F|=1$ unconditionally in Lean~4. By computation, there is none with
-$|F|+|S|\le5$ for target $2$.
+(Definition~\ref{def:inf}) with $|F|\ge2$ and target $2$, $100/91$ or
+$(N+3)/N$. Lemma~\ref{lem:C} settles $W(F)\le|S|$,
+Theorem~\ref{thm:infF1} settles $|F|=1$, and Theorem~\ref{thm:conc}
+settles every configuration with concentrated weight. By computation there is
+none with $|F|+|S|\le5$ for target $2$, and none with $|F|+|S|\le4$ for target
+$100/91$.
 \end{problem}
 
 \begin{problem}[Balanced patterns]
-Exclude the six balanced exponent patterns for even cores with three odd primes
-that survive at the balanced point $x=(1,1,1)$---namely $(2,3,3)$, $(2,5,7)$,
-$(3,3,4)$, $(3,5,5)$, $(4,5,7)$ and $(4,7,9)$---for example $(2,3,3)$:
+Exclude the six balanced exponent patterns of Theorem~\ref{thm:k3}(3), and
+the range $16\le a<280$, for even cores with three odd primes. For example,
+for $(2,3,3)$:
 \[
-N\,\Phi_3(p)\Phi_4(u)\Phi_4(v)=(N+3)\,\Phi_4(p)\Phi_6(u)\Phi_6(v),
+N\,\Phi_3(p)\Phi_4(u)\Phi_4(v)=2(2^a+1)\,\Phi_4(p)\Phi_6(u)\Phi_6(v),
 \qquad N=2^{a+1}-1.
 \]
 \end{problem}
@@ -663,6 +957,10 @@ among low-degree cyclotomic values at distinct primes, allowing the extra
 factors $N$, $N+3$ and $2$.
 \end{problem}
 
+\begin{problem}[Power saving]
+Prove $E(x)=O(x^{1/2-\delta})$ for some $\delta>0$.
+\end{problem}
+
 Section~\ref{sec:spoof} shows that a proof must use primality, or at least
 coprimality, of the bases. Section~\ref{sec:cyc} shows how primality enters:
 it removes the polynomial families of cyclotomic coincidences, leaving only
@@ -670,8 +968,10 @@ the values $7$, $13$ and $31$. We stress that we have \emph{not} proved any
 equivalence between these problems and known open problems such as
 Lehmer's totient problem or the odd perfect number problem. The
 resemblances (for instance, the case $|F|=1$ leads to an equation of the
-form $\varphi(K)/K=r(p,e)/2$, which we ruled out unconditionally in
-Theorem~\ref{thm:infF1}) are only analogies.
+form $\varphi(K)/K=r(p,e)/2$, which is ruled out in
+Theorem~\ref{thm:infF1}) are only analogies. Note also that the absence of
+solutions at infinity is a \emph{sufficient} condition for our method, not a
+consequence of the conjecture.
 
 \section{Formalization and code}\label{sec:code}
 
@@ -691,26 +991,34 @@ no\_inf\_F1\_target\_100\_91, no\_inf\_F1\_target\_even
 \end{center}
 All of them depend only on the standard axioms \texttt{propext},
 \texttt{Classical.choice} and \texttt{Quot.sound}, and use neither
-\texttt{sorry} nor \texttt{native\_decide}. The computations behind
-Theorem~\ref{thm:1e16} (\texttt{scripts/a063880\_powerful\_survey\_fast.c},
-exact $128$-bit integer arithmetic), the $k=3$ certifications
-(\texttt{scripts/a063880\_k3\_exact.py} in exact \texttt{Fraction} arithmetic,
-\texttt{scripts/a063880\_k3\_small\_a.c} in exact $128$-bit/GMP arithmetic, and
-\texttt{scripts/a063880\_verify\_k3\_algebraic.py}),
-the Route~3 sparsity lemma audit (\texttt{scripts/a063880\_verify\_sparsity.py}),
-Theorem~\ref{thm:c3}, the spoof search and the checks for Theorem~\ref{thm:cyc}
-use exact integer or rational arithmetic. Code and data:
-\url{https://github.com/Math-Eray/001}.
+\texttt{sorry} nor \texttt{native\_decide}. All computations use exact integer
+or rational arithmetic:
+\texttt{a063880\_powerful\_survey\_fast.c} (Theorem~\ref{thm:1e26}),
+\texttt{a063880\_rigorous\_odd.py} (Theorem~\ref{thm:odd6}),
+\texttt{a063880\_k3\_small\_a.c}, \texttt{a063880\_k3\_exact.py} and
+\texttt{a063880\_verify\_k3\_algebraic.py} (Theorem~\ref{thm:k3}),
+\texttt{a063880\_verify\_sparsity.py} (numerical lemmas behind
+Theorem~\ref{thm:sparsity}), \texttt{sister\_c3\_three\_primes.py}
+(Theorem~\ref{thm:c3}), \texttt{cyclotomic\_coincidences\_check.py}
+(Theorem~\ref{thm:cyc}) and the spoof searches, all in the directory
+\texttt{scripts/} of \url{https://github.com/Math-Eray/001}.
 
 \section*{Acknowledgments}
-The proofs, computations and Lean formalization were developed with the
-assistance of Claude (Anthropic) under the author's direction. The author
-has checked the arguments and takes responsibility for them.
+The author thanks RayT for the Lean formalization of
+Theorem~\ref{thm:infF1}, the computation behind Theorem~\ref{thm:1e26}, the
+exact certifications in Theorem~\ref{thm:k3} and the sparsity argument. The
+proofs, computations and formalizations were developed with the assistance of
+AI systems (Claude by Anthropic, and Gemini by Google) under the author's
+direction. The author has checked the arguments and takes responsibility for
+them.
 
 \begin{thebibliography}{99}
 \bibitem{oeis} OEIS Foundation, \emph{The On-Line Encyclopedia of Integer
 Sequences}, sequences A063880, A097702, A276378, A034448.
 \url{https://oeis.org}.
+\bibitem{debruijn} N.~G.~de~Bruijn, On the number of positive integers
+$\le x$ and free of prime factors $>y$, \emph{Indag. Math.} \textbf{13}
+(1951), 50--60.
 \bibitem{bugeaud-shorey} Y.~Bugeaud and T.~N.~Shorey, On the Diophantine
 equation $\frac{x^m-1}{x-1}=\frac{y^n-1}{y-1}$, \emph{Pacific J. Math.}
 \textbf{207} (2002), 61--75.
@@ -723,26 +1031,32 @@ Comp.} \textbf{83} (2014), 2575--2582.
 factorizations, preprint, 2020. arXiv:2006.10697.
 \bibitem{fc} Google DeepMind, \emph{formal-conjectures} repository.
 \url{https://github.com/google-deepmind/formal-conjectures}.
+\bibitem{hr} H.~Halberstam and H.-E.~Richert, \emph{Sieve Methods},
+Academic Press, London, 1974.
 \bibitem{hb} D.~R.~Heath-Brown, Odd perfect numbers, \emph{Math. Proc.
 Cambridge Philos. Soc.} \textbf{115} (1994), 191--196.
 \bibitem{nielsen} P.~P.~Nielsen, An upper bound for odd perfect numbers,
 \emph{Integers} \textbf{3} (2003), A14.
+\bibitem{ochem-rao} P.~Ochem and M.~Rao, Odd perfect numbers are greater
+than $10^{1500}$, \emph{Math. Comp.} \textbf{81} (2012), 1869--1877.
 \bibitem{pollack} P.~Pollack, Finiteness theorems for perfect numbers and
 their kin, \emph{Amer. Math. Monthly} \textbf{119} (2012), 670--681.
 \bibitem{pomerance-rs} C.~Pomerance and S.~Rubinstein-Salzedo, Cyclotomic
 coincidences, preprint, 2019. arXiv:1903.01962.
 \bibitem{subbarao} M.~V.~Subbarao and L.~J.~Warren, Unitary perfect numbers,
 \emph{Canad. Math. Bull.} \textbf{9} (1966), 147--153.
+\bibitem{zsig} K.~Zsigmondy, Zur Theorie der Potenzreste, \emph{Monatsh.
+Math. Phys.} \textbf{3} (1892), 265--284.
 \end{thebibliography}
 
 \bigskip
 \hrule
 \bigskip
 \noindent 2020 \emph{Mathematics Subject Classification}: Primary 11A25;
-Secondary 11D61, 11Y50.
+Secondary 11D61, 11N36, 11Y50.
 
 \noindent \emph{Keywords}: sum of divisors, unitary divisor, cyclotomic
-polynomial, spoof solution, Lean.
+polynomial, spoof solution, sieve, Lean.
 
 \bigskip
 \hrule
