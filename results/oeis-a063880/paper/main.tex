@@ -41,17 +41,20 @@ computation showing that $108$ is the only primitive term below $10^{18}$ for
 $R=2$, and extend it to every integer value $R\ge2$: no powerful $n\le10^{26}$
 other than $108$ has an integer value $R(n)\ge2$. We develop tools for
 the general case: an explicit structure theorem that bounds the exponents of an
-even counterexample in terms of the sizes of its primes (leaving at most $27$
-exponent patterns, $6$ balanced, for $k=3$ and $a\ge434$ by exact rational
-certification), a $2$-adic identity, an ``absorption'' theorem and a complete
-Lean~4 impossibility proof for $|F|=1$ solutions at infinity across all
-relevant targets, and a complete classification of coincidences
-$\Phi_m(a)=\Phi_n(b)$ between cyclotomic values of degree at most $4$. We also
-exhibit ``spoof'' solutions with composite or negative bases. They show that no
-argument using only the multiplicative shape of $R$ can settle the conjecture:
-primality of the bases must be used. A telescoping identity,
-$\Phi_3(x)=\Phi_6(x+1)$, explains both the spoofs and the special role of
-$108=2^2\cdot3^3$. We state precisely what remains open.
+even counterexample in terms of the sizes of its primes (leaving at most $21$
+exponent patterns, $6$ balanced, for $k=3$ and $a\ge280$ by exact rational
+certification with mod-$q_i$ defect congruences), an unconditional
+uniform-in-$k$ sparsity bound
+$E(x)\le x^{1/2}\exp(-(\frac{1}{\sqrt2}-o(1))\sqrt{\log x\log\log x})$ for
+all powerful cores $n\le x$ with integer $R(n)\ge2$, a $2$-adic identity, an
+``absorption'' theorem and a complete Lean~4 impossibility proof for $|F|=1$
+solutions at infinity across all relevant targets, and a complete
+classification of coincidences $\Phi_m(a)=\Phi_n(b)$ between cyclotomic values
+of degree at most $4$. We also exhibit ``spoof'' solutions with composite or
+negative bases. They show that no argument using only the multiplicative shape
+of $R$ can settle the conjecture: primality of the bases must be used. A
+telescoping identity, $\Phi_3(x)=\Phi_6(x+1)$, explains both the spoofs and
+the special role of $108=2^2\cdot3^3$. We state precisely what remains open.
 \end{abstract}
 
 \section{Introduction}
@@ -107,13 +110,17 @@ formalized in Lean. For $R=3$ the proof is computer-assisted.
 \item The only powerful $n\le10^{26}$ with $R(n)$ an integer $\ge2$ is $108$
 (Theorem~\ref{thm:1e16}). This surpasses Eldar's bound $10^{18}$ for
 $R=2$~\cite{oeis} by a factor of $10^8$ and covers every integer $R\ge3$.
+\item Unconditional full-$k$ sparsity (Theorem~\ref{thm:sparsity}): the count
+$E(x)$ of powerful $n\le x$ with integer $R(n)\ge2$ satisfies
+$E(x)\le x^{1/2}\exp\bigl(-(\frac{1}{\sqrt2}-o(1))\sqrt{\log x\log\log x}\bigr)$.
 \item A structure theorem for even cores (Theorem~\ref{thm:structure}),
 based on three non-vanishing principles that are formalized in Lean, together
-with an exact rational certification leaving at most $27$ exponent patterns
-($6$ balanced) for $k=3$ and $N\ge e^{301}$.
+with an exact rational certification (using cross-divisibility and mod-$q_i$
+defect congruences) leaving at most $21$ exponent patterns ($6$ balanced) for
+$k=3$ and $a\ge280$.
 \item An absorption theorem and a complete Lean~4 impossibility proof for
 $|F|=1$ solutions at infinity (Theorem~\ref{thm:absorb} and
-Section~\ref{sec:inf}). Only $|F|\ge2$ limiting configurations remain open.
+Theorem~\ref{thm:infF1}). Only $|F|\ge2$ limiting configurations remain open.
 \item Spoof solutions, which show that the primality of the bases is
 indispensable, and the telescoping identity behind $108$ (Section~\ref{sec:spoof}).
 \item A classification of equal cyclotomic values of degree at most $4$
@@ -294,6 +301,24 @@ Eldar's bound $10^{18}$ for $R(n)=2$~\cite{oeis} by a factor of $10^8$ and
 simultaneously covers every integer $R(n)\ge3$.
 \end{corollary}
 
+\begin{theorem}[Unconditional full-$k$ sparsity]\label{thm:sparsity}
+Let $E(x)=\#\{n\le x : n\text{ is powerful and }R(n)\in\mathbb{Z}_{\ge2}\}$.
+Then as $x\to\infty$,
+\[
+E(x)\le x^{1/2}\exp\!\left(-\Bigl(\frac{1}{\sqrt{2}}-o(1)\Bigr)\sqrt{\log x\log\log x}\right).
+\]
+\end{theorem}
+
+The elementary bound with exponent $\frac12$ follows in a few lines from
+strict monotonicity of $q\mapsto r(q,e)$ (removing the largest prime power
+$q^e>y$ uniquely determines $q$ from $(n/q^e,R(n),e)$, while the remaining
+cores are $y^{1/2}$-smooth powerful numbers). Decomposing $n=u^2m$ ($u$ odd
+squarefree, $m$ cubefull on odd primes) and exploiting mod-$12$ decoupling
+($\prod_{p\mid u}(p^2+1)_{(5)}\mid\sigma(m)$ and
+$\prod_{p\mid u}(p^2+p+1)_{(7)}\mid R(n)\us(m)$) together with a
+dimension-$2$ Selberg upper-bound sieve upgrades the exponent to
+$1/\sqrt2$; full details appear in \texttt{docs/A063880-sparsity.md}.
+
 \section{Even cores: a structure theorem}\label{sec:structure}
 
 Let $n=2^a\prod_{i=1}^kq_i^{e_i}$ be an even core with $R(n)=2$, where the
@@ -371,15 +396,18 @@ For general $k$ the same peeling argument bounds all sizes, except when a
 mixed quantity vanishes. A mixed quantity vanishes exactly when a sub-cluster
 of the primes is an \emph{even solution at infinity}
 (Definition~\ref{def:inf}); since all $|F|=1$ solutions at infinity are
-unconditionally impossible (Section~\ref{sec:inf}), only $|F|\ge2$ can
+unconditionally impossible (Theorem~\ref{thm:infF1}), only $|F|\ge2$ can
 intervene. Thus, for $N$ large (with explicit constants $N_0(k)=\lceil 36k^2(26/25)^{2k}\rceil$),
 the even branch of Conjecture~\ref{conj:a} reduces, uniformly in $k$, to two
 things: excluding $|F|\ge2$ solutions at infinity, and finitely many exponent
-patterns with primes of size $N^{O_k(1)}$. For $k=3$ and $N\ge e^{301}$
-($a\ge434$), an exact rational half-plane clipping certification
-(\texttt{scripts/a063880\_k3\_exact.py}, zero floating point, explicit margin
-$\varepsilon=1/100$, incorporating reduced coprime divisibility
-$B_i\mid N\prod_{j\neq i}A_j$) leaves at most $27$ patterns. For six of them,
+patterns with primes of size $N^{O_k(1)}$. For $k=3$ and $a\ge280$
+($N\ge e^{195}$, sharp constant $C_3^{\mathrm{sharp}}=7$), an exact rational
+half-plane clipping certification (\texttt{scripts/a063880\_k3\_exact.py}, zero
+floating point, explicit margin $\varepsilon=1/100$, incorporating reduced
+coprime divisibility $B_i\mid N\prod_{j\neq i}A_j$, cross-divisibility
+$q_{i_2}\mid(K_{i_3}c_{i_3}-Q_{\{i_1\},\{i_3\},\{i_2\}})\ne0$, and
+mod-$q_i$ defect congruences) leaves at most $21$ patterns ($a\ge56$ leaves at
+most $27$; $a\ge28$ leaves at most $34$). For six of them,
 namely $(2,3,3)$, $(2,5,7)$, $(3,3,4)$, $(3,5,5)$, $(4,5,7)$ and $(4,7,9)$, no
 inequality of the above type is effective at the balanced point
 $x_1=x_2=x_3=1$. We have not been able to exclude these six balanced patterns.
@@ -652,6 +680,7 @@ All of them depend only on the standard axioms \texttt{propext},
 Theorem~\ref{thm:1e16} (\texttt{scripts/a063880\_powerful\_survey\_fast.c},
 exact $128$-bit integer arithmetic), the $k=3$ certification
 (\texttt{scripts/a063880\_k3\_exact.py}, exact \texttt{Fraction} arithmetic),
+the Route~3 sparsity lemma audit (\texttt{scripts/a063880\_verify\_sparsity.py}),
 Theorem~\ref{thm:c3}, the spoof search and the checks for Theorem~\ref{thm:cyc}
 use exact integer or rational arithmetic. Code and data:
 \url{https://github.com/Math-Eray/001}.

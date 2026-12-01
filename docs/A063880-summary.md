@@ -11,13 +11,15 @@ Conjecture: `σ(n) = 2σ*(n) ⇒ n ≡ 108 (mod 216)`. **Open.**
    Explicit constants `C_k = 6k(26/25)^k`, `N₀(k) = ⌈36 k² (26/25)^(2k)⌉` (e.g., `N₀(3) = 410, N₀(4) = 789`), and explicit size/exponent recursions `X_k`; failure occurs only at `|F| ≥ 2` solutions at infinity.
 5. **Complete impossibility of `|F| = 1` solutions at infinity (Lean 4, zero `sorry`, standard axioms; [`MathProof/A063880InfF1.lean`](../MathProof/A063880InfF1.lean)).**
    Purely rational (`ℚ`, no `Real.log`) formalization of `prod_lemma_sharp` and `no_inf_F1_target2`, `no_inf_F1_target3`, `no_inf_F1_target_100_91`, and `no_inf_F1_target_even` (all odd `N ≥ 7`). All `|F| = 1` mixed defects `Q_{{i},S,L}` are unconditionally nonzero for every `k`.
+6. **Unconditional full-`k` sparsity (paper proof; [`A063880-sparsity.md`](A063880-sparsity.md)).**
+   The count of powerful cores `n ≤ x` with any integer `R(n) = σ(n)/σ*(n) ≥ 2` satisfies `E(x) ≤ x^{1/2} exp(−(1/√2 − o(1))√(log x log log x))` (elementary monotonicity + smoothness gives exponent `1/2`; mod-12 decoupling + dimension-2 Selberg sieve boosts it to `1/√2`).
 
 ## 2. Proved with a finite computation as part of the proof
 * **Counterexample cores are `> 10^26`** for every integer `R = σ/σ* ≥ 2` (surpassing A. Eldar's `10^18` bound for `R = 2`, OEIS 2024, by `10^8×`; exact 128-bit pruned C survey in 13.6 s, [`scripts/a063880_powerful_survey_fast.c`](../scripts/a063880_powerful_survey_fast.c)).
 * Odd cores have at least 6 primes; the `100/91` branch has at least 5 primes.
 * Unified conjecture (`σ/σ*` integer ⇒ it is 1 or 2) for cores with at most 3 primes: a paper
   reduction, then a congruence sieve and a finite box.
-* **`k = 3`, `N ≥ e^301` (`a ≥ 434`) leaves at most 27 exponent patterns (6 balanced).** Certified in 100% exact `Fraction` arithmetic (zero floating point) with explicit finite-`N` margin `ε = 1/100` ([`scripts/a063880_k3_exact.py`](../scripts/a063880_k3_exact.py)), eliminating `(3, 3, 12)` completely and `(3, 3, 6)` at `(1, 1, 1)`.
+* **`k = 3`, `a ≥ 280` (`N ≥ e^195`) leaves at most 21 exponent patterns (6 balanced).** Certified in 100% exact `Fraction` arithmetic (zero floating point) with sharp constant `C₃^sharp = 7` (`ε = 1/100`), incorporating cross-divisibility and mod-`q_i` defect congruences ([`scripts/a063880_k3_exact.py`](../scripts/a063880_k3_exact.py)), eliminating 6 more non-balanced patterns beyond the previous 27. (`a ≥ 56` leaves `≤ 27`, `a ≥ 28` leaves `≤ 34`.)
 
 ## 3. Where we are stuck: stated precisely
 1. **Solutions at infinity (2a), `|F| ≥ 2`.** Does `∏_F r(q,e) · ∏_S q/(q−1) = 2` (or `(N+3)/N`) have a
