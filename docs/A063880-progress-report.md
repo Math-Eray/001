@@ -1398,3 +1398,63 @@ of the following:
   factorisations in `Z[i]` and `Z[ω]` rather than from integer valuations;
 * large-prime variation, in which hits with one prime `> B` are paired as in factoring sieves;
 * lattice reduction on the `ℓ ≡ 1 (mod 12)` coupling block after solving the decoupled parts.
+
+## 26. Spread regime: cyclotomic absorption and ℓ-adic balances (what can and cannot be counted)
+
+Setting: an odd core `n = ∏ p^e` with `R(n) = 2`, i.e. `∏σ(p^e) = 2∏(1+p^e)`.
+
+**Absorption lemma (rigorous).** Fix a component `p^e` and a prime `ℓ ∤ 2p`. Let `d = ord_ℓ(p)`.
+* `ℓ | 1+p^e` iff `ν₂(d) = ν₂(e)+1` and the odd part of `d` divides `e`.
+* `ℓ | σ(p^e)` (for `ℓ ∤ e+1`) iff `1 < d | e+1`.
+* The same `ℓ` never divides both, by the `Φ_m/Φ_n` coprimality used in §20.
+
+Hence every prime `ℓ` of `1+p^e` must be *absorbed* by `σ(q^f)` for some other component, and
+vice versa. Zsigmondy's theorem supplies, for each `p^e`:
+* at least `τ(e+1) − 1` distinct primes of `σ(p^e)` (orders `d | e+1`, `d ≥ 2`, excluding the
+  exceptions `p+1 = 2^k`);
+* at least `τ(2e) − τ(e)` distinct primes of `1+p^e`.
+
+Each of these needs a partner.
+
+**ℓ-adic balance identities (rigorous).** For every odd prime `ℓ`, comparing valuations gives
+`Σ_p c_ℓ(p,e) = 0`, where `c_ℓ(p,e) = ν_ℓ(σ(p^e)) − ν_ℓ(1+p^e)`. For `ℓ = 3`:
+* `p ≡ 1 (mod 3)`: `c₃ = ν₃(e+1)`.
+* `p ≡ 2 (mod 3)`, `e` odd: `c₃ = ν₃(e+1) − ν₃(e)`.
+* All other cases, including `p = 3`: `c₃ = 0`.
+
+So, together with the 2-adic identity:
+
+  `Σ_{p≡1(3)} ν₃(e+1) + Σ_{p≡2(3), e odd} (ν₃(e+1) − ν₃(e)) = 0`.
+
+The left side is a sum of non-negative terms plus terms that are negative only when `3 | e`
+with `e` odd.
+
+*Zero-drift family (exponents in `{2,3}`).* Write `A₁, A₂` for the numbers of components with
+`e = 2` and `p ≡ 1, 2 (mod 3)`, and `C₁, C₂` for those with `e = 3`. Count the prime 3 separately.
+Then:
+* the 2-adic identity gives `C₁ + C₂ − A₁ − A₂ = 1` (prime 3 adjusts this by its own exponent);
+* the 3-adic identity gives **`A₁ = C₂`**;
+* hence **`C₁ = A₂ + 1`**, up to the prime 3.
+
+These are exact counting laws for any counterexample in the spread regime.
+
+**Why "Zsigmondy counting" does not bound the number of carriers.** The absorption requirement
+is about *which* component absorbs each primitive prime, not *how many* components there are. A
+single large value `σ(q^f)` or `1+q^f` can contain arbitrarily many primes. So the `τ(·)`-many
+Zsigmondy primes of one component can all be absorbed by one partner. Counting by size is
+tautological: the equation already balances total logarithms. The local identities above are
+linear laws on residue-class counts. Each is satisfied by configurations of any size. So:
+* No lower bound on the number of carriers follows from Zsigmondy counting plus `ℓ`-adic
+  balances alone. A single carrier of weight `1 + #even` is compatible with all of them. Its
+  large-weight version is excluded only by the concentrated-weight theorem (§24), which uses
+  archimedean information.
+* The only known way to get "at least `k` primes" statements is the factor-chain/branching
+  method of Ochem–Rao: start from the forced small primes and follow absorption chains, with a
+  computer certificate. Our "odd cores have at least 6 primes" is of this type. Pushing it
+  further, to the regime where the concentrated-weight theorem takes over, is the realistic
+  continuation. It is computational, as it is for odd perfect numbers.
+
+**Net result of this round.**
+* Rigorous: the absorption lemma, the general `ℓ`-adic balance, and the counting laws
+  `A₁ = C₂` and `C₁ = A₂ + 1` for the zero-drift family.
+* Negative but precise: carrier-count lower bounds cannot come from counting alone.
