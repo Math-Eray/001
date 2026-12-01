@@ -181,5 +181,51 @@ check("单侧极限: f(3/2^-)=3/2, f(3/2^+)=7/5",
       abs(f_val(mp.mpf('1.5') - mp.mpf('1e-12')*mp.pi) - mp.mpf('1.5')) < 1e-10
       and abs(f_val(mp.mpf('1.5') + mp.mpf('1e-12')*mp.pi) - mp.mpf('1.4')) < 1e-10)
 
+# 8. 定理 12.5: 全局严格单射性（三主分支不相交 + (1,4/3) 子分支分离 + 随机对单射抽样）
+import random
+phi = (1 + mp.sqrt(5)) / 2
+alg_ok = (Fr(129, 91) < Fr(3077, 2088) < Fr(3, 2) < Fr(5, 3))
+for N in range(1, 40):
+    lN = Fr(N + 2, N + 1); hN = Fr(N + 1, N)
+    lN1 = Fr(N + 3, N + 2); hN1 = Fr(N + 2, N + 1)
+    SN1 = lN1**2 + 4 * lN1 / hN1
+    RN = hN**2 + 4 * hN / lN
+    if SN1 != 5 + Fr(2*N + 1, (N + 2)**2) or RN - SN1 > Fr(12, N*(N + 2)):
+        alg_ok = False
+    AN1 = (mp.mpf(lN1.numerator)/lN1.denominator + mp.sqrt(mp.mpf(SN1.numerator)/SN1.denominator)) / 2
+    BN = (mp.mpf(hN.numerator)/hN.denominator + mp.sqrt(mp.mpf(RN.numerator)/RN.denominator)) / 2
+    if not (AN1 > phi and BN > phi and (1/AN1 - 1/BN) < mp.mpf(1)/(N*(N + 1))):
+        alg_ok = False
+check("定理 12.5: 三主分支两两不交且 (1,4/3) 全部分支分离恒等式成立", alg_ok,
+      f"129/91={float(Fr(129,91)):.4f} < 3077/2088={float(Fr(3077,2088)):.4f} < 3/2")
+
+random.seed(2026)
+min_df_12 = mp.mpf(10)
+for _ in range(150):
+    a1 = random.choice([1, 2, 3, 4, 5, 10, 50])
+    pref = [1, a1] + [random.randint(1, 5) for _ in range(random.randint(0, 4))]
+    N_ = random.randint(1, 8)
+    tail1 = pref + [N_] + [random.randint(1, 5) for _ in range(25)]
+    tail2 = pref + [N_ + random.choice([1, 2, 4])] + [random.randint(1, 5) for _ in range(25)]
+    def from_cf_tail(a, tail):
+        v = tail
+        for t in reversed(a): v = t + 1 / v
+        return v
+    x1 = from_cf_tail(tail1, mp.sqrt(2) + 1)
+    x2 = from_cf_tail(tail2, mp.sqrt(3) + 1)
+    min_df_12 = min(min_df_12, abs(f_val(x1) - f_val(x2)))
+check("定理 12.5: (1,2)\\Q 全区间 150 对不同无理点均满足 f(x) != f(y)",
+      min_df_12 > 0, "最小 |Δf| " + mp.nstr(min_df_12, 3))
+
+# 9. 有理深度跌落反例: 77/53 = [1;2,4,1,4] (深度 4) -> 130/87 = [1;2,43] (深度 2)
+r_drop = Fr(77, 53)
+f_drop = f_exact(r_drop)
+def cf_len_fr(r: Fr):
+    n, d = r.numerator, r.denominator; k = 0
+    while d: n, d = d, n % d; k += 1
+    return k - 1
+check("有理深度跌落反例: depth(77/53)=4 -> depth(f(77/53))=2 (f=130/87=[1;2,43])",
+      f_drop == Fr(130, 87) and cf_len_fr(r_drop) == 4 and cf_len_fr(f_drop) == 2)
+
 print(f"\n{'ALL CHECKS PASSED (verify12.py)' if ok else 'SOME CHECKS FAILED (verify12.py)'}   ({time.time()-t0:.1f}s)")
 sys.exit(0 if ok else 1)

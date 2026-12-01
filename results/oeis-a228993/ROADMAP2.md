@@ -134,7 +134,7 @@ P1、P2 是“保底”路线，在 R 系列卡住时穿插着做。
 ## 4. 路线状态表（harness 读写）
 
 ```
-ROUTE2 R3: DONE (round 15: pure hand proof in PROOF12.md — all irrational-staying orbits in (1,2) enter (4/3,3/2) in <=2 steps and contract by <=55/348, asymptotic ratio 1/20; (1,2) E-loc proved + E-fin q<=200 via rigorous12.py; rational-hit isolated as (1,2)-E)
+ROUTE2 R3: DONE (round 15+20: pure hand proof in PROOF12.md — f is globally strictly injective on ALL of (1,2)\Q (Theorem 12.5) => UNCONDITIONALLY (no D, no E!) f^n(x)->3/2^- (asymptotic ratio 1/20) for all but countably many x in the ENTIRE interval (1,2) (full measure 1), and for every irrational-staying orbit; (1,2) E-loc + E-fin q<=200 via rigorous12.py; rational depth-drop counterexample 77/53->[1;2,43])
 ROUTE2 P1: OPEN
 ROUTE2 R1: ABANDONED (round 16: pure recursion from [3,3] matches L* for 300 terms with 0 mismatches, but for a true huge a_{s+1}=N>>L^{2s}, w_{s+1}-w_s and L-w_s cancel to leading order so layer s+1 stays completely self-consistent) -> R2
 ROUTE2 P2: OPEN

@@ -1,8 +1,9 @@
 # OEIS A229350 / A228993（$(1,2)$ 区间）：$L(x)=3/2$ 的证明
 
-**状态（Round 15，路线 R3）**：对 $(1,2)\setminus\mathbb Q$ 中**所有轨道保持无理的点**，已给出纯手算、无条件（不依赖任何 D 型丢番图条件）的完整证明：$f^n(x)\to 3/2^-$，在 $\le 2$ 步内进入吸引盆 $(4/3,3/2)$，之后以显式常数 $\le 55/348 < 1/6$ 几何收敛，渐近收缩比精确为 $1/20$。
-
-有理点落入轨道的情形（$(1,2)$ 版条件 E）与 $(3,4)$ 中的情形同理，已独立隔离，并由 `rigorous12.py` 配合 $(1,2)$ 版 E-loc 给出有限分母排除结果。
+**状态（Round 20，路线 R3 完整版）**：
+1. 对 $(1,2)\setminus\mathbb Q$ 中**所有轨道保持无理的点**，已给出纯手算、无任何 D 型丢番图条件的完整证明：$f^n(x)\to 3/2^-$，在 $\le 2$ 步内进入吸引盆 $(4/3,3/2)$，之后以显式常数 $\le 55/348 < 1/6$ 几何收敛，渐近收缩比精确为 $1/20$。
+2. **全区间 $(1,2)$ 无条件余可数定理（推论 12.6）**：已纯手算证明 $f$ 在**整个** $X_1=(1,2)\setminus\mathbb Q$ 上**全局严格单射**，从而**无需条件 D 也无需条件 E**，在**整个区间 $(1,2)$ 上除至多可数个点外（Lebesgue 测度 1）**均有 $f^n(x)\to 3/2^-$ 且渐近收敛比为 $1/20$。
+3. 唯一剩余的开放尾巴是排除那至多可数个可能中途撞上有理数的轨道（$(1,2)$ 版条件 E）；本文给出 $(1,2)$ 版 E-loc 证明、$q\le 200$ 全部 366 个有理数排除（`rigorous12.py`），以及有理深度可跌落的反例 $77/53\mapsto [1;2,43]$（深度 $4\to 2$）。
 
 ```
 STATUS Lemma12.0: PROVED
@@ -11,10 +12,11 @@ STATUS Lemma12.2: PROVED (far left (1,4/3) enters (3/2,5/3) in 1 step, (4/3,3/2)
 STATUS Lemma12.3: PROVED (whole basin (4/3,3/2) self-maps with contraction <= 55/348)
 STATUS Prop12.4: PROVED (exact asymptotic contraction ratio 1/20 as x -> 3/2^-)
 STATUS Theorem12: PROVED (for all x in (1,2)\Q whose orbit stays irrational: f^n(x) -> 3/2^-)
-STATUS Cor12_CoCountable: PROVED (f is injective on (4/3,3/2)\Q and (3/2,2)\Q => Theorem 12 holds unconditionally for all but countably many x in (4/3,2), full Lebesgue measure 1)
+STATUS Theorem12_Injective: PROVED (f is globally strictly injective on ALL of X_1 = (1,2)\Q)
+STATUS Cor12_CoCountable: PROVED (unconditionally, with NO D or E assumption: f^n(x) -> 3/2^- for all but countably many x in the ENTIRE interval (1,2), full Lebesgue measure 1)
 STATUS Lemma12_Eloc: PROVED (f(x) != f(rho^sigma) for x in I(b,N)\Q approaching rho in (1,2)\cap Q)
 STATUS Lemma12_Efin: PROVED (computer-assisted, rigorous12.py — no rational with q<=200 in f(X_1), 366 candidates)
-STATUS Lemma12_E: OPEN (rational-hit orbits; low-depth rationals [1;2,N] jump back to ~19/13)
+STATUS Lemma12_E: OPEN (rational-hit orbits; counterexamples: [1;2,N]->19/13, f^3(10/7)>3/2, depth drops 4->2 at 77/53->[1;2,43])
 ```
 
 ---
@@ -156,34 +158,74 @@ $$\frac{\frac{3}{2} - f(x)}{\frac{3}{2} - x} = \frac{\frac{4}{5} + O(N^{-1})}{4\
 
 因此总有 $f^2(x) \in (4/3, 3/2)\cap X_1$。再对 $n\ge 2$ 反复应用引理 12.3 得第 1、2 条与 $f^n(x) \to (3/2)^-$，最后由命题 12.4 得第 3 条中的渐近比率 $1/20$。∎
 
-## 推论 12.5（单射性与 $(4/3, 2)$ 上余可数无条件收敛）　**PROVED**
+## 定理 12.5（$f$ 在整个 $X_1=(1,2)\setminus\mathbb Q$ 上的全局严格单射性）　**PROVED**
 
-1. $f$ 在 $(4/3, 3/2)\setminus\mathbb Q$ 与 $(3/2, 2)\setminus\mathbb Q$ 上分别严格单射。
-2. **无条件余可数定理（不依赖条件 E）**：存在至多可数集 $S \subset (4/3, 2)$，使得对所有 $x \in (4/3, 2)\setminus S$，整条轨道保持无理且 $f^n(x) \to 3/2^-$（渐近比 $1/20$）。特别地，结论在 $(4/3, 2)$ 上以 Lebesgue 测度 1 无条件成立。
+$f$ 在整个 $X_1 = (1, 2)\setminus\mathbb Q$ 上严格单射。
 
-*证明。* 设 $x, y \in (4/3, 3/2)\setminus\mathbb Q$ 且 $x \ne y$。两者共享 $a_0=1, a_1=2$，取最小下标 $k\ge 2$ 使 $N:=a_k(x) < M:=a_k(y)$，记前缀 $p=(a_0,\dots,a_{k-1})$、$u_r := [p; r]$。
+*证明。* 先验证三个主分支的像集两两严格不相交：
+- 由引理 12.1，$f((3/2,2)\setminus\mathbb Q) \subset [53/38,\, 129/91]$；
+- 由引理 12.3，对 $x\in(4/3,3/2)\setminus\mathbb Q$ 有 $\frac{3}{2} - f(x) < \frac{55}{348}\cdot\frac{1}{6} = \frac{55}{2088}$，故 $f((4/3,3/2)\setminus\mathbb Q) \subset (\frac{3077}{2088},\, \frac{3}{2})$；
+- 由引理 12.2，$f((1,4/3)\setminus\mathbb Q) \subset (\frac{3}{2},\, \frac{5}{3})$。
+
+因为 $\frac{129}{91} < \frac{3077}{2088} < \frac{3}{2} < \frac{5}{3}$（因 $129\times 2088 = 269352 < 280007 = 91\times 3077$），三个主分支像集两两不交。下面分分支证单射：
+
+**分支 1 与 2（$(4/3,3/2)\setminus\mathbb Q$ 与 $(3/2,2)\setminus\mathbb Q$）。** 设同分支内 $x\ne y$，两者共享 $a_0, a_1$，取最小下标 $k\ge 2$ 使 $N:=a_k(x) < M:=a_k(y)$，记前缀 $p=(a_0,\dots,a_{k-1})$、$u_r := [p; r]$。
 因 $u_r - u_{r+1} = (-1)^{k-1}/\big((rq_{k-1}+q_{k-2})((r+1)q_{k-1}+q_{k-2})\big)$，数列 $(u_r)$ 严格单调且步长 $|u_r - u_{r+1}|$ 严格递减。
-对所有 $j\ge k$，$c_j(x)\in\operatorname{hull}(u_N, u_{N+1})$，$c_j(y)\in\operatorname{hull}(u_M, u_{M+1})$，故
-$$|\Delta c_j| \le |u_N - u_{M+1}| = |u_N - u_M| + |u_M - u_{M+1}| < |u_N - u_M| + |u_N - u_{N+1}| \le 2|\Delta c_k|.$$
-由引理 12.3 第一步，对所有 $j\ge 2$ 有 $T_j \ge 20/11$，故 $\frac{1}{T_{j+1}(x)T_{j+1}(y)} \le \lambda := \frac{121}{400} < \frac{1}{3}$。
-令 $D := \sup_{j\ge k+1}|\Delta T_j| < \infty$，由 $\Delta T_j = \Delta c_j - \frac{\Delta T_{j+1}}{T_{j+1}(x)T_{j+1}(y)}$ 得 $D \le 2|\Delta c_k| + \lambda D \implies D \le \frac{800}{279}|\Delta c_k|$。
-从而
-$$|\Delta T_k| \ge |\Delta c_k| - \lambda D \ge \frac{37}{279}|\Delta c_k| > 0.$$
-由 $\Phi_k$ 的单射性得 $f(x) \ne f(y)$。在 $(3/2, 2)\setminus\mathbb Q$ 上同理：$T_j \ge 15/8$（$j\ge 2$），$\lambda = 64/225 < 1/3$，得 $|\Delta T_k| \ge \frac{33}{161}|\Delta c_k| > 0$，亦严格单射。
+对所有 $j\ge k$，$c_j(x)\in I(p,N)=\operatorname{hull}(u_N, u_{N+1})$，$c_j(y)\in I(p,M)=\operatorname{hull}(u_M, u_{M+1})$，因此：
+- **同号性**：对所有 $j\ge k$，$\Delta c_j = c_j(x) - c_j(y)$ 与 $\Delta c_k = u_N - u_M \ne 0$ 具有相同符号（或为 0）；
+- **大小界**：$|\Delta c_j| \le |u_N - u_{M+1}| = |u_N - u_M| + |u_M - u_{M+1}| < |u_N - u_M| + |u_N - u_{N+1}| \le 2|\Delta c_k|$。
 
-第 2 条：记 $U = (4/3, 3/2)\setminus\mathbb Q$。由引理 12.3，$f(U) \subset (4/3, 3/2)$；因 $f|_U$ 单射，$(f|_U)^{-1}(\mathbb Q)$ 至多可数，归纳知对所有 $n\ge 1$，在 $U$ 内前 $n$ 步落入 $\mathbb Q$ 的点集 $S_n$ 至多可数，故 $S_U = \bigcup_{n\ge 1} S_n$ 至多可数。对 $(3/2, 2)\setminus\mathbb Q$，由引理 12.1 它被 $f$ 单射映入 $(4/3, 3/2)$，故映入 $\mathbb Q \cup S_U$ 的原像亦至多可数。合之即得至多可数例外集 $S$。∎
+在 $(4/3,3/2)\setminus\mathbb Q$ 上，引理 12.3 给出 $T_j \ge 20/11$（$j\ge 2$），故 $\lambda := (11/20)^2 = 121/400 < 1/3$。令 $D := \sup_{j\ge k+1}|\Delta T_j| < \infty$，由 $\Delta T_j = \Delta c_j - \frac{\Delta T_{j+1}}{T_{j+1}(x)T_{j+1}(y)}$ 得 $D \le \frac{2}{1-\lambda}|\Delta c_k| = \frac{800}{279}|\Delta c_k|$，进而 $|\Delta T_k| \ge (1 - \lambda\frac{2}{1-\lambda})|\Delta c_k| = \frac{37}{279}|\Delta c_k| > 0$。
+在 $(3/2,2)\setminus\mathbb Q$ 上，引理 12.1 给出 $T_j \ge 15/8$（$j\ge 2$），$\lambda = 64/225 < 1/3$，同理得 $|\Delta T_k| \ge \frac{33}{161}|\Delta c_k| > 0$。由 $\Phi_k$ 单射性得 $f(x)\ne f(y)$。
+
+**分支 3（$(1,4/3)\setminus\mathbb Q$，$a_1 \ge 3$）。** 对任意整数 $N \ge 1$，记 $\ell_N = 1 + \frac{1}{N+1} = \frac{N+2}{N+1}$、$h_N = 1 + \frac{1}{N} = \frac{N+1}{N}$。对 $x \in I(1, N)\setminus\mathbb Q$，所有 $i\ge 2$ 有 $c_i(x) \in [\ell_N, h_N]$，由引理 12.0 得 $T_i(x) \in [A^*(N), B^*(N)]$，其中
+$$A^*(N) = \frac{\ell_N + \sqrt{S_N}}{2},\quad B^*(N) = \frac{h_N + \sqrt{R_N}}{2},\qquad S_N := \ell_N^2 + 4\frac{\ell_N}{h_N},\quad R_N := h_N^2 + 4\frac{h_N}{\ell_N}.$$
+直接代数化简（对任意整数 $N \ge 1$）：
+$$S_{N+1} = \left(1+\frac{1}{N+2}\right)^2 + 4\left(1-\frac{1}{(N+2)^2}\right) = 5 + \frac{2N+1}{(N+2)^2} > 5,$$
+$$R_N = \left(1+\frac{1}{N}\right)^2 + 4\left(1+\frac{1}{N(N+2)}\right) > 5.$$
+于是对所有 $N \ge 1$ 有 $\sqrt{S_{N+1}} > \sqrt{5}$、$\sqrt{R_N} > \sqrt{5}$，且因 $\ell_{N+1}, h_N > 1$，立得
+$$A^*(N+1) > \varphi := \frac{1+\sqrt{5}}{2},\qquad B^*(N) > \varphi\qquad (\forall N\ge 1).$$
+特别地，对任意 $x \in (1,4/3)\setminus\mathbb Q$（$a_1 \ge 3$）及所有 $i\ge 2$，都有 $T_i(x) \ge A^*(a_1) > \varphi$。
+
+- **子情形 3a（相同 $a_1(x) = a_1(y) = N \ge 3$，首次分歧 $k\ge 2$）**：不失一般性设 $\Delta c_k > 0$，由上述同号性与大小界，对所有 $j\ge k$ 有 $0 \le \Delta c_j < 2\Delta c_k$。令 $\lambda_j := \frac{1}{T_j(x)T_j(y)} \in (0, \varphi^{-2})$。将 $\Delta T_j = \Delta c_j - \lambda_{j+1}\Delta T_{j+1}$ 展开 $2M$ 层：
+  $$\Delta T_k = \Delta c_k + \sum_{m=1}^{M-1}\!\Big(\prod_{i=1}^{2m}\lambda_{k+i}\Big)\Delta c_{k+2m} - \sum_{m=0}^{M-1}\!\Big(\prod_{i=1}^{2m+1}\lambda_{k+i}\Big)\Delta c_{k+2m+1} + \Big(\prod_{i=1}^{2M}\lambda_{k+i}\Big)\Delta T_{k+2M}.$$
+  第一和式每项 $\ge 0$，余项绝对值 $\le 3\varphi^{-4M}\to 0$（$M\to\infty$）。对第二和式放缩 $\lambda_i < \varphi^{-2}$、$\Delta c_j \le 2\Delta c_k$ 并令 $M\to\infty$，利用 $\varphi^2 - \varphi^{-2} = \sqrt{5}$ 得
+  $$\Delta T_k \ge \Delta c_k - 2\Delta c_k\sum_{m=0}^{\infty}\varphi^{-2(2m+1)} = \left(1 - \frac{2}{\varphi^2 - \varphi^{-2}}\right)\Delta c_k = \left(1 - \frac{2}{\sqrt{5}}\right)\Delta c_k > 0.$$
+  由 $\Phi_k$ 单射性得 $f(x)\ne f(y)$。
+
+- **子情形 3b（不同 $a_1$：$3 \le N < M$）**：只需证明相邻两段 $T_1$ 严格分离，即对任意 $N \ge 1$ 有 $h_N + 1/B^*(N) > h_{N+1} + 1/A^*(N+1)$，等价于
+  $$\frac{B^*(N) - A^*(N+1)}{A^*(N+1)\,B^*(N)} < \frac{1}{N(N+1)}.$$
+  精确计算 $R_N - S_{N+1}$：
+  $$R_N - S_{N+1} = (h_N^2 - \ell_{N+1}^2) + 4\left(\frac{1}{N(N+2)} + \frac{1}{(N+2)^2}\right) = \frac{2}{N(N+2)}\left(6 + \frac{1}{N} - \frac{3}{N+2}\right) \le \frac{12}{N(N+2)},$$
+  这里用到 $\frac{1}{N} - \frac{3}{N+2} = \frac{2-2N}{N(N+2)} \le 0$（$\forall N\ge 1$）。结合 $h_N - \ell_{N+1} = \frac{2}{N(N+2)}$ 与 $\sqrt{R_N} + \sqrt{S_{N+1}} > 2\sqrt{5}$，得
+  $$B^*(N) - A^*(N+1) = \frac{h_N - \ell_{N+1}}{2} + \frac{R_N - S_{N+1}}{2(\sqrt{R_N} + \sqrt{S_{N+1}})} < \left(1 + \frac{3}{\sqrt{5}}\right)\frac{1}{N(N+2)}.$$
+  又 $A^*(N+1)B^*(N) > \varphi^2 = \frac{3+\sqrt{5}}{2}$，且 $1 + \frac{3}{\sqrt{5}} < \frac{3+\sqrt{5}}{2} \iff 2\sqrt{5}+6 < 3\sqrt{5}+5 \iff 1 < \sqrt{5}$。故对所有 $N\ge 1$：
+  $$\frac{B^*(N) - A^*(N+1)}{A^*(N+1)\,B^*(N)} < \frac{1}{N(N+2)} < \frac{1}{N(N+1)}.$$
+  递推即得对所有 $3\le N < M$ 都有 $T_1(x) > T_1(y)$，故 $f(x) < f(y)$。
+
+综上，$f$ 在整个 $X_1 = (1,2)\setminus\mathbb Q$ 上全局严格单射。∎
+
+## 推论 12.6（全区间 $(1,2)$ 无条件余可数收敛定理）　**PROVED**
+
+**不依赖任何未证假设（既不需要条件 D 也不需要条件 E）**：存在至多可数集 $S \subset (1, 2)$，使得对所有 $x \in (1, 2)\setminus S$，整条轨道均保持无理，且
+$$f^n(x) \in \left(\frac{4}{3}, \frac{3}{2}\right)\quad (\forall n\ge 2),\qquad \lim_{n\to\infty} f^n(x) = \frac{3}{2}^-,\qquad \lim_{n\to\infty}\frac{\frac{3}{2} - f^{n+1}(x)}{\frac{3}{2} - f^n(x)} = \frac{1}{20}.$$
+特别地，OEIS A229350 的普适性结论在整个 $(1,2)$ 上以 Lebesgue 测度 1 无条件成立。
+
+*证明。* 由定理 12.5，$f|_{X_1}$ 严格单射，故对任意 $n\ge 1$，前 $n$ 步命中 $\mathbb Q$ 的原像集 $S_n = \{x\in X_1 : f^n(x)\in\mathbb Q\}$ 均至多可数。令 $S = ((1,2)\cap\mathbb Q) \cup \bigcup_{n\ge 1} S_n$，则 $S$ 至多可数，且所有 $x\in(1,2)\setminus S$ 轨道始终留在 $X_1$ 内，直接由定理 12 得结论。∎
 
 ---
 
 ## 有理点隔离：$(1,2)$ 版条件 E
 
-### 1. 为何无法用 (A$'$) 直接覆盖 $(4/3, 3/2)$ 中的有理点
+### 1. 为何无法用 (A$'$) 或“有理深度递增”直接覆盖 $(1,2)$ 中的有理点
 
 对有限连分数 $y = [1; 2, N] \in (4/3, 3/2)\cap\mathbb Q$（深度 2），虽然当 $N\to\infty$ 时 $y \to (3/2)^-$，但截断导致尾项没有 $1/T_3$：
 $$f([1;2,N]) = 1 + \frac{1}{\frac{3}{2} + \frac{2N+1}{3N+1}} \xrightarrow{N\to\infty} 1 + \frac{1}{\frac{3}{2} + \frac{2}{3}} = \frac{19}{13} \approx 1.461538.$$
-因此任意靠近 $3/2^-$ 的低深度有理点都会向回跳到 $19/13$ 附近，**不满足收缩**；甚至 $y = 10/7 = [1;2,3] \in (4/3,3/2)$ 经过 3 步后 $f^3(10/7) \approx 1.50836 > 3/2$，会跳出左侧吸引盆。
+因此任意靠近 $3/2^-$ 的低深度有理点都会向回跳到 $19/13$ 附近，**不满足收缩**；甚至：
+- $y = 10/7 = [1;2,3] \in (4/3,3/2)$ 经过 3 步后 $f^3(10/7) \approx 1.50836 > 3/2$，跳出左侧吸引盆；
+- **$y = 77/53 = [1;2,4,1,4]$（深度 4）映射到 $f(77/53) = 130/87 = [1;2,43]$（深度从 4 跌落至 2！）**，且 $\operatorname{depth}(f^2(77/53)) = 4$，表明有理轨道的连分数深度并非单调增长（在 $q\le 250$ 的 19,023 个有理数中，共有 29 个满足 $\operatorname{depth}(f(r)) < \operatorname{depth}(r)$）。
 
-故要去掉定理 12 中“轨道保持无理”的前提，必须建立 $(1,2)$ 版条件 E：$f(X_1)\cap\mathbb Q = \varnothing$（或证明落入有理数后的轨道连分数深度必然发散），这与 $(3,4)$ 中的条件 E 属于同一独立开放问题。
+故要将推论 12.6 从“$(1,2)$ 除至多可数集外全部成立”进一步加强为“对 $(1,2)$ 内**每一个**无理数均成立”，必须排除这至多可数个可能中途落到有理数上的轨道（即 $(1,2)$ 版条件 E），这与 $(3,4)$ 中的条件 E 属于同一独立开放问题。
 
 ### 2. $(1,2)$ 版引理 E-loc　**PROVED**
 
