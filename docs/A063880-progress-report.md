@@ -1189,7 +1189,7 @@ The OEIS entry A063880 has a comment by A. Eldar (Aug 31 2024): primitive terms 
 part of Eldar's computation. Only the statement for integer values `R ≥ 3` (the sister
 equations `σ = c·σ*`) is new.
 
-## 24. Routes 2–6 (σ*-literature directions): results
+## 23. Routes 2–6 (σ*-literature directions): results
 
 **Route 5: sister equations for other divisor classes (complete, pure proof).**
 Let `σ**` be the bi-unitary divisor sum and `σ_∞` the infinitary divisor sum. Their values on
@@ -1248,7 +1248,7 @@ Take target `T = 2` (odd primes) and `F = {p^e, q^f}`.
 * If `e` and `f` are both even, then `W(F) = −2 < 1 + |S|`, which is impossible by Lemma C.
 * *Theorem.* If `f` is even and `1 + q^f < p^{13/2}/6`, there is no solution at infinity.
 
-*Proof.* We follow the `|F| = 1` argument (§23), keeping `q^f` exact and sending `p^e` to its
+*Proof.* We follow the `|F| = 1` argument (`A063880-F1-impossibility.md`), keeping `q^f` exact and sending `p^e` to its
 limit.
 1. *2-adic lower bound.* Lemma C gives `ν₂(e+1) = 3 + Σ_S ν₂(s−1)`, so `e+1 ≥ 2^{n+3}` for the
    crossing index `n ≤ |S|`.
