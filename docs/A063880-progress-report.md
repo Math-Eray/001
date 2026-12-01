@@ -1541,3 +1541,47 @@ Recall there are `∼ (ζ(3/2)/ζ(3)) x^{1/2}` powerful numbers `≤ x`.
   Unlike odd/unitary perfect numbers (where `n | σ(n)` or `n | σ*(n)`), `n` divides neither side of
   `σ(n) = 2σ*(n)`, so a true power saving requires controlling the global `ℓ ≡ 1 (mod 12)` bipartite
   absorption graph across all `k` components.
+
+## 29. Exact elimination of all `k = 3` even cores with `a ≤ 15` (all exponents `≥ 2`)
+
+Full details in `docs/A063880-k3-small-a-and-233.md`; exact zero-floating-point certifier in
+`scripts/a063880_k3_small_a.c` (compiled with `-O3 -Wall -Wextra -Werror -fopenmp -lgmp`).
+
+* **Tail-pinning exact certification:** For fixed `N = 2^{a+1} − 1` and `T = (N+3)/N`, any fixed
+  `(q₁, e₁, q₂, e₂)` with `P = r(q₁,e₁)r(q₂,e₂) < T` pins `q₃` to the **unique odd integer** in
+  `{⌊V/Δ⌋, ⌊V/Δ⌋ + 1}` (`U/V = T/P`, `Δ = U − V`), and resolves all `e₃ ≥ 2` in `O(1)` via the exact
+  identity `(q₃ V − (q₃ − 1)U) q₃^{e₃} = (q₃ − 1)U + V`. Recursive branch-and-bound on `(e₁, e₂)`
+  refines every infinite tail until `lo ≥ T` or `q₃^max − q₃^min ≤ 2`, resolving every prime candidate
+  `q₃` across all `(e₁, e₂, e₃) ∈ Z_{≥2}³` in exact GMP arithmetic.
+* **Result:** Self-tested on planted solutions and cross-checked on `a = 2, 3` against
+  `scripts/a063880_target.py`. All `a ∈ {2, ..., 12}` (`N ≤ 8191`) finish in **3.6 s**, `a ≤ 14` in
+  **23.7 s**, and `a = 15` (`N = 65,535`, 40.7M pairs, 324.3M `u128` nodes, 231,101 GMP fallbacks,
+  18.88M tail-pinned triples) in **84.7 s** on 2 cores, with **0 solutions**.
+* **Consequence:** Every `k = 3` even core satisfies **`a ≥ 16`** (`N ≥ 131,071`, `q_i ≥ 43,691`),
+  making the sharp constant `C₃^{sharp} = 7` of §27 **unconditional** for all `k = 3` even cores.
+
+## 30. Universal second-prime bound and cyclotomic prime-class obstructions for `(2, 3, 3)` and all `k = 3`
+
+Full proofs in `docs/A063880-k3-small-a-and-233.md`, audited by `scripts/a063880_verify_k3_algebraic.py`.
+
+1. **Universal second-prime bound (`q_mid < N(N + 3)`):** For every `k = 3` even core with `a ≥ 4`
+   (unconditional by §29), `3 q_i − N ≥ 2` when `e_i = 2` (since for odd `a ≥ 5`,
+   `N/3 = (2^m − 1)(2^m + 1)/3` is composite) and `3 q_i − N − 3 ≥ 2` when `e_i ≥ 3`. Hence
+   `|Q_{{i},∅,{j,k}}| ≥ 2 q_i^{d_i − 1}` and `min(q_j, q_k) < N(q_i + 1)` for every `i`, giving
+   **`q_mid < N(N + 3) ~ N²`** unconditionally and tightening `(2, 3, 3)` from `(N, N³, N^{9/2})`
+   to **`(N, N², N^{7/2})`**.
+2. **Mod-12 decoupling, 3-adic LTE, and barrier for `(2, 3, 3)`:** The exact reduced equation
+   `(2^{a+1}−1)(q₁²+q₁+1)((q₂²+1)/2)((q₃²+1)/2) = (2^a+1)((q₁²+1)/2)(q₂²−q₂+1)(q₃²−q₃+1)` only
+   involves `Φ₃, Φ₄, Φ₆`, forcing `(2^{a+1}−1)_{(11)} = (2^a+1)_{(11)} = 1`, exact 5- and 7-mod-12
+   decoupling, and (for odd `a`) `9 ∤ a` and `27 ∤ (a + 1)`. This eliminates **72 of 106 values
+   (67.9%)** of `a ∈ [15, 120]`, while Mersenne-prime values `a = p − 1` (`M_p ≡ 7 mod 12`,
+   `2^{p−1}+1` all `1 mod 4`) show that purely local/cyclotomic prime constraints on `a` cannot
+   eliminate `(2, 3, 3)` for every `a`.
+3. **First unconditional infinite families of `a` with zero `k = 3` even cores (all exponents):**
+   For `a ≥ 280`, every prime `ℓ > 13` with `ℓ ≢ 1 (mod 3, 4, 5, 7, 11, 13)` (12.89% of all primes:
+   `47, 59, 83, 107, 167, 179, ...`) is forbidden from dividing `(2^{a+1}−1)(2^a+1)` across **all
+   21** surviving `k = 3` patterns simultaneously. Hence no `k = 3` even core exists for any `a ≥ 280`
+   in `a ≡ 22 (mod 23)`, `a ≡ 29, 57 (mod 58)`, `a ≡ 41, 81 (mod 82)`, etc. (eliminating **565 of
+   1,721 = 32.8%** of `a ∈ [280, 2000]` using only `ℓ ≤ 50,000`, and **42.4%** for all 6 balanced
+   patterns via `ℓ = 23` etc.).
+

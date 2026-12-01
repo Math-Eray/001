@@ -400,17 +400,32 @@ unconditionally impossible (Theorem~\ref{thm:infF1}), only $|F|\ge2$ can
 intervene. Thus, for $N$ large (with explicit constants $N_0(k)=\lceil 36k^2(26/25)^{2k}\rceil$),
 the even branch of Conjecture~\ref{conj:a} reduces, uniformly in $k$, to two
 things: excluding $|F|\ge2$ solutions at infinity, and finitely many exponent
-patterns with primes of size $N^{O_k(1)}$. For $k=3$ and $a\ge280$
-($N\ge e^{195}$, sharp constant $C_3^{\mathrm{sharp}}=7$), an exact rational
+patterns with primes of size $N^{O_k(1)}$. For $k=3$, an exact
+zero-floating-point C+GMP tail-pinning certification
+(\texttt{scripts/a063880\_k3\_small\_a.c}) excludes every $a\in\{2,\dots,15\}$
+($N\le65{,}535$) across all exponents $e_1,e_2,e_3\ge2$, making $a\ge16$
+($N\ge131{,}071$) and the sharp constant $C_3^{\mathrm{sharp}}=7$
+unconditional; moreover every $k=3$ even core satisfies the universal
+second-prime bound $q_{\mathrm{mid}}<N(N+3)$ (shrinking $(2,3,3)$ to
+$(N,N^2,N^{7/2})$). For $a\ge280$ ($N\ge e^{195}$), an exact rational
 half-plane clipping certification (\texttt{scripts/a063880\_k3\_exact.py}, zero
 floating point, explicit margin $\varepsilon=1/100$, incorporating reduced
 coprime divisibility $B_i\mid N\prod_{j\neq i}A_j$, cross-divisibility
 $q_{i_2}\mid(K_{i_3}c_{i_3}-Q_{\{i_1\},\{i_3\},\{i_2\}})\ne0$, and
 mod-$q_i$ defect congruences) leaves at most $21$ patterns ($a\ge56$ leaves at
-most $27$; $a\ge28$ leaves at most $34$). For six of them,
-namely $(2,3,3)$, $(2,5,7)$, $(3,3,4)$, $(3,5,5)$, $(4,5,7)$ and $(4,7,9)$, no
-inequality of the above type is effective at the balanced point
-$x_1=x_2=x_3=1$. We have not been able to exclude these six balanced patterns.
+most $27$; $a\ge28$ leaves at most $34$). Combining this with cyclotomic
+prime-class obstructions (\texttt{docs/A063880-k3-small-a-and-233.md}), no
+$k=3$ even core exists for any $a\ge280$ such that $(2^{a+1}-1)(2^a+1)$ is
+divisible by a prime $\ell>13$ with $\ell\not\equiv1\pmod{3,4,5,7,11,13}$
+(density $12.89\%$: $\ell=47,59,83,107,167,\dots$, eliminating infinite
+progressions such as $a\equiv22\pmod{23}$ and $a\equiv29,57\pmod{58}$, or
+$32.8\%$ of $a\in[280,2000]$ using $\ell\le50{,}000$). For six balanced
+patterns, namely $(2,3,3)$, $(2,5,7)$, $(3,3,4)$, $(3,5,5)$, $(4,5,7)$ and
+$(4,7,9)$, no scale/defect inequality is effective at $x_1=x_2=x_3=1$; for
+$(2,3,3)$, mod-$12$ decoupling ($(2^{a+1}-1)_{(11)}=(2^a+1)_{(11)}=1$) and
+$3$-adic LTE ($9\nmid a, 27\nmid a+1$ for odd $a$) eliminate $67.9\%$ of
+$a\in[15,120]$, while Mersenne-prime values $a=p-1$ show that purely local or
+cyclotomic prime obstructions on $a$ cannot settle $(2,3,3)$ for all $a$.
 \end{remark}
 
 \section{Solutions at infinity}\label{sec:inf}
@@ -678,8 +693,10 @@ All of them depend only on the standard axioms \texttt{propext},
 \texttt{Classical.choice} and \texttt{Quot.sound}, and use neither
 \texttt{sorry} nor \texttt{native\_decide}. The computations behind
 Theorem~\ref{thm:1e16} (\texttt{scripts/a063880\_powerful\_survey\_fast.c},
-exact $128$-bit integer arithmetic), the $k=3$ certification
-(\texttt{scripts/a063880\_k3\_exact.py}, exact \texttt{Fraction} arithmetic),
+exact $128$-bit integer arithmetic), the $k=3$ certifications
+(\texttt{scripts/a063880\_k3\_exact.py} in exact \texttt{Fraction} arithmetic,
+\texttt{scripts/a063880\_k3\_small\_a.c} in exact $128$-bit/GMP arithmetic, and
+\texttt{scripts/a063880\_verify\_k3\_algebraic.py}),
 the Route~3 sparsity lemma audit (\texttt{scripts/a063880\_verify\_sparsity.py}),
 Theorem~\ref{thm:c3}, the spoof search and the checks for Theorem~\ref{thm:cyc}
 use exact integer or rational arithmetic. Code and data:
