@@ -56,7 +56,7 @@ AI-assisted work on math conjectures: Lean 4 formal verification and public writ
 
 **一句话**：猜想本身**仍开放**。已证明：它等价于"比值 σ/σ* = 2 的核心（n 的 powerful 部分）只有 108"；至多 3 个素数的核心确实只有 108；反例的核心必须大于 10^26（含所有整数比 R ≥ 2，超越 A. Eldar 2024 在 OEIS 上对 R = 2 的 10^18 下界）。
 
-论文初稿（英文，JIS 格式）：[A063880-en.pdf](results/oeis-a063880/paper/A063880-en.pdf) · 报告：[诚实版总结](docs/A063880-summary.md) · [中文 PDF 报告](docs/report/A063880_report_zh.pdf) · [进度报告（§1–§26）](docs/A063880-progress-report.md) · [总览](docs/A063880-status.md)
+论文初稿（英文，JIS 格式）：[A063880-en.pdf](results/oeis-a063880/paper/A063880-en.pdf) · 报告：[诚实版总结](docs/A063880-summary.md) · [中文 PDF 报告](docs/report/A063880_report_zh.pdf) · [进度报告（§1–§28）](docs/A063880-progress-report.md) · [总览](docs/A063880-status.md)
 
 ### 已证明的结论
 
@@ -71,6 +71,7 @@ AI-assisted work on math conjectures: Lean 4 formal verification and public writ
 | 偶核心结构定理（所有 k）：素数大小有界 ⇒ 指数有界；k = 3 时大小也有界（已给出显式常数 N₀(k) = ⌈36 k² (26/25)^(2k)⌉ 与 X_k，[证明](docs/A063880-explicit-structure.md) · [审计](scripts/a063880_verify_structure.py)） | ✅ 纸面证明 |
 | 无穷远解 \|F\| = 1 的吸收定理：(1+p^e)/(p+1) 无平方因子、素因子全在 S 中，且 τ(e) ≤ v₂(e+1) − 1 | ✅ 纸面证明 |
 | **无穷远解 \|F\| = 1 的完全不可能定理**（T = 2、3、100/91 以及任意奇数 N ≥ 7 的 (N+3)/N；`prod_lemma_sharp` + `no_inf_F1_target*`，无 `sorry`，[Lean 4](MathProof/A063880InfF1.lean) · [证明](docs/A063880-F1-impossibility.md)） | ✅ Lean |
+| **全 k 无条件稀疏性定理（Route 3）**：对任意整数 R = σ/σ* ≥ 2，核心计数满足 `E(x) ≤ x^{1/2} exp(−(1/√2 − o(1))√(log x log log x))`（初等单调性给出 1/2，模 12 解耦 + 2 维 Selberg 筛提升至 1/√2，[证明](docs/A063880-sparsity.md) · [审计](scripts/a063880_verify_sparsity.py)） | ✅ 纸面证明 |
 
 ### 证明中含有限精确计算的结论
 
@@ -81,7 +82,7 @@ AI-assisted work on math conjectures: Lean 4 formal verification and public writ
 | 100/91 分支至少 5 个素数（任意指数） | 🔢 |
 | 无穷远解：目标 2 时 ≤ 5 个分量无解，目标 100/91 时 ≤ 4 个分量无解 | 🔢 |
 | **统一猜想（σ/σ* 为整数 ⟹ 取 1 或 2）对至多 3 个素数的核心成立**；特别地 σ = 3σ* 在此范围无解（[sister_c3](scripts/sister_c3_three_primes.py)） | 🔢 纸面化简 + 同余筛 + 有限检验 |
-| **k = 3、N ≥ e^301（a ≥ 434）时只剩 27 种指数组合（其中 6 种平衡组合）**：纯有理数 `Fraction` 精确 2D 半平面切割 + 互素整除性认证（零浮点误差，显式余量 ε = 1/100，[k3_exact.py](scripts/a063880_k3_exact.py)） | 🔢 精确有理认证 |
+| **k = 3、a ≥ 280（N ≥ e^195）时至多剩 21 种指数组合（其中 6 种平衡组合）**：交叉整除 + 模 q_i 缺陷同余 + 纯有理数 `Fraction` 精确 2D 半平面切割（零浮点误差，锐利常数 C₃^sharp = 7，ε = 1/100；a ≥ 56 至多 27 种，a ≥ 28 至多 34 种，[k3_exact.py](scripts/a063880_k3_exact.py)） | 🔢 精确有理认证 |
 
 ### 未解决
 

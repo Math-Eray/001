@@ -1482,3 +1482,62 @@ linear laws on residue-class counts. Each is satisfied by configurations of any 
 * Rigorous: the absorption lemma, the general `ℓ`-adic balance, and the counting laws
   `A₁ = C₂` and `C₁ = A₂ + 1` for the zero-drift family.
 * Negative but precise: carrier-count lower bounds cannot come from counting alone.
+
+## 27. Tightening `k = 3` even cores: cross-divisibility, mod-`q_i` congruences, and `592 → 21` (`a ≥ 280`)
+
+We strengthen the exact rational `k = 3` polytope certification (`scripts/a063880_k3_exact.py`) in
+two ways (full details in `docs/A063880-explicit-structure.md`):
+
+1. **Cross-divisibility theorem (rigorous).** For every permutation `(i₁, i₂, i₃)` of `{1, 2, 3}`,
+   write `K_{i₃} = N A_{i₁} A_{i₂} / B_{i₃} = (N+3) B_{i₁} B_{i₂} / A_{i₃} ∈ Z_{>0}` and
+   `c_{i₃} = q_{i₃} B_{i₃} − (q_{i₃}−1) A_{i₃} ∈ {1, q_{i₃}+1}`. Then
+   `B_{i₂} Q_{{i₁},{i₃},{i₂}} + q_{i₃} N A_{i₁}(A_{i₂} − B_{i₂}) = K_{i₃} c_{i₃}`.
+   Since `B_{i₂} ≡ 1 (mod q_{i₂})` and `q_{i₂} | (A_{i₂} − B_{i₂})`, we obtain
+   **`q_{i₂} | (K_{i₃} c_{i₃} − Q_{{i₁},{i₃},{i₂}}) ≠ 0`** unconditionally (equality would force
+   `(B_{i₂}−1) K_{i₃} c_{i₃} + q_{i₃} N A_{i₁}(A_{i₂} − B_{i₂}) = 0`, a sum of positive integers).
+2. **Mod-`q_i` defect congruence theorem (rigorous).** For any partition `(F, S, L)` and `i ∈ F`,
+   `A_i ≡ B_i ≡ 1 (mod q_i)` gives `q_i | (Q_{F,S,L} − Q_{F∖{i},S,L∪{i}})`. This difference is
+   unconditionally nonzero in three families:
+   * `L = ∅, F ≠ ∅, S ≠ ∅` (equality forces `1 + (A_i−B_i)/(A_i(B_i−1)) = ∏_S (1+α_s)^{-1}`,
+     impossible since LHS `> 1 >` RHS);
+   * `|F|=|S|=|L|=1` with `e_i ≡ 3 (mod 4)` (parity: `Q_{{i},{s},{ℓ}}` is even while
+     `Q_{∅,{s},{i,ℓ}}` is odd);
+   * `|F|=|S|=|L|=1` with even `e_i ≥ 4` (equality forces `q_i^{e_i−1} | N`, contradicting
+     `q_i ≥ N/3` for all `N ≥ 7`).
+3. **Sharp explicit threshold `a ≥ 280`.** For all `a ≥ 13` (`N ≥ 16383`, `q_i ≥ 5461`), every
+   prefactor above is `< 6.01 < C₃^{sharp} := 7`, giving `ε < 1/100` for all **`a ≥ 280`**
+   (down from `a ≥ 434`). Running `scripts/a063880_k3_exact.py` in pure `Fraction` arithmetic
+   excludes **571 of 592** patterns (eliminating `(2,2,15)`, `(2,6,15)`, `(2,7,13)`, `(2,7,17)`,
+   `(2,8,15)`, `(2,11,11)` beyond the previous 27), leaving **at most 21** surviving patterns
+   (with the same **6 balanced** patterns at `(1, 1, 1)`). At coarser margins: `a ≥ 56` (`ε = 1/20`)
+   leaves at most 27 patterns, and `a ≥ 28` (`ε = 1/10`) leaves at most 34 patterns.
+
+## 28. Route 3 (unconditional, all `k`): sub-exponential sparsity of exceptional cores
+
+Full proof in `docs/A063880-sparsity.md`, audited by `scripts/a063880_verify_sparsity.py`.
+
+Let `E(x) = #{n ≤ x : n powerful, R(n) = σ(n)/σ*(n) ∈ Z_{≥2}}` count all powerful cores up to `x`
+with any integer ratio `≥ 2` (covering both A063880 and the unified conjecture uniformly in `k`).
+Recall there are `∼ (ζ(3/2)/ζ(3)) x^{1/2}` powerful numbers `≤ x`.
+
+* **Theorem 1 (elementary, self-contained).**
+  `E(x) ≤ x^{1/2} exp(−(1/2 − o(1)) √(log x log log x))`.
+  *Mechanism:* For fixed `e ≥ 2`, `q ↦ r(q,e)` is strictly decreasing (via the exact derivative
+  identity `(1+t^e)^2 f_e'(t) = Σ_{k=1}^{e−1} k t^{k−1}(1 − t^{2(e−k)}) > 0`). Hence removing the
+  largest prime power `q^e > y` determines `q` uniquely from `(n/q^e, c, e)` (`c ≪ log log x`),
+  leaving `≪ (x/y)^{1/2} log x log log x` cores; the remaining cores are `y^{1/2}`-smooth powerful
+  numbers. Balancing at `y = exp(√(log x log log x))` gives exponent `1/2`.
+* **Theorem 2 (mod-12 decoupling + dimension-2 Selberg sieve upgrade).**
+  `E(x) ≤ x^{1/2} exp(−(1/√2 − o(1)) √(log x log log x))`.
+  *Mechanism:* Decompose `n = u² m` (`u` odd squarefree, `m` cubefull on odd primes). By quadratic
+  reciprocity, `D₅(u) = ∏_{p|u} (p²+1)_{(5)} | σ(m)` and `D₇(u) = ∏_{p|u} (p²+p+1)_{(7)} | c σ*(m)`.
+  A dimension-2 Selberg sieve (with Hensel root count `2^{ω(A)+ω(B)}`) bounds the weighted prime
+  sum `Σ_{p≤z} p^θ / (p (A_p B_p)^σ) ≪ 1 + z^{θ/2} + z^θ/(θ (log z)²)` uniformly for `σ = 1/24`.
+  Inside the sum over `m ≤ z⁶`, the factor `m^{−1/2 + θ/2 + 2σ}` summed over cubefull-odd `m` has
+  exponent `−13/12 + o(1) < −1` and converges to `O(1)`. Balancing at `z = exp((1/√2)√(log x log log x))`
+  boosts the exponent by `√2×`.
+* **Why `O(x^{1/2 − δ})` remains open.** For fixed `k` and `z = x^{1/(2k)}`, products of `k` primes
+  `p_i ∈ [z/2, z]` with `(p_i²+1)_{(5)} = (p_i²+p_i+1)_{(7)} = 1` still number `≍ x^{1/2}/(log x)^{2k}`.
+  Unlike odd/unitary perfect numbers (where `n | σ(n)` or `n | σ*(n)`), `n` divides neither side of
+  `σ(n) = 2σ*(n)`, so a true power saving requires controlling the global `ℓ ≡ 1 (mod 12)` bipartite
+  absorption graph across all `k` components.

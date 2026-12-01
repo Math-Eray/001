@@ -439,7 +439,7 @@ $k\ge3$ 时，还缺一个在锥面上有界、并且在所有解上取整数值
 \end{theorem}
 
 \begin{theorem}[$k=3$ 的有限化与精确有理认证]\tagC\
-对 $N\ge e^{301}$（即 $a\ge434$），结合互素约化整除性 $B_i\mid N\prod_{j\neq i}A_j$ 与无条件 $|F|=1$ 非零性，纯有理数 \texttt{Fraction} 半平面切割认证（显式余量 $\varepsilon=1/100$，零浮点误差）表明偶数三奇素数核心的指数组合至多剩 $27$ 种（其中 $(3,3,12)$ 被彻底排除）。其中 $6$ 种在平衡点 $x=(1,1,1)$ 存活：\[(2,3,3),\ (2,5,7),\ (3,3,4),\ (3,5,5),\ (4,5,7),\ (4,7,9).\]（$(3,3,6)$ 在平衡点被整除条件 $6\le 1+2+2=5$ 排除，仅在非平衡点存活。）在这 $6$ 种平衡模式上，Runge 型方法、整除、局部同余和素因子形状都已用尽。
+对 $a\ge280$（即 $N\ge e^{195}$，锐利常数 $C_3^{\mathrm{sharp}}=7$），结合互素约化整除性 $B_i\mid N\prod_{j\neq i}A_j$、无条件 $|F|=1$ 非零性、交叉整除定理与模 $q_i$ 缺陷同余定理，纯有理数 \texttt{Fraction} 半平面切割认证（显式余量 $\varepsilon=1/100$，零浮点误差）表明偶数三奇素数核心的指数组合至多剩 $21$ 种（$a\ge56$ 时至多 $27$ 种，$a\ge28$ 时至多 $34$ 种）。其中 $6$ 种在平衡点 $x=(1,1,1)$ 存活：\[(2,3,3),\ (2,5,7),\ (3,3,4),\ (3,5,5),\ (4,5,7),\ (4,7,9).\]在这 $6$ 种平衡模式上，Runge 型方法、整除、局部同余和素因子形状都已用尽。
 \end{theorem}
 
 \subsection{精确计算下界：$10^{26}$}
@@ -474,6 +474,13 @@ $c=3$ 的同余筛中，唯一筛不掉的剩余类正是 $(a,b)=(2,3)$，即 10
 对目标 $T=2$、$T=3$、$T=100/91$ 以及任意奇数 $N\ge7$ 的 $T=(N+3)/N$，均不存在 $|F|=1$ 的无穷远解（\texttt{MathProof/A063880InfF1.lean}，无 \texttt{sorry}，纯 $\mathbb{Q}$ 形式化）。因此无穷远解的开放部分仅剩 $|F|\ge2$（且集中权重区域已在进度报告 §24 对所有 $|F|$ 一致排除）。
 \end{theorem}
 
+\subsection{全 $k$ 无条件稀疏性定理（Route 3）}
+\begin{theorem}\tagP\
+记 $E(x)=\#\{n\le x : n\text{ 为 powerful 数且 }\sigma(n)/\sigma^*(n)\in\mathbb{Z}_{\ge2}\}$。则对任意 $k$ 一致有
+\[ E(x) \le x^{1/2}\exp\!\Bigl(-\bigl(\tfrac{1}{\sqrt{2}}-o(1)\bigr)\sqrt{\log x\log\log x}\Bigr). \]
+其中仅利用 $q\mapsto r(q,e)$ 严格单调性与光滑 powerful 数计数即可得到指数 $1/2$；进一步结合模 12 解耦（$D_5(u)\mid\sigma(m)$ 与 $D_7(u)\mid c\sigma^*(m)$）与 2 维 Selberg 筛可将指数提升 $\sqrt{2}$ 倍至 $1/\sqrt{2}$（详见 \texttt{docs/A063880-sparsity.md}）。
+\end{theorem}
+
 %=====================================================================
 \section{还差什么}
 
@@ -483,12 +490,12 @@ $c=3$ 的同余筛中，唯一筛不掉的剩余类正是 $(a,b)=(2,3)$，即 10
 缺口 & 卡在哪里 & 形式上相似的已知问题（仅类比） \\ \midrule
 2a：对所有 $k$ 排除无穷远解（$|F|\ge2$） & $|F|=1$ 已在 Lean 中彻底排除，集中权重区域也已对所有 $|F|$ 排除；剩余的是分散权重、有界指数区域 & Lehmer 欧拉函数问题、奇完全数型方程 \\
 2b：偶核心 & 结构定理已把它化为两部分：$|F|\ge2$ 偶数无穷远解（与 2a 同型），以及 $k=3$ 中 $6$ 种平衡指数组合 & 曲面与高维簇上的整数点；奇完全数型问题 \\
-给 $k$ 定上界 & 需要随底数增长的本原素因子下界，才能形成 Graham 链 & 奇完全数、酉完全数、Ligh–Wall 猜想 \\
+给 $k$ 定上界 & 虽已对全 $k$ 证明次指数稀疏性，但幂次节省与有限性仍需处理 $\ell\equiv1\pmod{12}$ 全局吸收图 & 奇完全数、酉完全数、Ligh–Wall 猜想 \\
 工程 & 定理 \ref{thm:odd6}、\ref{thm:b3} 的 Lean 证书（约 $10^6$ 个节点，规则不允许 native\_decide） & — \\ \bottomrule
 \end{tabular}
 \end{center}
 
-\paragraph{结论。}猜想在小核心范围内成立，并且已形式化验证；反例的核心必须大于 $10^{26}$；推广后的统一猜想对至多 3 个素数的核心已经证明；$|F|=1$ 无穷远解已在 Lean 4 中彻底排除。剩余难点收敛为两类：$|F|\ge2$ 的分散权重无穷远解，以及平衡指数组合（如 $k=3$ 的 $6$ 种模式）。这些缺口与若干已知开放问题形式相似，但我们\textbf{没有}证明它们之间存在任何等价或互推关系。
+\paragraph{结论。}猜想在小核心范围内成立，并且已形式化验证；反例的核心必须大于 $10^{26}$；推广后的统一猜想对至多 3 个素数的核心已经证明；$|F|=1$ 无穷远解已在 Lean 4 中彻底排除；且对所有 $k$ 一致证明了例外核心的次指数零密度稀疏性。剩余难点收敛为两类：$|F|\ge2$ 的分散权重无穷远解，以及平衡指数组合（如 $k=3$ 的 $6$ 种模式）。这些缺口与若干已知开放问题形式相似，但我们\textbf{没有}证明它们之间存在任何等价或互推关系。
 
 \appendix
 \section{文件索引}
@@ -508,15 +515,16 @@ $c=3$ 的同余筛中，唯一筛不掉的剩余类正是 $(a,b)=(2,3)$，即 10
 \item \texttt{a063880\_spoof\_dfs.py}：伪解
 \item \texttt{a063880\_local\_obstruction.py}：局部障碍
 \item \texttt{a063880\_degeneracy.py}：部分退化
-\item \texttt{a063880\_k3\_exact.py}：$k=3$ 的纯有理数精确 27/6 模式认证
+\item \texttt{a063880\_k3\_exact.py}：$k=3$ 的纯有理数精确 21/6 模式认证
 \item \texttt{a063880\_powerful\_survey\_fast.c}：$10^{26}$ 精确剪枝穷举下界
+\item \texttt{a063880\_verify\_sparsity.py}：Route 3 全 $k$ 稀疏性引理审计
 \item \texttt{sister\_c3\_three\_primes.py}：定理 \ref{thm:unified3}
 \end{itemize}
 \textbf{文档}（位于 \texttt{docs/}）
 \begin{itemize}
 \item \texttt{A063880.md}、\texttt{A063880-progress-report.md}
 \item \texttt{A063880-status.md}、\texttt{A063880-summary.md}、\texttt{A063880-literature.md}
-\item \texttt{A063880-explicit-structure.md}、\texttt{A063880-F1-impossibility.md}、\texttt{A063880-counterexample-heuristic.md}
+\item \texttt{A063880-explicit-structure.md}、\texttt{A063880-F1-impossibility.md}、\texttt{A063880-sparsity.md}、\texttt{A063880-counterexample-heuristic.md}
 \end{itemize}
 
 \end{document}

@@ -22,10 +22,11 @@ Equivalent forms (Lean):
 | M4 | Radical bound: `core < (2·rad)^{2^{2k−1}}`, for every member | paper proof (Nielsen's Lemma 1) |
 | M5 | Even core `2^a q^b s^c` impossible for **every** `a`: the first unconditional result in the degenerate direction | **Lean** (`not_core_even_three_prime`) |
 | M6 | **Structure theorem for even cores, all `k`** ([`A063880-explicit-structure.md`](A063880-explicit-structure.md)). Explicit `N₀(k) = ⌈36 k² (26/25)^(2k)⌉` (`N₀(3) = 410, N₀(4) = 789`): (A) bounded sizes force explicit exponent bounds unconditionally; (B) primes are `≤ N^{X_k}` unless an *even solution at infinity with `|F| ≥ 2`* occurs (`k = 3` unconditional). | explicit paper proof + audit (`a063880_verify_structure.py`); non-vanishing tools T1–T3 and `|F|=1` in **Lean** |
-| M7 | `k = 3`, `N ≥ e^301` (`a ≥ 434`): **at most 27 exponent patterns survive, 6 of them balanced** (`(2,3,3), (2,5,7), (3,3,4), (3,5,5), (4,5,7), (4,7,9)`) | **exact rational `Fraction` proof** (`a063880_k3_exact.py`, zero floating point, explicit margin `ε = 1/100`) |
+| M7 | `k = 3`, `a ≥ 280` (`N ≥ e^195`): **at most 21 exponent patterns survive, 6 of them balanced** (`(2,3,3), (2,5,7), (3,3,4), (3,5,5), (4,5,7), (4,7,9)`); `a ≥ 56` leaves `≤ 27`, `a ≥ 28` leaves `≤ 34` | **exact rational `Fraction` proof** (`a063880_k3_exact.py`, zero floating point, cross-divisibility + mod-`q_i` defect congruences, `C₃^sharp = 7`) |
 | M8 | **Every counterexample has a core `> 10^26`.** Every powerful `n ≤ 10^26` with integer `σ/σ* ≥ 2` is `108` (surpassing A. Eldar's `10^18` bound for `R = 2`, OEIS 2024, and covering all `R ≥ 3`). | exact 128-bit C computation (`a063880_powerful_survey_fast.c`, 13.6 s on 8 cores) |
 | M9 | **Unified conjecture** (`σ/σ*` integer ⇒ it is 1 or 2) **holds for every core with `≤ 3` primes**. In particular `σ = 3σ*` has no such solution. | paper proof + congruence sieve + finite box (`sister_c3_three_primes.py`) |
 | M10 | **Complete impossibility of `|F| = 1` solutions at infinity** for `T = 2, 3, 100/91`, and `(N+3)/N` (all odd `N ≥ 7`), via `prod_lemma_sharp` (pure `ℚ`, no `Real.log`) | **Lean 4** (`MathProof/A063880InfF1.lean`), zero `sorry`, standard axioms |
+| M11 | **Unconditional full-`k` sparsity (Route 3):** `#{powerful n ≤ x : σ(n)/σ*(n) ∈ ℤ_{≥2}} ≤ x^{1/2} exp(−(1/√2 − o(1))√(log x log log x))` (elementary `1/2` + mod-12 Selberg sieve `1/√2` upgrade) | paper proof (`docs/A063880-sparsity.md`) + audit (`scripts/a063880_verify_sparsity.py`) |
 
 ## Smaller results and tools
 
