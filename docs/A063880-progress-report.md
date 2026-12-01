@@ -1188,3 +1188,92 @@ The OEIS entry A063880 has a comment by A. Eldar (Aug 31 2024): primitive terms 
 `10^6` (OEIS)", was wrong. For `R = 2`, our `10^16` survey is an independent re-confirmation of
 part of Eldar's computation. Only the statement for integer values `R ≥ 3` (the sister
 equations `σ = c·σ*`) is new.
+
+## 24. Routes 2–6 (σ*-literature directions): results
+
+**Route 5: sister equations for other divisor classes (complete, pure proof).**
+Let `σ**` be the bi-unitary divisor sum and `σ_∞` the infinitary divisor sum. Their values on
+prime powers are:
+* `σ**(p^e) = σ(p^e)` for odd `e`, and `σ**(p^e) = σ(p^e) − p^{e/2}` for even `e`;
+* `σ_∞(p^e) = ∏_{i ∈ bits(e)} (1 + p^{2^i})`.
+
+*Theorem.* For every `n`, `ν₂(σ(n)/σ**(n)) ≤ 0` and `ν₂(σ(n)/σ_∞(n)) ≤ 0`. Hence neither ratio is
+ever an even integer. In particular `σ(n) = 2σ**(n)` and `σ(n) = 2σ_∞(n)` have **no solutions**.
+
+*Proof.* Work prime by prime.
+* `p = 2`: all the factors involved are odd.
+* Odd `p`, bi-unitary: for odd `e` the factor is 1. For even `e`, `σ(p^e)` is odd and
+  `σ(p^e) − p^{e/2}` is even, so the valuation is negative.
+* Odd `p`, infinitary: `ν₂(1+p) = ν₂(p+1)` and `ν₂(1+p^{2^i}) = 1` for `i ≥ 1`. So:
+  * for odd `e` the valuation is `ν₂(e+1) − popcount(e) ≤ 0`, because the trailing ones of `e`
+    are among its 1-bits;
+  * for even `e` it is `−popcount(e) < 0`. ∎
+
+Numerically, `n ≤ 10^6` gives no positive valuation and no integer ratio `≥ 2`
+(`scripts/sister_divisor_classes.py`).
+
+**Meaning.** Among the classical divisor classes, the unitary one is the **only** one for which a
+prime power can contribute a *positive* 2-adic valuation to `σ/σ_class`. That happens for
+`ν₂(r(p,e)) = ν₂(e+1) − 1 > 0`, i.e. `e ≡ 3 (mod 4)`. This is exactly why `σ = 2σ*` has solutions
+(`108` uses `3³`) while its bi-unitary and infinitary siblings have none. It also isolates what
+is special about the unitary problem.
+
+**Route 2: the non-unitary viewpoint (Ligh–Wall, Hagis) is subsumed.**
+`σ(n) = 2σ*(n)` is equivalent to `σ#(n) = σ*(n)`, where `σ# = σ − σ*` is the non-unitary divisor
+sum. Hagis characterised when `σ#(n)` is odd (`n = 2^a M²`). For `n` not a power of 2, `σ*(n)` is
+even, so this parity information is implied by our exact 2-adic identity (Theorem 2.3 of the
+paper), which determines `ν₂(σ(n)) − ν₂(σ*(n))` completely. Nothing new arises here. We record it
+so that the route is closed.
+
+**Route 6: polynomial analogue (no new solutions in range; an `x`-adic identity).**
+In `F_q[x]` both `σ(P^e)` and `σ*(P^e) = 1 + P^e` are monic of the same degree. So
+`σ(A) = c·σ*(A)` forces `c = 1`: the analogue of A063880 itself is empty, and the meaningful
+analogue is "`σ(A) = σ*(A)` implies `A` squarefree".
+* Exhaustive check over `F₂` (`scripts/poly_F2_sigma_usigma.py`): no non-squarefree solution
+  * with irreducibles of degree `≤ 6`, exponents `≤ 8` and `≤ 3` components, or
+  * with degree `≤ 4`, exponents `≤ 7` and `≤ 4` components.
+* Over `F₂`, the analogue of the 2-adic identity is an `x`-adic identity. Write
+  `t_P = v_x(1+P)` and use the characteristic-2 identity `1 + P^{2^s m} = (1 + P^m)^{2^s}`. Then a
+  solution must satisfy
+
+  `Σ_{e odd} t_P (2^{ν₂(e+1)} − 2) = Σ_{e even} t_P 2^{ν₂(e)}`,
+
+  and the same holds at `x + 1`.
+* This is the same "budget" structure as Lemma C. So the polynomial problem is a genuine model of
+  the integer one, and possibly a fully solvable one. It is a candidate for a separate short
+  note.
+
+**Route 4: `|F| = 2` solutions at infinity (new partial theorem, pure proof).**
+Take target `T = 2` (odd primes) and `F = {p^e, q^f}`.
+* If `e` and `f` are both even, then `W(F) = −2 < 1 + |S|`, which is impossible by Lemma C.
+* *Theorem.* If `f` is even and `1 + q^f < p^{13/2}/6`, there is no solution at infinity.
+
+*Proof.* We follow the `|F| = 1` argument (§23), keeping `q^f` exact and sending `p^e` to its
+limit.
+1. *2-adic lower bound.* Lemma C gives `ν₂(e+1) = 3 + Σ_S ν₂(s−1)`, so `e+1 ≥ 2^{n+3}` for the
+   crossing index `n ≤ |S|`.
+2. *Setup.* Put `b = 2(p−1)(1+q^f)` and `a = pσ(q^f)`. Then `a` is odd because `f` is even, so
+   every `D_k = bΦ_k − aK_k` is odd and hence non-zero. This replaces the separate
+   non-degeneracy argument.
+3. *Positivity.* `D₀ = b − a > 0`, because `r(q,f) < 2(p−1)/p` (check `p = 3` and `p ≥ 5`
+   separately).
+4. *Upper bound.* The sharp tail-product lemma with `B = b` and `c₀ ≥ 1/(a+1)` gives
+   `p^{e+1} − 1 < (p+1)(13p²(1+q^f)²)^{2^{n−1}}`.
+5. *Contradiction.* By step 1, `p^{e+1} − 1 ≥ p^{16·2^{n−1}} − 1`. This is larger than the bound
+   in step 4 whenever `26(1+q^f)² < p^{13}`. ∎
+
+What remains for `|F| = 2`:
+* `(odd, even)` with `q^f ≳ p^{6.5}`;
+* `(odd, odd)`. Here `a` is even, so parity no longer gives non-degeneracy and a `p`-adic
+  substitute is needed.
+
+**Route 3: sparsity of exceptional cores (plan; no theorem yet).**
+Goal: `#{exceptional cores ≤ x} = O(x^{1/2 − δ})`.
+* A one-step argument does not suffice. It uses the largest squared prime `p` (`p²+1` needs a
+  large primitive factor absorbed by `σ` of a smaller component), and it gives no power saving:
+  powerful numbers whose primes are all `≤ x^{1/4}` already form a positive proportion of
+  `√x`.
+* A saving needs the full closure condition. Every primitive prime of every `1 + p^e` must be
+  absorbed, which is a Pratt-tree condition. It must then be counted with a Ford-type
+  "downward-closed prime set" bound, as in the 2026 Subbarao–Warren bounded-box paper. This is
+  the next substantial project. It is the right tool for a uniform-in-`k` theorem.
