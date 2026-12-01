@@ -30,4 +30,4 @@
 | [verify_rigorous.py](verify_rigorous.py) | 引理 C 的严格区间算术复核 |
 | [chain_rigorous.py](chain_rigorous.py) | 定理 A1 的严格计算（约 3 秒） |
 | [paper/](paper/) | 论文：英文 `A228993-en.pdf`、中文 `A228993-zh.pdf` |
-| [app_spec.txt](app_spec.txt)、[run.sh](run.sh)、[ROADMAP.md](ROADMAP.md) | 自动 harness 的工作文件（`run.sh` 按 ROADMAP 选择任务） |
+| [app_spec.txt](app_spec.txt)、[run.sh](run.sh)、[ROADMAP2.md](ROADMAP2.md)、[ROADMAP.md](ROADMAP.md) | 自动 harness 的工作文件。第二阶段按 ROADMAP2 选择任务（`ROUTE=R3 ./run.sh 3`）；ROADMAP 是已结项的第一阶段 |
