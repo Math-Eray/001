@@ -1,0 +1,449 @@
+\documentclass[11pt]{ctexart}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注记}
+
+\emergencystretch=3em
+\sloppy
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\FNP}{\mathcal{F}_{\mathrm{NP}}}
+\newcommand{\FIQ}{\mathcal{F}_{\mathrm{IQ}}}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+
+\title{高斯复合、二元二次型与 Erd\H{o}s--Straus 猜想的\\
+免分解高阶 Type~I 参数族}
+\author{Eric Zuo\\
+滑铁卢大学\\
+\texttt{ezuo@uwaterloo.ca}}
+\date{2026年12月}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Erd\H{o}s--Straus 猜想断言：对任意整数 $n \ge 2$，分数 $4/n$ 都可表示为三个正整数的单位分数之和
+$4/n = 1/x + 1/y + 1/z$，其核心未解情形集中于满足 $p \equiv 1 \pmod{24}$ 且落入
+Mordell 模 $840$ 六个二次剩余类的素数。在素数的 Elsholtz--Tao 二分法中，Type~I 解要求对
+$4B^2D + 1 = F E$ 作因子分解（$F \equiv 3 \pmod 4$，$4BD \mid p + F$）。其中 $B = 1$
+切片可平凡参数化为三次曲面 $n = 4C(4xy - x - y) - (4x - 1)$（Bello-Hern\'andez--Benito--Fern\'andez~2012/2026；Ghermoul~2025）；而当 $B \ge 2$ 时，如何不经质因数分解显式构造 $4B^2D + 1$ 的因子长期构成障碍（如 Dahan~2026 所指出）。
+
+本文利用判别式为 $-4D$（$D = rt - k^2 > 0$）的一对共轭正定二元二次型
+$Q(x,y) = rx^2 + 2kxy + ty^2$ 与 $\overline{Q}(u,v) = ru^2 - 2kuv + tv^2$ 的高斯复合恒等式解决了这一瓶颈。将其特化到非主型二次型，我们得到适用于任意 $B \ge 1$ 的显式 $B$-提升多项式族
+$\FNP(B,k,\varepsilon,t,C)$：其 $B = 1$ 切片精确退化为经典三次曲面，而 $B = 2$ 切片
+\[
+P_2(k,t,C) = 8C\bigl((4k-1)t - k^2\bigr) - (4k-1)
+\qquad \bigl(k, C \ge 1,\; (4k-1)t > k^2\bigr)
+\]
+是 $B \ge 2$ 中唯一覆盖全部 $1 \pmod 4$ 剩余类的三次族，并包含完全无不等式约束的 $1 \pmod 8$ 子族
+$P_2^+(m,s,C) = 8C(4m^2 - m + (8m-1)s) - (8m-1)$（$m \ge 1, s \ge 0, C \ge 1$）。
+本文证明五项主要定理：（1）带分母自动正性的高斯复合 Type~I 主定理；（2）显式多项式族
+$\FNP, P_2, P_2^+$ 与偶-$D$ 主型虚二次族 $\FIQ$，并证明 $P_2$ 严格不包含于 $B=1$ 曲面
+（$n = 2929 = 29 \cdot 101 \in \operatorname{Im}(P_2)\setminus\operatorname{Im}(p_2)$），且
+$\FNP$（$B \in \{2,3,4\}, k \le 6$）完整覆盖 $5\times 10^9$ 内全部 $14$ 个 wild primes（Xu~2026 与 Dahan~2026 的 Type~II $a=1$ 盲点）；（3）通过显式中国剩余定理构造与 Dirichlet 素数定理，无条件证明 $P_2$ 在\emph{任意}模 $M$、\emph{任意}互素剩余类 $r \equiv 1 \pmod 4$ 中含无穷多素数（$r \equiv 1 \pmod 8$ 时仅需 $P_2^+$），从而穿透全部 $6$ 个 Mordell 困难类 mod~$840$、全部 $34$ 个 Salez 残留类 mod~$9240$ 及全部 Schinzel 二次剩余障碍类；（4）将一般 Type~I 无平方数定理从 $B=1$ 推广至\emph{所有} $B \ge 1$；（5）证明非分裂二元二次多项式障碍定理：任意判别式非完全平方的不可约二元二次多项式若存在多项式三单位分数恒等式，必塌缩到单一 Salez 线性同余类，说明总次数 $3$ 为最优下界。定理 1--4、$n = 2929$ 分离性与全部 $14$ 个 wild primes 覆盖均已在 Lean~4 中零 \texttt{sorry} 形式化验证，仅依赖标准公理。（本中文版与英文版内容一致。）
+\end{abstract}
+
+\section{引言}
+
+\emph{Erd\H{o}s--Straus 猜想}（1948）断言：对任意整数 $n \ge 2$，存在正整数 $x, y, z$ 使得
+\begin{equation}\label{eq:es}
+\frac{4}{n} = \frac{1}{x} + \frac{1}{y} + \frac{1}{z}.
+\end{equation}
+Obl\'ath~\cite{oblath1950}、Rosati~\cite{rosati1954}、Bernstein~\cite{bernstein1962}、
+Yamamoto~\cite{yamamoto1965} 与 Mordell~\cite{mordell1969} 的经典同余恒等式已将~\eqref{eq:es}
+归约为满足 $p \equiv 1 \pmod{24}$ 且落入 \emph{Mordell 模 $840$ 六个困难剩余类}的素数：
+\[
+p \equiv 1,\; 121,\; 169,\; 289,\; 361,\; 529 \pmod{840}.
+\]
+这六个类恰好是与 $840$ 互素的奇数平方剩余类。Schinzel~\cite{schinzel2000} 证明了根本障碍：当
+$\gcd(a,b) = 1$ 且 $b$ 是模 $a$ 的二次剩余时，不存在一元线性多项式恒等式
+$4/(at+b) = 1/F_1(t)+1/F_2(t)+1/F_3(t) \in \Z[t]^+$。Salez~\cite{salez2014} 进一步将所有一次多项式恒等式完整分类为七条模方程（$S_q$），并表明当素数 $q \ge 11$ 时连部分二次\emph{非剩余}也会逃出 $S_q$（例如模 $11$ 漏掉 $2, 6$，模 $9240$ 残留 $34$ 类：$30$ 个平方类与 $4$ 个非平方类 $2041, 2521, 3361, 5161 \pmod{9240}$）。数值验证目前已推进至 $10^{18}$~\cite{mihnea2025}；解析筛法（Vaughan~\cite{vaughan1970}、Elsholtz--Tao~\cite{elsholtz2013}、Dahan~\cite{dahan2026}）则给出例外集上界 $O\bigl(N \exp(-c(\log N)^{2/3})\bigr)$。
+
+对素数 $p$，Elsholtz--Tao~\cite{elsholtz2013} 与 Pomerance--Weingartner~\cite{pomerance2025}
+将~\eqref{eq:es} 的全部分解分为两类：
+\begin{itemize}
+\item \textbf{Type~I}（$p$ 恰整除一个分母）：存在 $B, C, D, E, F \in \Z_{>0}$ 使
+$F \cdot E = 4B^2D + 1$，$F \equiv 3 \pmod 4$，且 $p = 4BCD - F$；
+\item \textbf{Type~II}（$p$ 恰整除两个分母）：存在 $a, b, c, e \in \Z_{>0}$ 使
+$e \mid a + b$ 且 $p = 4abc - e$。
+\end{itemize}
+
+\subsection{2025--2026 年近期预印本的背景与审视}
+
+近期四篇预印本与一篇推广版否定结果清晰勾勒出参数族研究的前沿边界：
+\begin{enumerate}
+\item \textbf{Ghermoul~\cite{ghermoul2025} 与 Bello-Hern\'andez--Benito--Fern\'andez~\cite{bello2012,bello2026}：}
+在 Type~I 中令 $B = 1$，$4D + 1 = FE$ 对任意 $F = 4x - 1, E = 4y - 1$ 自动成立，从而得到三变量三次多项式
+\begin{equation}\label{eq:p2_ghermoul}
+n = 4C(4xy - x - y) - (4x - 1),
+\end{equation}
+它与 Ghermoul 的 $4p_2(x,y,z)+1$ 及~\cite{bello2012,bello2026} 的三次曲面
+$P(\alpha+1, 4\beta+3, 4\gamma+3)$ 代数恒等。文献~\cite{bello2026} 还证明了~\eqref{eq:p2_ghermoul}
+永不取完全平方数，并对 $1 \le a, b \le 11$ 的 $\mathrm{fab}(p, a, b)$ 验算至 $10^{14}$。
+
+\item \textbf{Dahan~\cite{dahan2026} 与 Xu~\cite{xu2026}：}
+Dahan 在固定移位 $c = 4x - n \equiv 3 \pmod 4$ 处统一了 Type~I/II，无条件证明 $c = 7$ 处存在规模为
+$\asymp N/(\log N)^{3/2}$ 的双侧盲集，并确定双曲 Type~II（$a = 1$）切片在 $5 \times 10^9$ 内的全部盲点恰好为 $14$ 个 \emph{wild primes}（扩展了 Xu 在 $7.2 \times 10^5$ 内给出的 $9$ 个）：
+\begin{align*}
+&409,\; 577,\; 5569,\; 9601,\; 23929,\; 83449,\; 102001,\; 329617,\\
+&712321,\; 1134241,\; 1724209,\; 1726201,\; 5212561,\; 8813281.
+\end{align*}
+Dahan 特别指出：将免分解 Type~I 构造推向 $B \ge 2$ 的核心瓶颈在于\emph{不经整数分解产生 $4B^2D + 1$ 的约数}。
+
+\item \textbf{Mballa~\cite{mballa2026}：}
+引入函数 $F_{x,t}^{(k)}(n) = t^2(kx-n)^2 - 2nxt$ 并利用 $b \mid n,\, b \equiv 3 \pmod 4$ 得到自然密度为 $1$ 的解集。需要指出两处局限：其一，$t \in \Z_{>0}$ 时 $F_{x,t}^{(k)}(n)=m^2$ 的正向必要性不成立（如 $4/5 = 1/2+1/5+1/10$ 对应 $t=5/2 \notin \Z$，$4/73 = 1/20+1/219+1/4380$ 对应 $t=657/2 \notin \Z$）；其二，要求约数 $b \equiv 3 \pmod 4$ 对素数 $p \equiv 1 \pmod 4$ \emph{零覆盖}。
+
+\item \textbf{Pomerance--Weingartner~\cite{pomerance2025}：}
+证明广义 Erd\H{o}s--Straus--Schinzel 猜想在分子 $m$ 足够大时失败（$n_m \ge \exp(m^{1/3-\varepsilon})$，且对 $m \ge 6.52 \times 10^9$ 存在反例素数 $p \in (m^2, 2m^2)$），因此本文严格限定于 $m = 4$。
+\end{enumerate}
+
+\subsection{主要结果概述}
+
+本文的核心洞察在于：$4B^2D + 1 = N_{\Q(\sqrt{-D})/\Q}(1 + 2B\sqrt{-D})$ 是判别式为 $-4D$ 的虚二次序中的范数，其非平凡分解 $F \cdot E = 4B^2D + 1$——包括来自\emph{非主理想类}且满足 $F < D$ 的分解——可由共轭二元二次型的高斯复合\emph{完全免分解}地参数化。本文建立五条主定理（定理~\ref{thm:master}--\ref{thm:obstruction}），其中定理~\ref{thm:master}--\ref{thm:sqfree}、$n = 2929$ 的严格分离性与全部 $14$ 个 wild primes 的覆盖已在 Lean~4.33.1 中零 \texttt{sorry}、仅标准公理下完成机器验证（第~\ref{sec:lean} 节）。
+
+\section{高斯复合与 Type~I 主定理}
+
+\begin{lemma}[高斯复合恒等式]\label{lem:gauss}
+对任意 $r, k, t, x, y, u, v \in \Z$，恒有
+\begin{equation}\label{eq:gauss}
+(rx^2 + 2kxy + ty^2)(ru^2 - 2kuv + tv^2)
+= \bigl(rxu + k(yu - xv) - tyv\bigr)^2 + (rt - k^2)(xv + yu)^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+在 $\Z[r,k,t,x,y,u,v]$ 中直接展开即得。概念上，令 $D = rt - k^2$，注意到
+$r(rx^2+2kxy+ty^2) = |(rx+ky) + y\sqrt{-D}|^2$ 且
+$r(ru^2-2kuv+tv^2) = |(ru-kv) + v\sqrt{-D}|^2$；两复数相乘后实部与虚部均含公因子 $r$，取模平方并除以 $r^2$ 即得~\eqref{eq:gauss}。
+\end{proof}
+
+\begin{theorem}[高斯复合 Type~I 主定理]\label{thm:master}
+设 $r, k, t, x, y, u, v, B, C \in \Z$ 满足 $B > 0$，$C > 0$ 及 $D := rt - k^2 > 0$。记
+\[
+F := rx^2 + 2kxy + ty^2, \qquad E := ru^2 - 2kuv + tv^2, \qquad n := 4BCD - F.
+\]
+若 $F > 0$，$n > 0$ 且
+\[
+\bigl(rxu + k(yu - xv) - tyv\bigr)^2 = 1, \qquad xv + yu = 2B,
+\]
+则：
+\begin{enumerate}
+\item $F \cdot E = 4B^2D + 1$；
+\item $CE - B > 0$ 自动成立，且满足 $F(CE - B) = Bn + C$；
+\item 正整数 $X = BCD$，$Y = CD(CE - B)$，$Z = BD(CE - B)n$ 满足
+$\frac{4}{n} = \frac{1}{X} + \frac{1}{Y} + \frac{1}{Z}$；
+\item 若 $n = p$ 为素数且 $p > F$，则 $p \nmid X$ 且 $p \nmid Y$，故 $(X, Y, Z)$ 是参数为 $B$ 的严格 Elsholtz--Tao Type~I 分解。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+（1）由引理~\ref{lem:gauss} 直接推出。
+
+（2）由（1）与 $n = 4BCD - F$ 得
+\[
+F(CE - B) = C(FE) - BF = C(4B^2D + 1) - BF = B(4BCD - F) + C = Bn + C > 0,
+\]
+结合 $F > 0$ 即得 $CE - B > 0$。
+
+（3）显然 $X, Y, Z > 0$。由 $En + 1 = E(4BCD - F) + 1 = 4BCDE - 4B^2D = 4BD(CE - B)$ 得
+\[
+\frac{1}{X} + \frac{1}{Y} + \frac{1}{Z}
+= \frac{(CE - B)n + Bn + C}{BCD(CE - B)n}
+= \frac{C(En + 1)}{BCD(CE - B)n}
+= \frac{4BD(CE - B)}{BD(CE - B)n}
+= \frac{4}{n}.
+\]
+
+（4）设 $n = p$ 为素数且 $p > F$。由 $4BCD = p + F < 2p$ 得 $0 < BCD < p$，故 $p \nmid X = BCD$，从而 $p \nmid CD$ 且 $0 < C < p$。若 $p \mid CE - B$，则由 $F(CE - B) = Bp + C$ 推出 $p \mid C$，与 $0 < C < p$ 矛盾。因此 $p \nmid Y = CD(CE - B)$ 而 $p \mid Z$。
+\end{proof}
+
+\section{显式多项式族与 $B = 2$ 的唯一全域性}\label{sec:families}
+
+在定理~\ref{thm:master} 中取 $(x, y) = (1, 0)$，$(u, v) = (1, 2B)$，$r = F = 2Bk + \varepsilon$（$\varepsilon \in \{+1, -1\}$），即得非主型 $B$-提升族 $\FNP(B, k, \varepsilon, t, C)$：
+\begin{equation}\label{eq:fnp}
+F = 2Bk + \varepsilon, \qquad D = Ft - k^2, \qquad E = 4B^2t - 2Bk + \varepsilon, \qquad
+n = 4BCD - F.
+\end{equation}
+
+\begin{theorem}[显式多项式族与 $B = 2$ 唯一全域性]\label{thm:families}
+\leavevmode
+\begin{enumerate}
+\item 对~\eqref{eq:fnp} 中任意满足 $B, C, k, t \ge 1$、$F \equiv 3 \pmod 4$、$D > 0$、$n > 0$ 的参数，$n = 4BCD - F$ 均由定理~\ref{thm:master} 满足~\eqref{eq:es}。当 $B = 1$ 时，$\FNP$ 与三次曲面~\eqref{eq:p2_ghermoul} 一致。
+\item 对任意固定 $B \ge 3$，$\FNP$ 的输出恒满足 $n \equiv \pm 1 \pmod{2B}$；唯有 $B = 2\,(\varepsilon = -1)$ 在 $B \ge 2$ 中无奇偶限制地覆盖全部 $1 \pmod 4$：对任意 $k, t, C \in \Z_{\ge 1}$ 且 $D := (4k - 1)t - k^2 > 0$，三次多项式
+\begin{equation}\label{eq:P2}
+P_2(k, t, C) := 8C\bigl((4k - 1)t - k^2\bigr) - (4k - 1)
+\end{equation}
+自动满足 $P_2(k,t,C) > 0$、$P_2(k,t,C) \equiv 1 \pmod 4$ 以及
+\[
+\frac{4}{P_2(k,t,C)} = \frac{1}{2CD} + \frac{1}{CD(CE - 2)} + \frac{1}{2D(CE - 2)P_2(k,t,C)}
+\qquad (E = 16t - 4k - 1).
+\]
+\item 令 $k = 2m$（$m \ge 1$）、$t = m + s$（$s \ge 0$），得到完全无不等式约束的 $1 \pmod 8$ 三次族
+\begin{equation}\label{eq:P2plus}
+P_2^+(m, s, C) := 8C\bigl(4m^2 - m + (8m - 1)s\bigr) - (8m - 1)
+\qquad (m \ge 1,\; s \ge 0,\; C \ge 1),
+\end{equation}
+其每个值均满足 $P_2^+(m,s,C) \ge 17$、$P_2^+(m,s,C) \equiv 1 \pmod 8$ 及 Type~I（$B = 2$）分解。
+\item \emph{（偶-$D$ 主型虚二次范数族 $\FIQ$）}对任意满足 $u \equiv v \pmod 2$ 的非负整数 $u, v$ 及 $C \ge 1$，取 $B = u + v + 1$（奇）、$D = (2u+1)(2v+1) + 1$（偶）、$F = 2B(2v+1) + 1 \equiv 3 \pmod 4$、$E = 2B(2u+1) + 1$，则 $n = 4BCD - F > 0$ 满足 $n \equiv 1 \pmod 4$ 且有显式 Type~I 解。
+\item \emph{（严格分离性与 wild primes 覆盖）}非平方数 $n = 2929 = 29 \cdot 101 \equiv 1 \pmod{24}$ 满足 $P_2(2, 53, 1) = 2929$（$4/2929 = 1/734 + 1/307179 + 1/1799454582$），但\emph{不存在} $B = 1$ 曲面~\eqref{eq:p2_ghermoul} 的表示（亦不在 Mballa~\cite{mballa2026} 族中）。此外，$5 \times 10^9$ 内全部 $14$ 个 wild primes 均落入 $\FNP$（$B \in \{2,3,4\}, k \le 6$），其中 $12$ 个仅用 $P_2^+$ 即可覆盖。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+（1）直接验证 $(2Bk+\varepsilon)(4B^2t-2Bk+\varepsilon) = 4B^2D + 1$；当 $B = 1$ 时取 $F = 4x-1, E = 4y-1$ 即还原~\eqref{eq:p2_ghermoul}。
+
+（2）若 $4t \le k$，则 $4(4k-1)t \le 4k^2 - k < 4k^2$，与 $(4k-1)t > k^2$ 矛盾，故 $4t \ge k + 1$。从而对任意 $k, C \ge 1$，
+\[
+8CD \ge 8D = 2(4k-1)(4t) - 8k^2 \ge 2(4k-1)(k+1) - 8k^2 = 6k - 2 > 4k - 1,
+\]
+故 $P_2(k,t,C) > 0$ 自动成立。
+
+（3）代入 $k = 2m, t = m + s$ 得 $D = 4m^2 - m + (8m-1)s \ge 3$，且 $P_2^+ \ge 32m^2 - 16m + 1 \ge 17$。
+
+（4）在定理~\ref{thm:master} 中取主型 $Q(x,y) = x^2 + Dy^2$（$r=1, k=0, t=D$），$(x,y)=(2v+1, 1)$，$(u',v')=(2u+1, 1)$，由 $4BD - F = 2B(2v+1)(4u+1) + 4B - 1 > 0$ 即得。
+
+（5）若 $4C(4xy - x - y) - (4x - 1) = 2929$，整理得 $(4x - 1)(C(4y - 1) - 1) = 2929 + C$。由 $4x-1 \ge 3$ 与 $C(4y-1)-1 \ge 3C-1$ 得 $C \le 366$，从而 $2929 + C \le 3295 < 58^2$。因此必有 $x \le 14$（$C \le 366$）或 $C \le 19$ 且 $y \le 14$；在两个有限盒内精确穷举（见第~\ref{sec:lean} 节 Lean~4 机器证明）均无解。$14$ 个 wild primes 的显式参数见表~\ref{tab:wild}。
+\end{proof}
+
+\section{任意容许剩余类中的无条件无穷素数覆盖}\label{sec:dirichlet}
+
+\begin{theorem}[全域剩余类穿透定理]\label{thm:dirichlet}
+设 $M \ge 1$ 为任意正整数，$r \in \Z$ 满足 $r \equiv 1 \pmod 4$ 且 $\gcd(r, M) = 1$。则：
+\begin{enumerate}
+\item 存在显式正整数 $k, t$（满足 $(4k-1)t > k^2$），使得算术级数 $C \mapsto P_2(k, t, C)$ 包含\emph{无穷多个}满足 $p \equiv r \pmod M$ 的素数；
+\item 当 $r \equiv 1 \pmod 8$ 时，无约束三次多项式 $P_2^+(m, s, C)$ 本身即包含\emph{无穷多个}满足 $p \equiv r \pmod M$ 的素数。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+记 $M = 2^e M_{\mathrm{odd}}$（$e \ge 0$，$M_{\mathrm{odd}} \ge 1$ 为奇数）。按 $r \bmod 8$ 显式选取 $(k, t)$：
+\begin{itemize}
+\item \textbf{情形 1（$r \equiv 1 \pmod 8$）：}在 $P_2^+$ 中取 $m = M_{\mathrm{odd}}, s = 2$（即 $k = 2M_{\mathrm{odd}}, t = M_{\mathrm{odd}} + 2$）。此时 $F = 8M_{\mathrm{odd}} - 1$，$D = 4M_{\mathrm{odd}}^2 + 15M_{\mathrm{odd}} - 2 \ge 17$ 为奇数，且 $D \equiv -2 \pmod{M_{\mathrm{odd}}}$，故 $\gcd(D, M_{\mathrm{odd}}) = 1$，同时 $r + F \equiv 0 \pmod 8$。
+\item \textbf{情形 2（$r \equiv 5 \pmod 8$）：}在 $P_2$ 中取 $k = M_{\mathrm{odd}}, t = M_{\mathrm{odd}} + 1$。此时 $F = 4M_{\mathrm{odd}} - 1 \equiv 3 \pmod 8$，$D = 3M_{\mathrm{odd}}^2 + 3M_{\mathrm{odd}} - 1 \ge 5$ 为奇数，且 $D \equiv -1 \pmod{M_{\mathrm{odd}}}$，故 $\gcd(D, M_{\mathrm{odd}}) = 1$，同时 $r + F \equiv 0 \pmod 8$。
+\end{itemize}
+令 $L := 2^{\max(e - 3, 0)} M_{\mathrm{odd}}$，则 $\gcd(D, L) = 1$。记 $r + F = 8R$，取 $C_0 \in \{1, \dots, L\}$ 满足 $D C_0 \equiv R \pmod L$，则 $8DC_0 - F \equiv r \pmod{8L}$。由于 $M \mid 8L$，对一切 $j \ge 0$ 均有
+\[
+P_2(k, t, C_0 + Lj) = (8DL)j + (8DC_0 - F) \equiv r \pmod M.
+\]
+任取素数 $q \mid \gcd(8DL, 8DC_0 - F)$：若 $q \mid 8D$，则 $q \mid F$（$F$ 为奇数故 $q \neq 2$），从而 $q \mid \gcd(D, F)$，与 $F(16t - 4k - 1) = 16D + 1$ 矛盾；若 $q \mid L$，则 $q \mid M$，由 $8DC_0 - F \equiv r \pmod M$ 得 $q \mid r$，与 $\gcd(r, M) = 1$ 矛盾。因此 $\gcd(8DL, 8DC_0 - F) = 1$，由 Dirichlet 算术级数素数定理即得无穷多素数 $p \equiv r \pmod M$。
+\end{proof}
+
+\begin{corollary}
+无约束三次族 $P_2^+(m, s, C)$ 在以下每一类中均含无穷多素数：（a）全部 $6$ 个 Mordell 模 $840$ 困难类（含 $p \equiv 1 \pmod{840}$）；（b）全部 Schinzel 二次剩余障碍类 $r \equiv s^2 \pmod M$；（c）全部 $34$ 个 Salez 模 $9240$ 残留类（含 $4$ 个非平方类 $2041, 2521, 3361, 5161 \pmod{9240}$）；（d）Salez 筛 $S_q$（$q \ge 11$）漏掉的全部二次非剩余类与 $1 \pmod{24}$ 的交集。
+\end{corollary}
+
+\section{一般 Type~I 表示的无平方数定理}\label{sec:sqfree}
+
+\begin{theorem}[一般 Type~I 无平方数定理]\label{thm:sqfree}
+设正整数 $B, C, D, E, F$ 满足 $F \equiv 3 \pmod 4$ 与 $F \cdot E = 4B^2D + 1$。则 $n := 4BCD - F$ 永不为完全平方数。
+\end{theorem}
+
+\begin{proof}
+反设 $n = m^2$。由 $m^2 \equiv -F \equiv 1 \pmod 4$ 知 $m$ 为奇数，故 $m^2 \equiv 1 \pmod 8$。写 $D = 2^a D_0$（$a \ge 0$，$D_0$ 为奇数）。由 $FE = 4B^2D + 1$ 知 $\gcd(2BD, F) = 1$ 且 $(2B)^2 D \equiv -1 \pmod F$，从而 Jacobi 符号满足
+\[
+\leg{D}{F} = \leg{(2B)^2 D}{F} = \leg{-1}{F} = -1.
+\]
+另一方面，$m^2 \equiv -F \pmod{D_0}$ 且 $\gcd(m, D_0) = \gcd(F, D_0) = 1$，故 $\leg{-F}{D_0} = \leg{m^2}{D_0} = +1$。由于 $F \equiv 3 \pmod 4$ 且 $D_0$ 为奇数，二次互反律给出
+\[
+\leg{-F}{D_0}
+= (-1)^{(D_0-1)/2} \cdot (-1)^{\frac{F-1}{2}\cdot\frac{D_0-1}{2}} \leg{D_0}{F}
+= \leg{D_0}{F},
+\]
+因此 $\leg{D_0}{F} = +1$。结合 $\leg{D}{F} = \leg{2^a}{F}\leg{D_0}{F} = -1$ 迫使 $\leg{2^a}{F} = -1$，从而 $a$ 必为奇数（故 $2 \mid D$，进而 $8 \mid 4BCD$）\emph{且} $\leg{2}{F} = -1$（故 $F \equiv 3 \pmod 8$）。于是
+\[
+m^2 = 4BCD - F \equiv 0 - 3 \equiv 5 \pmod 8,
+\]
+与 $m^2 \equiv 1 \pmod 8$ 矛盾。
+\end{proof}
+
+\section{非分裂二元二次多项式障碍：3 次最优性}\label{sec:obstruction}
+
+\begin{theorem}[非分裂二元二次障碍定理]\label{thm:obstruction}
+设 $P(x, y) \in \Z[x, y]$ 为不可约二次多项式，且其齐次二次部分 $P_2(x, y) = ax^2 + bxy + cy^2$ 在 $\Q$ 上不可约（即 $b^2 - 4ac$ 非有理平方数；特别涵盖所有正定二次多项式）。若存在在 $\Z_{>0}^2$ 上恒正的多项式 $F_1, F_2, F_3 \in \Z[x, y]$ 满足恒等式
+\[
+\frac{4}{P(x,y)} = \frac{1}{F_1(x,y)} + \frac{1}{F_2(x,y)} + \frac{1}{F_3(x,y)},
+\]
+则 $P(x, y)$ 必落入\emph{单一 Salez 线性同余类}：存在常数 $\alpha, \beta \in \Z_{>0}$ 与多项式 $Q(x,y) \in \Z[x,y]$ 使得 $P = \alpha Q - \beta$ 且 $4/(\alpha t - \beta)$ 已具有一元线性多项式恒等式。特别地，任何非分裂二元二次族均无法覆盖 $p \equiv 1 \pmod M$ 或任一 Schinzel 二次剩余障碍类，总次数 $3$（如 $P_2, P_2^+$）为最优下界。
+\end{theorem}
+
+\begin{proof}
+因 $\Z[x,y]$ 为唯一分解整环且 $P$ 为二次素元（$P \nmid 4$），由 $1/G_1+1/G_2+1/G_3 \le 3 < 4$ 知 $P$ 恰整除 $F_1, F_2, F_3$ 中的一个或两个。
+
+\medskip\noindent\textbf{情形 A（$\Z[x,y]$ 中的 Type~II）：}分解得正多项式 $A, B, C, E, K \in \Z[x,y]$ 满足 $P = 4ABC - E$ 与 $A + B = EK$，故 $\deg E \le \max(\deg A, \deg B) \le \deg(4ABC)$。若取等，则 $\deg K = 0$ 且 $A,B,C$ 中恰两个为常数：若 $A,B$ 为常数则 $P = 4a_0b_0C - e_0$；若 $B,C$ 为常数则 $A = k_0E - b_0$，得 $P = (4b_0c_0k_0 - 1)E - 4b_0^2c_0$，均为单一 Salez 线性类。若 $\deg E < \deg(4ABC)$，则 $\operatorname{lead}(P) = 4\operatorname{lead}(A)\operatorname{lead}(B)\operatorname{lead}(C)$ 不可约，迫使两个为常数、一个为二次，同样退化为上述 Salez 线性类。
+
+\medskip\noindent\textbf{情形 B（$\Z[x,y]$ 中的 Type~I）：}分解得正多项式 $B, C, D, E, F \in \Z[x,y]$ 满足 $P = 4BCD - F$，$FE = 4B^2D + 1$ 及 $FL = BP + C$（其中 $L := CE - B > 0$）。若无首项抵消（$\deg(4BCD) = 2 > \deg F$），因 $P_2$ 不可约，$B,C,D$ 中恰一个为二次、其余为常数，且由 $\operatorname{lead}(F) \mid \operatorname{lead}(B)^2\operatorname{lead}(D)$ 迫使 $\deg F = 0$，退化为单一 Salez 类。
+
+若 $\deg F = \deg(4BCD) = \deg B + \deg C + \deg D \ge 2$，则 $\deg E = \deg B - \deg C \ge 0$ 且由 $FL = BP + C$ 得 $\deg C + \deg D + \deg L = 2$。逐一核查 $\deg L \in \{0, 1, 2\}$：
+\begin{enumerate}
+\item $\deg L = 2$（$C = c_0, D = d_0, \deg B = \deg E = \deg F = 2$）：若 $B_2$ 判别式非零，则 $2\sqrt{d_0}B(x,y) + i \in \C[x,y]$ 的 $3\times 3$ 射影对称矩阵行列式虚部为 $d_0(4a_Bc_B - b_B^2) \neq 0$，故 $2\sqrt{d_0}B \pm i$ 在 $\C[x,y]$ 中不可约且非实，从而 $4d_0B^2 + 1$ 在 $\R[x,y]$ 中不可约，矛盾；若 $B_2$ 判别式为零，则 $B_2 = \lambda \ell^2$ 迫使 $\operatorname{lead}(P) \propto \ell^2$ 可约，矛盾。
+\item $\deg L = 1$（$\deg C + \deg D = 1$）：消去 $\operatorname{lead}(F)$ 得 $\operatorname{lead}(P)\operatorname{lead}(E) = 4\operatorname{lead}(B)\operatorname{lead}(D)\operatorname{lead}(L)$。无论 $(\deg C, \deg D) = (0, 1)$ 或 $(1, 0)$（此时 $E \mid 4d_0L^2 + 1$ 迫使 $\deg E \in \{0, 2\}$），均导出 $\operatorname{lead}(P)$ 分裂为两线性因子之积，矛盾。
+\item $\deg L = 0$（$L = \alpha \in \Z_{>0}$，$\deg C + \deg D = 2$，$B = CE - \alpha$）：导出 $\operatorname{lead}(P) = 4\alpha\operatorname{lead}(C)\operatorname{lead}(D)$，故 $C, D$ 必一为常数、一为二次。若 $D = d_0$，则 $E \mid 4d_0\alpha^2 + 1$ 迫使 $E = e_0$ 为常数，记 $4d_0\alpha^2 + 1 = e_0f_0$，直接化简得 $P = 4d_0\alpha C - f_0$；若 $C = c_0$，则 $E \mid 4\alpha^2D + 1$，当 $\deg E = 0$ 时 $B$ 为常数得 $P = 4b_0c_0D - f_0$，当 $\deg E = 2$ 时记 $4\alpha^2D + 1 = f_0E$，由精确恒等式 $\alpha F - c_0 = B(4c_0\alpha D - f_0)$ 同样得 $P = 4c_0\alpha D - f_0$。
+\end{enumerate}
+所有分支均塌缩至单一 Salez 线性同余类。
+\end{proof}
+
+\section{数值基准测试与 Wild Primes 覆盖}\label{sec:comp}
+
+我们在全部 $5137$ 个满足 $p \equiv 1 \pmod{24}$ 且 $p \le 500{,}000$ 的素数上测试了 $P_2$（$B=2$）与 $\FNP$（$2 \le B \le 10$），全部采用精确整数与有理数检验（\texttt{scripts/es\_verify\_theorems.py}、\texttt{scripts/es\_tables.py}）。结果见表~\ref{tab:bench} 与表~\ref{tab:wild}。此外，定理~\ref{thm:dirichlet} 的显式 CRT 见证已在模 $840$ 全部 $96$ 个互素 $1 \pmod 4$ 类、模 $9240$ 的 $r \in \{1, 2041, 2521, 3361, 5161\}$ 及 Salez $S_q$（$q \in \{11,13,17,19,23\}$）漏掉的全部二次非剩余类上产出经检验的具体素数（如 $P_2^+(105, 2, 105) = 38{,}364{,}481 \equiv 1 \pmod{840}$，$P_2^+(1155, 2, 19635) = 840{,}915{,}675{,}601 \equiv 1 \pmod{9240}$）；对 $107{,}251$ 组一般 Type~I 值的穷举亦确认零完全平方数。
+
+\begin{table}[ht]
+\centering
+\caption{$p \equiv 1 \pmod{24} \le 500{,}000$ 素数及 $14$ 个 wild primes 的精确覆盖统计。}
+\label{tab:bench}
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+素数子集 & 总数 $N$ & $P_2$（$B=2,\, k \le 50$） & $\FNP$（$2 \le B \le 10,\, k \le 50$） \\
+\midrule
+全部素数 $p \equiv 1 \pmod{24} \le 500{,}000$ & $5137$ & $5069$（$98.68\%$） & $5136$（$99.98\%$） \\
+Mordell 困难类（模 $840$ 六类） & $1246$ & $1195$（$95.91\%$） & $1246$（$100.00\%$） \\
+三重盲点（Mordell + Obl\'ath + Dahan $c=7$） & $551$ & $514$（$93.28\%$） & $551$（$100.00\%$） \\
+Salez 模 $9240$ 四个非平方残留类 & $82$ & $77$（$93.90\%$） & $82$（$100.00\%$） \\
+Xu/Dahan $14$ 个 wild primes（$< 5 \times 10^9$） & $14$ & $12$（$85.71\%$，$P_2^+$） & $14$（$100.00\%$，$B \le 4, k \le 6$） \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{$5 \times 10^9$ 内全部 $14$ 个 wild primes 的显式 $\FNP$（$B \ge 2, \varepsilon = -1$）Type~I 解见证。}
+\label{tab:wild}
+\scriptsize
+\begin{tabular}{@{}rrrrrrrrrr@{}}
+\toprule
+$p$ & $p \bmod 840$ & $B$ & $k$ & $t$ & $C$ & $F$ & $D$ & $E$ & $X = BCD$ \\
+\midrule
+$409$ & $409$ & $2$ & $2$ & $8$ & $1$ & $7$ & $52$ & $119$ & $104$ \\
+$577$ & $577$ & $2$ & $2$ & $11$ & $1$ & $7$ & $73$ & $167$ & $146$ \\
+$5569$ & $529$ & $2$ & $2$ & $3$ & $41$ & $7$ & $17$ & $39$ & $1394$ \\
+$9601$ & $361$ & $2$ & $6$ & $19$ & $3$ & $23$ & $401$ & $279$ & $2406$ \\
+$23929$ & $409$ & $2$ & $2$ & $3$ & $176$ & $7$ & $17$ & $39$ & $5984$ \\
+$83449$ & $289$ & $3$ & $2$ & $49$ & $13$ & $11$ & $535$ & $1751$ & $20865$ \\
+$102001$ & $361$ & $2$ & $2$ & $45$ & $41$ & $7$ & $311$ & $711$ & $25502$ \\
+$329617$ & $337$ & $2$ & $4$ & $2748$ & $1$ & $15$ & $41204$ & $43951$ & $82408$ \\
+$712321$ & $1$ & $2$ & $6$ & $3873$ & $1$ & $23$ & $89043$ & $61943$ & $178086$ \\
+$1134241$ & $241$ & $2$ & $2$ & $699$ & $29$ & $7$ & $4889$ & $11175$ & $283562$ \\
+$1724209$ & $529$ & $2$ & $2$ & $9$ & $3653$ & $7$ & $59$ & $135$ & $431054$ \\
+$1726201$ & $1$ & $4$ & $3$ & $1564$ & $3$ & $23$ & $35963$ & $100071$ & $431556$ \\
+$5212561$ & $361$ & $2$ & $4$ & $3$ & $22468$ & $15$ & $29$ & $31$ & $1303144$ \\
+$8813281$ & $1$ & $2$ & $6$ & $441$ & $109$ & $23$ & $10107$ & $7031$ & $2203326$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Lean~4 形式化验证}\label{sec:lean}
+
+文件 \texttt{MathProof/ErdosStraus.lean} 在 Lean~4.33.1 与 Mathlib 环境下零错误、零警告、零 \texttt{sorry} 编译通过，包含：
+\begin{itemize}
+\item {\small\texttt{gauss\_composition\_identity}}、{\small\texttt{typeI\_master\_es}}、{\small\texttt{typeI\_master\_is\_typeI}}、{\small\texttt{gauss\_composition\_es}}（定理~\ref{thm:master}）；
+\item {\small\texttt{fnp\_es}}、{\small\texttt{p2\_es}}、{\small\texttt{p2\_plus\_es}}、{\small\texttt{fiq\_evenD\_es}}（定理~\ref{thm:families}）；
+\item {\small\texttt{p2\_plus\_infinitely\_many\_primes}} 与 {\small\texttt{p2\_infinitely\_many\_primes}}（定理~\ref{thm:dirichlet}，调用 Mathlib 中的 Dirichlet 素数定理 {\small\texttt{Nat.forall\_exists\_prime\_gt\_and\_modEq}}）；
+\item {\small\texttt{typeI\_not\_square}}（定理~\ref{thm:sqfree}，调用 Mathlib 的 {\small\texttt{jacobiSym}}）；
+\item {\small\texttt{n2929\_in\_p2\_and\_not\_ghermoul\_p2}}（采用结构递归二叉树核验器 {\small\texttt{allPow2}}，不引入 {\small\texttt{native\_decide}} 公理）与 {\small\texttt{wild\_primes\_14\_covered}}。
+\end{itemize}
+运行 \texttt{lake env lean Axioms.lean} 确认全部 $13$ 条定理仅依赖标准基础公理 \texttt{[propext, Classical.choice, Quot.sound]}。
+
+\begin{thebibliography}{99}
+
+\bibitem{bello2012}
+M.~Bello-Hern\'andez, M.~Benito, and E.~Fern\'andez,
+\emph{On egyptian fractions},
+arXiv:1010.2035 (2010/2012).
+
+\bibitem{bello2026}
+M.~Bello-Hern\'andez, M.~Benito, and E.~Fern\'andez,
+\emph{A divisor parametrization for the Erd\H{o}s--Straus conjecture},
+arXiv:2606.10922 (2026).
+
+\bibitem{bernstein1962}
+L.~Bernstein,
+\emph{Zur L\"osung der diophantischen Gleichung $m/n = 1/x + 1/y + 1/z$, insbesondere im Fall $m = 4$},
+J.~Reine Angew.\ Math.\ \textbf{211} (1962), 1--10.
+
+\bibitem{dahan2026}
+X.~Dahan,
+\emph{Sieve dimension and search depth for the Erd\H{o}s--Straus conjecture, $n \equiv 1 \pmod{24}$},
+arXiv:2608.24035v2 (2026).
+
+\bibitem{elsholtz2013}
+C.~Elsholtz and T.~Tao,
+\emph{Counting the number of solutions to the Erd\H{o}s--Straus equation on unit fractions},
+J.~Aust.\ Math.\ Soc.\ \textbf{94} (2013), 50--105.
+
+\bibitem{ghermoul2025}
+A.~Ghermoul,
+\emph{Exact polynomial families solving the Erd\H{o}s--Straus equation},
+arXiv:2508.07383 (2025).
+
+\bibitem{mballa2026}
+A.~Mballa,
+\emph{A unified parametric approach to the Erd\H{o}s--Straus conjecture with explicit solutions for a set of integers of natural density one},
+arXiv:2602.20036v2 (2026).
+
+\bibitem{mihnea2025}
+I.~Mihnea and D.~Dumitru,
+\emph{Computational verification of the Erd\H{o}s--Straus conjecture up to $10^{18}$},
+arXiv:2509.00128 (2025).
+
+\bibitem{mordell1969}
+L.~J.~Mordell,
+\emph{Diophantine Equations},
+Academic Press, London, 1969.
+
+\bibitem{oblath1950}
+R.~Obl\'ath,
+\emph{Sur l'\'equation diophantienne $4/n = 1/x_1 + 1/x_2 + 1/x_3$},
+Mathesis \textbf{59} (1950), 308--316.
+
+\bibitem{pomerance2025}
+C.~Pomerance and A.~Weingartner,
+\emph{Exceptions to the Erd\H{o}s--Straus--Schinzel conjecture},
+arXiv:2511.16817 (2025).
+
+\bibitem{rosati1954}
+L.~A.~Rosati,
+\emph{Sull'equazione diofantea $4/n = 1/x_1 + 1/x_2 + 1/x_3$},
+Boll.\ Un.\ Mat.\ Ital.\ (3) \textbf{9} (1954), 59--63.
+
+\bibitem{salez2014}
+S.~E.~Salez,
+\emph{The Erd\H{o}s--Straus conjecture: new modular equations and checking up to $N = 10^{17}$},
+arXiv:1406.6307 (2014).
+
+\bibitem{schinzel2000}
+A.~Schinzel,
+\emph{On sums of three unit fractions with polynomial denominators},
+Funct.\ Approx.\ Comment.\ Math.\ \textbf{28} (2000), 187--194.
+
+\bibitem{vaughan1970}
+R.~C.~Vaughan,
+\emph{On a problem of Erd\H{o}s, Straus and Schinzel},
+Mathematika \textbf{17} (1970), 193--198.
+
+\bibitem{xu2026}
+J.~Xu,
+\emph{Tame and wild solutions to the Erd\H{o}s--Straus conjecture},
+arXiv:2605.23601; arXiv:2609.29250 (2026).
+
+\bibitem{yamamoto1965}
+K.~Yamamoto,
+\emph{On the Diophantine equation $4/n = 1/x + 1/y + 1/z$},
+Mem.\ Fac.\ Sci.\ Kyushu Univ.\ Ser.\ A \textbf{19} (1965), 37--47.
+
+\end{thebibliography}
+
+\end{document}

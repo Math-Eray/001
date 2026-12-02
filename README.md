@@ -3,7 +3,7 @@
 AI-assisted work on math conjectures: Lean 4 formal verification and public write-ups.
 
 > Legend: ✅ Proved · 🔢 Proved with finite exact computation · 🟨 Partial / Conditional / Non-rigorous · ⬜ Open
-> Last updated: 2026-11-30
+> Last updated: 2026-12-01
 
 ## Overview
 
@@ -13,6 +13,7 @@ AI-assisted work on math conjectures: Lean 4 formal verification and public writ
 | [A228993](#a228993) | $L(x) = L(\pi)$ on $(3,4)$ | 🟨 Conditional results ($\Leftarrow$ D″ + E); unconditional proof open |
 | [A063880](#a063880) | $\sigma(n) = 2\cdot\mathrm{usigma}(n) \implies n \equiv 108 \pmod{216}$ | 🟨 Small-core cases proved; full conjecture open |
 | [A370630](#a370630) | Greedy sequence whose consecutive terms share exactly 1 Zeckendorf summand is a permutation of $\mathbb{Z}_{>0}$ | ✅ Proved (zero-`sorry` Lean 4 formalization + papers); asymptotics & variants open |
+| [Erdős–Straus](#erdos-straus) | $4/n = 1/x + 1/y + 1/z$ — new factorization-free Type I ($B \ge 2$) Gauss-composition parametric families | ✅ New infinite families & obstructions proved (zero-`sorry` Lean 4 formalization + audit of 2025–2026 preprints); full conjecture open |
 
 ---
 
@@ -116,6 +117,27 @@ Files: [MathProof/A063880.lean](MathProof/A063880.lean) · [A063880Even3.lean](M
 | Asymptotic scaling ($a(n) = \Theta(n)$, existence of shell limits), infinitude of cycles/fixed points, initial-value coalescence, A226077 and $r \ge 2$ variants | ⬜ Open |
 
 Files: [MathProof/A370630.lean](MathProof/A370630.lean) · [docs/A370630.md](docs/A370630.md) · [scripts/a370630_explore.c](scripts/a370630_explore.c) · [scripts/a370630_verify_variants.py](scripts/a370630_verify_variants.py)
+
+---
+
+<a id="erdos-straus"></a>
+## Erdős–Straus Conjecture — Gauss-Composition Type I ($B \ge 2$) Parametric Families
+
+**Goal:** Construct and prove a genuinely new, factorization-free elementary infinite parametric family for $4/n = 1/x + 1/y + 1/z$ covering primes $p \equiv 1 \pmod{24}$ (penetrating Mordell's 6 hard residue classes mod $840$, Salez's mod-$9240$ surviving classes, Dahan's $c=7$ blind spot, and Xu/Dahan's 14 wild primes), accompanied by a critical audit of the 2025–2026 preprints (Mballa, Ghermoul, Bello-Hernández et al., Dahan, Pomerance–Weingartner).
+
+| Item | Status |
+|---|---|
+| Literature audit of 2025–2026 preprints: identifies Mballa's forward-equivalence counterexamples & zero-prime limitation; Ghermoul $p_2 \equiv$ Bello-Hernández $P$ ($B=1$ Type I); Dahan's $c=7$ obstruction & Type I factorization bottleneck ([Literature Audit](docs/ErdosStraus-literature.md)) | ✅ |
+| **Theorem 1 (Master Gauss-Composition Type I Identity):** Conjugate binary quadratic forms $Q(x,y) = rx^2+2kxy+ty^2$ and $\overline{Q}(u,v)$ of discriminant $-4D$ produce factorization-free $F E = 4 B^2 D + 1$ and explicit Type I solutions (`gauss_composition_identity`, `typeI_master_es`, `typeI_master_is_typeI`, `gauss_composition_es`, Lean) | ✅ Lean |
+| **Theorem 2 (Explicit Polynomial Families & Unique Universality of $B = 2$):** Non-principal $B$-lifted family $\mathcal{F}_{\mathrm{NP}}(B, k, \varepsilon, t, C)$ (`fnp_es`), uniquely residue-universal $B = 2$ cubic slice $P_2(k, t, C) = 8C((4k-1)t-k^2)-(4k-1)$ (`p2_es`), unconstrained $1 \pmod 8$ cubic slice $P_2^+(m, s, C)$ (`p2_plus_es`), and even-$D$ principal imaginary-quadratic family $\mathcal{F}_{\mathrm{IQ}}$ (`fiq_evenD_es`) | ✅ Lean |
+| **Theorem 3 (Unconditional Prime Infinitude in Every Admissible Residue Class):** Explicit CRT witness + Dirichlet's theorem proves $P_2$ contains infinitely many primes $p \equiv r \pmod M$ for **every** $M \ge 1$ and coprime $r \equiv 1 \pmod 4$ (and $P_2^+$ for all $r \equiv 1 \pmod 8$), covering all 6 Mordell hard classes mod $840$, all 34 Salez classes mod $9240$, and all Schinzel-forbidden square classes (`p2_plus_infinitely_many_primes`, `p2_infinitely_many_primes`, Lean) | ✅ Lean |
+| **Theorem 4 (Universal Type I Square-Freeness):** No Type I representation ($B \ge 1$, $F \equiv 3 \pmod 4$, $F \mid 4B^2D+1$) ever yields a perfect square, generalizing Bello-Hernández ($B = 1$) to all $B \ge 1$ (`typeI_not_square`, Lean) | ✅ Lean |
+| **Theorem 5 (Non-Split Quadratic Obstruction):** Any irreducible quadratic $P(x,y)$ with $b^2-4ac \neq \square$ admitting a polynomial 3-Egyptian identity collapses into a single Salez linear congruence class; total degree $3$ is optimal ([Proof](docs/ErdosStraus.md#6-theorem-5-non-split-quadratic-obstruction-optimality-of-degree-3)) | ✅ Paper proof |
+| **Separation & Wild Primes:** Strict separation from Ghermoul $p_2$ ($B=1$) via $n = 2929 = 29 \cdot 101$ (`n2929_in_p2_and_not_ghermoul_p2`, Lean); 14/14 wild primes covered by $\mathcal{F}_{\mathrm{NP}}$ with $B \in \{2, 3, 4\}, k \le 6$ (`wild_primes_14_covered`, Lean); 100% of Mordell-hard (1246/1246), Triple-blind (551/551), and mod-$9240$ non-square (82/82) primes $\le 5 \times 10^5$ covered by $2 \le B \le 10, k \le 50$ | ✅ Lean + 🔢 |
+| Paper — [English PDF](results/erdos-straus/paper/ErdosStraus-en.pdf) · [Chinese PDF (optional)](results/erdos-straus/paper/ErdosStraus-zh.pdf) (source: [main.tex](results/erdos-straus/paper/main.tex) · [main-zh.tex](results/erdos-straus/paper/main-zh.tex)) | ✅ |
+| Full Erdős–Straus conjecture | ⬜ Open |
+
+Files: [MathProof/ErdosStraus.lean](MathProof/ErdosStraus.lean) · [docs/ErdosStraus.md](docs/ErdosStraus.md) · [docs/ErdosStraus-literature.md](docs/ErdosStraus-literature.md) · [scripts/es_verify_theorems.py](scripts/es_verify_theorems.py) · [scripts/es_tables.py](scripts/es_tables.py)
 
 ---
 

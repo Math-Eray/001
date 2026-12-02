@@ -65,3 +65,17 @@ open OeisA370630
 #print axioms OeisA370630.a370630_1
 #print axioms OeisA370630.a370630_2
 #print axioms OeisA370630.a370630_3
+open ErdosStraus
+#print axioms ErdosStraus.gauss_composition_identity
+#print axioms ErdosStraus.typeI_master_es
+#print axioms ErdosStraus.typeI_master_is_typeI
+#print axioms ErdosStraus.gauss_composition_es
+#print axioms ErdosStraus.fnp_es
+#print axioms ErdosStraus.p2_es
+#print axioms ErdosStraus.p2_plus_es
+#print axioms ErdosStraus.fiq_evenD_es
+#print axioms ErdosStraus.typeI_not_square
+#print axioms ErdosStraus.p2_plus_infinitely_many_primes
+#print axioms ErdosStraus.p2_infinitely_many_primes
+#print axioms ErdosStraus.n2929_in_p2_and_not_ghermoul_p2
+#print axioms ErdosStraus.wild_primes_14_covered

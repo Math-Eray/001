@@ -1,0 +1,780 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\emergencystretch=3em
+\sloppy
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\FNP}{\mathcal{F}_{\mathrm{NP}}}
+\newcommand{\FIQ}{\mathcal{F}_{\mathrm{IQ}}}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+
+\title{Gauss Composition, Binary Quadratic Forms, and Factorization-Free\\
+Higher-Modulator Type~I Families for the Erd\H{o}s--Straus Conjecture}
+\author{Eric Zuo\\
+University of Waterloo\\
+\texttt{ezuo@uwaterloo.ca}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The Erd\H{o}s--Straus conjecture asserts that for every integer $n \ge 2$ the fraction
+$4/n$ admits a representation $4/n = 1/x + 1/y + 1/z$ in positive integers, with the
+main remaining frontier given by primes $p \equiv 1 \pmod{24}$ in Mordell's six
+quadratic-residue classes modulo~$840$. In the Elsholtz--Tao dichotomy for primes,
+Type~I representations require factoring $4B^2D + 1 = F E$ with $F \equiv 3 \pmod 4$
+and $4BD \mid p + F$. While the $B = 1$ slice is trivially parametrized by the cubic
+surface $n = 4C(4xy - x - y) - (4x - 1)$ (Bello-Hern\'andez--Benito--Fern\'andez~2012/2026;
+Ghermoul~2025), constructing explicit polynomial families with $B \ge 2$ has been
+bottlenecked by the need to produce divisors of $4B^2D + 1$ without integer
+factorization (as highlighted by Dahan~2026).
+
+We resolve this bottleneck via Gauss composition of conjugate positive-definite binary
+quadratic forms $Q(x,y) = rx^2 + 2kxy + ty^2$ and $\overline{Q}(u,v) = ru^2 - 2kuv + tv^2$
+of discriminant $-4D$ ($D = rt - k^2 > 0$). Specializing to non-principal forms yields
+an explicit $B$-lifted polynomial family $\FNP(B,k,\varepsilon,t,C)$ for all $B \ge 1$
+whose $B = 1$ slice recovers the classical cubic surface and whose $B = 2$ slice
+\[
+P_2(k,t,C) = 8C\bigl((4k-1)t - k^2\bigr) - (4k-1)
+\qquad \bigl(k, C \ge 1,\; (4k-1)t > k^2\bigr)
+\]
+is the unique $B \ge 2$ slice covering all residues $1 \pmod 4$, containing the
+completely unconstrained $1 \pmod 8$ cubic family
+$P_2^+(m,s,C) = 8C(4m^2 - m + (8m-1)s) - (8m-1)$ ($m \ge 1, s \ge 0, C \ge 1$).
+We prove five main results: (1)~the Master Gauss-Composition Type~I Theorem with
+automatic denominator positivity; (2)~explicit polynomial families $\FNP, P_2, P_2^+$
+and an even-$D$ principal imaginary-quadratic family $\FIQ$, together with strict
+non-containment relative to the $B=1$ surface ($n = 2929 = 29 \cdot 101 \in \operatorname{Im}(P_2)\setminus\operatorname{Im}(p_2)$)
+and complete coverage of all $14$ wild primes below $5\times 10^9$ (the Type~II $a=1$
+blind spot of Xu~2026 and Dahan~2026) with $B \in \{2,3,4\}$ and $k \le 6$;
+(3)~unconditional prime infinitude of $P_2$ in \emph{every} coprime residue class
+$r \equiv 1 \pmod 4 \pmod M$ (and of $P_2^+$ whenever $r \equiv 1 \pmod 8$), via an
+explicit CRT witness and Dirichlet's theorem, penetrating all six Mordell hard classes
+mod~$840$, all $34$ surviving Salez classes mod~$9240$, and every Schinzel-forbidden
+quadratic-residue class; (4)~universal square-freeness of \emph{all} Type~I values for
+every $B \ge 1$, generalizing Bello-Hern\'andez--Benito--Fern\'andez ($B=1$); and
+(5)~a Non-Split Quadratic Obstruction Theorem proving that any irreducible quadratic
+$P(x,y)$ with non-square discriminant admitting a polynomial $3$-Egyptian identity
+collapses into a single Salez linear congruence class, establishing that total degree~$3$
+is sharp. Theorems~1--4, the separation at $n = 2929$, and coverage of all $14$ wild
+primes are fully formalized in Lean~4 without \texttt{sorry}, depending only on the
+standard axioms.
+\end{abstract}
+
+\section{Introduction}
+
+The \emph{Erd\H{o}s--Straus conjecture} (1948) asserts that for every integer $n \ge 2$
+there exist positive integers $x, y, z$ satisfying
+\begin{equation}\label{eq:es}
+\frac{4}{n} = \frac{1}{x} + \frac{1}{y} + \frac{1}{z}.
+\end{equation}
+Classical congruence identities due to Obl\'ath~\cite{oblath1950}, Rosati~\cite{rosati1954},
+Bernstein~\cite{bernstein1962}, Yamamoto~\cite{yamamoto1965}, and Mordell~\cite{mordell1969}
+settle~\eqref{eq:es} for all $n$ except possibly primes $p \equiv 1 \pmod{24}$ lying in
+\emph{Mordell's six hard residue classes} modulo~$840$:
+\[
+p \equiv 1,\; 121,\; 169,\; 289,\; 361,\; 529 \pmod{840}.
+\]
+These six classes are precisely the odd squares coprime to~$840$, and Schinzel~\cite{schinzel2000}
+proved a fundamental obstruction explaining their persistence: for $\gcd(a,b) = 1$, no
+univariate linear polynomial identity $4/(at+b) = 1/F_1(t)+1/F_2(t)+1/F_3(t)$ in
+$\Z[t]^+$ can exist whenever $b$ is a quadratic residue modulo~$a$. Salez~\cite{salez2014}
+subsequently classified all degree-$1$ polynomial identities into seven exact modular
+equations ($S_q$), showing that for primes $q \ge 11$ even certain quadratic
+\emph{non-residues} escape $S_q$ (for example $2, 6 \pmod{11}$, leaving $34$ surviving
+classes mod~$9240$: $30$ squares together with the four non-square classes
+$2041, 2521, 3361, 5161 \pmod{9240}$). Computationally,~\eqref{eq:es} has been verified up
+to $10^{18}$~\cite{mihnea2025}, while analytic sieve methods (Vaughan~\cite{vaughan1970},
+Elsholtz--Tao~\cite{elsholtz2013}, Dahan~\cite{dahan2026}) show that the exceptional set
+up to~$N$ has size at most $O\bigl(N \exp(-c (\log N)^{2/3})\bigr)$.
+
+For a prime~$p$, the Elsholtz--Tao~\cite{elsholtz2013} / Pomerance--Weingartner~\cite{pomerance2025}
+dichotomy partitions all solutions of~\eqref{eq:es} into two classes:
+\begin{itemize}
+\item \textbf{Type~I} ($p$ divides exactly one denominator): there exist $B, C, D, E, F \in \Z_{>0}$
+with $F \cdot E = 4B^2D + 1$, $F \equiv 3 \pmod 4$, and $p = 4BCD - F$;
+\item \textbf{Type~II} ($p$ divides exactly two denominators): there exist $a, b, c, e \in \Z_{>0}$
+with $e \mid a + b$ and $p = 4abc - e$.
+\end{itemize}
+
+\subsection{Context from 2025--2026 preprints}
+
+Several recent preprints illuminate the precise algebraic and analytic obstructions around
+parametric families for~\eqref{eq:es}:
+\begin{enumerate}
+\item \textbf{Ghermoul~\cite{ghermoul2025} and Bello-Hern\'andez--Benito--Fern\'andez~\cite{bello2012,bello2026}:}
+Setting $B = 1$ in Type~I reduces $4B^2D + 1 = F E$ to $4D + 1 = F E$, which holds
+automatically for any $F = 4x - 1$ and $E = 4y - 1$. This yields the three-variable
+cubic polynomial
+\begin{equation}\label{eq:p2_ghermoul}
+n = 4C(4xy - x - y) - (4x - 1),
+\end{equation}
+which coincides algebraically with both Ghermoul's $4p_2(x,y,z) + 1$ and the cubic
+surface $P(\alpha+1, 4\beta+3, 4\gamma+3)$ of~\cite{bello2012,bello2026}.
+Bello-Hern\'andez et al.~\cite{bello2026} also prove that~\eqref{eq:p2_ghermoul} never
+represents a perfect square, and verify $\mathrm{fab}(p, a, b)$ with $1 \le a, b \le 11$
+up to $10^{14}$.
+
+\item \textbf{Dahan~\cite{dahan2026} and Xu~\cite{xu2026}:}
+Dahan unifies Type~I and Type~II at shift $c = 4x - n \equiv 3 \pmod 4$, proves an
+unconditional two-sided blind set of size $\asymp N / (\log N)^{3/2}$ at fixed shift
+$c = 7$, and identifies the exact blind spot below $5 \times 10^9$ of the hyperbolic
+Type~II ($a = 1$) slice as $14$ \emph{wild primes} (extending Xu's list of~$9$ below
+$7.2 \times 10^5$):
+\begin{align*}
+&409,\; 577,\; 5569,\; 9601,\; 23929,\; 83449,\; 102001,\; 329617,\\
+&712321,\; 1134241,\; 1724209,\; 1726201,\; 5212561,\; 8813281.
+\end{align*}
+Crucially, Dahan observes that extending explicit factorization-free Type~I constructions
+beyond $B = 1$ is obstructed by the problem of \emph{producing divisors of $4B^2D + 1$
+without integer factorization}.
+
+\item \textbf{Mballa~\cite{mballa2026}:}
+Introduces $F_{x,t}^{(k)}(n) = t^2(kx-n)^2 - 2nxt$ and obtains density-one coverage for
+$n \equiv 1 \pmod 4$ via divisors $b \mid n$ with $b \equiv 3 \pmod 4$. Two limitations
+should be noted: first, the claimed equivalence $k/n = 1/x+1/y+1/z \iff F_{x,t}^{(k)}(n) = m^2$
+for $t \in \Z_{>0}$ fails in the forward direction (e.g.\ $4/5 = 1/2+1/5+1/10$ gives
+$t = 5/2 \notin \Z$, and $4/73 = 1/20+1/219+1/4380$ gives $t = 657/2 \notin \Z$); second,
+requiring a divisor $b \mid n$ with $b \equiv 3 \pmod 4$ covers \emph{zero primes}
+$p \equiv 1 \pmod 4$.
+
+\item \textbf{Pomerance--Weingartner~\cite{pomerance2025}:}
+Proves that the generalized Erd\H{o}s--Straus--Schinzel conjecture for $m/p$ fails for
+large~$m$ (with threshold $n_m \ge \exp(m^{1/3 - \varepsilon})$ and explicit primes
+$p \in (m^2, 2m^2)$ for $m \ge 6.52 \times 10^9$). Accordingly, we restrict strictly to $m = 4$.
+\end{enumerate}
+
+\subsection{Statement of main results}
+
+The central observation of this paper is that $4B^2D + 1 = N_{\Q(\sqrt{-D})/\Q}(1 + 2B\sqrt{-D})$
+is a norm in the imaginary quadratic order of discriminant $-4D$, and its non-trivial
+factorizations $F \cdot E = 4B^2D + 1$---including those with $F < D$ coming from
+\emph{non-principal} ideal classes---are parametrized \emph{completely without
+factorization} by Gauss composition of conjugate binary quadratic forms.
+
+Our main contributions are five theorems:
+\begin{itemize}
+\item \textbf{Theorem~\ref{thm:master} (Master Gauss-Composition Type~I Theorem):}
+A six-variable quadratic-form parametrization of $F E = 4B^2D + 1$ yielding explicit
+positive Type~I decompositions for all $B \ge 1$ with automatic positivity of $CE - B$.
+\item \textbf{Theorem~\ref{thm:families} (Explicit Polynomial Families \& Unique Universality of $B = 2$):}
+The non-principal $B$-lifted family $\FNP(B,k,\varepsilon,t,C)$ ($B \ge 1$), its
+uniquely residue-universal $B = 2$ cubic slice $P_2(k,t,C)$ and completely unconstrained
+$1 \pmod 8$ slice $P_2^+(m,s,C)$, and an even-$D$ principal imaginary-quadratic family
+$\FIQ(u,v,C)$. We prove strict separation from the $B = 1$ surface~\eqref{eq:p2_ghermoul}
+via $n = 2929 = 29 \cdot 101$ and explicitly cover all $14$ wild primes below $5 \times 10^9$
+with $B \in \{2,3,4\}$ and $k \le 6$.
+\item \textbf{Theorem~\ref{thm:dirichlet} (Unconditional Prime Infinitude in Every Admissible Residue Class):}
+For every $M \ge 1$ and every coprime residue $r \equiv 1 \pmod 4$, $P_2(k,t,C)$ contains
+infinitely many primes $p \equiv r \pmod M$ (and $P_2^+$ alone suffices whenever
+$r \equiv 1 \pmod 8$), via a single explicit CRT witness and Dirichlet's theorem.
+\item \textbf{Theorem~\ref{thm:sqfree} (Universal Type~I Square-Freeness):}
+For \emph{every} $B \ge 1$, no Type~I integer $n = 4BCD - F$ ($F \mid 4B^2D+1$,
+$F \equiv 3 \pmod 4$) is ever a perfect square, generalizing~\cite{bello2012,bello2026}
+from $B = 1$ to all $B \ge 1$ in ten lines via the Jacobi symbol.
+\item \textbf{Theorem~\ref{thm:obstruction} (Non-Split Quadratic Obstruction):}
+Every irreducible quadratic polynomial $P(x,y) \in \Z[x,y]$ with non-square discriminant
+admitting a polynomial $3$-Egyptian identity collapses into a single Salez linear
+congruence class. Hence total degree~$3$---attained by $P_2$ and $P_2^+$---is minimal
+for penetrating Schinzel-forbidden residue classes.
+\end{itemize}
+
+All results in Theorems~\ref{thm:master}--\ref{thm:sqfree}, together with the separation
+at $n = 2929$ and explicit certification of all $14$ wild primes, have been formally
+verified in Lean~4.33.1 with Mathlib (zero \texttt{sorry}, standard axioms only;
+Section~\ref{sec:lean}).
+
+\section{Gauss Composition and the Master Type~I Theorem}
+
+\begin{lemma}[Gauss Composition Identity]\label{lem:gauss}
+For all $r, k, t, x, y, u, v \in \Z$,
+\begin{equation}\label{eq:gauss}
+(rx^2 + 2kxy + ty^2)(ru^2 - 2kuv + tv^2)
+= \bigl(rxu + k(yu - xv) - tyv\bigr)^2 + (rt - k^2)(xv + yu)^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Direct expansion in $\Z[r,k,t,x,y,u,v]$. Conceptually, setting $D = rt - k^2$, one has
+$r(rx^2+2kxy+ty^2) = |(rx+ky) + y\sqrt{-D}|^2$ and
+$r(ru^2-2kuv+tv^2) = |(ru-kv) + v\sqrt{-D}|^2$. Multiplying the two complex numbers gives
+real part $r\bigl(rxu + k(yu-xv) - tyv\bigr)$ and imaginary part $r(xv+yu)\sqrt{-D}$;
+taking squared moduli and dividing by $r^2$ yields~\eqref{eq:gauss}.
+\end{proof}
+
+\begin{theorem}[Master Gauss-Composition Type~I Theorem]\label{thm:master}
+Let $r, k, t, x, y, u, v, B, C \in \Z$ with $B > 0$, $C > 0$, and $D := rt - k^2 > 0$. Set
+\[
+F := rx^2 + 2kxy + ty^2, \qquad E := ru^2 - 2kuv + tv^2, \qquad n := 4BCD - F.
+\]
+Assume $F > 0$, $n > 0$, and
+\[
+\bigl(rxu + k(yu - xv) - tyv\bigr)^2 = 1, \qquad xv + yu = 2B.
+\]
+Then:
+\begin{enumerate}
+\item $F \cdot E = 4B^2D + 1$.
+\item $CE - B > 0$ holds automatically, with $F(CE - B) = Bn + C$.
+\item The positive integers
+\[
+X = BCD, \qquad Y = CD(CE - B), \qquad Z = BD(CE - B)n
+\]
+satisfy $\frac{4}{n} = \frac{1}{X} + \frac{1}{Y} + \frac{1}{Z}$.
+\item If $n = p$ is prime and $p > F$, then $p \nmid X$ and $p \nmid Y$, so $(X, Y, Z)$
+is a Type~I decomposition with Elsholtz--Tao parameter $B$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Immediate from Lemma~\ref{lem:gauss}.
+
+(2) Using (1) and $n = 4BCD - F$,
+\[
+F(CE - B) = C(FE) - BF = C(4B^2D + 1) - BF = B(4BCD - F) + C = Bn + C > 0.
+\]
+Since $F > 0$, it follows that $CE - B > 0$.
+
+(3) Since $B, C, D, n, CE - B > 0$, we have $X, Y, Z > 0$. Moreover,
+\[
+En + 1 = E(4BCD - F) + 1 = 4BCDE - (4B^2D + 1) + 1 = 4BD(CE - B),
+\]
+whence
+\[
+\frac{1}{X} + \frac{1}{Y} + \frac{1}{Z}
+= \frac{(CE - B)n + Bn + C}{BCD(CE - B)n}
+= \frac{C(En + 1)}{BCD(CE - B)n}
+= \frac{4BD(CE - B)}{BD(CE - B)n}
+= \frac{4}{n}.
+\]
+
+(4) Suppose $n = p$ is prime with $p > F$. Then $4BCD = p + F < 2p$, so $0 < BCD < p$
+and hence $p \nmid BCD = X$. In particular $p \nmid CD$ and $0 < C < p$. If
+$p \mid CE - B$, then $F(CE - B) = Bp + C$ forces $p \mid C$, contradicting $0 < C < p$.
+Thus $p \nmid CD(CE - B) = Y$, while $p \mid Z$.
+\end{proof}
+
+\section{Explicit Polynomial Families and Unique Universality of $B = 2$}\label{sec:families}
+
+\subsection{The non-principal $B$-lifted family $\FNP$ and the cubic slice $P_2$}
+
+Specialize Theorem~\ref{thm:master} to $(x, y) = (1, 0)$, $(u, v) = (1, 2B)$, and
+$r = F = 2Bk + \varepsilon$ with $\varepsilon \in \{+1, -1\}$. Then $xv + yu = 2B$ and
+$rxu + k(yu - xv) - tyv = F - 2Bk = \varepsilon$ satisfy the hypotheses identically, giving
+\begin{equation}\label{eq:fnp}
+F = 2Bk + \varepsilon, \qquad D = Ft - k^2, \qquad E = 4B^2t - 2Bk + \varepsilon, \qquad
+n = 4BCD - F.
+\end{equation}
+We denote this family (with $B, C, k, t \ge 1$, $F \equiv 3 \pmod 4$, $D > 0$, $n > 0$) by
+$\FNP(B, k, \varepsilon, t, C)$.
+
+\begin{theorem}[Explicit Polynomial Families and Unique Universality of $B = 2$]\label{thm:families}
+\leavevmode
+\begin{enumerate}
+\item For every admissible tuple $(B, k, \varepsilon, t, C)$ in~\eqref{eq:fnp}, $n = 4BCD - F$
+satisfies~\eqref{eq:es} via Theorem~\ref{thm:master}. For $B = 1$, $\FNP$ coincides with
+the cubic surface~\eqref{eq:p2_ghermoul} of Bello-Hern\'andez--Benito--Fern\'andez and
+Ghermoul.
+\item For every fixed $B \ge 3$, every output of $\FNP$ satisfies $n \equiv \pm 1 \pmod{2B}$
+(thus omitting coprime residue classes whenever $\varphi(2B) > 2$). In contrast,
+$B = 2$ with $\varepsilon = -1$ is the unique $B \ge 2$ slice covering all residues
+$1 \pmod 4$ without parity restrictions: for all $k, t, C \in \Z_{\ge 1}$ with
+$D := (4k - 1)t - k^2 > 0$, the cubic polynomial
+\begin{equation}\label{eq:P2}
+P_2(k, t, C) := 8C\bigl((4k - 1)t - k^2\bigr) - (4k - 1)
+\end{equation}
+automatically satisfies $P_2(k,t,C) > 0$, $P_2(k,t,C) \equiv 1 \pmod 4$, and
+\[
+\frac{4}{P_2(k,t,C)} = \frac{1}{2CD} + \frac{1}{CD(CE - 2)} + \frac{1}{2D(CE - 2)P_2(k,t,C)}
+\qquad (E = 16t - 4k - 1).
+\]
+\item Setting $k = 2m$ ($m \ge 1$) and $t = m + s$ ($s \ge 0$) in~\eqref{eq:P2} yields
+the completely unconstrained $1 \pmod 8$ cubic family
+\begin{equation}\label{eq:P2plus}
+P_2^+(m, s, C) := 8C\bigl(4m^2 - m + (8m - 1)s\bigr) - (8m - 1)
+\qquad (m \ge 1,\; s \ge 0,\; C \ge 1),
+\end{equation}
+every value of which satisfies $P_2^+(m,s,C) \ge 17$, $P_2^+(m,s,C) \equiv 1 \pmod 8$,
+and~\eqref{eq:es} via Type~I ($B = 2$).
+\item \emph{(Even-$D$ Principal Imaginary-Quadratic Family $\FIQ$.)}
+For all integers $u, v \ge 0$ with $u \equiv v \pmod 2$ and all $C \ge 1$, setting
+$B = u + v + 1$ (odd), $D = (2u+1)(2v+1) + 1$ (even), $F = 2B(2v+1) + 1 \equiv 3 \pmod 4$,
+and $E = 2B(2u+1) + 1$ gives $n = 4BCD - F > 0$ with $n \equiv 1 \pmod 4$ satisfying~\eqref{eq:es}.
+\item \emph{(Strict Separation and Wild Primes.)}
+The non-square integer $n = 2929 = 29 \cdot 101 \equiv 1 \pmod{24}$ (all prime factors
+$\equiv 1 \pmod 4$) belongs to $\operatorname{Im}(P_2)$ via $P_2(2, 53, 1) = 2929$
+($4/2929 = 1/734 + 1/307179 + 1/1799454582$), but admits \emph{no} representation in
+the $B = 1$ surface~\eqref{eq:p2_ghermoul} (nor in Mballa's construction~\cite{mballa2026}).
+Moreover, all $14$ wild primes below $5 \times 10^9$ lie in $\FNP$ with $B \in \{2, 3, 4\}$
+and $k \le 6$ (and $12$ of the $14$ lie in $P_2^+$ alone).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Direct check: $(2Bk + \varepsilon)(4B^2t - 2Bk + \varepsilon) = 4B^2\bigl((2Bk+\varepsilon)t - k^2\bigr) + \varepsilon^2 = 4B^2D + 1$.
+For $B = 1$, writing $F = 4x - 1$ (via $k = 2x - 1, \varepsilon = +1$) and
+$E = 4t - 4x + 3 =: 4y - 1$ yields $D = 4xy - x - y$, recovering~\eqref{eq:p2_ghermoul}.
+
+(2) Since $n = 4BCD - (2Bk + \varepsilon) \equiv -\varepsilon \pmod{2B}$, any fixed
+$B \ge 3$ restricts $n$ to $\pm 1 \pmod{2B}$. For $B = 2, \varepsilon = -1$, we have
+$F = 4k - 1 \equiv 3 \pmod 4$ for all $k \ge 1$. To verify automatic positivity
+$P_2(k, t, C) > 0$ from $D = (4k - 1)t - k^2 > 0$, observe that $4t \ge k + 1$: otherwise
+$4t \le k$ gives $4(4k - 1)t \le (4k - 1)k = 4k^2 - k < 4k^2$, contradicting $(4k-1)t > k^2$.
+Hence, for all $k \ge 1$ and $C \ge 1$,
+\[
+8CD \ge 8D = 2(4k-1)(4t) - 8k^2 \ge 2(4k-1)(k+1) - 8k^2 = 6k - 2 > 4k - 1,
+\]
+so $P_2(k, t, C) > 0$ automatically.
+
+(3) Substituting $k = 2m$, $t = m + s$ gives
+$D = (8m-1)(m+s) - 4m^2 = 4m^2 - m + (8m-1)s \ge 3 > 0$ and
+$P_2^+(m,s,C) \ge 8(4m^2-m) - (8m-1) = 32m^2 - 16m + 1 \ge 17$, with
+$P_2^+(m,s,C) \equiv -(8m - 1) \equiv 1 \pmod 8$.
+
+(4) Apply Theorem~\ref{thm:master} to the principal form $Q(x,y) = x^2 + Dy^2$
+($r = 1, k = 0, t = D$) with $(x,y) = (2v+1, 1)$ and $(u',v') = (2u+1, 1)$. Then
+$xv' + yu' = 2(u+v+1) = 2B$, $xu' - Dyv' = (2u+1)(2v+1) - D = -1$,
+$F = (2v+1)^2 + D = 2B(2v+1) + 1 \equiv 3 \pmod 4$ (as $B$ is odd), and
+$4BCD - F \ge 4BD - F = 2B(2v+1)(4u+1) + 4B - 1 > 0$.
+
+(5) If $4C(4xy - x - y) - (4x - 1) = 2929$ for $C, x, y \ge 1$, rewriting gives
+\[
+(4x - 1)\bigl(C(4y - 1) - 1\bigr) = 2929 + C.
+\]
+Since $4x - 1 \ge 3$ and $C(4y - 1) - 1 \ge 3C - 1$, we get $9C - 3 \le 2929 + C$, so
+$C \le 366$ and $2929 + C \le 3295 < 58^2$. Hence either $4x - 1 \le 57$ ($x \le 14$,
+$C \le 366$) or $C(4y - 1) - 1 \le 57$ ($C \le 19$, $y \le 14$). Exhaustive exact
+verification of both finite boxes (machine-checked in Lean~4 without extra axioms in
+Section~\ref{sec:lean}) shows no solution exists. The explicit witnesses for all $14$
+wild primes are tabulated in Table~\ref{tab:wild}.
+\end{proof}
+
+\begin{remark}
+Unlike the $+1$ principal branch ($ac - D = 1$, where $D = 4uv - 1$ forces
+$n \equiv -4v^2 \pmod{4uv-1}$, placing the covered primes inside Salez's Type~II $D_0 = 1$
+equation), the even-$D$ branch $\FIQ$ escapes the odd-$D$ Type~II $D_0 = 1$ overlap.
+\end{remark}
+
+\section{Unconditional Prime Infinitude in Every Admissible Residue Class}\label{sec:dirichlet}
+
+\begin{theorem}[Universal Residue-Class Penetration]\label{thm:dirichlet}
+Let $M \ge 1$ be any integer and let $r \in \Z$ satisfy $r \equiv 1 \pmod 4$ and
+$\gcd(r, M) = 1$.
+\begin{enumerate}
+\item There exist explicit integers $k, t \ge 1$ with $(4k - 1)t > k^2$ such that the
+progression $C \mapsto P_2(k, t, C)$ contains \emph{infinitely many primes}
+$p \equiv r \pmod M$.
+\item Whenever $r \equiv 1 \pmod 8$, the unconstrained cubic polynomial $P_2^+(m, s, C)$
+already contains \emph{infinitely many primes} $p \equiv r \pmod M$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $M = 2^e M_{\mathrm{odd}}$ with $e \ge 0$ and $M_{\mathrm{odd}} \ge 1$ odd.
+Choose $(k, t)$ according to $r \bmod 8$:
+\begin{itemize}
+\item \textbf{Case 1 ($r \equiv 1 \pmod 8$):} Take $m = M_{\mathrm{odd}}$ and $s = 2$ in
+$P_2^+$ (i.e.\ $k = 2M_{\mathrm{odd}}$, $t = M_{\mathrm{odd}} + 2$). Then
+$F = 8M_{\mathrm{odd}} - 1$ and $D = 4M_{\mathrm{odd}}^2 + 15M_{\mathrm{odd}} - 2 \ge 17$.
+Observe that $D \equiv M_{\mathrm{odd}} \equiv 1 \pmod 2$ is odd,
+$D \equiv -2 \pmod{M_{\mathrm{odd}}}$ implies $\gcd(D, M_{\mathrm{odd}}) = 1$, and
+$r + F \equiv 1 - 1 = 0 \pmod 8$.
+\item \textbf{Case 2 ($r \equiv 5 \pmod 8$):} Take $k = M_{\mathrm{odd}}$ and
+$t = M_{\mathrm{odd}} + 1$ in $P_2$. Then $F = 4M_{\mathrm{odd}} - 1 \equiv 3 \pmod 8$
+and $D = 3M_{\mathrm{odd}}^2 + 3M_{\mathrm{odd}} - 1 \ge 5$. Observe that
+$3M_{\mathrm{odd}}(M_{\mathrm{odd}}+1)$ is even so $D$ is odd,
+$D \equiv -1 \pmod{M_{\mathrm{odd}}}$ implies $\gcd(D, M_{\mathrm{odd}}) = 1$, and
+$r + F \equiv 5 + 3 \equiv 0 \pmod 8$.
+\end{itemize}
+In both cases, set $L := 2^{\max(e - 3, 0)} M_{\mathrm{odd}}$. Since $D$ is odd and
+$\gcd(D, M_{\mathrm{odd}}) = 1$, we have $\gcd(D, L) = 1$. Write $r + F = 8R$ and let
+$C_0 \in \{1, \dots, L\}$ solve $D C_0 \equiv R \pmod L$. Then
+$8 D C_0 - F \equiv r \pmod{8L}$, and since $M = 2^e M_{\mathrm{odd}} \mid 8L$,
+every term of the arithmetic progression
+\[
+P_2(k, t, C_0 + L j) = (8 D L) j + (8 D C_0 - F) \qquad (j \ge 0)
+\]
+satisfies $P_2(k, t, C_0 + Lj) \equiv r \pmod M$.
+
+We verify $\gcd(8 D L,\; 8 D C_0 - F) = 1$. Let $q$ be any prime dividing both:
+\begin{itemize}
+\item If $q \mid 8D$, then $q \mid 8DC_0 - F$ forces $q \mid F$. Since $F$ is odd,
+$q \neq 2$, so $q \mid D$ and $q \mid F$, contradicting $F(16t - 4k - 1) = 16D + 1$.
+\item If $q \mid L$, then $q \mid M$ (as every prime dividing $2^{\max(e-3,0)} M_{\mathrm{odd}}$
+divides $2^e M_{\mathrm{odd}} = M$). From $8DC_0 - F \equiv r \pmod M$ we obtain $q \mid r$,
+contradicting $\gcd(r, M) = 1$.
+\end{itemize}
+By Dirichlet's theorem on primes in arithmetic progressions, $\{P_2(k, t, C_0 + Lj) : j \ge 0\}$
+contains infinitely many primes $p \equiv r \pmod M$.
+\end{proof}
+
+\begin{corollary}
+The unconstrained cubic polynomial $P_2^+(m, s, C)$ contains infinitely many primes in:
+(a)~all six Mordell hard classes modulo~$840$ (including $p \equiv 1 \pmod{840}$);
+(b)~every Schinzel-forbidden quadratic-residue class $r \equiv s^2 \pmod M$ ($\gcd(s,M)=1$);
+(c)~all $34$ surviving Salez classes modulo~$9240$ (including the four non-square classes
+$2041, 2521, 3361, 5161 \pmod{9240}$); and
+(d)~every quadratic non-residue class missed by Salez's filter $S_q$ ($q \ge 11$)
+intersected with $p \equiv 1 \pmod{24}$.
+\end{corollary}
+
+\section{Universal Square-Freeness of Type~I Representations}\label{sec:sqfree}
+
+Bello-Hern\'andez, Benito, and Fern\'andez~\cite{bello2012,bello2026} proved that the
+$B = 1$ cubic surface~\eqref{eq:p2_ghermoul} contains no perfect squares. The following
+elementary argument extends this property to \emph{all} Type~I representations for every
+$B \ge 1$ simultaneously.
+
+\begin{theorem}[Universal Type~I Square-Freeness]\label{thm:sqfree}
+Let $B, C, D, E, F \in \Z_{>0}$ satisfy $F \equiv 3 \pmod 4$ and $F \cdot E = 4B^2D + 1$.
+Then $n := 4BCD - F$ is never a perfect square.
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction that $n = m^2$ for some $m \in \Z$. Since
+$m^2 = 4BCD - F \equiv 1 \pmod 4$, $m$ is odd, so $m^2 \equiv 1 \pmod 8$. Write
+$D = 2^a D_0$ with $a \ge 0$ and $D_0 \ge 1$ odd. From $F E = 4B^2D + 1$ we have
+$\gcd(2BD, F) = 1$ and $(2B)^2 D \equiv -1 \pmod F$. Because $F \equiv 3 \pmod 4$, the
+Jacobi symbol satisfies
+\[
+\leg{D}{F} = \leg{(2B)^2 D}{F} = \leg{-1}{F} = -1.
+\]
+On the other hand, since $m^2 \equiv -F \pmod{D_0}$ and $\gcd(m, D_0) = \gcd(F, D_0) = 1$,
+we have $\leg{-F}{D_0} = \leg{m^2}{D_0} = +1$. By quadratic reciprocity for the odd
+integers $F \equiv 3 \pmod 4$ and $D_0$,
+\[
+\leg{-F}{D_0}
+= \leg{-1}{D_0}\leg{F}{D_0}
+= (-1)^{(D_0 - 1)/2} \cdot (-1)^{\frac{F-1}{2}\cdot\frac{D_0-1}{2}} \leg{D_0}{F}
+= \leg{D_0}{F},
+\]
+because $(F - 1)/2$ is odd so the two sign factors cancel identically. Thus
+$\leg{D_0}{F} = +1$. Combining this with $\leg{D}{F} = \leg{2^a}{F}\leg{D_0}{F} = -1$
+forces $\leg{2^a}{F} = -1$. Therefore $a$ must be odd (so $2 \mid D$ and hence
+$8 \mid 4BCD$) \emph{and} $\leg{2}{F} = -1$ (so $F \equiv 3 \pmod 8$). Consequently
+\[
+m^2 = 4BCD - F \equiv 0 - 3 \equiv 5 \pmod 8,
+\]
+contradicting $m^2 \equiv 1 \pmod 8$.
+\end{proof}
+
+\section{Non-Split Quadratic Obstruction: Optimality of Degree~3}\label{sec:obstruction}
+
+It is natural to ask whether one can simplify cubic families such as $P_2(k,t,C)$ or
+$P_2^+(m,s,C)$ down to a two-variable quadratic family such as $x^2 + Dy^2 + c$. We prove
+that no non-split quadratic polynomial can escape Schinzel's obstruction.
+
+\begin{theorem}[Non-Split Quadratic Obstruction]\label{thm:obstruction}
+Let $P(x, y) \in \Z[x, y]$ be an irreducible polynomial of total degree~$2$ whose
+homogeneous quadratic part $P_2(x, y) = ax^2 + bxy + cy^2$ is irreducible over~$\Q$
+(equivalently, $b^2 - 4ac$ is not a rational square; in particular, every positive-definite
+quadratic polynomial). Suppose there exist polynomials $F_1, F_2, F_3 \in \Z[x, y]$,
+strictly positive on $\Z_{>0}^2$, such that
+\[
+\frac{4}{P(x,y)} = \frac{1}{F_1(x,y)} + \frac{1}{F_2(x,y)} + \frac{1}{F_3(x,y)}
+\qquad \text{identically in } \Q(x,y).
+\]
+Then $P(x, y)$ lies inside a \emph{single Salez linear congruence class}: there exist
+constants $\alpha, \beta \in \Z_{>0}$ and a polynomial $Q(x,y) \in \Z[x,y]$ such that
+$P = \alpha Q - \beta$ and $4/(\alpha t - \beta)$ already admits a univariate linear
+identity in $\Z[t]^+$. In particular, no non-split quadratic polynomial family can cover
+$p \equiv 1 \pmod M$ or any Schinzel-forbidden quadratic-residue class.
+\end{theorem}
+
+\begin{proof}
+Since $\Z[x, y]$ is a UFD and $P$ is irreducible of degree~$2$ (hence prime, $P \nmid 4$),
+clearing denominators yields $4F_1F_2F_3 = P(F_2F_3 + F_1F_3 + F_1F_2)$. Because
+$1/G_1 + 1/G_2 + 1/G_3 \le 3 < 4$ on $\Z_{>0}^2$, $P$ cannot divide all three $F_i$; thus
+$P$ divides either exactly two or exactly one of $F_1, F_2, F_3$.
+
+\medskip\noindent\textbf{Case A (Type~II in $\Z[x, y]$).}
+Repeating the Elsholtz--Tao UFD factorization in $\Z[x, y]$ yields polynomials
+$A, B, C, E, K \in \Z[x, y]$, positive on $\Z_{>0}^2$, such that $P = 4ABC - E$ and
+$A + B = EK$. Positivity gives $\deg E \le \max(\deg A, \deg B) \le \deg(4ABC)$.
+\begin{itemize}
+\item If $\deg E = \deg(4ABC)$, then $\deg K = 0$ ($K = k_0 \in \Z_{>0}$) and two of
+$\deg A, \deg B, \deg C$ vanish. If $\deg A = \deg B = 0$, then $E = e_0$ is constant
+and $P = 4a_0b_0C - e_0$ is a single Salez class. If (without loss of generality)
+$\deg B = \deg C = 0$, then $A = k_0 E - b_0$ and
+$P = (4b_0c_0k_0 - 1)E - 4b_0^2c_0$ is a single Salez linear class.
+\item If $\deg E < \deg(4ABC)$, no leading cancellation occurs, so
+$\operatorname{lead}(P) = 4\operatorname{lead}(A)\operatorname{lead}(B)\operatorname{lead}(C)$.
+Since $\operatorname{lead}(P) = P_2$ is irreducible of degree~$2$, two of $A, B, C$ are
+constants and the third has degree~$2$. If $\deg C = 2$, $E$ is constant ($P = 4a_0b_0C - e_0$).
+If $\deg A = 2$ and $B = b_0, C = c_0$, then $A + b_0 = EK$ has irreducible leading part,
+so either $\deg E = 0$ (Salez class $P = 4b_0c_0A - e_0$) or $\deg K = 0$ (handled above).
+\end{itemize}
+
+\medskip\noindent\textbf{Case B (Type~I in $\Z[x, y]$).}
+The UFD factorization in $\Z[x, y]$ produces polynomials $B, C, D, E, F \in \Z[x, y]$,
+positive on $\Z_{>0}^2$, satisfying
+\[
+P = 4BCD - F, \qquad FE = 4B^2D + 1, \qquad FL = BP + C,
+\]
+where $L := CE - B > 0$ on $\Z_{>0}^2$. Positivity gives $\deg F + \deg E = 2\deg B + \deg D$
+and $\operatorname{lead}(F)\operatorname{lead}(E) = 4\operatorname{lead}(B)^2\operatorname{lead}(D)$.
+
+\emph{Subcase B1 ($\deg(4BCD) = 2$ and $\deg F < 2$).}
+Then $\operatorname{lead}(P) = 4\operatorname{lead}(B)\operatorname{lead}(C)\operatorname{lead}(D)$,
+so two of $B, C, D$ are constants and the third has irreducible leading part $\propto P_2$.
+If $\deg C = 2$, $F$ is constant; if $\deg B = 2$, $\operatorname{lead}(F) \mid \operatorname{lead}(B)^2$
+with $\deg F \le 1$ forces $\deg F = 0$; if $\deg D = 2$, $\operatorname{lead}(F) \mid \operatorname{lead}(D)$
+with $\deg F \le 1$ forces $\deg F = 0$. In all three cases $F$ is constant, so $P$ lies
+in a single Salez linear class.
+
+\emph{Subcase B2 ($\deg F = \deg(4BCD) = \deg B + \deg C + \deg D \ge 2$).}
+From $FE = 4B^2D + 1$ we obtain $\deg E = \deg B - \deg C \ge 0$, hence $\deg C \le \deg B$.
+Thus $\deg(BP + C) = \deg B + 2$, so $FL = BP + C$ implies
+$\deg C + \deg D + \deg L = 2$. We analyze $\deg L \in \{0, 1, 2\}$:
+\begin{enumerate}
+\item \emph{$\deg L = 2$ ($\deg C = \deg D = 0$, $C = c_0, D = d_0$, $\deg F = \deg B = \deg E = 2$):}
+Write the quadratic part of $B(x,y)$ as $B_2(x,y) = a_B x^2 + b_B xy + c_B y^2$. If
+$b_B^2 - 4a_Bc_B \neq 0$, the projective $3 \times 3$ symmetric matrix of
+$2\sqrt{d_0}B(x,y) + i \in \C[x,y]$ has determinant
+$(2\sqrt{d_0})^3 \det(M_B) + i d_0(4a_Bc_B - b_B^2)$, whose imaginary part is nonzero;
+hence $2\sqrt{d_0}B \pm i$ are irreducible in $\C[x,y]$ and non-real, so
+$4d_0 B^2 + 1$ is irreducible in $\R[x,y]$, contradicting $\deg F = \deg E = 2$.
+If instead $b_B^2 - 4a_Bc_B = 0$, then $B_2 = \lambda \ell^2$ for a linear form~$\ell$,
+forcing $\operatorname{lead}(F) = \mu \ell^2$ and hence $\operatorname{lead}(P) = (4c_0d_0\lambda - \mu)\ell^2$,
+contradicting irreducibility of $P_2$.
+
+\item \emph{$\deg L = 1$ ($\deg C + \deg D = 1$):}
+Eliminating $\operatorname{lead}(F)$ between
+$\operatorname{lead}(F)\operatorname{lead}(E) = 4\operatorname{lead}(B)^2\operatorname{lead}(D)$
+and $\operatorname{lead}(F)\operatorname{lead}(L) = \operatorname{lead}(B)\operatorname{lead}(P)$
+yields
+\[
+\operatorname{lead}(P)\operatorname{lead}(E) = 4\operatorname{lead}(B)\operatorname{lead}(D)\operatorname{lead}(L).
+\]
+If $(\deg C, \deg D) = (0, 1)$ ($C = c_0$), then $\deg E = \deg B$: for $\deg B \ge 2$
+we have $\operatorname{lead}(B) = c_0\operatorname{lead}(E)$, cancelling $\operatorname{lead}(E)$
+to give $\operatorname{lead}(P) = 4c_0\operatorname{lead}(D)\operatorname{lead}(L)$ (split);
+for $\deg B = 1$ we have $\deg F = 2, \deg E = 1$ and $\operatorname{lead}(B) \mid \operatorname{lead}(F)$
+or $\operatorname{lead}(D) \mid \operatorname{lead}(F)$, again making $\operatorname{lead}(P)$ split.
+If $(\deg C, \deg D) = (1, 0)$ ($D = d_0$), then $B = CE - L$ gives $E \mid 4d_0L^2 + 1$.
+Since $4d_0 L^2 + 1$ is irreducible over~$\R$, either $\deg E = 0$ (forcing $\deg B = 1$,
+so $\operatorname{lead}(P) \mid \operatorname{lead}(B)\operatorname{lead}(L)$, split) or
+$\deg E = 2$ (giving $4d_0L^2 + 1 = f_0E$, $\operatorname{lead}(E) \propto \operatorname{lead}(L)^2$,
+$\operatorname{lead}(B) = \operatorname{lead}(C)\operatorname{lead}(E)$, and hence
+$\operatorname{lead}(P) = 4d_0\operatorname{lead}(C)\operatorname{lead}(L)$, split).
+
+\item \emph{$\deg L = 0$ ($L = \alpha \in \Z_{>0}$, $\deg C + \deg D = 2$, $B = CE - \alpha$):}
+Substituting $\operatorname{lead}(F) = \alpha^{-1}\operatorname{lead}(B)\operatorname{lead}(P)$
+and $\operatorname{lead}(B) = \operatorname{lead}(C)\operatorname{lead}(E)$ into
+$\operatorname{lead}(F)\operatorname{lead}(E) = 4\operatorname{lead}(B)^2\operatorname{lead}(D)$
+gives $\operatorname{lead}(P) = 4\alpha\operatorname{lead}(C)\operatorname{lead}(D)$.
+Since $\operatorname{lead}(P)$ is irreducible of degree~$2$, either:
+\begin{itemize}
+\item $(\deg C, \deg D) = (2, 0)$ ($D = d_0$): $E \mid 4d_0(CE - \alpha)^2 + 1$ forces
+$E \mid 4d_0\alpha^2 + 1$, so $E = e_0$ is constant. Writing $4d_0\alpha^2 + 1 = e_0f_0$
+gives $F = 4d_0e_0C^2 - 8d_0\alpha C + f_0$ and
+$P = (\alpha F - C)/(e_0C - \alpha) = 4d_0\alpha C - f_0$, a single Salez linear class.
+\item $(\deg C, \deg D) = (0, 2)$ ($C = c_0$): $E \mid 4(c_0E - \alpha)^2 D + 1$ forces
+$E \mid 4\alpha^2 D + 1$. Since $\operatorname{lead}(D) \propto P_2$ is irreducible, either
+$\deg E = 0$ (constant $B$, giving the Salez class $P = 4b_0c_0D - f_0$) or $\deg E = 2$,
+in which case $4\alpha^2 D + 1 = f_0 E$ for a constant $f_0 \in \Z_{>0}$. Then
+$F = 4c_0^2ED - 8c_0\alpha D + f_0$, and the exact identity
+$\alpha F - c_0 = (c_0E - \alpha)(4c_0\alpha D - f_0) = B(4c_0\alpha D - f_0)$ yields
+$P = 4c_0\alpha D - f_0$, again a single Salez linear class.
+\end{itemize}
+\end{enumerate}
+Every branch collapses $P$ into a single Salez linear congruence class.
+\end{proof}
+
+\section{Computational Benchmarks and Wild Prime Coverage}\label{sec:comp}
+
+We tested $P_2$ ($B = 2$) and $\FNP$ ($2 \le B \le 10$) across all $5137$ primes
+$p \equiv 1 \pmod{24}$ with $p \le 500{,}000$, using exact integer arithmetic and rational
+verification (\texttt{scripts/es\_verify\_theorems.py}, \texttt{scripts/es\_tables.py}). Table~\ref{tab:bench}
+summarizes the coverage on progressively harder prime subsets: Mordell's six hard classes
+modulo~$840$; \emph{triple-blind} primes simultaneously Mordell-hard, Obl\'ath-blind
+(no prime $q \equiv 3 \pmod 4$ dividing $p + 1$), and Dahan $c = 7$-blind ($p$ and all
+prime factors of $(p+7)/4$ in $\{1, 2, 4\} \pmod 7$); and primes in the four non-square
+Salez mod-$9240$ surviving classes $\{2041, 2521, 3361, 5161\} \pmod{9240}$.
+
+\begin{table}[ht]
+\centering
+\caption{Coverage of primes $p \equiv 1 \pmod{24}$ up to $500{,}000$ and the $14$ wild primes.}
+\label{tab:bench}
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Prime subset & Count $N$ & $P_2$ ($B=2,\, k \le 50$) & $\FNP$ ($2 \le B \le 10,\, k \le 50$) \\
+\midrule
+All primes $p \equiv 1 \pmod{24} \le 500{,}000$ & $5137$ & $5069$ ($98.68\%$) & $5136$ ($99.98\%$) \\
+Mordell-hard ($6$ classes mod $840$) & $1246$ & $1195$ ($95.91\%$) & $1246$ ($100.00\%$) \\
+Triple-blind (Mordell + Obl\'ath + Dahan $c=7$) & $551$ & $514$ ($93.28\%$) & $551$ ($100.00\%$) \\
+Salez mod-$9240$ four non-square classes & $82$ & $77$ ($93.90\%$) & $82$ ($100.00\%$) \\
+Xu/Dahan $14$ wild primes ($< 5 \times 10^9$) & $14$ & $12$ ($85.71\%$, $P_2^+$) & $14$ ($100.00\%$, $B \le 4, k \le 6$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:wild} lists explicit $\FNP$ witnesses ($\varepsilon = -1$) for all $14$ wild
+primes below $5 \times 10^9$; every entry is independently certified in Lean~4.
+
+\begin{table}[ht]
+\centering
+\caption{Explicit $\FNP$ ($B \ge 2, \varepsilon = -1$) Type~I witnesses for all $14$ wild primes below $5 \times 10^9$.}
+\label{tab:wild}
+\scriptsize
+\begin{tabular}{@{}rrrrrrrrrr@{}}
+\toprule
+$p$ & $p \bmod 840$ & $B$ & $k$ & $t$ & $C$ & $F$ & $D$ & $E$ & $X = BCD$ \\
+\midrule
+$409$ & $409$ & $2$ & $2$ & $8$ & $1$ & $7$ & $52$ & $119$ & $104$ \\
+$577$ & $577$ & $2$ & $2$ & $11$ & $1$ & $7$ & $73$ & $167$ & $146$ \\
+$5569$ & $529$ & $2$ & $2$ & $3$ & $41$ & $7$ & $17$ & $39$ & $1394$ \\
+$9601$ & $361$ & $2$ & $6$ & $19$ & $3$ & $23$ & $401$ & $279$ & $2406$ \\
+$23929$ & $409$ & $2$ & $2$ & $3$ & $176$ & $7$ & $17$ & $39$ & $5984$ \\
+$83449$ & $289$ & $3$ & $2$ & $49$ & $13$ & $11$ & $535$ & $1751$ & $20865$ \\
+$102001$ & $361$ & $2$ & $2$ & $45$ & $41$ & $7$ & $311$ & $711$ & $25502$ \\
+$329617$ & $337$ & $2$ & $4$ & $2748$ & $1$ & $15$ & $41204$ & $43951$ & $82408$ \\
+$712321$ & $1$ & $2$ & $6$ & $3873$ & $1$ & $23$ & $89043$ & $61943$ & $178086$ \\
+$1134241$ & $241$ & $2$ & $2$ & $699$ & $29$ & $7$ & $4889$ & $11175$ & $283562$ \\
+$1724209$ & $529$ & $2$ & $2$ & $9$ & $3653$ & $7$ & $59$ & $135$ & $431054$ \\
+$1726201$ & $1$ & $4$ & $3$ & $1564$ & $3$ & $23$ & $35963$ & $100071$ & $431556$ \\
+$5212561$ & $361$ & $2$ & $4$ & $3$ & $22468$ & $15$ & $29$ & $31$ & $1303144$ \\
+$8813281$ & $1$ & $2$ & $6$ & $441$ & $109$ & $23$ & $10107$ & $7031$ & $2203326$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In addition, we verified our explicit CRT witness of Theorem~\ref{thm:dirichlet} on all
+$96$ coprime classes $r \equiv 1 \pmod 4 \pmod{840}$, on $r \in \{1, 2041, 2521, 3361, 5161\} \pmod{9240}$,
+and on all QNRs missed by Salez's $S_q$ ($q \in \{11, 13, 17, 19, 23\}$), producing
+explicit certified primes in every class (for instance $P_2^+(105, 2, 105) = 38{,}364{,}481 \equiv 1 \pmod{840}$
+and $P_2^+(1155, 2, 19635) = 840{,}915{,}675{,}601 \equiv 1 \pmod{9240}$). Exhaustive
+testing of $107{,}251$ Type~I values confirmed zero perfect squares.
+
+\section{Lean~4 Formalization}\label{sec:lean}
+
+The file \texttt{MathProof/ErdosStraus.lean} (compiled under Lean~4.33.1 with Mathlib)
+formalizes Theorems~\ref{thm:master}--\ref{thm:sqfree} with zero \texttt{sorry} and zero
+warnings:
+\begin{itemize}
+\item {\small\texttt{gauss\_composition\_identity}}, {\small\texttt{typeI\_master\_es}},
+{\small\texttt{typeI\_master\_is\_typeI}}, and {\small\texttt{gauss\_composition\_es}}
+(Lemma~\ref{lem:gauss} and Theorem~\ref{thm:master});
+\item \texttt{fnp\_es}, \texttt{p2\_es}, \texttt{p2\_plus\_es}, and \texttt{fiq\_evenD\_es}
+(Theorem~\ref{thm:families}(1)--(4));
+\item \texttt{p2\_plus\_infinitely\_many\_primes} and \texttt{p2\_infinitely\_many\_primes}
+(Theorem~\ref{thm:dirichlet}, via Mathlib's Dirichlet theorem
+\texttt{Nat.forall\_exists\_prime\_gt\_and\_modEq});
+\item \texttt{typeI\_not\_square} (Theorem~\ref{thm:sqfree}, via Mathlib's \texttt{jacobiSym}
+and quadratic reciprocity);
+\item \texttt{n2929\_in\_p2\_and\_not\_ghermoul\_p2} (Theorem~\ref{thm:families}(5),
+using a structurally recursive binary-tree kernel checker \texttt{allPow2} so that no
+\texttt{native\_decide} axiom is introduced) and \texttt{wild\_primes\_14\_covered}.
+\end{itemize}
+Running \texttt{lake env lean Axioms.lean} confirms that all $13$ declarations depend
+exclusively on the standard foundational axioms
+\texttt{[propext, Classical.choice, Quot.sound]}.
+
+\begin{thebibliography}{99}
+
+\bibitem{bello2012}
+M.~Bello-Hern\'andez, M.~Benito, and E.~Fern\'andez,
+\emph{On egyptian fractions},
+arXiv:1010.2035 (2010/2012).
+
+\bibitem{bello2026}
+M.~Bello-Hern\'andez, M.~Benito, and E.~Fern\'andez,
+\emph{A divisor parametrization for the Erd\H{o}s--Straus conjecture},
+arXiv:2606.10922 (2026).
+
+\bibitem{bernstein1962}
+L.~Bernstein,
+\emph{Zur L\"osung der diophantischen Gleichung $m/n = 1/x + 1/y + 1/z$, insbesondere im Fall $m = 4$},
+J.~Reine Angew.\ Math.\ \textbf{211} (1962), 1--10.
+
+\bibitem{dahan2026}
+X.~Dahan,
+\emph{Sieve dimension and search depth for the Erd\H{o}s--Straus conjecture, $n \equiv 1 \pmod{24}$},
+arXiv:2608.24035v2 (2026).
+
+\bibitem{elsholtz2013}
+C.~Elsholtz and T.~Tao,
+\emph{Counting the number of solutions to the Erd\H{o}s--Straus equation on unit fractions},
+J.~Aust.\ Math.\ Soc.\ \textbf{94} (2013), 50--105.
+
+\bibitem{ghermoul2025}
+A.~Ghermoul,
+\emph{Exact polynomial families solving the Erd\H{o}s--Straus equation},
+arXiv:2508.07383 (2025).
+
+\bibitem{mballa2026}
+A.~Mballa,
+\emph{A unified parametric approach to the Erd\H{o}s--Straus conjecture with explicit solutions for a set of integers of natural density one},
+arXiv:2602.20036v2 (2026).
+
+\bibitem{mihnea2025}
+I.~Mihnea and D.~Dumitru,
+\emph{Computational verification of the Erd\H{o}s--Straus conjecture up to $10^{18}$},
+arXiv:2509.00128 (2025).
+
+\bibitem{mordell1969}
+L.~J.~Mordell,
+\emph{Diophantine Equations},
+Academic Press, London, 1969.
+
+\bibitem{oblath1950}
+R.~Obl\'ath,
+\emph{Sur l'\'equation diophantienne $4/n = 1/x_1 + 1/x_2 + 1/x_3$},
+Mathesis \textbf{59} (1950), 308--316.
+
+\bibitem{pomerance2025}
+C.~Pomerance and A.~Weingartner,
+\emph{Exceptions to the Erd\H{o}s--Straus--Schinzel conjecture},
+arXiv:2511.16817 (2025).
+
+\bibitem{rosati1954}
+L.~A.~Rosati,
+\emph{Sull'equazione diofantea $4/n = 1/x_1 + 1/x_2 + 1/x_3$},
+Boll.\ Un.\ Mat.\ Ital.\ (3) \textbf{9} (1954), 59--63.
+
+\bibitem{salez2014}
+S.~E.~Salez,
+\emph{The Erd\H{o}s--Straus conjecture: new modular equations and checking up to $N = 10^{17}$},
+arXiv:1406.6307 (2014).
+
+\bibitem{schinzel2000}
+A.~Schinzel,
+\emph{On sums of three unit fractions with polynomial denominators},
+Funct.\ Approx.\ Comment.\ Math.\ \textbf{28} (2000), 187--194.
+
+\bibitem{vaughan1970}
+R.~C.~Vaughan,
+\emph{On a problem of Erd\H{o}s, Straus and Schinzel},
+Mathematika \textbf{17} (1970), 193--198.
+
+\bibitem{xu2026}
+J.~Xu,
+\emph{Tame and wild solutions to the Erd\H{o}s--Straus conjecture},
+arXiv:2605.23601; arXiv:2609.29250 (2026).
+
+\bibitem{yamamoto1965}
+K.~Yamamoto,
+\emph{On the Diophantine equation $4/n = 1/x + 1/y + 1/z$},
+Mem.\ Fac.\ Sci.\ Kyushu Univ.\ Ser.\ A \textbf{19} (1965), 37--47.
+
+\end{thebibliography}
+
+\end{document}
