@@ -72,6 +72,7 @@ Paper (author: Eric Zuo): [English PDF](results/oeis-a063880/paper/A063880-en.pd
 | Even-core structure theorem (all $k$): bounded primes $\implies$ bounded exponents; for $k = 3$ primes are bounded too (explicit constants $N_0(k) = \lceil 36 k^2 (26/25)^{2k}\rceil$ and $X_k$, [Proof](docs/A063880-explicit-structure.md) · [Audit](scripts/a063880_verify_structure.py)) | ✅ Paper proof |
 | Absorption theorem for $|F| = 1$ solutions at infinity: $(1+p^e)/(p+1)$ is squarefree, all its prime factors lie in $S$, and $\tau(e) \le v_2(e+1) - 1$ | ✅ Paper proof |
 | **Complete impossibility of $|F| = 1$ solutions at infinity** ($T = 2, 3, 100/91$, and $(N+3)/N$ for all odd $N \ge 7$; `prod_lemma_sharp` + `no_inf_F1_target*`, zero `sorry`, [Lean 4](MathProof/A063880InfF1.lean) · [Proof](docs/A063880-F1-impossibility.md)) | ✅ Lean |
+| **Uniform-in-$K$ impossibility & master exponent bound for $|F| = 2$ solutions at infinity ($T = 100/91$)** (`abstract_theorem_U`, `abstract_theorem_U_skip`, `lemma_G1`, `lemma_NM`, `inf_F2_100_91_exp_bound`: $\max(e,f) < 16 \cdot 2^{|S|} - 1$; eliminates **all** infinitely many even–odd classes $(-1, K+3)$ and all 2-adic excess classes $|S| \le \max(\alpha,\beta) - 3$ simultaneously with zero search, zero `sorry`, [Lean 4](MathProof/A063880InfF2.lean) · [Proof](docs/A063880-F2-uniform.md) · [Audit](scripts/a063880_verify_f2_uniform.py)) | ✅ Lean |
 | **Unconditional all-$k$ sparsity theorem (Route 3)**: for every integer $R = \sigma/\sigma^* \ge 2$, the core count satisfies $E(x) \le x^{1/2} \exp(-(1/\sqrt{2} - o(1))\sqrt{\log x \log\log x})$ (elementary monotonicity gives $1/2$; mod-12 decoupling + 2-dimensional Selberg sieve improves to $1/\sqrt{2}$, [Proof](docs/A063880-sparsity.md) · [Audit](scripts/a063880_verify_sparsity.py)) | ✅ Paper proof |
 
 ### Results with Finite Exact Computation
@@ -97,7 +98,7 @@ Paper (author: Eric Zuo): [English PDF](results/oeis-a063880/paper/A063880-en.pd
 
 > Similarity to Lehmer's totient problem and odd perfect numbers is **purely formal**; no equivalence or implication has been proved.
 
-Files: [MathProof/A063880.lean](MathProof/A063880.lean) · [A063880Even3.lean](MathProof/A063880Even3.lean) · [A063880Bounds.lean](MathProof/A063880Bounds.lean) · [A063880Structure.lean](MathProof/A063880Structure.lean) · [A063880InfF1.lean](MathProof/A063880InfF1.lean) · [docs/A063880.md](docs/A063880.md) · [Literature](docs/A063880-literature.md)
+Files: [MathProof/A063880.lean](MathProof/A063880.lean) · [A063880Even3.lean](MathProof/A063880Even3.lean) · [A063880Bounds.lean](MathProof/A063880Bounds.lean) · [A063880Structure.lean](MathProof/A063880Structure.lean) · [A063880InfF1.lean](MathProof/A063880InfF1.lean) · [A063880InfF2.lean](MathProof/A063880InfF2.lean) · [docs/A063880.md](docs/A063880.md) · [docs/A063880-F2-uniform.md](docs/A063880-F2-uniform.md) · [Literature](docs/A063880-literature.md)
 
 ---
 

@@ -1,8 +1,8 @@
 {
  "schema_version": 1,
  "baseline_commit": "4de3aa8d77d4e2b59cb9816e2a0cdc8f73ce7763",
- "current_commit_or_diff_hash": "uncommitted working tree on branch research/a063880-session1 (new files only: research/a063880/**, MathProof/A063880H1Adapter.lean, MathProof/A063880LastPrime.lean)",
- "active_track": "B (F2 near-miss lemmas; unit-residual near-miss; two-scale {X,S}+big)",
+ "current_commit_or_diff_hash": "main (post-418f895: added MathProof/A063880InfF2.lean, docs/A063880-F2-uniform.md, scripts/a063880_verify_f2_uniform.py)",
+ "active_track": "B (Uniform-in-K |F|=2 impossibility; remaining odd-odd zero-excess classes)",
  "completed_obligations": [
   "baseline + external comparison",
   "audit rigorous_odd (k<=5 reproduced) and 100/91 k<=4 (reproduced)",
@@ -13,7 +13,8 @@
   "independent audit of F2 Theorems 1-2: no FATAL (REVIEW_REPORTS/audit_F2_compactness.md)",
   "lemmas NM, G1, L-abs, SS2, B1-2, e in {2,3} quadratics: proved, implemented, independently audited (REVIEW_REPORTS/audit_near_miss.md)",
   "regression: all K<=2 (100/91) and K<=4 (T=2) certificates reproduced with lemma code",
-  "F2 T=2 classes K<=4 certified (14 classes)"
+  "F2 T=2 classes K<=4 certified (14 classes)",
+  "Lean 4 (zero sorry, standard axioms): Theorem U, Theorem U-skip, Lemma G1, Lemma NM, Master Exponent Bound max(e,f) < 16*2^|S|-1, Uniform-in-K Even-Odd Impossibility (all (-1,K+3)), and 2-Adic Excess Impossibility for |F|=2 at T=100/91 (MathProof/A063880InfF2.lean)"
  ],
  "open_obligations": [
   "see OPEN_OBLIGATIONS.md: O1-O10, P-B3-1..3"
@@ -32,7 +33,8 @@
  "artifact_paths": {
   "lean": [
    "MathProof/A063880H1Adapter.lean",
-   "MathProof/A063880LastPrime.lean"
+   "MathProof/A063880LastPrime.lean",
+   "MathProof/A063880InfF2.lean"
   ],
   "certificates": "research/a063880/COMPUTATION_CERTIFICATES/",
   "proofs": [

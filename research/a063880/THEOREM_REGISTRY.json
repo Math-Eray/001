@@ -234,14 +234,51 @@
   {
    "id": "O-K3-100_91",
    "name": "100/91 K=3 classes (-1,6),(0,5),(1,4),(2,3)",
-   "status": "INCONCLUSIVE",
-   "evidence": "run_100_91_*.txt: 3600 s timeouts, partial open-node lists in open_nodes/*.json (51/22/14/14)"
+   "status": "PARTIAL",
+   "evidence": "(-1,6) is now FORMALLY_VERIFIED impossible via OeisA63880.no_inf_F2_100_91_even_odd (all (-1,K+3) simultaneously); odd-odd classes (0,5),(1,4),(2,3) remain INCONCLUSIVE in run_100_91_*.txt (3600 s timeouts, 22/14/14 open nodes)"
   },
   {
    "id": "O-K5-T2",
    "name": "T=2 K=5 classes",
    "status": "INCONCLUSIVE",
    "evidence": "(1,5),(2,4): whole tree traversed, 5 and 4 explicit open nodes, all from the near-miss 3*5*19*103*1399 (prod Euler = 2 - 1/6844608); (-1,7),(0,6),(3,3): timeouts with 14/11/1 open so far"
+  },
+  {
+   "id": "N-ThmU",
+   "name": "Universal Monotone Euler-Product Bounds (Theorem U, c_U=8; Theorem U-skip, c_skip=16) + Lean Lemma G1 & Lemma NM",
+   "status": "FORMALLY_VERIFIED",
+   "lean": "OeisA63880.abstract_theorem_U, OeisA63880.abstract_theorem_U_skip, OeisA63880.euler_prefix_bound, OeisA63880.euler_prefix_skip_bound, OeisA63880.lemma_G1, OeisA63880.lemma_NM",
+   "file": "MathProof/A063880InfF2.lean",
+   "doc": "docs/A063880-F2-uniform.md",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "id": "N-F2-exp-bound",
+   "name": "Master Exponent Bound for |F|=2 solutions at infinity at T=100/91: max(e, f) < 16 * 2^|S| - 1 (effective finiteness per class)",
+   "status": "FORMALLY_VERIFIED",
+   "lean": "OeisA63880.inf_F2_100_91_exp_bound, OeisA63880.inf_F2_100_91_exp_bound_left",
+   "file": "MathProof/A063880InfF2.lean",
+   "doc": "docs/A063880-F2-uniform.md",
+   "audit": "scripts/a063880_verify_f2_uniform.py",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "id": "N-F2-even-odd",
+   "name": "Uniform-in-K Even-Odd Impossibility for |F|=2 at T=100/91: no solution with Even e, Odd f in any class (-1, K+3) for all K >= 1 simultaneously",
+   "status": "FORMALLY_VERIFIED",
+   "lean": "OeisA63880.no_inf_F2_100_91_even_odd",
+   "file": "MathProof/A063880InfF2.lean",
+   "doc": "docs/A063880-F2-uniform.md",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "id": "N-F2-two-adic-excess",
+   "name": "Uniform-in-K 2-Adic Excess Impossibility for |F|=2 at T=100/91: no solution whenever 2^(|S|+4) | (f+1) (all classes with |S| <= max(alpha,beta)-3)",
+   "status": "FORMALLY_VERIFIED",
+   "lean": "OeisA63880.no_inf_F2_100_91_of_two_adic_dvd",
+   "file": "MathProof/A063880InfF2.lean",
+   "doc": "docs/A063880-F2-uniform.md",
+   "axioms": "[propext, Classical.choice, Quot.sound]"
   }
  ]
 }

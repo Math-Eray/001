@@ -41,3 +41,14 @@
   `*_prelemma.txt`.
 * Uniform-in-K: no theorem. The absorption-chain idea (primitive divisors of `p^{m2^j}+1`) is recorded as P-B3-5. The
   audit corrected a side error in its first write-up.
+
+## 2026-12-02 — session 2 (Breakthrough: Universal Monotone Euler-Product Bounds & Uniform-in-K |F|=2 Impossibility in Lean 4)
+
+* Invented and completely formalized in Lean 4.33.1 (`MathProof/A063880InfF2.lean`, 3,557 lines, zero `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]` only):
+  1. **Theorem U** (`abstract_theorem_U`, `euler_prefix_bound`, constant `c_U = 8`) & **Theorem U-skip** (`abstract_theorem_U_skip`, `euler_prefix_skip_bound`, constant `c_skip = 16`): dyadic-pigeonhole (`w_s = 2^{-s}`) monotone Euler-product bounds that completely eliminate length/`K`-dependence from Sylvester-type prefix bounds.
+  2. **Lean formalization of `lemma_G1` and `lemma_NM`** + **Two-Stage Nested Crossing-Index (`stage2_NM_r`)** using `no_inf_F1_target_100_91` and `ratio_ne_100_91` for Stage-2 non-degeneracy, directly overcoming the `F3`/`F4` barriers.
+  3. **Master Exponent Bound** (`inf_F2_100_91_exp_bound` & `inf_F2_100_91_exp_bound_left`): for every `|F|=2` solution at infinity at `T = 100/91`, `max(e, f) < 16 · 2^|S| − 1` (upgrading per-class finiteness from non-effective compactness to an explicit closed-form bound).
+  4. **Uniform-in-`K` Even–Odd Impossibility** (`no_inf_F2_100_91_even_odd`): simultaneously eliminates ALL infinitely many even–odd classes `(-1, K+3)` for every `K = 1, 2, 3, …` with zero search (subsuming `(-1, 6)`, which previously timed out after 1 h and `1.08 × 10^7` nodes).
+  5. **Uniform-in-`K` 2-Adic Excess Impossibility** (`no_inf_F2_100_91_of_two_adic_dvd`): eliminates every `|F|=2` solution at `T = 100/91` whenever `2^(|S|+4) ∣ (f+1)` (all classes with `|S| ≤ max(α, β) − 3`).
+* Paper write-up: `docs/A063880-F2-uniform.md`. Independent exact Python verification: `scripts/a063880_verify_f2_uniform.py` (PASS).
+* Honest scope: odd–odd zero-excess `|F|=2` classes (`|S| = K > max(α,β) − 3`) and finite powerful cores with arbitrarily many small-exponent primes remain open.

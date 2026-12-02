@@ -53,6 +53,16 @@ open OeisA245212
 #print axioms OeisA63880.no_inf_F1_target3
 #print axioms OeisA63880.no_inf_F1_target_100_91
 #print axioms OeisA63880.no_inf_F1_target_even
+#print axioms OeisA63880.abstract_theorem_U
+#print axioms OeisA63880.abstract_theorem_U_skip
+#print axioms OeisA63880.euler_prefix_bound
+#print axioms OeisA63880.euler_prefix_skip_bound
+#print axioms OeisA63880.lemma_G1
+#print axioms OeisA63880.lemma_NM
+#print axioms OeisA63880.inf_F2_100_91_exp_bound
+#print axioms OeisA63880.inf_F2_100_91_exp_bound_left
+#print axioms OeisA63880.no_inf_F2_100_91_of_two_adic_dvd
+#print axioms OeisA63880.no_inf_F2_100_91_even_odd
 #print axioms OeisA63880.H1_no_primitive_three
 #print axioms OeisA63880.H1_R1_H1
 #print axioms OeisA63880.two_le_factorization_of_primitive
