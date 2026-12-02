@@ -1,0 +1,45 @@
+{
+ "schema_version": 1,
+ "entries": [
+  {
+   "id": "F1",
+   "date": "2026-12-02",
+   "track": "A3",
+   "method": "increasing-prime exact DFS for 100/91 with exponents {2,3}, |P|=2,|Q|=4 (6 primes), A2 at the last level, consecutive-prime r(.,3) product bound",
+   "failure_step": "levels with 2-3 primes remaining: smallest-prime windows ~ m/(U-1) reach > 2e7 (near-miss residuals)",
+   "evidence": "estimate_tree.py 2 4 3 (float statistics only): 77,364 nodes at m=3, total window width 8.76e9, max 1.9e9",
+   "kind": "computational cost, not a mathematical obstruction",
+   "rigorous_exclusion": false,
+   "retry_requires": "an m=3 reconstruction (analogue of A5) or absorption-driven branching on the largest prime of the residual denominator B; C/GMP implementation"
+  },
+  {
+   "id": "F2",
+   "date": "2026-12-02",
+   "track": "A5",
+   "method": "two-last-primes via divisor G of AB + exact quartic root isolation",
+   "failure_step": "works, but only removes the last enumeration; does not touch the m=3 bottleneck",
+   "kind": "scope limit",
+   "rigorous_exclusion": false
+  },
+  {
+   "id": "F3",
+   "date": "2026-12-02",
+   "track": "B3",
+   "method": "extend F1 crossing-index argument to |F|=2 by putting the small-exponent component q^f (f in {2,3}) into the tail with z_q=(1+q^f)/delta_q, B := b*q",
+   "failure_step": "yields contradiction only if q is in the crossing prefix and q < ~c0*p^2/400 (f=3) or q < ~c0*p^6/400 (f=2); no bound when q >> p. Treating q as a limit too only works when the crossing index n = 1",
+   "kind": "genuine mathematical gap (two independent large scales p^e and q)",
+   "rigorous_exclusion": false,
+   "retry_requires": "an argument bounding q in terms of p (q-adic absorption of q^2+1 or q^2-q+1 by sigma(p^e),1+p^e and S), or a second crossing argument on the tail after q"
+  },
+  {
+   "id": "F4",
+   "date": "2026-12-02",
+   "track": "B3 (P-B3-1)",
+   "method": "uniform exclusion of F2 classes with large K = alpha+beta-2 via the F1 crossing-index + sharp tail-product bound (Lemma 1, prod_lemma_sharp)",
+   "failure_step": "WLOG alpha>=beta. Exponent bound e+1 >= 2^(alpha+1) but tail length n <= |S|(+1) <= K(+1) = alpha+beta-1, so Lemma 1 gives p^(e+1) <~ X^(2^(n-1)) with 2^(n-1) up to 2^(alpha+beta-2): only beats 2^(alpha+1) when beta <= 2 (and then the q^f-in-tail factor Delta ~ q^(f-1) reappears, cf. F3). Treating both p,q as limits: need min(p^(e+1), q^(f+1)) vs X^(2^(n-1)), works only if beta is close to alpha AND n is small.",
+   "kind": "genuine mathematical gap: two independent 2-adic scales and a tail that can be as long as alpha+beta",
+   "rigorous_exclusion": false,
+   "retry_requires": "a stronger tail bound exploiting that each s in S contributes v2(s-1) >= 1 to K (so s-1 is divisible by 2^{v}), e.g. weighting Lemma 1 by 2-adic size; or a q-adic absorption argument bounding q in terms of p"
+  }
+ ]
+}

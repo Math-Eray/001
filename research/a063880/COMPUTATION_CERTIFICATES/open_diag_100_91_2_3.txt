@@ -1,0 +1,17 @@
+timeout (partial statistics) nodes 3102555
+  window (2, ('S',), True) count=2108 total_width=3.24e+08 max=3.04e+07
+  window (2, ('F', 'S'), False) count=330 total_width=1.05e+08 max=3.04e+07
+  window (2, ('E', 'S'), False) count=244 total_width=1.37e+05 max=2.39e+04
+  window (2, ('F', 'S'), True) count=122 total_width=6.87e+04 max=2.39e+04
+  window (2, ('E', 'S'), True) count=122 total_width=6.87e+04 max=2.39e+04
+  window (3, ('F', 'S'), False) count=17 total_width=3.67e+04 max=3.59e+04
+  window (3, ('S',), True) count=1 total_width=3.59e+04 max=3.59e+04
+  window (2, ('E', 'F'), False) count=43 total_width=2.9e+04 max=2.39e+04
+  window (2, ('S',), False) count=80 total_width=1.18e+04 max=4.14e+03
+  window (3, ('E', 'S'), False) count=16 total_width=808 max=196
+  window (3, ('F', 'S'), True) count=8 total_width=404 max=196
+  window (3, ('E', 'S'), True) count=8 total_width=404 max=196
+319 {((('S', 2),), 'big'): 241, ((('F', 1), ('S', 1)), 'exact'): 78}
+  ('wide-window', 12008, 30418554, {'E': 0, 'F': 0, 'S': 2}, 1, [('E', 13, ('x', 7)), ('F', 71, ('b', 2)), ('S', 12007, None)])
+  ('wide-window', 12012, 21393163, {'E': 0, 'F': 0, 'S': 2}, 1, [('E', 13, ('x', 7)), ('F', 71, ('b', 2)), ('S', 12011, None)])
+  ('wide-window', 12044, 6354609, {'E': 0, 'F': 0, 'S': 2}, 1, [('E', 13, ('x', 7)), ('F', 71, ('b', 2)), ('S', 12043, None)])

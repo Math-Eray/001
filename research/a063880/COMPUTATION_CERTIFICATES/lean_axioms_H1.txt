@@ -1,0 +1,6 @@
+'OeisA63880.H1_no_primitive_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA63880.H1_R1_H1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA63880.two_le_factorization_of_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA63880.eq_108_of_card_primeFactors_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+research/a063880/lean/AxiomsH1.lean:7:14: error(lean.unknownIdentifier): Unknown constant `OeisA63880.no_inf_F1_target_100_91`
+research/a063880/lean/AxiomsH1.lean:8:14: error(lean.unknownIdentifier): Unknown constant `OeisA63880.no_inf_F1_target2`

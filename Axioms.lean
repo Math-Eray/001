@@ -53,6 +53,11 @@ open OeisA245212
 #print axioms OeisA63880.no_inf_F1_target3
 #print axioms OeisA63880.no_inf_F1_target_100_91
 #print axioms OeisA63880.no_inf_F1_target_even
+#print axioms OeisA63880.H1_no_primitive_three
+#print axioms OeisA63880.H1_R1_H1
+#print axioms OeisA63880.two_le_factorization_of_primitive
+#print axioms OeisA63880LastPrime.last_prime_e2
+#print axioms OeisA63880LastPrime.last_prime_e3
 open OeisA370630
 #print axioms OeisA370630.maxBit_eq_iff
 #print axioms OeisA370630.fibbin_strictMono

@@ -1,0 +1,2 @@
+'OeisA63880LastPrime.last_prime_e2' depends on axioms: [propext, Quot.sound]
+'OeisA63880LastPrime.last_prime_e3' depends on axioms: [propext, Classical.choice, Quot.sound]

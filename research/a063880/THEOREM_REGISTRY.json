@@ -1,0 +1,247 @@
+{
+ "schema_version": 1,
+ "last_updated": "2026-12-02",
+ "entries": [
+  {
+   "id": "R-M1",
+   "name": "eq_108_of_card_primeFactors_le_three",
+   "statement": "A n, every exponent >= 2, card primeFactors <= 3 => n = 108",
+   "lean": "MathProof/A063880Even3.lean:630",
+   "status": "FORMALLY_VERIFIED",
+   "evidence": "rebuilt with lake (Lean 4.33.1, Mathlib per manifest) this session; #print axioms = [propext, Classical.choice, Quot.sound] (COMPUTATION_CERTIFICATES/lean_axioms_H1.txt)",
+   "originality": "repo (Math-Eray)",
+   "limits": "core form only"
+  },
+  {
+   "id": "R-M2",
+   "name": "odd core has >= 6 primes",
+   "statement": "no odd n with A n, all exponents >=2, omega(n) <= 5",
+   "status": "COMPUTER_ASSISTED_CERTIFIED",
+   "evidence": "repo scripts/a063880_rigorous_odd.py reproduced k=1..5 (k=5: 2,257,793 nodes, 0 degenerate); audit REVIEW_REPORTS/audit_rigorous_odd.md",
+   "limits": "Python Fraction; logic audited by role-separated self-review"
+  },
+  {
+   "id": "R-M3",
+   "name": "100/91 branch has >= 5 primes",
+   "statement": "no t coprime to 6, powerful, omega<=4, R(t)=100/91",
+   "status": "COMPUTER_ASSISTED_CERTIFIED",
+   "evidence": "scripts/rigorous_target.py (parametrized copy of repo script) TN=100 TD=91 LAST=3, k=4: 1,342,391 nodes, 0 degenerate (matches repo); planted-target validation passed"
+  },
+  {
+   "id": "R-M10",
+   "name": "no |F|=1 solution at infinity (T=2,3,100/91,(N+3)/N)",
+   "lean": "MathProof/A063880InfF1.lean",
+   "status": "FORMALLY_VERIFIED",
+   "evidence": "module builds; #print axioms = [propext, Classical.choice, Quot.sound] (COMPUTATION_CERTIFICATES/lean_axioms_InfF1.txt)"
+  },
+  {
+   "id": "R-other",
+   "name": "M4-M9, M11 (structure theorem, k=3 even analysis, 10^26 survey, sparsity)",
+   "status": "REPORTED",
+   "evidence": "not audited this session"
+  },
+  {
+   "id": "N-A2",
+   "name": "Lemma A2 last-prime recovery",
+   "statement": "A/B = r(p,e), e in {2,3}, lowest terms => p = A-B; e=2 iff B=p^2+1",
+   "status": "PAPER_PROOF_AUDITED",
+   "file": "VERIFIED_LEMMAS/core_lemmas.md",
+   "tests": "exhaustive p<2000, e=2..8",
+   "originality": "KNOWN-type elementary (proposed in master prompt)"
+  },
+  {
+   "id": "N-A4",
+   "name": "mod-12 separation + 3/5/7/13-adic conservation for 100/91 {2,3}",
+   "status": "PAPER_PROOF_AUDITED",
+   "file": "VERIFIED_LEMMAS/core_lemmas.md"
+  },
+  {
+   "id": "N-A5",
+   "name": "Lemma A5 two-last-primes reconstruction (quartic in p indexed by G | AB)",
+   "status": "PAPER_PROOF_AUDITED",
+   "file": "VERIFIED_LEMMAS/A5_two_last.md",
+   "tests": "scripts/test_two_last.py, 120 instances window==divisor",
+   "originality": "POSSIBLY_NOVEL (elementary; no literature search done)"
+  },
+  {
+   "id": "N-B1",
+   "name": "Euler-ratio uniqueness / greedy decode",
+   "status": "PAPER_PROOF_AUDITED",
+   "file": "VERIFIED_LEMMAS/core_lemmas.md",
+   "tests": "300 random sets + known cases",
+   "originality": "KNOWN-type elementary"
+  },
+  {
+   "id": "N-B2",
+   "name": "v2 r(p,e) = -1 (e even), v2(e+1)-1 (e odd); F2 corollaries",
+   "status": "PAPER_PROOF_AUDITED",
+   "file": "VERIFIED_LEMMAS/core_lemmas.md",
+   "note": "repo Lean has padicValNat_sigma_of_odd etc. (same content)"
+  },
+  {
+   "id": "N-C1",
+   "name": "target-rooted absorption components; 100/91 graph connected",
+   "status": "PAPER_PROOF_AUDITED",
+   "file": "VERIFIED_LEMMAS/core_lemmas.md"
+  },
+  {
+   "id": "N-E23",
+   "name": "100/91 exponent-{2,3}: no solution for (|P|,|Q|) in {(0,2),(1,3),(2,2)}",
+   "status": "COMPUTER_ASSISTED_CERTIFIED",
+   "evidence": "scripts/search_100_91_e23.py; planted-solution tests pass",
+   "limits": "(1,3),(2,2) already implied by R-M3 / parity; first new case (2,4) OPEN"
+  },
+  {
+   "id": "X-H1",
+   "name": "Left-to-Solve unique_primitive_108.R1.H1: no primitive term with exactly 3 prime factors",
+   "lean": "MathProof/A063880H1Adapter.lean: H1_no_primitive_three",
+   "status": "FORMALLY_VERIFIED",
+   "evidence": "lake env lean: 0 errors; axioms standard",
+   "originality": "IMPLIED_BY_KNOWN_RESULT (repo M1); adapter only, not submitted"
+  },
+  {
+   "id": "X-H1R1H1",
+   "name": "Left-to-Solve unique_primitive_108.R1.H1.R1.H1",
+   "lean": "MathProof/A063880H1Adapter.lean: H1_R1_H1",
+   "status": "FORMALLY_VERIFIED",
+   "originality": "IMPLIED_BY_KNOWN_RESULT (repo M1)",
+   "caveat": "statement transcribed from page excerpt; must be diffed against upstream PR 46250 before submission"
+  },
+  {
+   "id": "C-original",
+   "name": "A063880 conjecture",
+   "status": "OPEN"
+  },
+  {
+   "id": "C-unified",
+   "name": "R(n) integer => R in {1,2}",
+   "status": "OPEN"
+  },
+  {
+   "id": "N-A2-Lean",
+   "name": "Lemma A2 in Lean (last_prime_e2, last_prime_e3)",
+   "lean": "MathProof/A063880LastPrime.lean",
+   "status": "FORMALLY_VERIFIED",
+   "evidence": "COMPUTATION_CERTIFICATES/lean_axioms_A2.txt"
+  },
+  {
+   "id": "N-F2-Z",
+   "name": "Fact Z: no F0 or F1 configuration for 100/91 (primes>=5, Euler set possibly empty)",
+   "status": "PAPER_PROOF_AUDITED",
+   "depends": [
+    "N-B1",
+    "N-B2",
+    "R-M10"
+   ],
+   "file": "CANDIDATE_PROOFS/F2_compactness_termination.md",
+   "evidence": "Z1 numerics: COMPUTATION_CERTIFICATES/factZ1_check.txt",
+   "note": "Z1 = repo Lean ratio_ne_100_91 (FORMALLY_VERIFIED); Z2 = Lean no_inf_F1_target_100_91; Z0 paper (B1)"
+  },
+  {
+   "id": "N-F2-T1",
+   "name": "F2 finiteness per 2-adic class (compactness; non-effective)",
+   "statement": "for T=100/91, primes>=5, every N: finitely many F2 solutions with |S|<=N; in particular each class (alpha,beta) is finite",
+   "status": "PAPER_PROOF_AUDITED",
+   "depends": [
+    "N-F2-Z"
+   ],
+   "file": "CANDIDATE_PROOFS/F2_compactness_termination.md",
+   "originality": "POSSIBLY_NOVEL (standard compactness technique; no literature search done)",
+   "audit": "independent agent referee 2026-12-02: no FATAL issue (REVIEW_REPORTS/audit_F2_compactness.md); wording fixes applied"
+  },
+  {
+   "id": "N-F2-T2",
+   "name": "termination of exact interval B&B for each class; degenerate nodes impossible",
+   "status": "PAPER_PROOF_AUDITED",
+   "depends": [
+    "N-F2-Z",
+    "N-B1",
+    "N-B2"
+   ],
+   "file": "CANDIDATE_PROOFS/F2_compactness_termination.md",
+   "limits": "no a priori bound on tree size",
+   "audit": "independent agent referee 2026-12-02: no FATAL issue (REVIEW_REPORTS/audit_F2_compactness.md); wording fixes applied"
+  },
+  {
+   "id": "N-F2-K2",
+   "name": "No F2 solution at infinity for T=100/91 (primes>=5) in any 2-adic class with alpha+beta-2 <= 2, i.e. classes (-1,4),(0,3),(1,2),(-1,5),(0,4),(1,3),(2,2) -- all exponents in these classes, infinitely many exponent pairs",
+   "status": "COMPUTER_ASSISTED_CERTIFIED",
+   "evidence": "scripts/f2_class_search.py runs COMPLETE, 0 degenerate, 0 open (COMPUTATION_CERTIFICATES/f2_class_100_91.txt); planted-solution validation passed incl. exponents 23 and 31",
+   "depends": [
+    "N-F2-T2",
+    "N-B1",
+    "N-B2"
+   ]
+  },
+  {
+   "id": "N-NM",
+   "name": "Lemma NM: r(p,e) s/(s-1) = A/B (reduced) => p^(e-2) < 3AB",
+   "status": "PAPER_PROOF_AUDITED",
+   "file": "CANDIDATE_PROOFS/near_miss_and_absorption.md",
+   "tests": "scripts/nm_check.py 20000 random; max ratio 6e-5",
+   "originality": "POSSIBLY_NOVEL (elementary)",
+   "audit": "independent agent referee 2026-12-02 (REVIEW_REPORTS/audit_near_miss.md)"
+  },
+  {
+   "id": "N-G1",
+   "name": "Lemma G1: r(p,e) * X/Y = a/b => p^e*Lambda = bX + aY(p-1), Lambda>=1, p^(e-1) < 2bX",
+   "status": "PAPER_PROOF_AUDITED",
+   "file": "CANDIDATE_PROOFS/near_miss_and_absorption.md",
+   "audit": "independent agent referee 2026-12-02 (REVIEW_REPORTS/audit_near_miss.md)"
+  },
+  {
+   "id": "N-Labs",
+   "name": "Lemma L-abs: largest Euler prime s* with s* not dividing a (T=a/b) divides (1+p^e)(1+q^f)",
+   "status": "PAPER_PROOF_AUDITED",
+   "file": "CANDIDATE_PROOFS/near_miss_and_absorption.md",
+   "tests": "scripts/test_nm_quad_labs.py",
+   "audit": "independent agent referee 2026-12-02 (REVIEW_REPORTS/audit_near_miss.md)"
+  },
+  {
+   "id": "N-SS2",
+   "name": "Lemma SS2 scale separation (two Euler primes + big components): explicit inequalities force s1/(s1-1)=V exactly",
+   "status": "PAPER_PROOF_AUDITED",
+   "file": "CANDIDATE_PROOFS/near_miss_and_absorption.md",
+   "use": "f2_class_search.py (LEMMAS=1)",
+   "audit": "independent agent referee 2026-12-02 (REVIEW_REPORTS/audit_near_miss.md)"
+  },
+  {
+   "id": "N-B1-2",
+   "name": "Lemma B1-2 factor-free decoding of two Euler primes",
+   "status": "PAPER_PROOF_AUDITED",
+   "file": "CANDIDATE_PROOFS/near_miss_and_absorption.md",
+   "tests": "scripts/test_b1_2.py 20800 pairs",
+   "audit": "independent agent referee 2026-12-02 (REVIEW_REPORTS/audit_near_miss.md)"
+  },
+  {
+   "id": "N-quad23",
+   "name": "e in {2,3} + Euler pair: D p^2 - Bp + (D-G)=0 (e=2), D p^2 - Ap + (D-G)=0 (e=3), G | AB -- G = reduced cross-gcd",
+   "status": "PAPER_PROOF_AUDITED",
+   "tests": "scripts/test_nm_quad_labs.py 5000",
+   "audit": "independent agent referee 2026-12-02 (REVIEW_REPORTS/audit_near_miss.md)"
+  },
+  {
+   "id": "O-P-B3-6",
+   "name": "shape {X,S}+big: x^f >~ eps^(-1/2)/poly(V) (partial); closing lemma OPEN",
+   "status": "OPEN"
+  },
+  {
+   "id": "N-F2-T2-K4",
+   "name": "No F2 solution at infinity for T=2 (odd primes) in any 2-adic class with alpha+beta-1 <= 4 (14 unordered classes)",
+   "status": "COMPUTER_ASSISTED_CERTIFIED",
+   "evidence": "COMPUTATION_CERTIFICATES/f2_class_T2.txt (pre-lemma code) and regression_lemmas.txt (lemma code): all COMPLETE, 0 open, 0 degenerate"
+  },
+  {
+   "id": "O-K3-100_91",
+   "name": "100/91 K=3 classes (-1,6),(0,5),(1,4),(2,3)",
+   "status": "INCONCLUSIVE",
+   "evidence": "run_100_91_*.txt: 3600 s timeouts, partial open-node lists in open_nodes/*.json (51/22/14/14)"
+  },
+  {
+   "id": "O-K5-T2",
+   "name": "T=2 K=5 classes",
+   "status": "INCONCLUSIVE",
+   "evidence": "(1,5),(2,4): whole tree traversed, 5 and 4 explicit open nodes, all from the near-miss 3*5*19*103*1399 (prod Euler = 2 - 1/6844608); (-1,7),(0,6),(3,3): timeouts with 14/11/1 open so far"
+  }
+ ]
+}

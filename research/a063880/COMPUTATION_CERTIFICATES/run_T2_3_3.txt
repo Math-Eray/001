@@ -1,0 +1,2 @@
+T=2 alpha=3 beta=3 K=5 nodes=4907367 degenerate=0 sols=[] time=3600.0s TIMEOUT (INCONCLUSIVE; partial: 1 open so far) lemmas={'ss2': 84596, 'ss2_refine': 14894, 'nm': 5496, 'b1': 7507, 'b1_2': 2310, 'b1_cut': 77429, 'b1_fallback': 7501} 
+  open: ('wide-window', 1400, 27378431, {'E': 0, 'F': 1, 'S': 1}, 4, [('S', 3, None), ('E', 5, ('b', 2)), ('S', 19, None), ('S', 103, None), ('S', 1399, None)])

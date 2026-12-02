@@ -1,0 +1,4 @@
+T=2 alpha=2 beta=4 K=5 nodes=13927053 degenerate=0 sols=[] time=2038.5s INCONCLUSIVE(4 open) lemmas={'ss2': 116933, 'ss2_refine': 93668, 'nm': 4973, 'b1': 6928, 'b1_2': 4345, 'b1_cut': 1227924, 'b1_fallback': 6841} 
+  open: ('wide-window', 1400, 27378431, {'E': 0, 'F': 1, 'S': 1}, 4, [('S', 3, None), ('E', 5, ('b', 2)), ('S', 19, None), ('S', 103, None), ('S', 1399, None)])
+  open: ('wide-window', 1400, 27378431, {'E': 1, 'F': 0, 'S': 1}, 4, [('S', 3, None), ('F', 5, ('x', 31)), ('S', 19, None), ('S', 103, None), ('S', 1399, None)])
+  open: ('wide-window', 1400, 27378431, {'E': 1, 'F': 0, 'S': 1}, 4, [('S', 3, None), ('F', 5, ('x', 95)), ('S', 19, None), ('S', 103, None), ('S', 1399, None)])

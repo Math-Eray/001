@@ -1,0 +1,22 @@
+T=100/91 alpha=-1 beta=4 K=1 nodes=1188 degenerate=0 sols=[] time=0.2s COMPLETE lemmas={'nm': 13, 'b1': 6, 'b1_cut': 122, 'b1_fallback': 6} 
+T=100/91 alpha=-1 beta=5 K=2 nodes=99650 degenerate=0 sols=[] time=10.4s COMPLETE lemmas={'ss2': 336, 'ss2_refine': 467, 'nm': 155, 'b1': 28, 'b1_2': 57, 'b1_cut': 12409, 'b1_fallback': 28} 
+T=100/91 alpha=0 beta=3 K=1 nodes=1136 degenerate=0 sols=[] time=0.1s COMPLETE lemmas={'nm': 12, 'b1_cut': 128} 
+T=100/91 alpha=0 beta=4 K=2 nodes=79597 degenerate=0 sols=[] time=7.3s COMPLETE lemmas={'ss2': 422, 'ss2_refine': 139, 'nm': 138, 'b1': 19, 'b1_2': 11, 'b1_cut': 9312, 'b1_fallback': 19} 
+T=100/91 alpha=1 beta=2 K=1 nodes=1144 degenerate=0 sols=[] time=8.6s COMPLETE lemmas={'nm': 10, 'b1': 8, 'b1_cut': 122, 'b1_fallback': 4} 
+T=100/91 alpha=1 beta=3 K=2 nodes=78317 degenerate=0 sols=[] time=9.5s COMPLETE lemmas={'ss2': 454, 'ss2_refine': 31, 'nm': 138, 'b1': 152, 'b1_2': 82, 'b1_cut': 8999, 'b1_fallback': 152} 
+T=100/91 alpha=2 beta=2 K=2 nodes=76194 degenerate=0 sols=[] time=33.7s COMPLETE lemmas={'ss2': 534, 'ss2_refine': 6, 'nm': 138, 'b1': 112, 'b1_2': 118, 'b1_cut': 8980, 'b1_fallback': 112} 
+T=2 alpha=-1 beta=3 K=1 nodes=62 degenerate=0 sols=[] time=0.1s COMPLETE lemmas={'nm': 2, 'b1': 5, 'b1_cut': 3} 
+T=2 alpha=-1 beta=4 K=2 nodes=511 degenerate=0 sols=[] time=1.0s COMPLETE lemmas={'ss2': 9, 'nm': 8, 'b1': 28, 'b1_2': 12, 'b1_cut': 20, 'b1_fallback': 12} 
+T=2 alpha=-1 beta=5 K=3 nodes=6079 degenerate=0 sols=[] time=4.0s COMPLETE lemmas={'ss2': 101, 'nm': 34, 'b1': 125, 'b1_2': 73, 'b1_cut': 412, 'b1_fallback': 121} 
+T=2 alpha=-1 beta=6 K=4 nodes=253084 degenerate=0 sols=[] time=70.2s COMPLETE lemmas={'ss2': 1289, 'ss2_refine': 1288, 'nm': 218, 'b1': 1138, 'b1_2': 1000, 'b1_cut': 24434, 'b1_fallback': 1138} 
+T=2 alpha=0 beta=2 K=1 nodes=53 degenerate=0 sols=[] time=0.1s COMPLETE lemmas={'nm': 3, 'b1': 3, 'b1_cut': 1} 
+T=2 alpha=0 beta=3 K=2 nodes=445 degenerate=0 sols=[] time=0.5s COMPLETE lemmas={'ss2': 12, 'nm': 10, 'b1': 13, 'b1_2': 8, 'b1_cut': 31, 'b1_fallback': 6} 
+T=2 alpha=0 beta=4 K=3 nodes=4421 degenerate=0 sols=[] time=3.2s COMPLETE lemmas={'ss2': 141, 'nm': 36, 'b1': 106, 'b1_2': 69, 'b1_cut': 367, 'b1_fallback': 69} 
+T=2 alpha=0 beta=5 K=4 nodes=118652 degenerate=0 sols=[] time=25.7s COMPLETE lemmas={'ss2': 1943, 'ss2_refine': 636, 'nm': 266, 'b1': 452, 'b1_2': 464, 'b1_cut': 9499, 'b1_fallback': 445} 
+T=2 alpha=1 beta=1 K=1 nodes=72 degenerate=0 sols=[] time=0.0s COMPLETE lemmas={'b1': 8, 'b1_cut': 4} 
+T=2 alpha=1 beta=2 K=2 nodes=457 degenerate=0 sols=[] time=1.0s COMPLETE lemmas={'ss2': 13, 'nm': 8, 'b1': 28, 'b1_2': 12, 'b1_cut': 20, 'b1_fallback': 5} 
+T=2 alpha=1 beta=3 K=3 nodes=4192 degenerate=0 sols=[] time=2.5s COMPLETE lemmas={'ss2': 159, 'nm': 34, 'b1': 107, 'b1_2': 75, 'b1_cut': 341, 'b1_fallback': 77} 
+T=2 alpha=1 beta=4 K=4 nodes=110456 degenerate=0 sols=[] time=27.0s COMPLETE lemmas={'ss2': 1959, 'ss2_refine': 172, 'nm': 241, 'b1': 633, 'b1_2': 449, 'b1_cut': 8643, 'b1_fallback': 562} 
+T=2 alpha=2 beta=2 K=3 nodes=3684 degenerate=0 sols=[] time=18.5s COMPLETE lemmas={'ss2': 198, 'nm': 48, 'b1': 130, 'b1_2': 120, 'b1_cut': 194, 'b1_fallback': 76} 
+T=2 alpha=2 beta=3 K=4 nodes=91349 degenerate=0 sols=[] time=115.9s COMPLETE lemmas={'ss2': 2511, 'ss2_refine': 35, 'nm': 354, 'b1': 862, 'b1_2': 579, 'b1_cut': 5567, 'b1_fallback': 815} 
+PLANTED6 T=3173106434713541365/2149807506591811836 alpha=1 beta=3 K=6 nodes=20255907 degenerate=0 sols=[[('E', 5, ('x', 3)), ('F', 13, ('x', 15)), ('S', 17, None), ('S', 29, None)]] time=3000.0s TIMEOUT (INCONCLUSIVE; pa

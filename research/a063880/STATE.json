@@ -1,0 +1,44 @@
+{
+ "schema_version": 1,
+ "baseline_commit": "4de3aa8d77d4e2b59cb9816e2a0cdc8f73ce7763",
+ "current_commit_or_diff_hash": "uncommitted working tree on branch research/a063880-session1 (new files only: research/a063880/**, MathProof/A063880H1Adapter.lean, MathProof/A063880LastPrime.lean)",
+ "active_track": "B (F2 near-miss lemmas; unit-residual near-miss; two-scale {X,S}+big)",
+ "completed_obligations": [
+  "baseline + external comparison",
+  "audit rigorous_odd (k<=5 reproduced) and 100/91 k<=4 (reproduced)",
+  "Lean: H1 adapters, Lemma A2, axioms of F1 theorems",
+  "paper: A2, A4, A5, B1, B2, C1",
+  "F2 Theorem 1 (finiteness per class) and Theorem 2 (B&B termination) -- paper",
+  "F2 classes K=1,2 for T=100/91: COMPLETE, no solutions",
+  "independent audit of F2 Theorems 1-2: no FATAL (REVIEW_REPORTS/audit_F2_compactness.md)",
+  "lemmas NM, G1, L-abs, SS2, B1-2, e in {2,3} quadratics: proved, implemented, independently audited (REVIEW_REPORTS/audit_near_miss.md)",
+  "regression: all K<=2 (100/91) and K<=4 (T=2) certificates reproduced with lemma code",
+  "F2 T=2 classes K<=4 certified (14 classes)"
+ ],
+ "open_obligations": [
+  "see OPEN_OBLIGATIONS.md: O1-O10, P-B3-1..3"
+ ],
+ "blocked_reasons": [
+  "(2,4) exponent-{2,3} 100/91 search: compute cost in Python (~1e9-1e10 candidates)",
+  "no GMP on this device"
+ ],
+ "next_actions": [
+  "P-B3-8: unit-residual near-miss lemma for U0=1+1/n (closes 9 explicit T=2 K=5 nodes)",
+  "P-B3-6: two-scale NM for {X,S}+big with explicit constants",
+  "{S,S}+two bigs: SS2 variant handling two big components without hitting MAXREF",
+  "NM analogue for class minimum exponent e=2,3 (quadratic G-divisor method in search)",
+  "P-B3-1/P-B3-5: uniform-in-K argument (absorption chains of primitive divisors)"
+ ],
+ "artifact_paths": {
+  "lean": [
+   "MathProof/A063880H1Adapter.lean",
+   "MathProof/A063880LastPrime.lean"
+  ],
+  "certificates": "research/a063880/COMPUTATION_CERTIFICATES/",
+  "proofs": [
+   "research/a063880/VERIFIED_LEMMAS/",
+   "research/a063880/CANDIDATE_PROOFS/F2_compactness_termination.md"
+  ]
+ },
+ "last_updated": "2026-12-02"
+}

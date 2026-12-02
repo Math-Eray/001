@@ -1,0 +1,4 @@
+'OeisA63880.no_inf_F1_target_100_91' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA63880.no_inf_F1_target2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA63880.no_inf_F1_target3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA63880.no_inf_F1_target_even' depends on axioms: [propext, Classical.choice, Quot.sound]

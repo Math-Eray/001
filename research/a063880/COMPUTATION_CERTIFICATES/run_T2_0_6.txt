@@ -1,0 +1,4 @@
+T=2 alpha=0 beta=6 K=5 nodes=10945913 degenerate=0 sols=[] time=3600.0s TIMEOUT (INCONCLUSIVE; partial: 11 open so far) lemmas={'ss2': 47356, 'ss2_refine': 582059, 'nm': 3359, 'b1': 4193, 'b1_2': 3879, 'b1_cut': 731304, 'b1_fallback': 4193} 
+  open: ('wide-window', 1400, 27378431, {'E': 0, 'F': 0, 'S': 2}, 3, [('E', 3, ('b', 203)), ('F', 5, ('x', 383)), ('S', 19, None), ('S', 103, None), ('S', 1399, None)])
+  open: ('wide-window', 9588, 34754172, {'E': 0, 'F': 0, 'S': 2}, 3, [('S', 3, None), ('E', 5, ('b', 203)), ('F', 17, ('x', 383)), ('S', 263, None), ('S', 9587, None)])
+  open: ('wide-window', 9620, 4943282, {'E': 0, 'F': 0, 'S': 2}, 3, [('S', 3, None), ('E', 5, ('b', 203)), ('F', 17, ('x', 383)), ('S', 263, None), ('S', 9619, None)])

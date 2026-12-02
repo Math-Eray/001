@@ -1,0 +1,12 @@
+{
+"T": "2",
+"alpha": 3,
+"beta": 3,
+"K": 5,
+"verdict": "TIMEOUT (INCONCLUSIVE; partial: 1 open so far)",
+"nodes": 4907367,
+"sols": [],
+"open": [
+"('wide-window', 1400, 27378431, {'E': 0, 'F': 1, 'S': 1}, 4, [('S', 3, None), ('E', 5, ('b', 2)), ('S', 19, None), ('S', 103, None), ('S', 1399, None)])"
+]
+}

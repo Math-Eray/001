@@ -4,5 +4,7 @@ import MathProof.A245212
 import MathProof.A063880Bounds
 import MathProof.A063880Structure
 import MathProof.A063880InfF1
+import MathProof.A063880H1Adapter
+import MathProof.A063880LastPrime
 import MathProof.A370630
 import MathProof.ErdosStraus

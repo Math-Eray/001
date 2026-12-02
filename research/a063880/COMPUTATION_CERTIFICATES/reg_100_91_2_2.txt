@@ -1,0 +1,1 @@
+T=100/91 alpha=2 beta=2 K=2 nodes=76194 degenerate=0 sols=[] time=33.7s COMPLETE lemmas={'ss2': 534, 'ss2_refine': 6, 'nm': 138, 'b1': 112, 'b1_2': 118, 'b1_cut': 8980, 'b1_fallback': 112} 

@@ -1,0 +1,1 @@
+PLANTED6 T=3173106434713541365/2149807506591811836 alpha=1 beta=3 K=6 nodes=20255907 degenerate=0 sols=[[('E', 5, ('x', 3)), ('F', 13, ('x', 15)), ('S', 17, None), ('S', 29, None)]] time=3000.0s TIMEOUT (INCONCLUSIVE; partial: 0 open so far) lemmas={'ss2': 385

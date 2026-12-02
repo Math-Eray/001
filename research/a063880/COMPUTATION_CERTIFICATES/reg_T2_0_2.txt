@@ -1,0 +1,1 @@
+T=2 alpha=0 beta=2 K=1 nodes=53 degenerate=0 sols=[] time=0.1s COMPLETE lemmas={'nm': 3, 'b1': 3, 'b1_cut': 1} 

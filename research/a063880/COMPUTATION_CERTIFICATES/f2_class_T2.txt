@@ -1,0 +1,15 @@
+T=2 alpha=-1 beta=3 K=1 nodes=75 degenerate=0 sols=[] time=0.1s COMPLETE 
+T=2 alpha=0 beta=2 K=1 nodes=75 degenerate=0 sols=[] time=0.1s COMPLETE 
+T=2 alpha=1 beta=1 K=1 nodes=72 degenerate=0 sols=[] time=0.0s COMPLETE 
+T=2 alpha=-1 beta=4 K=2 nodes=648 degenerate=0 sols=[] time=1.4s COMPLETE 
+T=2 alpha=0 beta=3 K=2 nodes=647 degenerate=0 sols=[] time=0.6s COMPLETE 
+T=2 alpha=1 beta=2 K=2 nodes=608 degenerate=0 sols=[] time=1.2s COMPLETE 
+T=2 alpha=-1 beta=5 K=3 nodes=7686 degenerate=0 sols=[] time=8.9s COMPLETE 
+T=2 alpha=0 beta=4 K=3 nodes=6774 degenerate=0 sols=[] time=6.1s COMPLETE 
+T=2 alpha=1 beta=3 K=3 nodes=6483 degenerate=0 sols=[] time=4.2s COMPLETE 
+T=2 alpha=2 beta=2 K=3 nodes=6838 degenerate=0 sols=[] time=11.5s COMPLETE 
+T=2 alpha=-1 beta=6 K=4 nodes=353864 degenerate=0 sols=[] time=189.9s COMPLETE 
+T=2 alpha=0 beta=5 K=4 nodes=211025 degenerate=0 sols=[] time=66.2s COMPLETE 
+T=2 alpha=1 beta=4 K=4 nodes=193771 degenerate=0 sols=[] time=54.4s COMPLETE 
+T=2 alpha=2 beta=3 K=4 nodes=218103 degenerate=0 sols=[] time=63.0s COMPLETE 
+T=2 alpha=-1 beta=7 TIMEOUT (INCONCLUSIVE)

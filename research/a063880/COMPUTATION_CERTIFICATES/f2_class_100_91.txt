@@ -1,0 +1,7 @@
+T=100/91 alpha=-1 beta=4 K=1 nodes=1712 degenerate=0 sols=[] time=0.3s COMPLETE 
+T=100/91 alpha=0 beta=3 K=1 nodes=1516 degenerate=0 sols=[] time=0.1s COMPLETE 
+T=100/91 alpha=1 beta=2 K=1 nodes=1528 degenerate=0 sols=[] time=0.8s COMPLETE 
+T=100/91 alpha=-1 beta=5 K=2 nodes=159707 degenerate=0 sols=[] time=17.6s COMPLETE 
+T=100/91 alpha=0 beta=4 K=2 nodes=132578 degenerate=0 sols=[] time=10.5s COMPLETE 
+T=100/91 alpha=1 beta=3 K=2 nodes=124710 degenerate=0 sols=[] time=17.7s COMPLETE 
+T=100/91 alpha=2 beta=2 K=2 nodes=133516 degenerate=0 sols=[] time=14.5s COMPLETE 

@@ -1,0 +1,8 @@
+  window (3, ('F', 'S'), True) count=9 total_width=3.63e+04 max=3.59e+04
+  window (2, ('E', 'F'), False) count=43 total_width=2.9e+04 max=2.39e+04
+  window (3, ('E', 'S'), False) count=16 total_width=808 max=196
+  window (4, ('F', 'S'), False) count=2 total_width=532 max=266
+203 {((('F', 1), ('S', 1)), 'big'): 78, ((('S', 2),), 'exact'): 125}
+  ('wide-window', 12008, 41163428, {'E': 0, 'F': 1, 'S': 1}, 2, [('E', 13, ('b', 2)), ('S', 71, None), ('S', 12007, None)])
+  ('wide-window', 12012, 26203635, {'E': 0, 'F': 1, 'S': 1}, 2, [('E', 13, ('b', 2)), ('S', 71, None), ('S', 12011, None)])
+  ('wide-window', 12038, 7807134, {'E': 0, 'F': 0, 'S': 2}, 1, [('E', 13, ('x', 199)), ('S', 71, None), ('F', 12037, ('x', 47))])
