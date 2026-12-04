@@ -1,0 +1,24 @@
+{
+  "researchId": "res_d0fa49ef8edd47c4",
+  "milestone": "research-summary",
+  "generatedAt": "2026-12-04T05:04:22.659Z",
+  "files": {
+    "results/oeis-a063880/mathlab-d0fa49ef8e/AI_USAGE_DISCLOSURE.md": "0448718ffaad5b7e7c574db027c628a5b9bc2b6fe58b6377a15184bedba70d33",
+    "results/oeis-a063880/mathlab-d0fa49ef8e/LIMITATIONS.md": "d9193c88dc6e20d3f905cc77fa125826362af5cb78b7e2fd5babd2a2ec20b543",
+    "results/oeis-a063880/mathlab-d0fa49ef8e/NOVELTY_REPORT.md": "76d401cfa4bb6d3aa9b1f3daacc1ad2c589b5fe011e875237cea2560fecb9459",
+    "results/oeis-a063880/mathlab-d0fa49ef8e/PROOF.md": "ff0c854227bcc3425958b4462a905b5f15aeb657f374dfdf7bfb643254dcf7b3",
+    "results/oeis-a063880/mathlab-d0fa49ef8e/README.md": "2c80435fcda50f9e7aa27a5e55968cf9cdffa048019be2414e64a037052ff54d",
+    "results/oeis-a063880/mathlab-d0fa49ef8e/RESEARCH_SUMMARY.md": "a73c4951be642cd03e8d981987c2071240c264c74fc9d75c4d8f31e2cdfa7975",
+    "results/oeis-a063880/mathlab-d0fa49ef8e/certificates/evidence-ledger.json": "ffe03fdcad3f387b56985a768023c758a96c6c06585188be84021b1169820e03",
+    "results/oeis-a063880/mathlab-d0fa49ef8e/certificates/formal-verification.json": "3f2386ffb4832f9e307543997547344b26419a5a40ef8006d8f70504a66b33f6",
+    "results/oeis-a063880/mathlab-d0fa49ef8e/certificates/theorem-statements.json": "e90d502855440ba6f675fc0e09a70ccd31a16543827bb5b636adde97a026fffd",
+    "results/oeis-a063880/mathlab-d0fa49ef8e/experiments/cand_0e28134093744cb7.json": "59581ab36790f7a02cb49c4ee82ab3f576375d05d27a4c1627d194f2a04c4228",
+    "results/oeis-a063880/mathlab-d0fa49ef8e/experiments/cand_1960e57164544c23.json": "db473a35345fde8df3ae45d885f0e0a84f4589c5b40bfb8257d822ea2c472ceb",
+    "results/oeis-a063880/mathlab-d0fa49ef8e/experiments/cand_6df928884cad44be.json": "6504a0953f1a298bc159f9b30a43027e6b20789d065590e21f184026fdf8780e",
+    "results/oeis-a063880/mathlab-d0fa49ef8e/experiments/cand_7614056cdadc4dc1.json": "9d0a00fa83054410564b27b29cb6ca948d5e6d843d049390fea80d07b5e36169",
+    "results/oeis-a063880/mathlab-d0fa49ef8e/experiments/cand_9135f0fd19c6470d.json": "55ef223135b17aa25240a600397853966a20d6acfe03b651ed2a2ed1bba3cd04",
+    "results/oeis-a063880/mathlab-d0fa49ef8e/experiments/cand_918b8e97c494408b.json": "97741449bb94d00a156d1ea8bac9a6c119f1f2790eaca2c37e254c8f63334b10",
+    "results/oeis-a063880/mathlab-d0fa49ef8e/experiments/cand_c196c79dbc9647e6.json": "bc49d4a81642383ece9f089e8f5bf5ff126355f2c860989d78a706a0ff85bf10",
+    "results/oeis-a063880/mathlab-d0fa49ef8e/experiments/cand_f5146dbcfe0c4822.json": "69518eb2f37979dfe52c27bd12a66ba42e8dd0523fe1f2d0e39325b2d918677e"
+  }
+}

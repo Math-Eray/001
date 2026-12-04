@@ -1,0 +1,9 @@
+[
+  {
+    "purpose": "Verify all exact rational inequalities, modular obstructions, finite pair enumerations, AND explicit logical partition completeness/disjointness for the weaker restricted lemmas L6, L7, L8, and L9 (addresses iss_28596c902a7948c2; does NOT prove the original statement).",
+    "ok": true,
+    "stdout": "WEAKER_LEMMAS_L6_TO_L9_ARITHMETIC_AND_PARTITIONS_VERIFIED\n",
+    "isolation": "seatbelt",
+    "codeHash": "e4fdda3c4e0112d0d21d9f04ace00ac1726e149ea6fe3b15fafcca820e6aed75"
+  }
+]

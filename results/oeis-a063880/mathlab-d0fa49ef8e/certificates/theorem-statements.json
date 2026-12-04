@@ -1,0 +1,16 @@
+{
+  "natural": "$\\sigma(n) = 2\\cdot\\mathrm{usigma}(n) \\implies n \\equiv 108 \\pmod{216}$",
+  "statementHash": "a295a44ec2bc9e87f5c2721edc469dee623189bfda0c23c78b348f97f2a1091b",
+  "lean": "theorem mathlab_main (n : ℕ) (hn : 0 < n)\n    (h : ArithmeticFunction.sigma 1 n =\n      2 * ∑ d ∈ n.divisors.filter (fun d => Nat.Coprime d (n / d)), d) :\n    n ≡ 108 [MOD 216]",
+  "leanStatementHash": "30b687fea59b83424758b1c52f08b62957f3a665d5adcfb04b195500b4bb4e66",
+  "aligned": true,
+  "branches": [
+    {
+      "id": "br_7729d2b4a3be4ebb",
+      "kind": "main",
+      "statement": "$\\sigma(n) = 2\\cdot\\mathrm{usigma}(n) \\implies n \\equiv 108 \\pmod{216}$",
+      "status": "ACTIVE",
+      "note": "original statement"
+    }
+  ]
+}
