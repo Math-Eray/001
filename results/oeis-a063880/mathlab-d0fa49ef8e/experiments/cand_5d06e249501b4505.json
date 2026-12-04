@@ -1,0 +1,9 @@
+[
+  {
+    "purpose": "Exact-rational SymPy verification of every inequality, fraction reduction, modular check, and prime-bound conversion in L4, L5, L6, and L7, explicitly reproducing the L7(iii) p_3 = 11 correction (p_4 <= 61, 13 primes) to resolve iss_51d5b1969b2f47d7 and verify iss_ccf45d3bf0684080.",
+    "ok": false,
+    "stdout": "",
+    "isolation": "seatbelt",
+    "codeHash": "824133dd19ad28340cca4db591dd1edf239a4adb19e59ea1e178f038291f9fe1"
+  }
+]

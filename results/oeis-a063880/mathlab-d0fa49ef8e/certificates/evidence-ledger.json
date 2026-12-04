@@ -1,7 +1,7 @@
 {
   "format": "mathlab-evidence-ledger/1",
   "researchId": "res_d0fa49ef8edd47c4",
-  "generatedAt": "2026-12-04T05:04:22.646Z",
+  "generatedAt": "2026-12-04T05:50:55.880Z",
   "problem": {
     "title": "[A063880] Continue the overall conjecture",
     "statement": "$\\sigma(n) = 2\\cdot\\mathrm{usigma}(n) \\implies n \\equiv 108 \\pmod{216}$",
@@ -20,10 +20,10 @@
     "mode": "exploratory"
   },
   "budgetUsage": {
-    "contextTokensMax": 15680,
+    "contextTokensMax": 17265,
     "costUsd": 0,
-    "modelCalls": 28,
-    "toolExecutions": 12
+    "modelCalls": 40,
+    "toolExecutions": 20
   },
   "claims": [
     {
@@ -39,7 +39,7 @@
         {
           "label": "EMPIRICALLY_SUPPORTED",
           "meaning": "Computations agree on the tested cases only. Not a proof.",
-          "qualifier": "12 successful sandboxed computation(s)"
+          "qualifier": "18 successful sandboxed computation(s)"
         },
         {
           "label": "PARTIAL_RESULT",
@@ -137,6 +137,48 @@
             "relation": "supports",
             "level": "NONE",
             "ref": null
+          },
+          {
+            "node": "hn_050e5d12e0b043fb",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_65194b60ccb348a0",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_bbc4c404199445b3",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_cb791e1110364aee",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_518a5387045b4a77",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_bf62b6209a72482d",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
           }
         ]
       },
@@ -173,19 +215,19 @@
       "provider": "claude-cli",
       "model": "claude-sonnet-5-5",
       "reportedModel": "claude-sonnet-5-5",
-      "calls": 12
+      "calls": 18
     },
     {
       "provider": "antigravity-cli",
       "model": "gemini-4-neon-high",
       "reportedModel": "gemini-4-neon-high",
-      "calls": 2
+      "calls": 3
     },
     {
       "provider": "antigravity-cli",
       "model": "gemini-4-neon-medium",
       "reportedModel": "gemini-4-neon-medium",
-      "calls": 9
+      "calls": 14
     }
   ],
   "toolchain": [
@@ -237,6 +279,30 @@
     "node:hn_8df4743975be46ac": {
       "type": "ProofCandidate",
       "hash": "5ee30e566d04a060bd39f53407db4e4c188e97c4cc249659ee46697e341d9469"
+    },
+    "node:hn_050e5d12e0b043fb": {
+      "type": "ProofCandidate",
+      "hash": "c29991d908db701d1c272c631f5e34b2108c812628bd92fb48a4e4d899a4f1e7"
+    },
+    "node:hn_65194b60ccb348a0": {
+      "type": "ProofCandidate",
+      "hash": "ffabb2b5eb6c476b2568aef001bb1bad4f7c8dd49194dc666b185c5824fa3633"
+    },
+    "node:hn_bbc4c404199445b3": {
+      "type": "ProofCandidate",
+      "hash": "52cd73ddf509cf9cd86405a450a3b788c0a401e0cb2906bfc1648a802f660009"
+    },
+    "node:hn_cb791e1110364aee": {
+      "type": "ProofCandidate",
+      "hash": "5a51261b00f0e5b1d01f4168e4a1fe993e405269b2032c704e88af82280254a9"
+    },
+    "node:hn_518a5387045b4a77": {
+      "type": "ProofCandidate",
+      "hash": "ccd807d8d821a715ced883a2ba01e389b9775df056206b40f4e153b250568ba8"
+    },
+    "node:hn_bf62b6209a72482d": {
+      "type": "ProofCandidate",
+      "hash": "c4673d83c2967781dc055d57f13424aa4bc3e7c5eca351d632c9a47d8f421fe3"
     },
     "action:act_bc53a1b743064ac5": {
       "type": "action:model:PLANNING",
@@ -401,7 +467,87 @@
     "action:act_c9654a766f7a4d22": {
       "type": "action:model:ADVERSARIAL_REVIEW",
       "hash": "93bca6432689170e0f0d6285eb572dd0ba280537c599764fabdd1d99e04a2345"
+    },
+    "action:act_f8f5f7251cce4bca": {
+      "type": "action:model:PARALLEL_PROVING",
+      "hash": "7ca358ed56eed166c09b9c93d53c15744845d08904f4dba6f2904824558376fb"
+    },
+    "action:act_e2c2f67e349d468e": {
+      "type": "action:tool:SYMPY",
+      "hash": "f290907967102efa672c2578294f093df8e21fec6829e080c3e50da5d3b08709"
+    },
+    "action:act_de475f03e5e84419": {
+      "type": "action:tool:SYMPY",
+      "hash": "4e970d3dfd7ff8b71581f225c6d909bb4fbb02215338d8f26acfce15dfe09e18"
+    },
+    "action:act_c5784707babc41c4": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "bd0d3b08b910f7f1d0c757d51b0dd015db6da57a9ee9b3bde20bbff015d23a81"
+    },
+    "action:act_952e2da6d6b8424c": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "140cf71b51a6e49bcf0502d396a076ed1f89e0ef36201c43fc7a4cf52c4eeff9"
+    },
+    "action:act_f56d246f164e4b90": {
+      "type": "action:tool:SYMPY",
+      "hash": "9f0fd8a4b8b01ca8a69fa5d307577c175a0bfe7494d35e64e8073bdcd9b739e9"
+    },
+    "action:act_fa8a65fc0f634fbc": {
+      "type": "action:tool:SYMPY",
+      "hash": "2e2e3ccef5cac54cdacbb493371a131ddb62ee14d83d80fe419090caf3ba2984"
+    },
+    "action:act_300b8735789346c0": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "3ef5e6450d824b6ab330f98ab3963cc93398c44ec50685184a8a751f62c92f5b"
+    },
+    "action:act_57afa4fcab4f4c17": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "07fb11c99c67674e1062565c4b46d267f3eb343ea6ba71f11167fe8b29f5a737"
+    },
+    "action:act_5a1a2006df99482c": {
+      "type": "action:tool:SYMPY",
+      "hash": "9d60437b24564eba13c25236cf6dddaf32ed19b1a6562219ca835203f1c700a3"
+    },
+    "action:act_926b9b481f9b4ed8": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "e3b0d33d3c426e0e2ebb08a8aa548994243660afb202dc50d11bdca7f8921331"
+    },
+    "action:act_90d6bdc83d5d406c": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "e06dc6ca0f236e7ef17fd9d962c85719f1562aef49917f3f30110a42e3b85bb7"
+    },
+    "action:act_c438885e88b0477a": {
+      "type": "action:tool:SYMPY",
+      "hash": "9c0da10df81698fad90b1c5bb0a4662b6d8efe15d4c9b761bf033c503f4c726c"
+    },
+    "action:act_be14ea071d944247": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "96ee85cc038daf9455fdd5b39f9bce7f69c67677772f45d40d74be076916d765"
+    },
+    "action:act_7b2ad72faeea4cda": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "d4ef03602c7ad08fb232fee05988053e2374949b6a29dd5fe0227d6c899dd003"
+    },
+    "action:act_7a4407ff215440c4": {
+      "type": "action:tool:SYMPY",
+      "hash": "b3cd366a801a14745b449fd71624e746c3a4e2b95a0aea3ac330bb8bb8a6f88d"
+    },
+    "action:act_35fb259675f84171": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "2fef93e1bcd43cb92324fbe2b62d1bacc424fafd7ec27ca1267a960f06fe687e"
+    },
+    "action:act_1879c74e19b04c8c": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "defe1c46979031373220cbd2732d188eb90178a532cd1ecfca7f0780d13304bc"
+    },
+    "action:act_42574e84f47d4732": {
+      "type": "action:tool:SYMPY",
+      "hash": "10aeeb75a24de8e140c45abd9d366c729a11401f53c6c445b73c5043eccffd4a"
+    },
+    "action:act_d06c661834414210": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "0a0d620084c5695f12ed3a2f295d7fff0c1c0e92511388c0e785ff7f8a03efb0"
     }
   },
-  "rootHash": "89aef824a21b772784c33f5731b319d76dacd8e1e24632d34018c16c4a09536f"
+  "rootHash": "de4749be9c572128a302ea4eb01b24f06cfa7d354e6090beede86dcfab354af6"
 }
