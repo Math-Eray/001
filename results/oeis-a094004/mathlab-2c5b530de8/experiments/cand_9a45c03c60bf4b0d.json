@@ -1,0 +1,9 @@
+[
+  {
+    "purpose": "Self-contained, recursion-free, total-order-safe Python verification of L10, L11, exhaustive Omega_tau(n) for 1 <= n <= 12 under A3, cross-checks of Search_{n, B, f_0} (including n = 5, B = 4, f_0 = 2), recursion-free stress test at (n = 1500, B = 0, f_0 = 1500), boundary witnesses 32232232 and 232223232, and the L9(c)(ii) check at (n = 9, U = 322, d = 3, m = 0).",
+    "ok": false,
+    "stdout": "",
+    "isolation": "seatbelt",
+    "codeHash": "803017c55e65ddf106fa5c7a437a34ccdd56b9556151472d095c76ceb1ff97b7"
+  }
+]

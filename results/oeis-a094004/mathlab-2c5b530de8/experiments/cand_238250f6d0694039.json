@@ -1,0 +1,9 @@
+[
+  {
+    "purpose": "Reproducible total-order-safe verification of (1) exhaustive Omega_tau(n) and attaining witnesses for 1 <= n <= 12, (2) Search_{n, B, f_0} cross-checks against exhaustive values for 1 <= n <= 10 (encoding unassigned entries as 0 to avoid None-vs-int TypeError), (3) boundary witnesses 32232232 and 232223232, and (4) empirical check of L8b on all 222-free seeds of length n <= 12 with #_{22}(S_0) <= 6.",
+    "ok": true,
+    "stdout": "n=1: Omega_tau=0, witness=2\nn=2: Omega_tau=2, witness=22\nn=3: Omega_tau=2, witness=322\nn=4: Omega_tau=4, witness=2323\nn=5: Omega_tau=4, witness=22323\nn=6: Omega_tau=8, witness=222322\nn=7: Omega_tau=8, witness=2222322\nn=8: Omega_tau=58, witness=23222323\nn=9: Omega_tau=59, witness=223222323\nn=10: Omega_tau=60, witness=2323222322\nn=11: Omega_tau=112, witness=22323222322\nn=12: Omega_tau=112, witness=322323222322\ntau(32232232) = 4\ntau(232223232) = 57\nALL_CHECKS_PASSED\n",
+    "isolation": "seatbelt",
+    "codeHash": "93326658f9ad57e1c8f88d2d70fd339fd21938a04f339e663aa70f88d719d133"
+  }
+]

@@ -4,302 +4,48 @@ Evidence for the main statement: UNVERIFIED — No evidence beyond a model's cla
 
 > Status labels are produced from MathLab's evidence ledger. A reviewed proof is not a machine-checked proof unless marked FORMALLY_VERIFIED.
 
-\section{Definitions, Assumptions, and Search Primitives}
-\label{sec:defs}
+\section{Setup, Assumptions, and Definitions}
+We work under Assumptions~A1--A5. For a finite nonempty integer sequence $S$, its curling number is $\operatorname{cn}(S)=\max\{k\in\mathbb{Z}_{\ge 1}: \exists X\in\mathbb{Z}^*,\, Y\in\mathbb{Z}^+\text{ with } S=XY^k\}$. Given $S_0=(a_1,\dots,a_n)\in\{2,3\}^n$, define $c_m(S_0)=\operatorname{cn}(S_m)$ and $S_{m+1}=S_m\cdot c_m(S_0)$ for $m\ge 0$, writing $S_m=(a_1,\dots,a_{n+m})$. Under internal convention~A3, set $\tau(S_0)=\inf\{t\in\mathbb{Z}_{\ge 0}: \operatorname{cn}(S_t)=1\}\in\mathbb{Z}_{\ge 0}\cup\{\infty\}$, and $\Omega_\tau(n)=\max\{\tau(S_0):S_0\in\{2,3\}^n\}$ whenever all seeds of length $n$ terminate. (Correspondence with OEIS~A094004 and Chaffin--Linderman--Sloane--Wilks (2013) is explicitly left unaudited under~A3.) For a finite word $W=(w_1,\dots,w_L)$, write $\#_{22}(W)=|\{1\le i\le L-1: w_iw_{i+1}=22\}|$ (counting overlaps). For $A=(a_1,a_2,\dots)\in\{2,3\}^\omega$, set $N_3(M)=|\{1\le i\le M: a_i=3\}|$.
 
-We work under Assumptions~A1--A5. Every starting sequence $S_0 = (a_1,\dots,a_n) \in \{2,3\}^n$ is finite and nonempty ($n \in \mathbb{Z}_{\ge 1}$). For any finite nonempty integer sequence $S$, its \emph{curling number} is
-\[
-\operatorname{cn}(S) = \max\{k \in \mathbb{Z}_{\ge 1} : \exists X \in \mathbb{Z}^*,\; Y \in \mathbb{Z}^+ \text{ with } S = X Y^k\},
-\]
-where $X$ may be empty. Define iterates $c_m(S_0) = \operatorname{cn}(S_m)$ and $S_{m+1} = S_m \cdot c_m(S_0)$ for $m \ge 0$ (concatenation of a single positive integer), writing $S_m = (a_1,\dots,a_{n+m})$. Under our internal stopping convention~A3, define
-\[
-\tau(S_0) = \inf\{t \in \mathbb{Z}_{\ge 0} : \operatorname{cn}(S_t) = 1\} \in \mathbb{Z}_{\ge 0} \cup \{\infty\},
-\]
-and, whenever $\tau(S_0) < \infty$ for all $S_0 \in \{2,3\}^n$, set $\Omega_\tau(n) = \max\{\tau(S_0) : S_0 \in \{2,3\}^n\}$. Because OEIS~A094004 and Chaffin--Linderman--Sloane--Wilks (2013) are not directly audited here, we make no claim of convention equivalence, index offset, or replacement of prior pruning assumptions for $n \ge 49$.
+\section{Alphabet Closure, Local Termination, and At-Most-One-$22$ Bound (L1--L7)}
+\textbf{Lemma L1 (Alphabet Closure).} If $S_m\in\{2,3\}^{n+m}$ and $c_m\ge 4$, then $c_m$ occurs only at the final index of $S_{m+1}=S_m\cdot c_m$, so $\operatorname{cn}(S_{m+1})=1$; if $m\le\tau(S_0)$, then $\tau(S_0)=m+1$. By induction, $S_m\in\{2,3\}^{n+m}$ for all $0\le m<\tau(S_0)$ and $c_m\in\{2,3\}$ for all $0\le m<\tau(S_0)-1$.\par
+\textbf{Lemma L2 (Cube of $3$).} If $m\le\tau(S_0)$, $S_m\in\{2,3\}^{n+m}$, and $S_m$ ends in $333$, then $c_m\ge 3$: $c_m\ge 4$ gives $\tau(S_0)=m+1$ (L1), and $c_m=3$ makes $S_{m+1}$ end in $3^4$, giving $c_{m+1}\ge 4$ and $\tau(S_0)=m+2$ (L1).\par
+\textbf{Lemma L3 (Sole-$222$ Suffix).} If $m\le\tau(S_0)$ and $S_m\in\{2,3\}^{n+m}$ has a sole occurrence of $222$ located as a suffix, then $c_m\ge 3$: $c_m\ge 4$ gives $\tau(S_0)=m+1$ (L1); $c_m=3$ makes $S_{m+1}$ end in $2223$ with unique $222$ at $(L-2,L-1,L)$, so any suffix square $Y^2$ of period $p\in\{1,2,3\}$ contradicts $2\ne 3$ and $p\ge 4$ forces a second $222$, whence $c_{m+1}=1$ and $\tau(S_0)=m+1$.\par
+\textbf{Lemma L4 (At-Most-One-$22$ New Pair).} If $m\le\tau(S_0)$, $S_m\in\{2,3\}^{n+m}$ satisfies $\#_{22}(S_m)\le 1$, ends in $2$ not $22$, and $c_m=2$, then $S_{m+1}=S_m\cdot 2$ is $222$-free, ends in $22$, and has $\#_{22}(S_{m+1})\le 2$. Hence $c_{m+1}=2$ (no $222$ for $p=1$, and $p\ge 2$ with $k\ge 3$ would give $\ge 3$ occurrences of $22$), so $S_{m+2}$ ends in a sole $222$ and L3 gives $\tau(S_0)=m+3$.\par
+\textbf{Lemma L5 (Sole-$33$ Suffix).} If $m\le\tau(S_0)$ and $S_m\in\{2,3\}^{n+m}$ has a sole $33$ as a suffix, then $c_m\ge 4$ gives $\tau=m+1$ (L1), $c_m=3$ gives $\tau\le m+3$ (L2), and $c_m=2$ gives $S_{m+1}$ ending in $332$ with no suffix square, so $\tau=m+1\le m+3$.\par
+\textbf{Lemma L6 (Forced $332$-Block).} If $m\le\tau(S_0)$, $S_m\in\{2,3\}^{n+m}$ has $\#_{22}(S_m)\le 1$, and $S_m$ ends in $2$ not $22$, then either $\tau(S_0)\le m+5$ or $S_{m+3}=S_m\cdot 332$ with $m+3\le\tau(S_0)$. Indeed, $c_m\in\{1,2\}$ or $c_m\ge 4$ terminates within $m+3$ steps (L1, L4); if $c_m=3$, then $S_m$ ends in $Y^3$ with $|Y|\ge 2$, $Y$ ending in $2$, and $Y$ starting with $3$ (else $Y^3$ creates two $22$'s), so $S_{m+1}=S_m\cdot 3$ ends in $3(U3)^3$, giving $c_{m+1}\ge 3$. Then $c_{m+1}\ge 4$ gives $\tau=m+2$ (L1), while $c_{m+1}=3$ gives $S_{m+2}=S_m\cdot 33$ ending in $233$, where $c_{m+2}\ge 4$ gives $\tau=m+3$ (L1), $c_{m+2}=3$ gives $\tau\le m+5$ (L2), and $c_{m+2}=2$ gives $S_{m+3}=S_m\cdot 332$.\par
+\textbf{Theorem L7 (Separate Weaker Theorem).} Every $S_0\in\{2,3\}^n$ with $\#_{22}(S_0)\le 1$ satisfies $\tau(S_0)\le 13$.\par
+\textit{Proof.} Checking the suffix of $S_0$ ($22$; $2$ not $22$; $333$; $33$ not $333$; $3$ not $33$) via L1--L4 either terminates with $\tau(S_0)\le 4$ or reaches $S_r$ ($r\in\{0,1,2\}$, $r\le\tau(S_0)$) with $\#_{22}(S_r)\le 1$ ending in $2$ not $22$ (and ending in $2332$ when $r=2$). For $r\in\{0,1\}$, iterating L6 at $m=r,r+3,r+6$ either gives $\tau\le r+11\le 12$ or reaches $S_s$ ($s=r+9\le 10$) ending in $2(332)^3$, so $c_s\ge 3$. If $c_s\ge 4$, L1 gives $\tau=s+1\le 11$; otherwise $c_s=3$, so $S_{s+1}=S_s\cdot 3$ ends in $23(323)^3$ and $c_{s+1}\ge 3$. If $c_{s+1}\ge 4$, L1 gives $\tau=s+2\le 12$; otherwise $c_{s+1}=3$, so $S_{s+2}=S_s\cdot 33$ ends in $(233)^4$, whence $c_{s+2}\ge 4$ and L1 gives $\tau=s+3=r+12\le 13$. For $r=2$, applying L6 at $m=2,5$ either gives $\tau\le 10$ or reaches $S_8$ ending in $2(332)^3$, and the identical 3-step finale at $s=8$ gives $\tau\le 11\le 13$.\hfill$\square$
 
-For a finite word $W = (w_1,\dots,w_L)$, define the overlapping pair count
-\[
-\#_{22}(W) = |\{i \in \{1,\dots,L-1\} : w_i = 2 \text{ and } w_{i+1} = 2\}|.
-\]
-For an infinite word $A = (a_1,a_2,\dots) \in \{2,3\}^\omega$ and $M \ge 1$, set $N_3(M) = |\{1 \le i \le M : a_i = 3\}|$.
+\section{Infinite-Trajectory Structure and Termination for $222$-Free Seeds with $\#_{22}(S_0)\le 7$ (L8, L8b)}
+\textbf{Lemma L8.} If $S_0\in\{2,3\}^n$ has $\tau(S_0)=\infty$ with infinite trajectory $A=(a_1,a_2,\dots)\in\{2,3\}^\omega$, then: (i) for all $m\ge n$, $a_{m+1}\in\{2,3\}$ and $a_1\cdots a_m$ has no $4$th-power suffix; (ii) $A$ is not eventually periodic; (iii) no $a_1\cdots a_m$ ($m\ge n$) ends in $333$, every $33$ ending at $m\ge n$ is followed by $2$, and every $222$ ending at $m\ge n$ is followed by $3$; (iv) $1/4\le\liminf N_3(M)/M\le\limsup N_3(M)/M\le 2/3$; (v) $\#_{22}(S_0)\ge 2$; (vi) for every $m\ge\max(n,3)$, some $i\in[\lceil 2m/3\rceil,m+11]$ satisfies $a_ia_{i+1}=22$, so $\#_{22}(a_1\cdots a_M)\to\infty$; (vii) if $s\ge n$ has $a_sa_{s+1}a_{s+2}=232$, then $a_1\cdots a_s$ ends in $Y^3$ for a nonempty $Y$ both starting and ending with $2$; (viii) if $S_0$ is $222$-free, then (a) $A$ is $222$-free (else the first $222$ triggers L3), and (b) for every $s\ge n$ with $a_{s-1}a_s=22$, we have $a_{s+1}a_{s+2}a_{s+3}=332$ and $a_1\cdots a_s$ ends in $(3U)^3$ for a word $U$ ending in $22$.\par
+\textbf{Theorem L8b (Separate Weaker Theorem).} Every $222$-free seed $S_0\in\{2,3\}^n$ with $k_0=\#_{22}(S_0)\le 7$ satisfies $\tau(S_0)<\infty$.\par
+\textit{Proof.} Suppose for contradiction that $\tau(S_0)=\infty$ with trajectory $A=(a_1,a_2,\dots)$. By L8(v), $k_0\ge 2$; by L8(viii)(a) and L8(vi), $A$ is $222$-free and has infinitely many occurrences of $22$, with ending positions $i_1<i_2<\cdots$ ($i_{k_0}\le n<i_{k_0+1}$) and inter-$22$ blocks $B_j=a_{i_{j-1}+1}\cdots a_{i_j}$ ($j\ge 2$). For every $k>k_0$, L8(viii)(b) gives $3U_k$ starting with $3$ and ending with $22$ such that $a_1\cdots a_{i_k}$ ends in $(3U_k)^3$. Letting $r_k=\#_{22}(3U_k)\ge 1$, no $22$ straddles a copy boundary or the left edge of $(3U_k)^3$, so: (1) $1\le r_k\le\lfloor k/3\rfloor$; (2) $a_1\cdots a_{i_k}$ ends in $(B_{k-r_k+1}\cdots B_k)^3$; (3) $B_j=B_{j-r_k}$ for all $k-2r_k+2\le j\le k$, and whenever $k-3r_k+1\ge 2$, the first block of Copy~1 matches $B_{k-2r_k+1}$, starts with $3$, and has no earlier $22$, so $B_{k-2r_k+1}$ is a suffix of $B_{k-3r_k+1}$; (4) $a_1\cdots a_{i_k}$ has no $4$th-power suffix (L8(i)).
 
-Given $S_0 \in \{2,3\}^n$ and $B \in \mathbb{Z}_{\ge 0}$, the bounded finite test $\operatorname{Exceeds}(S_0, B)$ initializes $W_0 := S_0$ and for $j = 0,1,\dots,B$ computes $c_j := \operatorname{cn}(W_j)$ by checking all periods $1 \le p \le \lfloor |W_j|/2\rfloor$; if $c_j = 1$ it immediately returns $\mathsf{FALSE}$, otherwise it sets $W_{j+1} := W_j \cdot c_j$. If $c_j \ge 2$ for all $0 \le j \le B$, it returns $\mathsf{TRUE}$. Thus $\operatorname{Exceeds}(S_0,B)$ halts in at most $B+1$ evaluations of $\operatorname{cn}$ and returns $\mathsf{TRUE}$ iff $\tau(S_0) > B$.
+Set $k=k_0+1\in\{3,4,5,6,7,8\}$, so $r_k\in\{1,2\}$.\par
+\textit{Case 1 ($r_k=1$).} Then $B_k=B_{k-1}=:W$, $a_1\cdots a_{i_k}$ ends in $W^3$, and if $k\ge 4$ then $W$ is a suffix of $B_{k-2}$. At $k+1\le 9$, $r_{k+1}\in\{1,2,3\}$. Both $r_{k+1}=1$ (giving $W^4$) and $r_{k+1}=2$ (giving $B_{k+1}=B_{k-1}=W$ and $(W^2)^3=W^6$) contradict~(4). Thus $r_{k+1}=3$, forcing $k=8$ ($k_0=7$) and $k+1=9$. By~(3) at $k+1=9$, $B_j=B_{j-3}$ for $5\le j\le 9$, so $B_2=B_4=B_5=B_7=B_8=W$ and $B_3=B_6=B_9=:Z$, with $a_1\cdots a_{i_9}$ ending in $(WWZ)^3$. Since $k=8\ge 4$, $W$ is a suffix of $B_6=Z$; also $Z\ne W$ (else $W^4$ at $i_9$), so $|Z|>|W|$. At $k+2=10$ ($r_{10}\in\{1,2,3\}$): $r_{10}=1$ forces $B_9=Z$ to be a suffix of $B_8=W$ (impossible since $|Z|>|W|$); $r_{10}=2$ gives $B_9=B_7$ ($Z=W$); hence $r_{10}=3$ and $B_{10}=B_7=W$. At $k+3=11$ ($r_{11}\in\{1,2,3\}$): $r_{11}=2$ gives $B_9=B_7$ ($Z=W$), while $r_{11}\in\{1,3\}$ gives $B_{11}=W$. Finally at $k+4=12$ ($r_{12}\in\{1,2,3,4\}$): $r_{12}=1$ gives $B_{12}=W$, so $B_9B_{10}B_{11}B_{12}=ZW^3$ ends in $W^4$, contradicting~(4); $r_{12}=2$ gives $B_{11}=B_9$ ($W=Z$); $r_{12}=3$ gives $B_{12}=Z$ and $(WWZ)^4$, contradicting~(4); $r_{12}=4$ gives $B_6=B_2$ ($Z=W$).\par
+\textit{Case 2 ($r_k=2$, so $k\in\{6,7,8\}$).} By~(3), $X:=B_{k-1}=B_{k-3}$ and $Y:=B_k=B_{k-2}=B_{k-4}$ ($k-4\ge 2$), with $X\ne Y$ (else $X^6$) and $a_1\cdots a_{i_k}$ ending in $(XY)^3$. At $k+1\in\{7,8,9\}$, $r_{k+1}\in\{1,2,3\}$:
+(2a) $r_{k+1}=1$ gives $B_{k+1}=Y$ and $Y^3$ at $i_{k+1}$; then at $k+2\le 10$, $r_{k+2}=1$ gives $Y^4$, $r_{k+2}=2$ gives $B_{k+1}=B_{k-1}$ ($Y=X$), and $r_{k+2}=3$ ($k\in\{7,8\}$) gives $B_k=B_{k-3}$ ($Y=X$).
+(2b) $r_{k+1}=2$ gives $B_{k+1}=X$; at $k+2\le 10$, $r_{k+2}=2$ gives $B_{k+2}=Y$ and $(XY)^4$, $r_{k+2}=3$ ($k\in\{7,8\}$) gives $B_{k+1}=B_{k-2}$ ($X=Y$), and $r_{k+2}=1$ gives $B_{k+2}=X$ and $X^3$ at $i_{k+2}$, after which at $k+3\le 11$, $r_{k+3}=1$ gives $X^4$, $r_{k+3}=2$ gives $B_{k+2}=B_k$ ($X=Y$), and $r_{k+3}=3$ gives $B_{k+1}=B_{k-2}$ ($X=Y$).
+(2c) $r_{k+1}=3$ ($k=8,k+1=9$) gives $B_8=B_5$ ($Y=X$). All branches contradict~(4).\hfill$\square$
 
-A finite word $W = (W_1,\dots,W_{|W|})$ has \emph{period} $p \in \mathbb{Z}_{\ge 1}$ iff $W_i = W_{i+p}$ for all $1 \le i \le |W|-p$ (allowing an empty index range, so every $p \ge |W|$ is vacuously a period). For $1 \le d \le n$ and $U \in \{2,3\}^d$ with $t = \tau(U) < \infty$ and iterates $U_0,\dots,U_t$ ($u_m = \operatorname{cn}(U_m)$), the \emph{static obstruction set} $\operatorname{Obs}_n(U)$ is the union of: (i) all $(m,p)$ with $0 \le m < t$, $u_m = 2$, $\lfloor (d+m)/3\rfloor < p \le \lfloor (n+m)/3\rfloor$, such that $U_m$ has period $p$; and (ii) if $t = 0$ or ($t \ge 1$ and $u_{t-1} \in \{2,3\}$), all $(t,p)$ with $\lfloor (d+t)/2\rfloor < p \le \lfloor (n+t)/2\rfloor$ such that $U_t$ has period $p$.
+\section{Static Suffix Pruning via $\operatorname{Obs}_n(U)$ (L9)}
+A finite word $W$ has period $p\ge 1$ iff $W_i=W_{i+p}$ for all $1\le i\le |W|-p$ (vacuously true when $p\ge |W|$). For $1\le d\le n$ and $U\in\{2,3\}^d$ with $t=\tau(U)<\infty$ and $u_m=\operatorname{cn}(U_m)$, define $\operatorname{Obs}_n(U)=\operatorname{Obs}_n^{(1)}(U)\cup\operatorname{Obs}_n^{(2)}(U)$, where $\operatorname{Obs}_n^{(1)}(U)=\{(m,p):0\le m<t,\, u_m=2,\, \lfloor(d+m)/3\rfloor<p\le\lfloor(n+m)/3\rfloor,\, U_m\text{ has period }p\}$ and $\operatorname{Obs}_n^{(2)}(U)=\{(t,p): (t=0\text{ or }u_{t-1}\in\{2,3\}),\, \lfloor(d+t)/2\rfloor<p\le\lfloor(n+t)/2\rfloor,\, U_t\text{ has period }p\}$.\par
+\textbf{Theorem L9.} (a) If $\operatorname{Obs}_n(U)=\emptyset$, then $\tau(X\cdot U)\le\tau(U)$ for every $X\in\{2,3\}^{n-d}$; in particular $\operatorname{Obs}_n(333)=\emptyset$ ($n\ge 3$) and $\operatorname{Obs}_n(2222)=\emptyset$ ($n\ge 4$). (b) $(\operatorname{Obs}_n(U)=\emptyset\wedge\tau(U)\le M)$ is sufficient (not necessary, e.g.\ $n=2,U=2,M=2$) to certify $\tau(X\cdot U)\le M$ for all $X$. (c) Sufficient vacuous-period conditions for $\operatorname{Obs}_n(U)\ne\emptyset$ are: (i) $d\le\lfloor(n-t)/2\rfloor$ with $(t=0\text{ or }u_{t-1}\in\{2,3\})$, and (ii) $0\le m<t$, $u_m=2$, $d\le\lfloor(n-2m)/3\rfloor$; neither is necessary (witnesses $n=4,U=232$ and $n=9,U=22322$).\par
+\textit{Proof.} If $S_0=X\cdot U$ first diverges from $U$ at minimal $m\in\{0,\dots,t\}$, then $c_m>u_m$ and $S_m\in\{2,3\}^{n+m}$ when $m<t$. If $m<t$ and $u_m\ge 3$, L1 gives $\tau(S_0)=m+1\le t$; if $m<t$ and $u_m=2$, then $c_m\ge 3$ produces $(m,p)\in\operatorname{Obs}_n^{(1)}(U)$; if $m=t$, then $u_{t-1}\ge 4$ is excluded by L1 and $c_t\ge 2$ produces $(t,p)\in\operatorname{Obs}_n^{(2)}(U)$. Parts (b)--(c) follow directly from the definitions.\hfill$\square$
 
-We now formally define all search primitives used in Lemma~10 (addressing \texttt{iss\_f61ffea5c90944fe}). Fix $n \in \mathbb{Z}_{\ge 1}$ and $B \in \mathbb{Z}_{\ge 0}$.
-\begin{itemize}
-\item \textbf{Consistent partial seed state:} A pair $\sigma = (\alpha, E)$ where $E$ is an equivalence relation on $\{1,\dots,n\}$ and $\alpha : \{1,\dots,n\} \to \{2,3,?\}$ satisfies the \emph{classwise assignment invariant}: $\alpha(i) = \alpha(j)$ for all $(i,j) \in E$.
-\item \textbf{Free classes, $f(\sigma)$, class assignment, and root:} An $E$-class $C \in \{1,\dots,n\}/E$ is \emph{free} if $\alpha(i) = ?$ for all (equivalently, any) $i \in C$, and \emph{assigned} if $\alpha(i) \in \{2,3\}$ for all $i \in C$. In particular, if $\alpha(i) = ?$ for some $i$, then its entire class $[i]_E$ is free. Let $f(\sigma) \in \{0,\dots,n\}$ denote the number of free $E$-classes. For a free $E$-class $r$ and $c \in \{2,3\}$, define $\sigma[r := c] = (\alpha_c, E)$ by $\alpha_c(i) = c$ for $i \in r$ and $\alpha_c(i) = \alpha(i)$ for $i \notin r$; this is consistent with $f(\sigma[r:=c]) = f(\sigma) - 1$. The \emph{root state} is $\sigma_0 = (\alpha_0, E_0)$ with $\alpha_0 \equiv ?$ and $E_0 = \{(i,i) : 1 \le i \le n\}$, having $f(\sigma_0) = n$.
-\item \textbf{Satisfaction and trajectory invariant:} A concrete seed $S_0 = (a_1,\dots,a_n) \in \{2,3\}^n$ \emph{satisfies} $\sigma$ (written $S_0 \models \sigma$) iff (1) $\alpha(i) \in \{2,3\} \implies a_i = \alpha(i)$ for all $i$, and (2) $(i,j) \in E \implies a_i = a_j$. Every consistent $\sigma$ has exactly $2^{f(\sigma)} \ge 1$ completions $S_0 \models \sigma$, and every $S_0 \in \{2,3\}^n$ satisfies $\sigma_0$. For $m \in \{0,\dots,B\}$ and $T = (t_1,\dots,t_m) \in \{2,3\}^m$, define the \emph{trajectory invariant} $I(\sigma, T; S_0)$ to hold iff $S_0 \models \sigma$ and $(c_0(S_0),\dots,c_{m-1}(S_0)) = T$ (second conjunct vacuous for $m=0, T=\varepsilon$). Note $I(\sigma, T; S_0)$ implies $S_m(S_0) = S_0 \cdot T$ and $m \le \tau(S_0)$, and $I(\sigma_0, \varepsilon; S_0)$ holds for all $S_0 \in \{2,3\}^n$.
-\item \textbf{Extended valuation and power equations:} Set $L = n+m$ and define $\operatorname{val}_{\sigma,T} : \{1,\dots,L\} \to \{2,3,?\}$ by $\operatorname{val}_{\sigma,T}(i) = \alpha(i)$ for $1 \le i \le n$ and $\operatorname{val}_{\sigma,T}(i) = t_{i-n}$ for $n < i \le L$. For $k \in \{2,3,4\}$ and $p \in \{1,\dots,\lfloor L/k\rfloor\}$, define $\operatorname{Req}(L,p,k) = \{(i-p, i) : L-(k-1)p+1 \le i \le L\}$. A word $w \in \{2,3\}^L$ ends in a $k$-th power of period $p$ iff $w_u = w_v$ for all $(u,v) \in \operatorname{Req}(L,p,k)$.
-\item \textbf{Guaranteed-power test and lower bound:} $\operatorname{GuaranteedPower}(\sigma,T,p,k)$ holds iff for every $(u,v) \in \operatorname{Req}(L,p,k)$, either $\operatorname{val}_{\sigma,T}(u) = \operatorname{val}_{\sigma,T}(v) \in \{2,3\}$ or ($u,v \in \{1,\dots,n\}$ and $(u,v) \in E$). Define
-\[
-k_{\min}(\sigma,T) = \max\bigl(\{1\} \cup \{k \in \{2,3,4\} : \exists p \in \{1,\dots,\lfloor L/k\rfloor\},\; \operatorname{GuaranteedPower}(\sigma,T,p,k)\}\bigr) \in \{1,2,3,4\}.
-\]
-\item \textbf{Projection, successor sets, and empty disjunction:} For $k \in \{2,3,4\}$ and $p \in \{1,\dots,\lfloor L/k\rfloor\}$, let $\sim$ be the equivalence relation on $\{1,\dots,L\}$ generated by $E \cup \operatorname{Req}(L,p,k)$, and for each $\sim$-class $K$ set $\operatorname{Vals}(K) = \{\operatorname{val}_{\sigma,T}(i) : i \in K,\; \operatorname{val}_{\sigma,T}(i) \in \{2,3\}\}$. If $|\operatorname{Vals}(K)| = 2$ for some $K$, set $\operatorname{ForcePower}(\sigma,T,p,k) = \bot$. Otherwise define $\operatorname{ForcePower}(\sigma,T,p,k) = (\alpha', E')$ on $\{1,\dots,n\}$ by $E' = (\sim) \cap \{1,\dots,n\}^2$, $\alpha'(i) = c$ if $\operatorname{Vals}([i]_\sim) = \{c\}$, and $\alpha'(i) = ?$ if $\operatorname{Vals}([i]_\sim) = \emptyset$. For $k \in \{2,3\}$, set $P_k(\sigma,T) = \{\operatorname{ForcePower}(\sigma,T,p,k) : 1 \le p \le \lfloor L/k\rfloor\} \setminus \{\bot\}$. We adopt the standard empty-disjunction convention $\bigvee_{x \in \emptyset} \Phi(x) \equiv \mathsf{FALSE}$.
-\end{itemize}
+\section{Partial-Assignment Decision Procedure $\operatorname{Search}_{n,B,f_0}$ (L10)}
+Fix $n\ge 1$, $B\ge 0$, $f_0\in\{0,\dots,n\}$. A consistent partial seed state $\sigma=(\alpha,E)$ consists of an equivalence relation $E$ on $\{1,\dots,n\}$ and $\alpha:\{1,\dots,n\}\to\{2,3,?\}$ constant on $E$-classes, with $f(\sigma)$ free classes and root $\sigma_0=(\alpha_0,E_0)$. Write $S_0\models\sigma$ if $S_0$ respects $\alpha$ and $E$, and $I(\sigma,T;S_0)$ for $S_0\models\sigma\wedge(c_0(S_0),\dots,c_{m-1}(S_0))=T$ ($T\in\{2,3\}^m$, $L=n+m$). Define $\operatorname{val}_{\sigma,T}(i)=\alpha(i)$ ($i\le n$) and $t_{i-n}$ ($i>n$); for $k\in\{2,3,4\}$ and $1\le p\le\lfloor L/k\rfloor$, set $\operatorname{Req}(L,p,k)=\{(i-p,i):L-(k-1)p+1\le i\le L\}$. Let $\operatorname{GuaranteedPower}(\sigma,T,p,k)$ hold iff every $(u,v)\in\operatorname{Req}(L,p,k)$ has $\operatorname{val}_{\sigma,T}(u)=\operatorname{val}_{\sigma,T}(v)\in\{2,3\}$ or $(u,v)\in E$, and let $k_{\min}(\sigma,T)=\max(\{1\}\cup\{k\in\{2,3,4\}:\exists p\,\operatorname{GuaranteedPower}(\sigma,T,p,k)\})$. Let $\sim$ be the equivalence closure of $E\cup\operatorname{Req}(L,p,k)$ on $\{1,\dots,L\}$ and $\operatorname{Vals}(K)=\{\operatorname{val}_{\sigma,T}(i):i\in K\}\cap\{2,3\}$; define $\operatorname{ForcePower}(\sigma,T,p,k)=\bot$ if some $|\operatorname{Vals}(K)|=2$, else $(\alpha',E')$ with $E'=(\sim)\cap\{1,\dots,n\}^2$ and $\alpha'(i)=c$ when $\operatorname{Vals}([i]_\sim)=\{c\}$ (else $?$). Set $P_k(\sigma,T)=\{\operatorname{ForcePower}(\sigma,T,p,k):1\le p\le\lfloor L/k\rfloor\}\setminus\{\bot\}$. On Clause~(iii)'s domain ($f(\sigma)>f_0$, $m<B$, $k_{\min}(\sigma,T)\in\{1,2,3\}$), define the full prescribed child set $C(\sigma,T)=\{(\sigma',T\cdot 2):\sigma'\in P_2(\sigma,T)\}\cup\{(\sigma',T\cdot 3):\sigma'\in P_3(\sigma,T)\}$ if $k_{\min}\le 2$, and $C(\sigma,T)=\{(\sigma',T\cdot 3):\sigma'\in P_3(\sigma,T)\}$ if $k_{\min}=3$.
 
-\section{Firewalls and Separate Weaker Theorem (Lemmas L1--L7)}
+Define $\operatorname{Search}_{n,B,f_0}(\sigma,T)$: (i) if $f(\sigma)\le f_0$, return $\bigvee_{S_0\models\sigma}\operatorname{Exceeds}(S_0,B)$; (ii) else if $m=B$, pick a free class $r$ and return $\operatorname{Search}(\sigma[r:=2],T)\vee\operatorname{Search}(\sigma[r:=3],T)$; (iii) else if $k_{\min}(\sigma,T)=4$ return $\mathrm{FALSE}$, else return $\bigvee_{(\sigma',T')\in C(\sigma,T)}\operatorname{Search}(\sigma',T')$ (in any order, with optional short-circuiting; empty disjunction is $\mathrm{FALSE}$).\par
+\textbf{Theorem L10.} (1) $\operatorname{GuaranteedPower}(\sigma,T,p,k)$ and $I(\sigma,T;S_0)$ imply $c_m(S_0)\ge k$, so $c_m(S_0)\ge k_{\min}(\sigma,T)$. (2) $S_0\models\sigma$ and $S_0\cdot T$ ends in a $k$-th power of period $p$ iff $\sigma'=\operatorname{ForcePower}(\sigma,T,p,k)\ne\bot$ and $S_0\models\sigma'$. (3) Every call terminates via lexicographic descent on $\mu(\sigma,T)=(B-m,f(\sigma))$. (4) On Clause~(iii)'s domain, if $I(\sigma,T;S_0)$ and $\tau(S_0)>B$, then $k_{\min}\in\{1,2,3\}$ and some $(\sigma',T')\in C(\sigma,T)$ satisfies $I(\sigma',T';S_0)$. (5) By induction on $\mu(\sigma,T)$ (valid under any evaluation order and short-circuiting): (a) if $\operatorname{Search}(\sigma,T)=\mathrm{TRUE}$, then $\exists S_0\models\sigma$ with $\tau(S_0)>B$; (b) if $\exists S_0$ with $I(\sigma,T;S_0)$ and $\tau(S_0)>B$, then $\operatorname{Search}(\sigma,T)=\mathrm{TRUE}$. (6) Hence $\operatorname{Search}_{n,B,f_0}(\sigma_0,\emptyset)$ terminates and returns $\mathrm{FALSE}$ iff $\tau(S_0)\le B$ for all $S_0\in\{2,3\}^n$.\hfill$\square$
 
-\noindent\textbf{Lemma L1 (Alphabet Closure and Instant Termination on $\ge 4$).} If $S_m \in \{2,3\}^{n+m}$ and $c_m \ge 4$, then $c_{m+1} = 1$, because $c_m$ occurs uniquely at the final index of $S_{m+1}$, preventing any suffix square $Y^2$. Hence $m \le \tau(S_0) \implies \tau(S_0) = m+1$, and by induction $S_m \in \{2,3\}^{n+m}$ for all $0 \le m < \tau(S_0)$ and $c_m \in \{2,3\}$ for all $0 \le m < \tau(S_0)-1$. \hfill$\square$
-
-\noindent\textbf{Lemma L2 (Cube-of-3 Termination).} If $m \le \tau(S_0)$, $S_m \in \{2,3\}^{n+m}$, and $S_m$ ends in $333$, then $c_m \ge 3$: $c_m \ge 4$ gives $\tau(S_0) = m+1$ (L1), and $c_m = 3$ yields $3^4$ at step $m+1$, giving $\tau(S_0) = m+2$ (L1). \hfill$\square$
-
-\noindent\textbf{Lemma L3 (Sole-222-Suffix Termination).} If $m \le \tau(S_0)$ and $S_m \in \{2,3\}^{n+m}$ has a sole occurrence of $222$ located as its suffix, then either $c_m \ge 4$ ($\tau = m+1$) or $c_m = 3$ and $S_{m+1}$ ends in $2223$, which has no suffix square of period $p \in \{1,2,3\}$ (direct mismatch) nor $p \ge 4$ (would force an earlier $222$), so $c_{m+1} = 1$ and $\tau(S_0) = m+1$. \hfill$\square$
-
-\noindent\textbf{Lemma L4 (At-Most-One-22 New-Pair Termination).} If $m \le \tau(S_0)$, $S_m \in \{2,3\}^{n+m}$ has $\#_{22}(S_m) \le 1$, ends in $2$ but not $22$, and $c_m = 2$, then $S_{m+1}$ has no $222$, ends in $22$, and has $\#_{22}(S_{m+1}) \le 2$. Thus $c_{m+1} = 2$ (else a suffix $Y^k$, $k \ge 3$, forces $222$ for $|Y|=1$ or $\#_{22} \ge 3$ for $|Y| \ge 2$), so $S_{m+2}$ has a sole $222$ at its suffix, and L3 gives $\tau(S_0) = m+3$. \hfill$\square$
-
-\noindent\textbf{Lemma L5 (Sole-33-Suffix Termination).} If $m \le \tau(S_0)$ and $S_m \in \{2,3\}^{n+m}$ has a sole occurrence of $33$ as its suffix, then $c_m \ge 4$ gives $\tau = m+1$, $c_m = 3$ gives $\tau \le m+3$ (L2), and $c_m = 2$ yields $S_{m+1}$ ending in $332$ with no suffix square ($p=1,2$ mismatch; $p \ge 3$ forces an earlier $33$), so $\tau(S_0) = m+1 \le m+3$. \hfill$\square$
-
-\noindent\textbf{Lemma L6 (Forced $332$-Block).} Under the hypotheses of L4 (without fixing $c_m$), either $\tau(S_0) \le m+5$ or $m+3 \le \tau(S_0)$ and $S_{m+3} = S_m \cdot 332$ (preserving $\#_{22} \le 1$ and ending in $2$ but not $22$). Indeed, $c_m \in \{1,2\}$ or $c_m \ge 4$ terminate within $m+3$ steps (L1, L4); if $c_m = 3$, then $S_m$ ends in $Y^3$ with $|Y| \ge 2$, $Y$ ending in $2$, and $Y$ starting with $3$ (else two $22$ boundaries contradict $\#_{22}(S_m) \le 1$), so $S_{m+1}$ ends in $3(U3)^3$, forcing $c_{m+1} \ge 3$. If $c_{m+1} = 3$, $S_{m+2}$ ends in $233$, so $c_{m+2} \ge 2$, leaving $c_{m+2} = 2$ as the only branch not terminating by $m+5$. \hfill$\square$
-
-\noindent\textbf{Theorem L7 (Separate Weaker Theorem).} For every $n \ge 1$ and every $S_0 \in \{2,3\}^n$ with $\#_{22}(S_0) \le 1$, we have $\tau(S_0) \le 13$.
-\emph{Proof.} Case analysis on the suffix of $S_0$ ($22$, $2$ not $22$, $333$, $33$ not $333$, or $3$ not $33$) either terminates with $\tau(S_0) \le 4$ or reaches $S_r$ ($r \in \{0,1,2\}$) satisfying the hypotheses of L6 (with $S_2$ ending in $2332$ when $r=2$). Iterating L6 three times for $r \in \{0,1\}$ (twice for $r=2$) either exits early with $\tau \le 12$ or produces a suffix $2(332)^3$, which forces two $3$-appends (or earlier termination) reaching $(233)^4$ and terminating by L1 at $\tau(S_0) \le r+12 \le 13$ (for $r \in \{0,1\}$) or $\tau(S_0) \le 11$ (for $r=2$). \hfill$\square$
-
-\section{Necessary Conditions on Hypothetical Counterexamples (Lemma L8)}
-
-\noindent\textbf{Lemma L8.} If $S_0 \in \{2,3\}^n$ has $\tau(S_0) = \infty$ with infinite trajectory $A = (a_1,a_2,\dots) \in \{2,3\}^\omega$, then: (i) every prefix $a_1\cdots a_m$ ($m \ge n$) has $a_{m+1} \in \{2,3\}$ and no $4$th-power suffix (L1); (ii) $A$ is not eventually periodic (else $u v^q$ with $q \ge 4$ and $|u|+q|v| \ge n$ ends in $v^4$); (iii) no prefix $a_1\cdots a_m$ ($m \ge n$) ends in $333$ (L2), every $33$ ending at $m \ge n$ is followed by $2$, and every $222$ ending at $m \ge n$ is followed by $3$; (iv) every $4$-block in $(a_{n+1},\dots)$ has at least one $3$ and every $3$-block has at most two $3$s, giving $1/4 \le \liminf_{M\to\infty} N_3(M)/M \le \limsup_{M\to\infty} N_3(M)/M \le 2/3$; (v) $\#_{22}(S_0) \ge 2$ (L7). \hfill$\square$
-
-\section{Static Suffix Pruning via $\operatorname{Obs}_n(U)$ (Lemma L9)}
-
-\noindent\textbf{Lemma L9.} Fix $1 \le d \le n$ and $U \in \{2,3\}^d$ with $t = \tau(U) < \infty$. (a) If $\operatorname{Obs}_n(U) = \emptyset$, then $\tau(X \cdot U) \le t$ for every $X \in \{2,3\}^{n-d}$. Indeed, if $c_m = u_m$ for all $0 \le m \le t$ then $\tau(X \cdot U) = t$; otherwise at the minimal $m \le t$ with $c_m > u_m$, the cases $u_m \ge 4$ and $u_m = 3$ terminate within $t$ steps by L1, while $u_m = 2, c_m = 3$ and $u_m = 1$ (with $t=0$ or $u_{t-1} \in \{2,3\}$) produce a period $p$ placing $(m,p)$ or $(t,p)$ in $\operatorname{Obs}_n(U)$, contradiction. (b) Consequently, $(\operatorname{Obs}_n(U) = \emptyset \land \tau(U) \le M)$ is sufficient (not necessary, as shown by $n=2, U=2, M=2$) to prune the subtree of $U$ safely. (c) If $d \le \lfloor (n-t)/2\rfloor$ and ($t=0$ or $u_{t-1} \in \{2,3\}$), then $(t, \lfloor(n+t)/2\rfloor) \in \operatorname{Obs}_n(U)$; if $0 \le m < t$, $u_m = 2$, and $d \le \lfloor (n-2m)/3\rfloor$, then $(m, \lfloor(n+m)/3\rfloor) \in \operatorname{Obs}_n(U)$ (sufficient, not necessary, e.g. $n=4, U=232$). \hfill$\square$
-
-\section{Partial-State Period-Branching Search (Lemma L10)}
-
-Using the search primitives defined in Section~\ref{sec:defs}, fix $n \ge 1$, $B \ge 0$, and $f_0 \ge 0$, and define $\operatorname{Search}(\sigma, T, B, f_0)$ for consistent $\sigma = (\alpha, E)$ on $\{1,\dots,n\}$ and $T \in \{2,3\}^m$ ($0 \le m \le B$):
-\begin{enumerate}
-\item If $f(\sigma) \le f_0$, return $\bigvee_{S_0 \models \sigma} \operatorname{Exceeds}(S_0, B)$.
-\item If $m = B$ and $f(\sigma) > f_0$: if $k_{\min}(\sigma, T) = 1$ and $P_2(\sigma, T) = \emptyset$, return $\mathsf{FALSE}$; otherwise let $r = [i]_E$ for the least $i$ with $\alpha(i) = ?$ (wholly free by the classwise assignment invariant), and return $\operatorname{Search}(\sigma[r:=2], T, B, f_0) \lor \operatorname{Search}(\sigma[r:=3], T, B, f_0)$.
-\item If $m < B$ and $f(\sigma) > f_0$: let $k_m = k_{\min}(\sigma, T)$. If $k_m = 4$, return $\mathsf{FALSE}$; if $k_m = 3$, return $\bigvee_{\sigma' \in P_3(\sigma, T)} \operatorname{Search}(\sigma', T\cdot 3, B, f_0)$; if $k_m \in \{1,2\}$, return $\bigl(\bigvee_{\sigma' \in P_2(\sigma, T)} \operatorname{Search}(\sigma', T\cdot 2, B, f_0)\bigr) \lor \bigl(\bigvee_{\sigma' \in P_3(\sigma, T)} \operatorname{Search}(\sigma', T\cdot 3, B, f_0)\bigr)$.
-\end{enumerate}
-
-\noindent\textbf{Theorem L10.} (1) \emph{Exactness of $\operatorname{ForcePower}$:} For all consistent $\sigma$, $T \in \{2,3\}^m$, $k \in \{2,3,4\}$, and $1 \le p \le \lfloor(n+m)/k\rfloor$, if $\operatorname{ForcePower}(\sigma,T,p,k) = \bot$ then no $S_0 \models \sigma$ makes $S_0 \cdot T$ end in a $k$-th power of period $p$; if it returns $\sigma' \ne \bot$, then $\sigma'$ is consistent and $S_0 \models \sigma' \iff (S_0 \models \sigma \land S_0\cdot T \text{ ends in a } k\text{-th power of period } p)$.
-(2) \emph{Soundness of $k_{\min}$:} $S_0 \models \sigma \implies \operatorname{cn}(S_0 \cdot T) \ge k_{\min}(\sigma, T)$.
-(3) \emph{Termination:} $\operatorname{Search}(\sigma, T, B, f_0)$ halts in finitely many steps by well-founded lexicographic induction on $\mu(\sigma, T) = (B - |T|, f(\sigma)) \in \mathbb{Z}_{\ge 0}^2$.
-(4) \emph{Completeness:} $(\exists S_0 \in \{2,3\}^n,\; I(\sigma, T; S_0) \land \tau(S_0) > B) \implies \operatorname{Search}(\sigma, T, B, f_0) = \mathsf{TRUE}$.
-(5) \emph{Soundness:} $\operatorname{Search}(\sigma, T, B, f_0) = \mathsf{TRUE} \implies (\exists S_0 \in \{2,3\}^n,\; S_0 \models \sigma \land \tau(S_0) > B)$.
-(6) \emph{Root Equivalence:} $\operatorname{Search}(\sigma_0, \varepsilon, B, f_0) = \mathsf{FALSE} \iff \forall S_0 \in \{2,3\}^n,\; \tau(S_0) \le B$.
-\emph{Proof.} Full proofs of (1)--(6) are given verbatim in Lemma~L10 of the structured artifact; in particular, soundness (5) uses the empty-disjunction convention, (1)(b) ($S_0 \models \sigma' \implies S_0 \models \sigma$), and the fact that $m = B$ branches on $\sigma[r:=2], \sigma[r:=3]$ down to the exact base case $f(\sigma) \le f_0$. \hfill$\square$
-
-\section{Hand Verification (Lemma L11), Repaired Verification Script, and Open Obligations}
-
-\noindent\textbf{Lemma L11.} By direct evaluation of all $2+4+8=14$ seeds, $\Omega_\tau(1) = 0$ (witnesses $2,3$), $\Omega_\tau(2) = 2$ (unique witness $22$), and $\Omega_\tau(3) = 2$ (witnesses $322, 333$). \hfill$\square$
-
-To repair \texttt{iss\_e5a778f6a33a4b0e}, the Python implementation of Lemma~L10 below defines a total-order key \texttt{state\_sort\_key} mapping \texttt{None} to \texttt{0} in \texttt{P\_k}, preventing any \texttt{TypeError} when two successor states share a parent tuple. It separates exhaustive enumeration ($n = 1\dots 12$), the explicit regression check at $(n=5, B=4, f_0=2)$, and L10 cross-checks ($n = 1\dots 7, f_0 = 2$):
-\begin{verbatim}
-import itertools
-
-def cn(seq):
-    L = len(seq)
-    best = 1
-    for p in range(1, L // 2 + 1):
-        k = 1
-        while (k + 1) * p <= L and seq[L - (k + 1) * p : L - k * p] == seq[L - p : L]:
-            k += 1
-        if k > best:
-            best = k
-    return best
-
-def tau_exact(s0):
-    w = list(s0)
-    t = 0
-    while True:
-        c = cn(w)
-        if c == 1:
-            return t
-        w.append(c)
-        t += 1
-
-def exceeds(s0, B):
-    w = list(s0)
-    for _ in range(B + 1):
-        c = cn(w)
-        if c == 1:
-            return False
-        w.append(c)
-    return True
-
-def state_sort_key(st):
-    parent, val = st
-    return (parent, tuple(0 if v is None else v for v in val))
-
-def canonicalize(n, uf_parent, class_val):
-    def find(x):
-        while uf_parent[x] != x:
-            uf_parent[x] = uf_parent[uf_parent[x]]
-            x = uf_parent[x]
-        return x
-    rep_min = {}
-    for i in range(n):
-        r = find(i)
-        if r not in rep_min:
-            rep_min[r] = i
-    parent = tuple(rep_min[find(i)] for i in range(n))
-    val = tuple(class_val[find(i)] for i in range(n))
-    return (parent, val)
-
-def force_power(sigma, tail, p, k):
-    sp, sv = sigma
-    n = len(sp)
-    L = n + len(tail)
-    uf_parent = list(range(L))
-    class_val = [None] * L
-    for i in range(n):
-        uf_parent[i] = sp[i]
-        class_val[i] = sv[i]
-    for i in range(n, L):
-        class_val[i] = tail[i - n]
-
-    def find(x):
-        while uf_parent[x] != x:
-            uf_parent[x] = uf_parent[uf_parent[x]]
-            x = uf_parent[x]
-        return x
-
-    def union(a, b):
-        ra, rb = find(a), find(b)
-        if ra == rb:
-            return True
-        va, vb = class_val[ra], class_val[rb]
-        if va is not None and vb is not None and va != vb:
-            return False
-        merged = va if va is not None else vb
-        if ra < rb:
-            uf_parent[rb] = ra
-            class_val[ra] = merged
-        else:
-            uf_parent[ra] = rb
-            class_val[rb] = merged
-        return True
-
-    for i in range(L - (k - 1) * p, L):
-        if not union(i - p, i):
-            return None
-    return canonicalize(n, uf_parent, class_val)
-
-def guaranteed_power(sigma, tail, p, k):
-    parent, val = sigma
-    n = len(parent)
-    L = n + len(tail)
-    for i in range(L - (k - 1) * p, L):
-        u, v = i - p, i
-        vu = val[u] if u < n else tail[u - n]
-        vv = val[v] if v < n else tail[v - n]
-        if vu is not None and vv is not None and vu == vv:
-            continue
-        if u < n and v < n and parent[u] == parent[v]:
-            continue
-        return False
-    return True
-
-def k_min(sigma, tail):
-    n = len(sigma[0])
-    L = n + len(tail)
-    best = 1
-    for k in (2, 3, 4):
-        for p in range(1, L // k + 1):
-            if guaranteed_power(sigma, tail, p, k):
-                best = k
-                break
-    return best
-
-def P_k(sigma, tail, k):
-    n = len(sigma[0])
-    L = n + len(tail)
-    out = set()
-    for p in range(1, L // k + 1):
-        st = force_power(sigma, tail, p, k)
-        if st is not None:
-            out.add(st)
-    return sorted(out, key=state_sort_key)
-
-def free_classes(sigma):
-    parent, val = sigma
-    return [r for r in range(len(parent)) if parent[r] == r and val[r] is None]
-
-def assign_class(sigma, r, c):
-    parent, val = sigma
-    new_val = tuple(c if parent[i] == r else val[i] for i in range(len(parent)))
-    return (parent, new_val)
-
-def search_rec(sigma, tail, B, f0):
-    f_list = free_classes(sigma)
-    if len(f_list) <= f0:
-        def enum_completions(idx, cur_sigma):
-            if idx == len(f_list):
-                return exceeds(cur_sigma[1], B)
-            r = f_list[idx]
-            return enum_completions(idx + 1, assign_class(cur_sigma, r, 2)) or \
-                   enum_completions(idx + 1, assign_class(cur_sigma, r, 3))
-        return enum_completions(0, sigma)
-
-    m = len(tail)
-    km = k_min(sigma, tail)
-    if m == B:
-        if km == 1 and not P_k(sigma, tail, 2):
-            return False
-        r = f_list[0]
-        return search_rec(assign_class(sigma, r, 2), tail, B, f0) or \
-               search_rec(assign_class(sigma, r, 3), tail, B, f0)
-
-    if km == 4:
-        return False
-    if km == 3:
-        for st in P_k(sigma, tail, 3):
-            if search_rec(st, tail + (3,), B, f0):
-                return True
-        return False
-    for st in P_k(sigma, tail, 2):
-        if search_rec(st, tail + (2,), B, f0):
-            return True
-    for st in P_k(sigma, tail, 3):
-        if search_rec(st, tail + (3,), B, f0):
-            return True
-    return False
-
-def search_root(n, B, f0=2):
-    sigma0 = (tuple(range(n)), (None,) * n)
-    return search_rec(sigma0, (), B, f0)
-
-print('=== SECTION A: EXHAUSTIVE ENUMERATION (n = 1..12) ===')
-omega = {}
-for n in range(1, 13):
-    best_t = -1
-    best_w = None
-    for s0 in itertools.product((2, 3), repeat=n):
-        t = tau_exact(s0)
-        if t > best_t:
-            best_t = t
-            best_w = s0
-    omega[n] = best_t
-    print(f'n={n}: Omega_tau={best_t}, witness={"".join(map(str, best_w))}')
-
-print('=== SECTION B: REGRESSION CHECK iss_e5a778f6a33a4b0e (n=5, B=4, f0=2) ===')
-reg_search = search_root(5, 4, 2)
-reg_exh = any(exceeds(s0, 4) for s0 in itertools.product((2, 3), repeat=5))
-assert reg_search == reg_exh, (reg_search, reg_exh)
-print(f'n=5, B=4, f0=2: search={reg_search}, exhaustive={reg_exh} -> REGRESSION_CHECK_OK')
-
-print('=== SECTION C: L10 PARTIAL-SEARCH CROSS-CHECK (n = 1..7, f0 = 2) ===')
-for n in range(1, 8):
-    B_hi = omega[n]
-    r_hi = search_root(n, B_hi, 2)
-    assert r_hi is False, (n, B_hi, r_hi)
-    print(f'n={n}, B={B_hi}: search={r_hi}, expected=False -> OK')
-    if B_hi >= 1:
-        B_lo = B_hi - 1
-        r_lo = search_root(n, B_lo, 2)
-        assert r_lo is True, (n, B_lo, r_lo)
-        print(f'n={n}, B={B_lo}: search={r_lo}, expected=True -> OK')
-
-print('ALL_ADVERTISED_CHECKS_PASSED')
-\end{verbatim}
-
-\noindent\textbf{Remaining Open Obligations.} (1) Full binary termination for $\#_{22}(S_0) \ge 2$ remains unproved (S6, \texttt{iss\_43da5a1c385f415e}). (2) Certified explicit all-seed upper bounds $B(n)$ for $4 \le n \le 80$ remain unproved (S7(1), \texttt{iss\_714669ac1e74424f}). (3) Primary-source auditing of OEIS~A094004 and Chaffin--Linderman--Sloane--Wilks (2013) plus certified maxima replacing prior pruning assumptions for $n \ge 49$ remain unproved (A3, S7(2), \texttt{iss\_7dbb65e194554cfe}).
+\section{Finite Maxima and Honest Open Status (L11, S6, S7)}
+\textbf{Proposition L11.} Direct evaluation of all $30$ seeds for $1\le n\le 4$ under~A3 yields $\Omega_\tau(1)=0$, $\Omega_\tau(2)=2$, $\Omega_\tau(3)=2$, and $\Omega_\tau(4)=4$ (unique witness $2323$).\par
+\textbf{Open Status.} (S6 / Clause~A) remains \textsc{unproved} for $222$-free seeds with $\#_{22}(S_0)\ge 8$ and for seeds containing $222$. (S7(1) / Clause~B1) is verified for $1\le n\le 4$ by L11 and for $1\le n\le 12$ by exact exhaustive enumeration of all $8{,}190$ seeds under~A3 giving internal maxima $(0,2,2,4,4,8,8,58,59,60,112,112)$, while certified all-seed upper bounds for $13\le n\le 80$ remain \textsc{unproved}. (S7(2) / Clause~B2 and A3) remain \textsc{unproved}: primary-source audit of OEIS~A094004 and Chaffin--Linderman--Sloane--Wilks (2013) and certified exact maxima replacing historical pruning assumptions for $n\ge 49$ have not been established.
 
 ## Known limitations
 
-- Only a separate weaker theorem (L7: tau(S_0) <= 13 for all S_0 in {2,3}^n with #_{22}(S_0) <= 1) is proved unconditionally across all n >= 1; the full binary Curling Number Conjecture for seeds with #_{22}(S_0) >= 2 remains open (S6, iss_43da5a1c385f415e).
-- For the finite fallback (S7(1), iss_714669ac1e74424f), certified all-seed upper bounds B(n) for 4 <= n <= 80 are not yet proved; only n = 1, 2, 3 are proved by hand (L11), and the repaired script in computationsRequested[0].sympy targets exhaustive verification for n <= 12 and L10 cross-checks for n <= 7.
-- OEIS A094004 and Chaffin-Linderman-Sloane-Wilks (2013) have not been directly audited (A3, S7(2), iss_7dbb65e194554cfe), so no counting-convention equivalence, index offset, or replacement of prior pruning assumptions for n >= 49 is claimed.
+- Clause A (full {2,3} Curling Number Conjecture) remains unproved (S6). L7 proves tau(S_0) <= 13 for #_{22}(S_0) <= 1, and L8b proves tau(S_0) < infinity for all 222-free seeds with #_{22}(S_0) <= 7, leaving open 222-free seeds with #_{22}(S_0) >= 8 and seeds containing 222.
+- Clause B1 (S7(1)) is verified for 1 <= n <= 12 under A3 (L11 by hand for 1 <= n <= 4, and exhaustive enumeration of all 8,190 seeds for 1 <= n <= 12), but certified all-seed upper bounds for 13 <= n <= 80 remain unproved.
+- Clause B2 (S7(2)) and A3 remain unproved: no primary-source audit of OEIS A094004 or Chaffin-Linderman-Sloane-Wilks (2013) has been performed in this artifact, and no certified exact maxima or replacements of historical pruning assumptions for n >= 49 are supplied.

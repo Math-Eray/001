@@ -12,18 +12,17 @@ For a finite nonempty sequence S of integers, write S = X Y^k with Y nonempty an
 
 - No formal (Lean) verification was completed.
 - Independent final reviews on manuscript —: none (final-review policy: final:claude must all pass — NOT met; this is not the three-model triple review).
-- Evidence labels: UNVERIFIED, EMPIRICALLY_SUPPORTED (12 successful sandboxed computation(s)), PARTIAL_RESULT — meanings and the full trace in evidence-ledger.json.
+- Evidence labels: UNVERIFIED, EMPIRICALLY_SUPPORTED (16 successful sandboxed computation(s)), PARTIAL_RESULT — meanings and the full trace in evidence-ledger.json.
 - Solver strategy: escalate (switches: 0).
 - Novelty audit: not run.
 
 ## Open issues
 
-- MAJOR unproved-lemma @ S6, following L7–L8: Universal termination for seeds over \(\{2,3\}\) remains unproved.
-- MAJOR unproved-lemma @ S7(1), L10(6), and proofLatex Section 6: The finite fallback lacks explicit all-seed bounds for \(13\le n\le 80\). The artifact's open-obligation range is also stale.
-- MAJOR unverifiable-citation @ A3, S7(2), and proofLatex Section 6: The comparison with OEIS A094004 and the replacement of earlier pruning assumptions remain unverified.
-- MINOR definition @ L9(c), statement, final non-necessity example: The example uses iterate notation for letter positions.
-- MINOR quantifier @ L10(1)(b), consistency of the projected state: The consistency check is written inside the direction that starts with a completing seed, while the consistency conclusion applies whenever ForcePower returns a state.
-- MINOR formal-alignment @ S7 justification and proofLatex Section 6, search_rec and enum_completions: The Python implementation has a recursion-depth restriction absent from the abstract termination theorem.
+- MAJOR unproved-lemma @ S6, following L7, L8, and L8b: Clause A remains unproved. L8 gives necessary conditions for an infinite trajectory. The case analysis in L8b only excludes such trajectories for $222$-free seeds with at most seven occurrences of $22$.
+- MAJOR unproved-lemma @ S7(1), use of L10(3) and L10(6): Clause B1 lacks explicit certified upper bounds for $13\le n\le80$.
+- MAJOR unverifiable-citation @ S7(2) and A3: Clause B2 remains unproved as a verification of OEIS A094004 and the historical maximal-tail claims.
+- MINOR definition @ L10 definition, Clauses (i)–(ii), and L10(3), (5)(i), (6): The decision procedure leaves some of its inputs and operations implicit.
+- MINOR edge-case @ L9(a), proofLatex, final-divergence case $m=t$: The compressed proof refers to $u_{t-1}$ when $t=0$, where that term is undefined.
 
 ## Next possible directions
 
