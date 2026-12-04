@@ -12,17 +12,17 @@ For a finite nonempty sequence S of integers, write S = X Y^k with Y nonempty an
 
 - No formal (Lean) verification was completed.
 - Independent final reviews on manuscript —: none (final-review policy: final:claude must all pass — NOT met; this is not the three-model triple review).
-- Evidence labels: UNVERIFIED, EMPIRICALLY_SUPPORTED (16 successful sandboxed computation(s)), PARTIAL_RESULT — meanings and the full trace in evidence-ledger.json.
+- Evidence labels: UNVERIFIED, EMPIRICALLY_SUPPORTED (27 successful sandboxed computation(s)), PARTIAL_RESULT — meanings and the full trace in evidence-ledger.json.
 - Solver strategy: escalate (switches: 0).
 - Novelty audit: not run.
 
 ## Open issues
 
-- MAJOR unproved-lemma @ S6, following L7, L8, and L8b: Clause A remains unproved. L8 gives necessary conditions for an infinite trajectory. The case analysis in L8b only excludes such trajectories for $222$-free seeds with at most seven occurrences of $22$.
-- MAJOR unproved-lemma @ S7(1), use of L10(3) and L10(6): Clause B1 lacks explicit certified upper bounds for $13\le n\le80$.
-- MAJOR unverifiable-citation @ S7(2) and A3: Clause B2 remains unproved as a verification of OEIS A094004 and the historical maximal-tail claims.
-- MINOR definition @ L10 definition, Clauses (i)–(ii), and L10(3), (5)(i), (6): The decision procedure leaves some of its inputs and operations implicit.
-- MINOR edge-case @ L9(a), proofLatex, final-divergence case $m=t$: The compressed proof refers to $u_{t-1}$ when $t=0$, where that term is undefined.
+- MAJOR unproved-lemma @ S7(1), L12a, following L7–L8 and L10: Clause A lacks a termination argument for seeds with \(r_0(S_0)>\lfloor(n-1)/2\rfloor\). In this candidate S6 is the conditional certificate theorem. The termination gap identified in the researcher guidance is now recorded at S7(1).
+- MAJOR unproved-lemma @ S7(2), L12b, application of S6(3): Clause B1 lacks explicit certified all-seed bounds for the full range \(1\le n\le80\).
+- MAJOR unproved-lemma @ S7(3), L12c, application of L11c(3): Clause B2 supplies no certified exact maximum and leaves the intended comparison with A094004 unaudited.
+- MINOR edge-case @ L10(iv), final inference about strictly-tail blocks, carried into S5(iv): The inference omits the case of a 2-run that begins in the seed and closes after the seed.
+- MINOR definition @ L10(iv), S5 and proofLatex, references to D3–D4: The term “left-relaxed suffix power” is used without a standalone definition in the supplied artifact.
 
 ## Next possible directions
 

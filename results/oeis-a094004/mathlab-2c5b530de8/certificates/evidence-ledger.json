@@ -1,7 +1,7 @@
 {
   "format": "mathlab-evidence-ledger/1",
   "researchId": "res_2c5b530de8104e7e",
-  "generatedAt": "2026-12-04T09:40:22.124Z",
+  "generatedAt": "2026-12-04T10:38:56.762Z",
   "problem": {
     "title": "Curling Number Conjecture for binary 2-3 starting sequences",
     "statement": "For a finite nonempty sequence S of integers, write S = X Y^k with Y nonempty and k maximal; k is the curling number cn(S). Starting from any finite S0, define S_{m+1} = S_m followed by cn(S_m). The Curling Number Conjecture asserts that cn(S_t) = 1 for some t >= 0, i.e. the process eventually reaches 1. Scoped medium version for this attempt: prove the conjecture for all starting sequences consisting only of 2s and 3s, or, failing a full proof, prove a rigorous upper bound on the tail length tau(S0) for such sequences of length n <= 80 and rigorously verify the conjectured maximal values Omega(n) = max tau(S0) over 2-3 sequences of length n (OEIS A094004) for as many n as feasible, replacing the currently unrigorous search assumptions for n >= 49.",
@@ -20,10 +20,10 @@
     "mode": "exploratory"
   },
   "budgetUsage": {
-    "contextTokensMax": 18077,
+    "contextTokensMax": 18560,
     "costUsd": 0,
-    "modelCalls": 35,
-    "toolExecutions": 18
+    "modelCalls": 48,
+    "toolExecutions": 29
   },
   "claims": [
     {
@@ -39,7 +39,7 @@
         {
           "label": "EMPIRICALLY_SUPPORTED",
           "meaning": "Computations agree on the tested cases only. Not a proof.",
-          "qualifier": "16 successful sandboxed computation(s)"
+          "qualifier": "27 successful sandboxed computation(s)"
         },
         {
           "label": "PARTIAL_RESULT",
@@ -171,6 +171,48 @@
             "relation": "supports",
             "level": "NONE",
             "ref": null
+          },
+          {
+            "node": "hn_d53d9acbe94f4c3f",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_eae9414baebe482b",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_38e8cda3c7cb4faa",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_3d521283be834044",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_09d41ea5d4cf4002",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_1c0ac637cdd24ab5",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
           }
         ]
       },
@@ -201,7 +243,7 @@
       "provider": "codex-cli",
       "model": "gpt-6.2-sol",
       "reportedModel": "gpt-6.2-sol",
-      "calls": 14
+      "calls": 20
     },
     {
       "provider": "claude-cli",
@@ -213,13 +255,13 @@
       "provider": "antigravity-cli",
       "model": "gemini-4-neon-high",
       "reportedModel": "gemini-4-neon-high",
-      "calls": 1
+      "calls": 2
     },
     {
       "provider": "antigravity-cli",
       "model": "gemini-4-neon-medium",
       "reportedModel": "gemini-4-neon-medium",
-      "calls": 13
+      "calls": 19
     },
     {
       "provider": "claude-cli",
@@ -303,6 +345,30 @@
     "node:hn_aa9846c25e2c4e84": {
       "type": "ProofCandidate",
       "hash": "6f218fe6f48bccc56d5abc4b35928bf2ce7f31bb206efd3a05397e43ccae3657"
+    },
+    "node:hn_d53d9acbe94f4c3f": {
+      "type": "ProofCandidate",
+      "hash": "d2d41ff5358c2df7b038019ddbbfef57ed896f05f1096efaeed38a7dc427dc7c"
+    },
+    "node:hn_eae9414baebe482b": {
+      "type": "ProofCandidate",
+      "hash": "0c8737558d8cee395a0c500daca4cf5799f752868f5d7192f900b2ae5a961feb"
+    },
+    "node:hn_38e8cda3c7cb4faa": {
+      "type": "ProofCandidate",
+      "hash": "146785425c718855b6cea71a09990d3a8d2935176333d6988924dc5b91e5536c"
+    },
+    "node:hn_3d521283be834044": {
+      "type": "ProofCandidate",
+      "hash": "6396ce9c865308ee83aa6024b5b3b510a9166b398698f52e6288f4f36f594150"
+    },
+    "node:hn_09d41ea5d4cf4002": {
+      "type": "ProofCandidate",
+      "hash": "45ff53a6495feda4b5aab3d99eb62202ec1f3141b965516ff46f1312f608f143"
+    },
+    "node:hn_1c0ac637cdd24ab5": {
+      "type": "ProofCandidate",
+      "hash": "77adab0fd13496575fa2de0f84c183b87ef5f000551ad56146ccae32f0aecaa8"
     },
     "action:act_671b2bd5af234b13": {
       "type": "action:model:PLANNING",
@@ -519,7 +585,103 @@
     "action:act_247cf7b5e1e54435": {
       "type": "action:model:ADVERSARIAL_REVIEW",
       "hash": "437f317818d0609286e351fa7ab7bd446e5cfe860c03354c466adca88688db7f"
+    },
+    "action:act_239e37207fc9459d": {
+      "type": "action:model:PARALLEL_PROVING",
+      "hash": "e563ac040b5b73ffc78cc3177e38471863604c59397dadda6187ed4a449a78d6"
+    },
+    "action:act_f44c99fe8ebf4473": {
+      "type": "action:tool:SYMPY",
+      "hash": "b18433a3923764fee05ef06c562125d66ce9770c7931be8cb27c832b3c89eaed"
+    },
+    "action:act_96e3e292714d4e8a": {
+      "type": "action:tool:SYMPY",
+      "hash": "28c479e62c7c7814313c5b846b35e7294cf56fc5faeebd50388bf49e1cf304a7"
+    },
+    "action:act_c5ae43aca8a94bcc": {
+      "type": "action:tool:SYMPY",
+      "hash": "cf5a7bf3e481ee8916edea6f3592562e68229d086d18fa10e5f33d183141489a"
+    },
+    "action:act_0e27377e9da44c9c": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "36f7c1aec74c5cc62d7efc19305281ea9dbb14e88edc7b0237dcdcd799281b60"
+    },
+    "action:act_3fb3ca577e6e4e34": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "18e8276a374a785171d0d448a9e65358d549396eb29a6e2873383d7cffbe69a1"
+    },
+    "action:act_c9066f3d1d1040db": {
+      "type": "action:tool:SYMPY",
+      "hash": "70ba6613cc6221cf2bca318dfe86ec895060a9fa241572de72c52bcdda4bd541"
+    },
+    "action:act_0d9b4c4f2465498f": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "7a9a0e79e2d16a553d219c5f80527ef8e504e9d8e687a3a9feab746bcfb84d21"
+    },
+    "action:act_120cc29e6b0a4783": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "5d1076c54bfaf8d7c43abba93d5fe5291d1f4e07ef23be710781e01224ece83b"
+    },
+    "action:act_1534417f93c74b66": {
+      "type": "action:tool:SYMPY",
+      "hash": "e44781244cde9ea92d6e57de0c1f78cc6680d2a909c65bb7ec42c8487294999e"
+    },
+    "action:act_e5a7374ddfc94900": {
+      "type": "action:tool:SYMPY",
+      "hash": "85229facf18ac45f73c41621222860ea2606952d9a424ecdcab4c17d350d28df"
+    },
+    "action:act_e14b6d6d1281452d": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "6c3e9e4954d582c31b7362b51fe7af4873c634e94eff201798a13a6081c28262"
+    },
+    "action:act_1ef830ade71d47dc": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "c20f8b28a446346ba57812756a69ad1a8a698d853326aa8b6078519f7ca88334"
+    },
+    "action:act_d355a818bbaf441f": {
+      "type": "action:tool:SYMPY",
+      "hash": "87924ae3edb0e26a4aaab4d26ae30636fea4712ad92337a17d3fee29bdb33fe7"
+    },
+    "action:act_b366878ac7e743b4": {
+      "type": "action:tool:SYMPY",
+      "hash": "06dd30003f3aa8b3869b4b988b07171261fe4b19a67e51991667d061af171531"
+    },
+    "action:act_5c533b560e254602": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "14ce38712d6c58dedc68d277cae36b8307aab0016e4ffc2546c1a38766dab242"
+    },
+    "action:act_c2f54540a98e4641": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "09de451a433857faa1a471889d68ec84cecc88f9212852d167cd44829ccba9a2"
+    },
+    "action:act_a14af3e24d40436b": {
+      "type": "action:tool:SYMPY",
+      "hash": "60cd04907bc25eba8732654c2c820f93dda60284bb2c44e16497bf12915f3e7c"
+    },
+    "action:act_0cc6553912f94cec": {
+      "type": "action:tool:SYMPY",
+      "hash": "5cce9768258e45211cda4f64e25367d8ca5ca63d01a46caae3eb1117033a5e28"
+    },
+    "action:act_573f79eb9b1a4b93": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "47b65c54bc5764dd31191941445def2926e9a1b91d909090421032cde849633f"
+    },
+    "action:act_09de145bb1ff4c88": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "65823f7010104b55de3aeea42773643cb794bdb160823d1f5d9306d1edc47302"
+    },
+    "action:act_d40d5951a12b4fac": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "69e64d59140c53ab18f4c47977b3747cce2ddc0d0d69b9aa88b9967e155883cf"
+    },
+    "action:act_62400ca14c404ba8": {
+      "type": "action:tool:SYMPY",
+      "hash": "f2852177d2be795e6aaccfe316628bb65ef19310fbb240343856d5f60688c421"
+    },
+    "action:act_739ecf32808a4a81": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "ebaab023eed1b89b829298ef89c14f1212729d53f1ef6736b5deb8baf903b26b"
     }
   },
-  "rootHash": "090982fa0787e4f9c33b127fd30437e32bcd0c3212cd7938eaac94592510e2cd"
+  "rootHash": "8607b257b9420641d19c88b5f78972c0b309280050c22745c158d150e8aaf5fe"
 }
