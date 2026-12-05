@@ -1,11 +1,10 @@
 # Novelty report
 
-- **Theorem-1**: IMPLIED_BY_KNOWN_RESULT — Mathematically equivalent to the n=3 instance of the classical Erdos-Szekeres theorem. Setting n=3 in (n-1)^2+1 distinct reals containing a monotone subsequence of length n gives exactly 5 terms and length 3.
-- **Proof-method-labeling-pigeonhole**: KNOWN — The argument is the standard proof of the general theorem specialized to n=3, not a distinct mathematical claim.
+- **Theorem-1**: IMPLIED_BY_KNOWN_RESULT — The claim is mathematically equivalent to the n=3 special case of the classical Erdos-Szekeres theorem. No weakening, strengthening, or change of hypotheses is present: exactly 5 distinct reals, exactly monotone subsequence length 3, strict inequalities. It is therefore not a distinct statement from that known instance, only an instantiation of it.
 
-- limitation: Several supplied literature entries are title-only or truncated abstracts, so full-text comparison was not possible for those entries.
-- limitation: No exhaustive live search of all databases was performed; absence of a match in the supplied set is not proof of novelty.
-- limitation: The manuscript is stated in the source as NOT formally verified (UNFORMALIZED); this audit addresses novelty only, not formal correctness.
-- limitation: No claim of certain originality is made; classifications are KNOWN / IMPLIED_BY_KNOWN_RESULT for the claims assessed.
+- limitation: Several provided literature entries contain titles only, with no abstract or full text, so textual and formula comparison for those entries is limited.
+- limitation: No independent exhaustive literature search was performed; the audit rests on the provided literature set and general knowledge of the classical theorem.
+- limitation: The manuscript is marked UNFORMALIZED and NOT formally verified; this audit assesses novelty only, not formal correctness.
+- limitation: No claim of certain originality is made for any part of the manuscript.
 
 A novelty audit can only report what its searches covered; it cannot prove that no one has obtained the result before.

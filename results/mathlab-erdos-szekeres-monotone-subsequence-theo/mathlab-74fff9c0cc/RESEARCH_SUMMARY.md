@@ -11,10 +11,10 @@ Prove that every sequence of 5 distinct real numbers contains an increasing subs
 ## What was established
 
 - No formal (Lean) verification was completed.
-- Independent final reviews on manuscript 9e64902a60eab9b3: final:claude=PASS (final-review policy: final:claude must all pass — met; this is not the three-model triple review).
+- Independent final reviews on manuscript 81ee73577d4cc632: final:claude=PASS (final-review policy: final:claude must all pass — met; this is not the three-model triple review).
 - Evidence labels: AI_REVIEWED, EMPIRICALLY_SUPPORTED (1 successful sandboxed computation(s)), KNOWN_RESULT — meanings and the full trace in evidence-ledger.json.
 - Solver strategy: escalate (switches: 0).
-- Novelty audit: Theorem-1:IMPLIED_BY_KNOWN_RESULT, Proof-method-labeling-pigeonhole:KNOWN → reclassified as EDUCATIONAL_RESULT.
+- Novelty audit: Theorem-1:IMPLIED_BY_KNOWN_RESULT → reclassified as EDUCATIONAL_RESULT.
 
 ## Open issues
 

@@ -1,7 +1,7 @@
 {
   "format": "mathlab-evidence-ledger/1",
   "researchId": "res_74fff9c0cc104269",
-  "generatedAt": "2026-12-05T06:51:20.810Z",
+  "generatedAt": "2026-12-05T09:54:32.345Z",
   "problem": {
     "title": "Erdos-Szekeres monotone subsequence theorem for 5 terms",
     "statement": "Prove that every sequence of 5 distinct real numbers contains an increasing subsequence of length 3 or a decreasing subsequence of length 3.",
@@ -22,7 +22,7 @@
   "budgetUsage": {
     "contextTokensMax": 9229,
     "costUsd": 0,
-    "modelCalls": 33,
+    "modelCalls": 38,
     "toolExecutions": 1
   },
   "claims": [
@@ -190,7 +190,7 @@
     }
   ],
   "manuscript": {
-    "hash": "9e64902a60eab9b30e67d163972b27e763012b2d3520dd98af7d81b138047561",
+    "hash": "81ee73577d4cc632c38daae9308ee00d23605ebd1f999437130c2071cf500525",
     "claims": [
       {
         "id": "S1",
@@ -211,6 +211,10 @@
       {
         "id": "S5",
         "mapsTo": "main"
+      },
+      {
+        "id": "formal_verification",
+        "mapsTo": "main"
       }
     ]
   },
@@ -225,13 +229,13 @@
       "provider": "codex-cli",
       "model": "gpt-6.2-sol",
       "reportedModel": "gpt-6.2-sol",
-      "calls": 18
+      "calls": 20
     },
     {
       "provider": "muse-email",
       "model": null,
       "reportedModel": null,
-      "calls": 7
+      "calls": 8
     },
     {
       "provider": "muse-email",
@@ -273,6 +277,18 @@
       "provider": "muse-email",
       "model": null,
       "reportedModel": "Muse (email reply 2026-12-05T06:50:31.000Z, DKIM/SPF pass)",
+      "calls": 1
+    },
+    {
+      "provider": "muse-email",
+      "model": null,
+      "reportedModel": "Muse (email reply 2026-12-05T06:52:34.000Z, DKIM/SPF pass)",
+      "calls": 1
+    },
+    {
+      "provider": "codex-cli",
+      "model": "gpt-6.2-sol",
+      "reportedModel": null,
       "calls": 1
     }
   ],
@@ -501,7 +517,35 @@
     "action:act_fd8148fb7a354d6f": {
       "type": "action:model:FINAL_REVIEW",
       "hash": "2c2791aef51d28b29bc34103a943390b8610bf9c003ba307bad09b0e59c4349b"
+    },
+    "action:act_8fd5be9454464c19": {
+      "type": "action:model:NOVELTY_AUDIT",
+      "hash": "cf064bdbdff7f2a29b220118e9a157ebe817d9a70196a4b39c1b4e618a6c0f04"
+    },
+    "action:act_933dfc3a14174e7f": {
+      "type": "action:model:NOVELTY_AUDIT",
+      "hash": "4f19188633d6814b2ceaac8d63a0ceb667ca0a234348a2c1a7f98ca7537ddfec"
+    },
+    "action:act_7ba0abcfd80243d9": {
+      "type": "action:model:MANUSCRIPT_GENERATION",
+      "hash": "f7105a433a895ff24f358452d65248077fef32018fde06e8304f0492a3401765"
+    },
+    "action:act_a497908d20a14b6b": {
+      "type": "action:model:MANUSCRIPT_GENERATION",
+      "hash": "b80972657333e54d1cb5ec0f220afa1d64e66f06638b7f5f12e7940e707bc11d"
+    },
+    "action:act_c0d93a2481d84a9b": {
+      "type": "action:tool:CITATION_CHECK",
+      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "action:act_3a06a402d2c24229": {
+      "type": "action:tool:MANUSCRIPT_BUILD",
+      "hash": "f7a0317b8f5399b6a77533ae8dd5901f1d6c7284f9cb451ae728726554c9c211"
+    },
+    "action:act_81701f0c31d54b38": {
+      "type": "action:model:FINAL_REVIEW",
+      "hash": "93dc59bab1989409bac041bdaee4e86b39b63cd881ef50dd6325e7a994622d36"
     }
   },
-  "rootHash": "cba6009007542835aa2fb3a475b59d2fed81a4327f47888b5280bcb2022f2e16"
+  "rootHash": "28a60ba83d10d7e2d325fb9694f19ca5367d162a6e4d6901206416cde2bf9167"
 }
