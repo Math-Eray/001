@@ -1,0 +1,16 @@
+{
+  "natural": "Prove that every sequence of 5 distinct real numbers contains an increasing subsequence of length 3 or a decreasing subsequence of length 3.",
+  "statementHash": "f14565b4644d557ef4990174aca7d6b1ef74b473a701808c1e02eadfe3f63d1b",
+  "lean": null,
+  "leanStatementHash": null,
+  "aligned": false,
+  "branches": [
+    {
+      "id": "br_20baa0be3c484ba5",
+      "kind": "main",
+      "statement": "Prove that every sequence of 5 distinct real numbers contains an increasing subsequence of length 3 or a decreasing subsequence of length 3.",
+      "status": "ACTIVE",
+      "note": "original statement"
+    }
+  ]
+}

@@ -16,6 +16,7 @@ AI-assisted work on math conjectures: Lean 4 formal verification and public writ
 | [Erdős–Straus](#erdos-straus) | $4/n = 1/x + 1/y + 1/z$ — new factorization-free Type I ($B \ge 2$) Gauss-composition parametric families | ✅ New infinite families & obstructions proved (zero-`sorry` Lean 4 formalization + audit of 2025–2026 preprints); full conjecture open |
 | [A094004](#a094004) | For a finite nonempty sequence S of integers, write S = X Y^k with Y nonempty and k maximal; k is the curling number cn(S). Starting from any finite S0, define S_{m+1} = S_m followed by cn(S_m). The C | 🟨 partial results; full conjecture open |
 | [conway-subprime-fibonacci-sequences-cycl](#conway-subprime-fibonacci-sequences-cycl) | Define s(1)=1, s(m)=m if m is prime, and s(m)=m/lpf(m) if m is composite, where lpf(m) is the least prime factor of m. A subprime Fibonacci sequence is x_0, x_1, ... with x_k = s(x_{k-1} + x_{k-2}) fo | 🟨 partial results; full conjecture open |
+| [erdos-szekeres-monotone-subsequence-theo](#erdos-szekeres-monotone-subsequence-theo) | Prove that every sequence of 5 distinct real numbers contains an increasing subsequence of length 3 or a decreasing subsequence of length 3. | 🟨 partial results; full conjecture open |
 
 ---
 
@@ -265,3 +266,46 @@ References:
 - A new combinatorial interpretation of the Fibonacci numbers squared (arXiv:1907.06517)
 
 <!-- mathlab:end conway-subprime-fibonacci-sequences-cycl -->
+
+---
+
+<a id="erdos-szekeres-monotone-subsequence-theo"></a>
+## erdos-szekeres-monotone-subsequence-theo
+
+**Conjecture**: Prove that every sequence of 5 distinct real numbers contains an increasing subsequence of length 3 or a decreasing subsequence of length 3.
+
+<!-- mathlab:begin erdos-szekeres-monotone-subsequence-theo -->
+#### MathLab results (DRAFT)
+
+Original conjecture status: **PARTIAL** — partial results; full conjecture open. Updated 2026-12-05 from MathLab study `res_74fff9c0cc104269`.
+
+| Result | Status |
+|---|---|
+| Prove that every sequence of 5 distinct real numbers contains an increasing subsequence of length 3 or a decreasing subsequence of length 3. | 🟨 AI_REVIEWED, EMPIRICALLY_SUPPORTED |
+| For every sequence (a_1, a_2, a_3, a_4, a_5) \in \mathbb{R}^5 of pairwise distinct real numbers and every j \in \{1,2,3,4,5\}, both sets \mathcal{L}_j^+ and \mathcal{L}_j^- are nonempty finite subsets of \{1, \dots, j\}. Consequently, both endpoint maxima I_j := \max \mathcal{L}_j^+ and D_j := \max  | 🟨 AI_REVIEWED |
+| Under the hypotheses of Lemma L1, the endpoint-label map \Phi : \{1,2,3,4,5\} \to \mathbb{Z}_{\ge 1} \times \mathbb{Z}_{\ge 1} defined by \Phi(j) = (I_j, D_j) is injective. | 🟨 AI_REVIEWED |
+| Under the hypotheses of Lemma L1, there exist indices 1 \le i < j < k \le 5 such that (a_i < a_j < a_k) \lor (a_i > a_j > a_k) if and only if there exists r \in \{1,2,3,4,5\} such that I_r \ge 3 or D_r \ge 3. | 🟨 AI_REVIEWED |
+| (Independent direct proof via pivot comparison on a_1) For every sequence (a_1, a_2, a_3, a_4, a_5) \in \mathbb{R}^5 of pairwise distinct real numbers, there exist 1 \le i < j < k \le 5 with a_i < a_j < a_k or a_i > a_j > a_k. | 🟨 AI_REVIEWED |
+
+Open problems:
+
+- ⬜ Seidenberg label injectivity: distinct p: Seidenberg label injectivity: distinct positions get distinct (x, y) labels.
+- ⬜ S1: Unproved in this plan. Establish that both endpoint maxima exist because the singleton subsequence is available and all lengths lie between 1 and the endpoint i
+- ⬜ S2: Unproved in this plan. Assume neither requested triple exists. Show that every label lies in \(\{1,2\}\times\{1,2\}\), since the first three terms of any monoto
+- ⬜ S3: Unproved in this plan. For every \(i<j\), use distinctness and trichotomy. If \(a_i<a_j\), appending \(a_j\) gives \(I_j\ge I_i+1\). If \(a_i>a_j\), it gives \(
+- ⬜ S4: Unproved in this plan. Apply the pigeonhole principle to rule out five distinct labels in a set of four and discharge the assumption that neither triple exists.
+
+Files: [Proof](results/mathlab-erdos-szekeres-monotone-subsequence-theo/mathlab-74fff9c0cc/PROOF.md) · [Limitations](results/mathlab-erdos-szekeres-monotone-subsequence-theo/mathlab-74fff9c0cc/LIMITATIONS.md) · [Paper (PDF)](results/mathlab-erdos-szekeres-monotone-subsequence-theo/mathlab-74fff9c0cc/paper/paper-en.pdf)
+
+References:
+
+- On a theorem of Erdös and Szekeres (doi:10.1016/0097-3165(73)90081-2)
+- Higher-order Erdős–Szekeres theorems (doi:10.1016/j.aim.2013.04.020)
+- Erdős–Szekeres theorem for multidimensional arrays (doi:10.4171/jems/1262)
+- A Positive Fraction Erdős–Szekeres Theorem and Its Applications (doi:10.1007/s00454-023-00510-3)
+- Monotone subsequences in high-dimensional permutations (doi:10.1017/S0963548317000517)
+- On the number of monotone sequences (doi:10.1016/j.jctb.2015.05.008)
+- On an Erdős-Szekeres game (doi:10.46298/dmtcs.14855)
+- Ramsey Theory, integer partitions and a new proof of the Erdős–Szekeres Theorem (doi:10.1016/j.aim.2014.06.008)
+
+<!-- mathlab:end erdos-szekeres-monotone-subsequence-theo -->

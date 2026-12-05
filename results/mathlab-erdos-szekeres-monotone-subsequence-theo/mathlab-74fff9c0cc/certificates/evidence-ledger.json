@@ -1,0 +1,317 @@
+{
+  "format": "mathlab-evidence-ledger/1",
+  "researchId": "res_74fff9c0cc104269",
+  "generatedAt": "2026-12-05T06:31:39.520Z",
+  "problem": {
+    "title": "Erdos-Szekeres monotone subsequence theorem for 5 terms",
+    "statement": "Prove that every sequence of 5 distinct real numbers contains an increasing subsequence of length 3 or a decreasing subsequence of length 3.",
+    "statementHash": "f14565b4644d557ef4990174aca7d6b1ef74b473a701808c1e02eadfe3f63d1b",
+    "frozenAt": "2026-12-05T06:24:19.899Z"
+  },
+  "strategy": {
+    "engine": "mathlab-2.0-phase1",
+    "searchPolicy": "best-first",
+    "routingPolicy": "static",
+    "solverStrategy": "escalate",
+    "schedulerWeights": "w0-2026-12-01",
+    "finalReviewers": [
+      "final:claude"
+    ],
+    "mode": "exploratory"
+  },
+  "budgetUsage": {
+    "contextTokensMax": 8692,
+    "costUsd": 0,
+    "modelCalls": 8,
+    "toolExecutions": 1
+  },
+  "claims": [
+    {
+      "claimId": "main",
+      "nodeId": "hn_8794136ef2304c61",
+      "label": "Main statement",
+      "statement": "Prove that every sequence of 5 distinct real numbers contains an increasing subsequence of length 3 or a decreasing subsequence of length 3.",
+      "labels": [
+        {
+          "label": "AI_REVIEWED",
+          "meaning": "An AI referee in an isolated context found no remaining error. Not a proof; models can be wrong."
+        },
+        {
+          "label": "EMPIRICALLY_SUPPORTED",
+          "meaning": "Computations agree on the tested cases only. Not a proof.",
+          "qualifier": "1 successful sandboxed computation(s)"
+        }
+      ],
+      "statementVersion": 1,
+      "statementHash": "f14565b4644d557ef4990174aca7d6b1ef74b473a701808c1e02eadfe3f63d1b",
+      "status": "ESTABLISHED",
+      "level": "REVIEWED",
+      "chain": {
+        "routes": [
+          {
+            "route": "hr_d71d3a1b2cea48ea",
+            "status": "OPEN",
+            "stepLevel": "NONE",
+            "stepRef": null,
+            "premises": [
+              "hn_06b906fbd62c4454",
+              "hn_ff1bedf2bf904118",
+              "hn_d2d6c2b771f14853",
+              "hn_ade52719af2e455b"
+            ],
+            "candidate": null,
+            "failure": null
+          },
+          {
+            "route": "hr_c452bc4496d04639",
+            "status": "ESTABLISHED",
+            "stepLevel": "REVIEWED",
+            "stepRef": "rev_103f963ec91e4996",
+            "premises": [
+              "hn_c21783b53bcc4bbe",
+              "hn_bd387d2bf84c403e",
+              "hn_bab87bf7da6044f9",
+              "hn_f7feca09c1664a5f"
+            ],
+            "candidate": "cand_c518ec56ed9545fc",
+            "failure": null
+          }
+        ],
+        "candidates": [
+          "cand_c518ec56ed9545fc"
+        ],
+        "reviews": [
+          "rev_103f963ec91e4996"
+        ],
+        "verification": []
+      },
+      "dependencies": [
+        "hn_c21783b53bcc4bbe",
+        "hn_bd387d2bf84c403e",
+        "hn_bab87bf7da6044f9",
+        "hn_f7feca09c1664a5f"
+      ]
+    },
+    {
+      "claimId": "lemma:hn_c21783b53bcc4bbe",
+      "nodeId": "hn_c21783b53bcc4bbe",
+      "label": "L1",
+      "statement": "For every sequence (a_1, a_2, a_3, a_4, a_5) \\in \\mathbb{R}^5 of pairwise distinct real numbers and every j \\in \\{1,2,3,4,5\\}, both sets \\mathcal{L}_j^+ and \\mathcal{L}_j^- are nonempty finite subsets of \\{1, \\dots, j\\}. Consequently, both endpoint maxima I_j := \\max \\mathcal{L}_j^+ and D_j := \\max \\mathcal{L}_j^- exist and satisfy 1 \\le I_j \\le j and 1 \\le D_j \\le j.",
+      "labels": [
+        {
+          "label": "AI_REVIEWED",
+          "meaning": "An AI referee in an isolated context found no remaining error. Not a proof; models can be wrong."
+        }
+      ],
+      "statementVersion": 1,
+      "statementHash": "02a56c991e311a8edfdfed8cb118f31af505cea675295b63572d7640d276ce4c",
+      "status": "ESTABLISHED",
+      "level": "REVIEWED",
+      "chain": {
+        "routes": [],
+        "candidates": [],
+        "reviews": [],
+        "verification": []
+      },
+      "dependencies": []
+    },
+    {
+      "claimId": "lemma:hn_bd387d2bf84c403e",
+      "nodeId": "hn_bd387d2bf84c403e",
+      "label": "L2",
+      "statement": "Under the hypotheses of Lemma L1, the endpoint-label map \\Phi : \\{1,2,3,4,5\\} \\to \\mathbb{Z}_{\\ge 1} \\times \\mathbb{Z}_{\\ge 1} defined by \\Phi(j) = (I_j, D_j) is injective.",
+      "labels": [
+        {
+          "label": "AI_REVIEWED",
+          "meaning": "An AI referee in an isolated context found no remaining error. Not a proof; models can be wrong."
+        }
+      ],
+      "statementVersion": 1,
+      "statementHash": "4262c2ac353b9497bf85aa20963a76a5a676944776291ab4f00cd8f61ab83d35",
+      "status": "ESTABLISHED",
+      "level": "REVIEWED",
+      "chain": {
+        "routes": [],
+        "candidates": [],
+        "reviews": [],
+        "verification": []
+      },
+      "dependencies": []
+    },
+    {
+      "claimId": "lemma:hn_bab87bf7da6044f9",
+      "nodeId": "hn_bab87bf7da6044f9",
+      "label": "L3",
+      "statement": "Under the hypotheses of Lemma L1, there exist indices 1 \\le i < j < k \\le 5 such that (a_i < a_j < a_k) \\lor (a_i > a_j > a_k) if and only if there exists r \\in \\{1,2,3,4,5\\} such that I_r \\ge 3 or D_r \\ge 3.",
+      "labels": [
+        {
+          "label": "AI_REVIEWED",
+          "meaning": "An AI referee in an isolated context found no remaining error. Not a proof; models can be wrong."
+        }
+      ],
+      "statementVersion": 1,
+      "statementHash": "eb5ef5444e583d603ee68b8da987ebbb5db7610a329ca06df7990cc80603673f",
+      "status": "ESTABLISHED",
+      "level": "REVIEWED",
+      "chain": {
+        "routes": [],
+        "candidates": [],
+        "reviews": [],
+        "verification": []
+      },
+      "dependencies": []
+    },
+    {
+      "claimId": "lemma:hn_f7feca09c1664a5f",
+      "nodeId": "hn_f7feca09c1664a5f",
+      "label": "L4",
+      "statement": "(Independent direct proof via pivot comparison on a_1) For every sequence (a_1, a_2, a_3, a_4, a_5) \\in \\mathbb{R}^5 of pairwise distinct real numbers, there exist 1 \\le i < j < k \\le 5 with a_i < a_j < a_k or a_i > a_j > a_k.",
+      "labels": [
+        {
+          "label": "AI_REVIEWED",
+          "meaning": "An AI referee in an isolated context found no remaining error. Not a proof; models can be wrong."
+        }
+      ],
+      "statementVersion": 1,
+      "statementHash": "c31a83de8d8b4fb35415bfef2692e38dc5a8787b5cc2afd21d5b373ed856c279",
+      "status": "ESTABLISHED",
+      "level": "REVIEWED",
+      "chain": {
+        "routes": [],
+        "candidates": [],
+        "reviews": [],
+        "verification": []
+      },
+      "dependencies": []
+    }
+  ],
+  "manuscript": {
+    "hash": "513ce20ae7dde9f22fe5d72914b72146b29a3279dccda1130df885c875afabe5",
+    "claims": [
+      {
+        "id": "S1",
+        "mapsTo": "main"
+      },
+      {
+        "id": "S2",
+        "mapsTo": "main"
+      },
+      {
+        "id": "S3",
+        "mapsTo": "main"
+      },
+      {
+        "id": "S4",
+        "mapsTo": "main"
+      },
+      {
+        "id": "S5",
+        "mapsTo": "main"
+      }
+    ]
+  },
+  "models": [
+    {
+      "provider": "claude-cli",
+      "model": "claude-opus-5-5",
+      "reportedModel": null,
+      "calls": 1
+    },
+    {
+      "provider": "codex-cli",
+      "model": "gpt-6.2-sol",
+      "reportedModel": "gpt-6.2-sol",
+      "calls": 4
+    },
+    {
+      "provider": "muse-email",
+      "model": null,
+      "reportedModel": null,
+      "calls": 1
+    },
+    {
+      "provider": "muse-email",
+      "model": null,
+      "reportedModel": "Muse (email reply 2026-12-05T06:27:45.000Z, DKIM/SPF pass)",
+      "calls": 1
+    },
+    {
+      "provider": "antigravity-cli",
+      "model": "gemini-4-neon-high",
+      "reportedModel": "gemini-4-neon-high",
+      "calls": 1
+    }
+  ],
+  "toolchain": [
+    {
+      "runner": "uv",
+      "uv": "uv 0.11.7 (9d177269e 2026-04-15 aarch64-apple-darwin)",
+      "python": "3.12.13",
+      "executable": null,
+      "packages": {
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0",
+        "z3": "5.4.1"
+      }
+    }
+  ],
+  "records": {
+    "candidate:cand_c518ec56ed9545fc": {
+      "type": "candidate",
+      "hash": "0ecb4cd5ad338f16ca75b0c30fd959622c35ab7c760f32184abce6b04d7dfc1a"
+    },
+    "review:rev_103f963ec91e4996": {
+      "type": "review",
+      "hash": "00e32d3550a11b508eed17215bfd8ad3ba035f5814cb9b98f766f71f888dd7bc"
+    },
+    "action:act_b5f5041da3fd4470": {
+      "type": "action:model:PLANNING",
+      "hash": "696ee77d46f9e98906dad35965ba4228aabfe90cbb9e45d747ad5f7c093d0a3d"
+    },
+    "action:act_26891134b0f14600": {
+      "type": "action:model:PLANNING",
+      "hash": "bbb8ce9f8c8fdc541899c1c21751f2e4fe68eb11512c38ed0f9dd7c7607f4e91"
+    },
+    "action:act_541d94480da040e2": {
+      "type": "action:tool:LITERATURE_DB",
+      "hash": "28f7ed0fc94addc916066828fa61de75b0988744b2089d85dee81f203268d777"
+    },
+    "action:act_c2650a51fbad4f79": {
+      "type": "action:model:LITERATURE_MUSE",
+      "hash": "2302205284535760cec90f0f4e00c478da35013d83e2dbf34f67e78f5b8f180e"
+    },
+    "action:act_9bd00abe83a64bdb": {
+      "type": "action:model:LITERATURE_MUSE",
+      "hash": "df6bd34d37d369c7a531a3fdea9a5304123c2e99a4873bf78cb5c295fc6da365"
+    },
+    "action:act_26abb577f9684ff5": {
+      "type": "action:model:PARALLEL_PROVING",
+      "hash": "9e6ebd2ffe065a4964785eb54e5178c0b259aa0082af5e301af215b40e60b156"
+    },
+    "action:act_b0e667d0b7154e1f": {
+      "type": "action:tool:SYMPY",
+      "hash": "19100566646a27067a329cfa1b40578af335b10cc3254237bb84ccd2d3aeacfd"
+    },
+    "action:act_780bd3013dda4944": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "35917b41a6ac4db5ef8322ffddd05afd6796b37c14ed2b6ddfe96cf06fa8b566"
+    },
+    "action:act_47f07ddd6bbd4397": {
+      "type": "action:model:MANUSCRIPT_GENERATION",
+      "hash": "b7e30fa2397e3699854cde6a2020dcc04564294120f0f71c8afa15095c5f2308"
+    },
+    "action:act_fad008c8365f41ac": {
+      "type": "action:tool:CITATION_CHECK",
+      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "action:act_b2ec3ab282fa42ef": {
+      "type": "action:tool:MANUSCRIPT_BUILD",
+      "hash": "b2faed7389477de2106fdad23eb2781e98dcae6bb2e3335be9b5bae96417026f"
+    },
+    "action:act_5572f14db292434d": {
+      "type": "action:model:FINAL_REVIEW",
+      "hash": "e2db944bb91e8328a01b2494350c128d83f44fea82051619525978973168a1f3"
+    }
+  },
+  "rootHash": "9a905440e7e79b970fe7db26af7287e246c559c8b4dc653ad260d0350a157292"
+}
