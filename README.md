@@ -15,6 +15,7 @@ AI-assisted work on math conjectures: Lean 4 formal verification and public writ
 | [A370630](#a370630) | Greedy sequence whose consecutive terms share exactly 1 Zeckendorf summand is a permutation of $\mathbb{Z}_{>0}$ | ✅ Proved (zero-`sorry` Lean 4 formalization + papers); asymptotics & variants open |
 | [Erdős–Straus](#erdos-straus) | $4/n = 1/x + 1/y + 1/z$ — new factorization-free Type I ($B \ge 2$) Gauss-composition parametric families | ✅ New infinite families & obstructions proved (zero-`sorry` Lean 4 formalization + audit of 2025–2026 preprints); full conjecture open |
 | [A094004](#a094004) | For a finite nonempty sequence S of integers, write S = X Y^k with Y nonempty and k maximal; k is the curling number cn(S). Starting from any finite S0, define S_{m+1} = S_m followed by cn(S_m). The C | 🟨 partial results; full conjecture open |
+| [conway-subprime-fibonacci-sequences-cycl](#conway-subprime-fibonacci-sequences-cycl) | Define s(1)=1, s(m)=m if m is prime, and s(m)=m/lpf(m) if m is composite, where lpf(m) is the least prime factor of m. A subprime Fibonacci sequence is x_0, x_1, ... with x_k = s(x_{k-1} + x_{k-2}) fo | 🟨 partial results; full conjecture open |
 
 ---
 
@@ -224,3 +225,43 @@ References:
 - The Caccetta-Haggkvist conjecture and additive number theory (arXiv:math/0603469)
 
 <!-- mathlab:end A094004 -->
+
+---
+
+<a id="conway-subprime-fibonacci-sequences-cycl"></a>
+## conway-subprime-fibonacci-sequences-cycl
+
+**Conjecture**: Define s(1)=1, s(m)=m if m is prime, and s(m)=m/lpf(m) if m is composite, where lpf(m) is the least prime factor of m. A subprime Fibonacci sequence is x_0, x_1, ... with x_k = s(x_{k-1} + x_{k-2}) fo
+
+<!-- mathlab:begin conway-subprime-fibonacci-sequences-cycl -->
+#### MathLab results (DRAFT)
+
+Original conjecture status: **PARTIAL** — partial results; full conjecture open. Updated 2026-12-05 from MathLab study `res_38c5e7e49a1a45b8`.
+
+_No established results yet._
+
+Open problems:
+
+- ⬜ If (x_k, x_{k+1}) = (x_j, x_{j+1}) for j: If (x_k, x_{k+1}) = (x_j, x_{j+1}) for j < k then the sequence is eventually periodic from j.
+- ⬜ s(m) <= m for all m, with equality only : s(m) <= m for all m, with equality only for m = 1 or m prime.
+- ⬜ For a bounded starting range, the set of: For a bounded starting range, the set of attainable consecutive pairs is finite, so either a pair repeats or the sequence leaves the bound; record which occurs.
+- ⬜ Main statement: Define s(1)=1, s(m)=m if m is prime, and s(m)=m/lpf(m) if m is composite, where lpf(m) is the least prime factor of m. A subprime Fibonacci sequence is x_0, x_1
+- ⬜ pair-dynamics: Proved at the mathematical planning level. Positivity follows because \(s(m)\) is positive on positive inputs. If \(P_i=P_j\) with \(i<j\), determinism gives \(
+- ⬜ exact-transition: Unproved. Implement and verify the exact transition, including the value at 1 and the agreement between the least-prime-factor calculation and the mathematical 
+- ⬜ certificate-spec: Certificate criterion proved at the mathematical planning level. Give each certified state a unique record. At rank zero, verify that its transition is the next
+- ⬜ finite-verification: Unproved. Explore the allowed starts with exact transitions, detecting repeated pair states on the active path and reusing already classified states. Generate a
+
+Files: [Proof](results/mathlab-conway-subprime-fibonacci-sequences-cycl/mathlab-38c5e7e49a/PROOF.md) · [Limitations](results/mathlab-conway-subprime-fibonacci-sequences-cycl/mathlab-38c5e7e49a/LIMITATIONS.md)
+
+References:
+
+- Conway’s subprime Fibonacci sequences (arXiv:1207.5099)
+- Conway’s subprime Fibonacci sequences (arXiv:1207.5099)
+- Conway's Subprime Fibonacci Sequences (doi:10.4169/math.mag.87.5.323)
+- Non-Existence of Non-Trivial 2-Run Cycles in Subprime Fibonacci Sequences up to Length 80, with Non-Degeneracy of the Bilinear Casework (doi:10.5281/zenodo.22330524)
+- A tame cycle of period 15 in a subprime Tribonacci sequence (doi:10.5281/zenodo.23640622)
+- A Note on Prime Fibonacci Sequences (doi:10.1080/00150517.2016.12427839)
+- Conway's potential function via the Gassner representation (arXiv:1709.03479)
+- A new combinatorial interpretation of the Fibonacci numbers squared (arXiv:1907.06517)
+
+<!-- mathlab:end conway-subprime-fibonacci-sequences-cycl -->
