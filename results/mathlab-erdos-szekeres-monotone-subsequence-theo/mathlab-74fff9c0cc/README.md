@@ -2,13 +2,13 @@
 
 **Original conjecture.** Prove that every sequence of 5 distinct real numbers contains an increasing subsequence of length 3 or a decreasing subsequence of length 3.
 
-**Current status.** PARTIAL — partial results; full conjecture open (DRAFT/PARTIAL: not a proof of the full conjecture).
+**Current status.** PARTIAL — partial results; full conjecture open.
 
 ## Results
 
 | Result | Evidence |
 |---|---|
-| Prove that every sequence of 5 distinct real numbers contains an increasing subsequence of length 3 or a decreasing subsequence of length 3. | 🟨 AI_REVIEWED, EMPIRICALLY_SUPPORTED, KNOWN_RESULT |
+| Prove that every sequence of 5 distinct real numbers contains an increasing subsequence of length 3 or a decreasing subsequence of length 3. | 🟨 AI_REVIEWED, EMPIRICALLY_SUPPORTED, HUMAN_REVIEWED, KNOWN_RESULT |
 | For every sequence (a_1, a_2, a_3, a_4, a_5) \in \mathbb{R}^5 of pairwise distinct real numbers and every j \in \{1,2,3,4,5\}, both sets \mathcal{L}_j^+ and \mathcal{L}_j^- are nonempty finite subsets of \{1, \dots, j\}. Consequently, both endpoint maxima I_j := \max \mathcal{L}_j^+ and D_j := \max  | 🟨 AI_REVIEWED |
 | Under the hypotheses of Lemma L1, the endpoint-label map \Phi : \{1,2,3,4,5\} \to \mathbb{Z}_{\ge 1} \times \mathbb{Z}_{\ge 1} defined by \Phi(j) = (I_j, D_j) is injective. | 🟨 AI_REVIEWED |
 | Under the hypotheses of Lemma L1, there exist indices 1 \le i < j < k \le 5 such that (a_i < a_j < a_k) \lor (a_i > a_j > a_k) if and only if there exists r \in \{1,2,3,4,5\} such that I_r \ge 3 or D_r \ge 3. | 🟨 AI_REVIEWED |

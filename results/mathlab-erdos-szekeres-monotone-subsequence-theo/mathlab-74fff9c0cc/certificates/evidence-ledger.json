@@ -1,7 +1,7 @@
 {
   "format": "mathlab-evidence-ledger/1",
   "researchId": "res_74fff9c0cc104269",
-  "generatedAt": "2026-12-05T17:56:56.380Z",
+  "generatedAt": "2026-12-05T18:03:04.073Z",
   "problem": {
     "title": "Erdos-Szekeres monotone subsequence theorem for 5 terms",
     "statement": "Prove that every sequence of 5 distinct real numbers contains an increasing subsequence of length 3 or a decreasing subsequence of length 3.",
@@ -22,7 +22,7 @@
   "budgetUsage": {
     "contextTokensMax": 9229,
     "costUsd": 0,
-    "modelCalls": 46,
+    "modelCalls": 47,
     "toolExecutions": 1
   },
   "claims": [
@@ -40,6 +40,10 @@
           "label": "EMPIRICALLY_SUPPORTED",
           "meaning": "Computations agree on the tested cases only. Not a proof.",
           "qualifier": "1 successful sandboxed computation(s)"
+        },
+        {
+          "label": "HUMAN_REVIEWED",
+          "meaning": "A person approved the result in MathLab."
         },
         {
           "label": "KNOWN_RESULT",
@@ -297,6 +301,12 @@
       "provider": "muse-email",
       "model": null,
       "reportedModel": "Muse (email reply 2026-12-05T17:55:36.000Z, DKIM/SPF pass)",
+      "calls": 1
+    },
+    {
+      "provider": "muse-email",
+      "model": null,
+      "reportedModel": "Muse (email reply 2026-12-05T18:01:53.000Z, DKIM/SPF pass)",
       "calls": 1
     }
   ],
@@ -601,7 +611,15 @@
     "action:act_69fdd6db3682492b": {
       "type": "action:model:FINAL_REVIEW",
       "hash": "23da2d58a8677fb52d8e97af413e2dbf6b8d8420c6d6836a8f465bc06600b20a"
+    },
+    "action:act_f075a9fff37749ac": {
+      "type": "action:model:NOVELTY_AUDIT",
+      "hash": "6a2633dd161577ac2df605fbfeedacb6ba70747c32b28962c4b4f22df89541bc"
+    },
+    "action:act_248bbf6fb721486d": {
+      "type": "action:model:NOVELTY_AUDIT",
+      "hash": "204f2478eeaa24fd1867c22de7ee77e182531e6c19101c5bf443046fc60add85"
     }
   },
-  "rootHash": "3662fca38f8eb7ec6f95d556a04d4f552204319022c717cc64c08eda139ad448"
+  "rootHash": "1b8d0957df7b19e619f07dc4844c94de73d7156973ba12550bd0e8e7f9744493"
 }

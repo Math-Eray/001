@@ -1,7 +1,7 @@
 # Erdos-Szekeres monotone subsequence theorem for 5 terms
 
 Research ID: res_74fff9c0cc104269
-Final state: **NOVELTY_AUDIT**
+Final state: **COMPLETED**
 Main result status: **REVIEWED_UNFORMALIZED**
 
 ## Original statement
@@ -12,9 +12,9 @@ Prove that every sequence of 5 distinct real numbers contains an increasing subs
 
 - No formal (Lean) verification was completed.
 - Independent final reviews on manuscript 9d8474eb3a5e5e40: final:claude=PASS (final-review policy: final:claude must all pass — met; this is not the three-model triple review).
-- Evidence labels: AI_REVIEWED, EMPIRICALLY_SUPPORTED (1 successful sandboxed computation(s)), KNOWN_RESULT — meanings and the full trace in evidence-ledger.json.
+- Evidence labels: AI_REVIEWED, EMPIRICALLY_SUPPORTED (1 successful sandboxed computation(s)), HUMAN_REVIEWED, KNOWN_RESULT — meanings and the full trace in evidence-ledger.json.
 - Solver strategy: escalate (switches: 0).
-- Novelty audit: Theorem-1-five-term-Erdos-Szekeres:KNOWN, Step-2-label-injectivity:KNOWN → reclassified as EDUCATIONAL_RESULT.
+- Novelty audit: Theorem-5-3-monotone-subsequence:IMPLIED_BY_KNOWN_RESULT, Proof-labelling-pigeonhole-method:KNOWN → reclassified as EDUCATIONAL_RESULT.
 
 ## Open issues
 
