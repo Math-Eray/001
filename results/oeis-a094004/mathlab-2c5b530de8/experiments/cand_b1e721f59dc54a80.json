@@ -1,0 +1,9 @@
+[
+  {
+    "purpose": "Self-contained reproducible verification for 1 <= n <= 12: exhaustively compute exact Omega_tau(n) and an attaining witness S_0^* over all 2^n seeds in {2,3}^n, independently verify tau(S_0^*) = Omega_tau(n), cross-check Lemma L10 by running Search(sigma_0, (), B=Omega_tau(n), f0=0) (expect False) and Search(sigma_0, (), B=Omega_tau(n)-1, f0=0) when Omega_tau(n) >= 1 (expect True), and verify the L9(b) and L9(c) illustrative examples.",
+    "ok": true,
+    "stdout": "n | Omega_tau(n) | witness | tau(witness) | L10(B=Omega) | nodes_Omega | L10(B=Omega-1) | nodes_Omega-1\n 1 |            0 | 2            |            0 | False        |           1 | N/A            | 0\n 2 |            2 | 22           |            2 | False        |           4 | True           | 4\n 3 |            2 | 322          |            2 | False        |           8 | True           | 6\n 4 |            4 | 2323         |            4 | False        |          22 | True           | 19\n 5 |            4 | 22323        |            4 | False        |          36 | True           | 11\n 6 |            8 | 222322       |            8 | False        |          76 | True           | 6\n 7 |            8 | 2222322      |            8 | False        |         108 | True           | 11\n 8 |           58 | 23222323     |           58 | False        |         202 | True           | 75\n 9 |           59 | 223222323    |           59 | False        |         699 | True           | 283\n10 |           60 | 2323222322   |           60 | False        |        1261 | True           | 66\n11 |          112 | 22323222322  |          112 | False        |        1876 | True           | 73\n12 |          112 | 322323222322 |          112 | False        |        3144 | True           | 133\nALL_VERIFICATIONS_PASSED_N_1_TO_12\n",
+    "isolation": "seatbelt",
+    "codeHash": "4161a805e66a39b635e6457c1c893f26d7b59133c1cb8d4f81010a90a18891ce"
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "purpose": "Independently verify every exact rational arithmetic inequality in L6, L7, and L8 (including the three newly explicit (3,5,13,p_4) inequalities and the mod 31 check for p_4 = 149).",
+    "ok": true,
+    "stdout": "ALL_HAND_INEQUALITIES_VERIFIED\n",
+    "isolation": "seatbelt",
+    "codeHash": "80286f0dd0406178dd302559b6677ec1131c3b786259cba3cbd561d6d688f627"
+  },
+  {
+    "purpose": "Auditable, zero-truncation exact rational execution of the L9 box-splitting solver across all remaining odd 4-prime tuples allowed by L8(i)-(iii), printing exact tuple counts per family and total count. (Computational check only; does not replace a formal proof.)",
+    "ok": true,
+    "stdout": "(3,7,11,p4) COUNT: 4\n(3,7,13,p4) COUNT: 2\n(3,5,11,p4) COUNT: 12\n(3,5,13,p4) COUNT: 346\n(3,5,17,p4) COUNT: 47\n(3,5,19,p4) COUNT: 16\n(3,5,23,p4) COUNT: 6\n(3,5,29,p4) COUNT: 1\nTOTAL_TUPLES_CHECKED: 434\nHITS: []\n",
+    "isolation": "seatbelt",
+    "codeHash": "73544bf15470a3a059c41e7640394299f59c70f41adedf023d96f9052dc727c7"
+  }
+]

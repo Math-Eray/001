@@ -1,0 +1,9 @@
+[
+  {
+    "purpose": "Exact brute-force computation of Omega_tau(n) with attaining witness seeds for n = 1..14, cross-checking L10 Search(sigma_0, empty) at B = Omega_tau(n) (expecting FALSE) and B = Omega_tau(n) - 1 (expecting TRUE with verified witness), plus exhaustive check of L7 (tau <= 13 for 22-free seeds) for n = 1..14 and L9(b) necessity counterexample (n = 2, U = 2, M = 2).",
+    "ok": true,
+    "stdout": "n= 1 Omega_tau=  0 witness=2 L10(B)=False(1) L10(B-1)=None(0) max_22free=0\nn= 2 Omega_tau=  2 witness=22 L10(B)=False(1) L10(B-1)=True(1) max_22free=1\nn= 3 Omega_tau=  2 witness=322 L10(B)=False(1) L10(B-1)=True(1) max_22free=2\nn= 4 Omega_tau=  4 witness=2323 L10(B)=False(3) L10(B-1)=True(3) max_22free=4\nn= 5 Omega_tau=  4 witness=22323 L10(B)=False(8) L10(B-1)=True(6) max_22free=4\nn= 6 Omega_tau=  8 witness=222322 L10(B)=False(20) L10(B-1)=True(6) max_22free=4\nn= 7 Omega_tau=  8 witness=2222322 L10(B)=False(43) L10(B-1)=True(6) max_22free=4\nn= 8 Omega_tau= 58 witness=23222323 L10(B)=False(84) L10(B-1)=True(37) max_22free=6\nn= 9 Omega_tau= 59 witness=223222323 L10(B)=False(144) L10(B-1)=True(52) max_22free=6\nn=10 Omega_tau= 60 witness=2323222322 L10(B)=False(238) L10(B-1)=True(13) max_22free=7\nn=11 Omega_tau=112 witness=22323222322 L10(B)=False(390) L10(B-1)=True(13) max_22free=7\nn=12 Omega_tau=112 witness=322323222322 L10(B)=False(985) L10(B-1)=True(66) max_22free=7\nn=13 Omega_tau=112 witness=2322323222322 L10(B)=False(1657) L10(B-1)=True(66) max_22free=7\nn=14 Omega_tau=118 witness=22323222322323 L10(B)=False(2465) L10(B-1)=True(920) max_22free=7\nL9(b) counterexample verified: tau(22)=2, tau(32)=0\n",
+    "isolation": "seatbelt",
+    "codeHash": "670cdceca0ce881ec1808e20a6a05b25d6aa22df2b0f0e89042e0c78096211eb"
+  }
+]

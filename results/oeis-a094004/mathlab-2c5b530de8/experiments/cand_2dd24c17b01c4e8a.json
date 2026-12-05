@@ -1,0 +1,9 @@
+[
+  {
+    "purpose": "Auditable generator and independent verifier for repaired Lemma L11c suffix-tree certificates (enforcing (T1)-(T3) with |V| < n and exact children 2V, 3V for every internal node, repaired Type C2 with k_m >= 2 for m < t_V and k_{t_V} = 1, and exact L11b(1)-(2) boundary checks), plus exact witness checks for S_0 = 23222323 (iss_33c14af561964b00), V = 32222 at n = 11 (iss_b3c2a407ea774784), and S_0 = (23)^3 23222323 (iss_f5efad67d090403d).",
+    "ok": true,
+    "stdout": "n=1: CERTIFIED_ALL_SEED_BOUND=0\nn=2: CERTIFIED_ALL_SEED_BOUND=2\nn=3: CERTIFIED_ALL_SEED_BOUND=22\nn=4: CERTIFIED_ALL_SEED_BOUND=22\nn=5: CERTIFIED_ALL_SEED_BOUND=24\nn=6: CERTIFIED_ALL_SEED_BOUND=25\nn=7: CERTIFIED_ALL_SEED_BOUND=27\nn=8: CERTIFIED_ALL_SEED_BOUND=58\nn=9: CERTIFIED_ALL_SEED_BOUND=59\nn=10: CERTIFIED_ALL_SEED_BOUND=60\nn=11: CERTIFIED_ALL_SEED_BOUND=112\nn=12: CERTIFIED_ALL_SEED_BOUND=112\n",
+    "isolation": "seatbelt",
+    "codeHash": "84be2f934f1ec3b98770f33edb5dcdfed403c6ca9c89f114554b6e68074466e3"
+  }
+]

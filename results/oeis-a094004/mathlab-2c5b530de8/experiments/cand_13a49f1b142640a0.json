@@ -1,0 +1,16 @@
+[
+  {
+    "purpose": "Verify the two minor repairs ([iss_1beabac3268c4a00] on S_0 = 22223322 and [iss_78b40723dfb04c6d] on S_0 = 222322), check L4(2) Tail-33 Framing and Spacing-3 Obstruction, and exhaustively validate L11 (Sound Suffix-Stability Pruning Lemma) against brute force for 1 <= n <= 12.",
+    "ok": true,
+    "stdout": "n=1: verified L11 & L4(2), pruned=2/2\nn=2: verified L11 & L4(2), pruned=0/4\nn=3: verified L11 & L4(2), pruned=4/8\nn=4: verified L11 & L4(2), pruned=0/16\nn=5: verified L11 & L4(2), pruned=12/32\nn=6: verified L11 & L4(2), pruned=0/64\nn=7: verified L11 & L4(2), pruned=32/128\nn=8: verified L11 & L4(2), pruned=16/256\nn=9: verified L11 & L4(2), pruned=144/512\nn=10: verified L11 & L4(2), pruned=160/1024\nn=11: verified L11 & L4(2), pruned=640/2048\nn=12: verified L11 & L4(2), pruned=768/4096\nALL_CHECKS_PASSED\n",
+    "isolation": "seatbelt",
+    "codeHash": "bfee5cbac4ed122077da7c90e373b7104e4204491ac59e2105fdaf99f8c64a52"
+  },
+  {
+    "purpose": "Benchmark exact right-to-left suffix-tree search using L11 (Sound Suffix-Stability Pruning) to compute certified internal all-seed maxima and attaining witnesses for 1 <= n <= 18.",
+    "ok": true,
+    "stdout": "n=1: Omega_int=0, witness=3, nodes_visited=3/2\nn=2: Omega_int=2, witness=22, nodes_visited=7/4\nn=3: Omega_int=2, witness=333, nodes_visited=11/8\nn=4: Omega_int=4, witness=2323, nodes_visited=23/16\nn=5: Omega_int=4, witness=33233, nodes_visited=33/32\nn=6: Omega_int=8, witness=222322, nodes_visited=69/64\nn=7: Omega_int=8, witness=2222322, nodes_visited=89/128\nn=8: Omega_int=58, witness=23222323, nodes_visited=169/256\nn=9: Omega_int=59, witness=223222323, nodes_visited=237/512\nn=10: Omega_int=60, witness=2323222322, nodes_visited=393/1024\nn=11: Omega_int=112, witness=22323222322, nodes_visited=521/2048\nn=12: Omega_int=112, witness=322323222322, nodes_visited=909/4096\nn=13: Omega_int=112, witness=2322323222322, nodes_visited=1139/8192\nn=14: Omega_int=118, witness=22323222322323, nodes_visited=1897/16384\nn=15: Omega_int=118, witness=222323222322323, nodes_visited=2585/32768\nn=16: Omega_int=118, witness=2222323222322323, nodes_visited=4119/65536\nn=17: Omega_int=118, witness=22222323222322323, nodes_visited=5143/131072\nn=18: Omega_int=118, witness=232232322232322323, nodes_visited=8771/262144\n",
+    "isolation": "seatbelt",
+    "codeHash": "75d7466430f020b513cbef44ac1536d1151d9acaf4f7fdd96aedaa9317b2fcb7"
+  }
+]

@@ -1,0 +1,643 @@
+{
+  "format": "mathlab-evidence-ledger/1",
+  "researchId": "res_38c5e7e49a1a45b8",
+  "generatedAt": "2026-12-05T02:41:12.486Z",
+  "problem": {
+    "title": "Conway subprime Fibonacci sequences: cycle verification and classification for starting pairs below 10000",
+    "statement": "Define s(1)=1, s(m)=m if m is prime, and s(m)=m/lpf(m) if m is composite, where lpf(m) is the least prime factor of m. A subprime Fibonacci sequence is x_0, x_1, ... with x_k = s(x_{k-1} + x_{k-2}) for k>=2. Prove, for every starting pair (x_0, x_1) with 0 < x_0, x_1 < 10000, that the sequence eventually enters a cycle (equivalently, some consecutive pair repeats), and classify the cycles attained, their lengths and first-entry times. The full conjecture, that every starting pair eventually cycles, is NOT the target; the target is the finite verification plus a Lean formalisation of the cycle-detection argument for the bounded range.",
+    "statementHash": "8037bd954bf09bf3196f2baf3c6ad567f3dbe1e8ac6eb9bad6d6de4131badd93",
+    "frozenAt": "2026-12-04T23:35:36.758Z"
+  },
+  "strategy": {
+    "engine": "mathlab-2.0-phase1",
+    "searchPolicy": "v1-linear",
+    "routingPolicy": "static",
+    "solverStrategy": "escalate",
+    "schedulerWeights": "w0-2026-12-01",
+    "finalReviewers": [
+      "final:claude"
+    ],
+    "mode": "exploratory"
+  },
+  "budgetUsage": {
+    "contextTokensMax": 16153,
+    "costUsd": 0,
+    "modelCalls": 52,
+    "toolExecutions": 8
+  },
+  "claims": [
+    {
+      "claimId": "main",
+      "nodeId": "hn_d2f22174ada24d72",
+      "label": "Main statement",
+      "statement": "Define s(1)=1, s(m)=m if m is prime, and s(m)=m/lpf(m) if m is composite, where lpf(m) is the least prime factor of m. A subprime Fibonacci sequence is x_0, x_1, ... with x_k = s(x_{k-1} + x_{k-2}) for k>=2. Prove, for every starting pair (x_0, x_1) with 0 < x_0, x_1 < 10000, that the sequence eventually enters a cycle (equivalently, some consecutive pair repeats), and classify the cycles attained, their lengths and first-entry times. The full conjecture, that every starting pair eventually cycles, is NOT the target; the target is the finite verification plus a Lean formalisation of the cycle-detection argument for the bounded range.",
+      "labels": [
+        {
+          "label": "UNVERIFIED",
+          "meaning": "No evidence beyond a model's claim."
+        },
+        {
+          "label": "EMPIRICALLY_SUPPORTED",
+          "meaning": "Computations agree on the tested cases only. Not a proof.",
+          "qualifier": "5 successful sandboxed computation(s)"
+        },
+        {
+          "label": "PARTIAL_RESULT",
+          "meaning": "Only part of the statement (or a weaker statement) was established."
+        }
+      ],
+      "statementVersion": 1,
+      "statementHash": "8037bd954bf09bf3196f2baf3c6ad567f3dbe1e8ac6eb9bad6d6de4131badd93",
+      "status": "OPEN",
+      "level": "NONE",
+      "chain": {
+        "routes": [
+          {
+            "route": "hr_d749fa11e1284d70",
+            "status": "OPEN",
+            "stepLevel": "NONE",
+            "stepRef": null,
+            "premises": [
+              "hn_67e1a9e252c049c2",
+              "hn_f5584db1fc294f1d",
+              "hn_8a9ecf227abe4857",
+              "hn_cd7e65eb9d624c62",
+              "hn_7739c3ec2a9a40e8",
+              "hn_4e73971abadb49de"
+            ],
+            "candidate": null,
+            "failure": null
+          }
+        ],
+        "candidates": [],
+        "reviews": [],
+        "verification": [
+          {
+            "node": "hn_281d1e57274e4f88",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_1edd996e0cfc4a59",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_0f7d7f05dead470b",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_6bfb1ab8e8044542",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_a9b3c62bfdfa4e8a",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_b37b8928402c494a",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_9505ce9f58b448fb",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_44fdc66381294680",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_54af66c9e886463b",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_b657d96d70694a5c",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_ebe82f4e093b41d5",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_09f902dd28224936",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_338a9b27c4f24458",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_cc675ecf45be44eb",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_833f0a624f8a492f",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_4f0069c718d6470e",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_93091a8449cb44a5",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_444e9a89e05b4657",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_0186268f9eb44550",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_08d87bead74a4fc9",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_4e4c579b08db4dd4",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_dcc0ef3276214f22",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_70b80f0bc9fa415c",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_a91c8c2adc264331",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          }
+        ]
+      },
+      "dependencies": []
+    }
+  ],
+  "manuscript": null,
+  "models": [
+    {
+      "provider": "claude-cli",
+      "model": "claude-opus-5-5",
+      "reportedModel": null,
+      "calls": 1
+    },
+    {
+      "provider": "codex-cli",
+      "model": "gpt-6.2-sol",
+      "reportedModel": "gpt-6.2-sol",
+      "calls": 38
+    },
+    {
+      "provider": "muse-email",
+      "model": null,
+      "reportedModel": null,
+      "calls": 1
+    },
+    {
+      "provider": "muse-email",
+      "model": null,
+      "reportedModel": "Muse (email reply 2026-12-04T23:43:50.000Z, DKIM/SPF pass)",
+      "calls": 1
+    },
+    {
+      "provider": "antigravity-cli",
+      "model": "gemini-4-neon-high",
+      "reportedModel": "gemini-4-neon-high",
+      "calls": 1
+    },
+    {
+      "provider": "antigravity-cli",
+      "model": "gemini-4-neon-medium",
+      "reportedModel": "gemini-4-neon-medium",
+      "calls": 10
+    }
+  ],
+  "toolchain": [
+    {
+      "runner": "uv",
+      "uv": "uv 0.11.7 (9d177269e 2026-04-15 aarch64-apple-darwin)",
+      "python": "3.12.13",
+      "executable": null,
+      "packages": {
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0",
+        "z3": "5.4.1"
+      }
+    }
+  ],
+  "records": {
+    "node:hn_281d1e57274e4f88": {
+      "type": "ProofCandidate",
+      "hash": "b92c35a4587de577e57e7b5ef1b4366a08874597e9511cab23c1ee937adea7f2"
+    },
+    "node:hn_1edd996e0cfc4a59": {
+      "type": "ProofCandidate",
+      "hash": "5289700a8fadf82300bc4947d72c03d0eabc9ba8bacd40c8f23343094402cda3"
+    },
+    "node:hn_0f7d7f05dead470b": {
+      "type": "ProofCandidate",
+      "hash": "8cf33934f802e0ef49218b9035424b7045f44a1dbab90b11f07e6483e8e663ec"
+    },
+    "node:hn_6bfb1ab8e8044542": {
+      "type": "ProofCandidate",
+      "hash": "09456f9a8d6b6e8bee88d0b8bdce3b3c90954ea2110099359cbdea5a3a5e91a9"
+    },
+    "node:hn_a9b3c62bfdfa4e8a": {
+      "type": "ProofCandidate",
+      "hash": "aa7b1b2c1f4b2d94261011c7fb55471f50ce2298fbb335b6a97a85899de5f70e"
+    },
+    "node:hn_b37b8928402c494a": {
+      "type": "ProofCandidate",
+      "hash": "90a194d9f9d1f4fcf68fb5150ced0fca0ba9397c0aae266b69e681c31a4a8a3b"
+    },
+    "node:hn_9505ce9f58b448fb": {
+      "type": "ProofCandidate",
+      "hash": "d7393137e99a77a4e3121e53b6198b0d0b359ad4a627230b418ae62805771f37"
+    },
+    "node:hn_44fdc66381294680": {
+      "type": "ProofCandidate",
+      "hash": "6dec5e208d90158782eb6ed9794059545bc4a60613daf01154eff393b72e840f"
+    },
+    "node:hn_54af66c9e886463b": {
+      "type": "ProofCandidate",
+      "hash": "088a6706bbd1d05259d07fda008f7ab991a9edacee9f024e57c00bd6ea61add2"
+    },
+    "node:hn_b657d96d70694a5c": {
+      "type": "ProofCandidate",
+      "hash": "238b19a7a8886bb0030ffb3cce40bc1494a65eedac8da81b7d448896206a9a64"
+    },
+    "node:hn_ebe82f4e093b41d5": {
+      "type": "ProofCandidate",
+      "hash": "e6d72a001b83e7edca0445e2154274ca6fe2311c25adb8ebb978d8f400791dc2"
+    },
+    "node:hn_09f902dd28224936": {
+      "type": "ProofCandidate",
+      "hash": "65e1c3a82d301604f60828e673607eda9b55b98114557c9902faf9ad8d39878a"
+    },
+    "node:hn_338a9b27c4f24458": {
+      "type": "ProofCandidate",
+      "hash": "d7d997d7f03d99110a3eb4c32049d98e7b18837df3b6a9686c1159ce9d858b27"
+    },
+    "node:hn_cc675ecf45be44eb": {
+      "type": "ProofCandidate",
+      "hash": "4a1faf62349055ddd08904f96dfdd2758cb84978fbf54693e743044cac61a979"
+    },
+    "node:hn_833f0a624f8a492f": {
+      "type": "ProofCandidate",
+      "hash": "226ea857a3921d318dca35f85b8e59b9cc9bc9dd153519d05e3be1dc50db88d2"
+    },
+    "node:hn_4f0069c718d6470e": {
+      "type": "ProofCandidate",
+      "hash": "c4b25d7a65f1266f055cdd3905b63dbbaf067a28627fe445fe3f6c178cac1271"
+    },
+    "node:hn_93091a8449cb44a5": {
+      "type": "ProofCandidate",
+      "hash": "de630728cf2b2ada6b2b64110a8fefe0accadb195989b2fffa834a9e14ee8f76"
+    },
+    "node:hn_444e9a89e05b4657": {
+      "type": "ProofCandidate",
+      "hash": "073414ee2040de8c7e9d0f99eaf033819e281715df4dcc46ac9f9189da5135d1"
+    },
+    "node:hn_0186268f9eb44550": {
+      "type": "ProofCandidate",
+      "hash": "c9ccb80cc00c25d73c4b1a20a65eae8f7c41f50e7d488c689a7ae8161e13fea6"
+    },
+    "node:hn_08d87bead74a4fc9": {
+      "type": "ProofCandidate",
+      "hash": "a0c973fda1de24b246b8c13a28d799fb58201c1af1144fabe590c8cdde30797b"
+    },
+    "node:hn_4e4c579b08db4dd4": {
+      "type": "ProofCandidate",
+      "hash": "9e0177c48852821a175a3dc8cf044949b972d963978f81be67b525ba33ec8c80"
+    },
+    "node:hn_dcc0ef3276214f22": {
+      "type": "ProofCandidate",
+      "hash": "0385b18cb98431ee0eb01d3bafcb4fd6b8886b05022be96fccd84bbc4f6e528c"
+    },
+    "node:hn_70b80f0bc9fa415c": {
+      "type": "ProofCandidate",
+      "hash": "b8f0082d357d888d551d0a02cef206f07c578dd10cb3af34c99e909acea19f40"
+    },
+    "node:hn_a91c8c2adc264331": {
+      "type": "ProofCandidate",
+      "hash": "fc6f11facb02756c21f0b6094552ee1b7adaac0a3e604b9b7c44a0985675ca29"
+    },
+    "action:act_37ecd52d277f41f0": {
+      "type": "action:model:PLANNING",
+      "hash": "4e88a03adfa5db1fd2ae93f7bd556fb457044c5721e858476b2a44dec48cc926"
+    },
+    "action:act_06e777a29a744793": {
+      "type": "action:model:PLANNING",
+      "hash": "e72aa518864e328973c52a107866b972460abbf79c18d072eef761df7337fbe4"
+    },
+    "action:act_acd5850265004fb6": {
+      "type": "action:tool:LITERATURE_DB",
+      "hash": "4596e08383655707d43f62e5565f814c9b900c6e9a780a9282c55140b4adc647"
+    },
+    "action:act_7c172e32d6f24425": {
+      "type": "action:model:LITERATURE_MUSE",
+      "hash": "4d1fd525697a6f867f1bf14b5c695d74212a6e1049b3e419f0a308f601e8d3bd"
+    },
+    "action:act_c1c4d79b6abb4ce0": {
+      "type": "action:model:LITERATURE_MUSE",
+      "hash": "1a14602c0359d154e4f196c92a10827a0f42e793b3a823a63d06d808859e95c0"
+    },
+    "action:act_fb9a6bca0b1c48d0": {
+      "type": "action:model:FORMALIZE_STATEMENT",
+      "hash": "a4fd05eef39ec606d383d112eec77206e227a102937825ced7050e3002dcb87d"
+    },
+    "action:act_8e8e8e629e3f464b": {
+      "type": "action:model:STATEMENT_ALIGNMENT",
+      "hash": "8a492a309d53287270716fae1630ffd2e5a4dc6abd83b5aa6bd9b9ecdeb9d63b"
+    },
+    "action:act_cf085ad085524924": {
+      "type": "action:model:PARALLEL_PROVING",
+      "hash": "c06d23840e97d571d9fd10ffab3cd69cb7a6719ea95c05e8feb3499ee1fbc442"
+    },
+    "action:act_58b5716069834fac": {
+      "type": "action:tool:SYMPY",
+      "hash": "4393a02e283095259e8007ea5c9b2b23738cc3cf8135fe7924709e403f727909"
+    },
+    "action:act_d3bcbcf8041640cd": {
+      "type": "action:tool:SYMPY",
+      "hash": "07eeb971ebf698cb85dd31309c4b185c93ddb2df6a76952ece48bd203e304c69"
+    },
+    "action:act_3de2b99e46dd47ff": {
+      "type": "action:tool:SYMPY",
+      "hash": "1c500edd315b8f576e02a41e854bbd47798fb9c23d39fc706f211a2fd8c9b2eb"
+    },
+    "action:act_f85ffa95df234b46": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "859fa82f83eeef59a68fbc7ea0bde1bf8d16eaa50573708fc377f65b19bee6ec"
+    },
+    "action:act_73d524609aa64058": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "de209993db942fcb50710270bd87071a0b7eee18aeb927a7f01d9eab3117bf79"
+    },
+    "action:act_0d7076a7ad7c4dc8": {
+      "type": "action:tool:SYMPY",
+      "hash": "833384d355305e27411e1bfdbed02da557eed23818e243c09ff97bcffc9198d8"
+    },
+    "action:act_f3e0a30e5a42458b": {
+      "type": "action:tool:SYMPY",
+      "hash": "22f19d3b67d36c95b7f916fa19412455e2ddb661b447aa9523c4094ab71049c3"
+    },
+    "action:act_752539ceb8d94e90": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "f829dd18927ac76b8105cda59c08f426aead9d4153b2af35f26a23bd20ff92cd"
+    },
+    "action:act_f6120386702848fd": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "fb294b76768b49eb6c386282c8cee14d440426db4e9c5c1a7c5038c7d10a96c5"
+    },
+    "action:act_d430455d03a94048": {
+      "type": "action:tool:SYMPY",
+      "hash": "f0a1fbe48bd637177e85133bb79e13538eb5e1cb3357ded0bc287dbc0946e9fc"
+    },
+    "action:act_7b5c0a437481497c": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "7cdbc3b4ee4099ce941c2ace5a2a2addb177bf98070badaabfb163399c684998"
+    },
+    "action:act_52f2eb3a32b547b3": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "933f9d13b9d8f2e3c07ef3cad89d34cb960f341403d9ac836865388600571059"
+    },
+    "action:act_260fd1347d1c4197": {
+      "type": "action:tool:SYMPY",
+      "hash": "d61057f063bc5ca2010facb0c41ba552d92add7deba808e01fdb42b41aaffab8"
+    },
+    "action:act_8897b2eb26e14e8b": {
+      "type": "action:tool:SYMPY",
+      "hash": "1a5b42a3468edae85f27974b559fc669929fc37141dffc2e1811fc40037d5b16"
+    },
+    "action:act_45da16482c1543b3": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "5f3dfe410075a6c92550a70bcdfcc1dd6dc9abc38891a4502a4c8919be6f5c99"
+    },
+    "action:act_15c6ff68218b4a18": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "f53231b2604852a4305373da80e7a95dfb2e9d9457c1d09c0d1fc2b50c20d602"
+    },
+    "action:act_e59ea5e3c25e4835": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "e12d1df0fd3264c63f21874d2b560056b5899ce283f1689758c7670f020f1777"
+    },
+    "action:act_3b7fce9049b94f62": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "5f87bae5febb044f79521c4ee7f907709a70aac4176fb2c2102415c65521e7b6"
+    },
+    "action:act_ee9f8c79fddf47ea": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "864caa7341558ee466677ec4dbbeb5dd98b61f7ff88e1b3605c77ab653b91129"
+    },
+    "action:act_3c840ed50b11473a": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "3fc3914eed01a1140859d0daceca8299a6efce0fae8334a8229adb997714ae06"
+    },
+    "action:act_53c407e9b70246bc": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "635a0992e8d2edb4267359da5da1110c519ab6d17c37b7086635a891d7145a24"
+    },
+    "action:act_1c1ef8c78b434b84": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "d9eb9e2a99333fb9b471f4643b13c1b6f3d02ab6b29dfa186778d496de787059"
+    },
+    "action:act_2365404c7167449f": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "7a097ff2551141fbd421038d3e0d63076937e69038fff4dec731783369c4541c"
+    },
+    "action:act_f80651c6a6b34c3c": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "850bc241a57b392a03695648d00c03bc09e56f972f942aa9cd506d43184d4180"
+    },
+    "action:act_2cc8bb1d2d0940f8": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "0ae98586b43d844db296d6686ce8b0f5e8ba4492ce213e1248fa449968afcc69"
+    },
+    "action:act_85f29e2b24eb4da0": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "ec6581e4d795e2d172405609a03542190eb2fff1ef96185eeb09a5b810a1d2ca"
+    },
+    "action:act_97771a03db1f4d1d": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "03d5cd69ad52786b1f15efa4be163488b691471127dc498bad4d270a2d8cdfee"
+    },
+    "action:act_0487870feb6543f5": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "51a4cc3be670d22cfb35de41d4ad97f6d18546421e46ae0e0c5ed39b562f66b5"
+    },
+    "action:act_ff01c89d9d8246f2": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "3fad0c921515b80fda465a955fd569e6e9684ecc8b37d99623398e8fc0c569d1"
+    },
+    "action:act_acd52d90109a4e87": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "6fe3fc679ac4c449b5194bc4619a9ae9292ce98a302e23b6872f82f8ff191693"
+    },
+    "action:act_2fcad54872894553": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "8293f307e9f9ee813124db6910f45cfe986454d1a3a39d1da48128df6e4527e0"
+    },
+    "action:act_ba07504c884241e0": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "a160bd76f1ed252f5a7c2aa9f822a9c4586bec485e6c9d5a882a33d7c8c3ad77"
+    },
+    "action:act_0aaafd513fc34af4": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "4882e04d3bedcb6cde266740bb23f93f522b963f353e51098bd88935b4f0fdac"
+    },
+    "action:act_60bb74a4cbc34ad8": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "e25909f793ad0b58d8a1049bdea61892d1f54e70448fa0a47e3c43ae6888c0ac"
+    },
+    "action:act_ca5de7fffeef46b1": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "e077e4f6c820f3ff183b8a8f27384b20217ed3390e79d199bdb49fb1f29e29bd"
+    },
+    "action:act_c4c607c640e7415f": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "8563c4f46bb7934a1da0afe9bd253316449231467fdd45647cebfa99142ca9bd"
+    },
+    "action:act_c301bdd017834c42": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "7a33d9ea8631c5992f21b3fa3b1e7e444870a59c94401b6bfc1a39bd5dd4a767"
+    },
+    "action:act_e18fc5b1db6e481b": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "648b8d55acf29dc189ba0f79e9386186c1429dd0ffdb0343673f8bccc2a00ac3"
+    },
+    "action:act_a3d9e8cb7dda41c6": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "388fc758438bd373bfcb5d85ca20a0fc980cd0eba710a16de79f98416ad06516"
+    },
+    "action:act_56b3452cca2d41d4": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "c9ea9fceac583c1206828da83e0b65c7499d1dac72ee1bf836441cc8ca5f3361"
+    },
+    "action:act_4083af3aeb8844b4": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "c4d0375b6d1609096d6f8a2c538607a3e094d6b35227724f14c508ed9a3e5cfb"
+    },
+    "action:act_cb04750590854282": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "543cc9d808d67f4dba59b76df027c8ad8ac9916d3d211e914218935b8285354f"
+    },
+    "action:act_20de500e224d4f55": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "c80b26692fc81f9276edb3f183638242ec57342b17fc66ce4d91b71f3639d1bd"
+    },
+    "action:act_3a1545337ccc4cb6": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "4376bc3ca29c9c23cb22fa64e17fcf7d9c3d747d7d42fff8502b5baeba70f889"
+    },
+    "action:act_1b26e35bbe1d4030": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "e60c8e62b1d99f3d1d5b0d0dc1eb07fd4c574684a3c5e169521cdae63cf52607"
+    },
+    "action:act_4478994f42ff4ec6": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "63273d6dac61793e42396d81a21c2b7201cf39b98914c0a2690bbb3f36bb870c"
+    },
+    "action:act_f9e065982745498f": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "4ad33e4cd96d7b600cb856c7496cd1cd2966a4727821ea077e57304d6a9248d2"
+    },
+    "action:act_93faa3825e3f4e6a": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "5c6a49192fd8b0cedaea3a43e6874e9db025453da841397f9a399a93308c8c18"
+    },
+    "action:act_3dca4e14e76a4132": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "70b079efa36e0c70c93c73f1e7b0d265de145c635ce8d48ba270c7348109b807"
+    },
+    "action:act_e8be2db4b8484d5c": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "039ced9733befed0d6bb51d1a99bf4dac475c67ad83a4849af26b854db4c3a61"
+    },
+    "action:act_907747ad2f634a53": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "f475d57577738d50679f84ccae7b195d08c4ef2080c6a90b397f0bf7e46726d9"
+    },
+    "action:act_d6abf201617d444f": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "62752ebb7956ca7258109739c080c589701e79a035679282f7d308dc01c1d3d4"
+    },
+    "action:act_69be8b12bcda441e": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "2be7140e99a4c5e2618f9183ac8bd9217e96f7ce364646e9eeb9d6835a188ec8"
+    }
+  },
+  "rootHash": "e14a4ad1f9bab7296d3ec5ac271dfb651f0b37c022d0b94eabd8a49f48b80903"
+}

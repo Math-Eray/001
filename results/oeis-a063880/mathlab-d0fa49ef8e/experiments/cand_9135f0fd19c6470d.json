@@ -1,0 +1,23 @@
+[
+  {
+    "purpose": "Independently verify every exact rational inequality, divisibility check, and boundary calculation used in Lemmas L6, L7, L8, and L9.",
+    "ok": true,
+    "stdout": "ALL_LEMMA_ARITHMETIC_VERIFIED\n",
+    "isolation": "seatbelt",
+    "codeHash": "85e87c1daa8d9ca9e72cd5a5637b5e7828d7918eacdf015587dc378bf604f6eb"
+  },
+  {
+    "purpose": "Exact counterexample search in the open k = 3 even-core regime 2^a q^b r^e (4 <= a <= 12, small valid (b, e) pairs) and in the k = 4 branch 2^2 3^2 q^b r^e (q in {11, 13, 17, 19}).",
+    "ok": true,
+    "stdout": "hits_k3: []\nhits_100_91: []\n",
+    "isolation": "seatbelt",
+    "codeHash": "568481e41afa9c33e1ce593d933e0930e998d98fb7d0ee80a3b26bed5c18d136"
+  },
+  {
+    "purpose": "Search for composite-base spoof solutions prod_{i=1}^3 f(x_i^{a_i}) = 2 (distinct integers x_i >= 2, a_i >= 2) to test the primality barrier directly.",
+    "ok": true,
+    "stdout": "spoofs_k2: []\nspoofs_k3: []\n",
+    "isolation": "seatbelt",
+    "codeHash": "336133d8962ddd74be2ca4030b4246cb7822d04b2d810931e9af3606b77d3235"
+  }
+]

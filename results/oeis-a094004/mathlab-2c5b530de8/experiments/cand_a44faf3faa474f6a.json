@@ -1,0 +1,9 @@
+[
+  {
+    "purpose": "Self-contained reproducible verification script (repairing iss_00f361d03a9f467c): exhaustively computes internal maxima Omega_tau(n) and attaining witnesses for 1 <= n <= 12, cross-checks Lemma L10's Search(sigma_0, empty) at B = Omega_tau(n) (certifying FALSE) and B = Omega_tau(n) - 1 (certifying TRUE when Omega_tau(n) >= 1), verifies Lemma L7 (tau <= 13 for #_{22}(S_0) <= 1) over all seeds of length 1 <= n <= 12, and verifies the Lemma L9(b)/(c) counterexamples.",
+    "ok": true,
+    "stdout": "n=1: Omega_tau=0, witness=2, Search(B)=False, Search(B-1)=None\nn=2: Omega_tau=2, witness=22, Search(B)=False, Search(B-1)=True\nn=3: Omega_tau=2, witness=322, Search(B)=False, Search(B-1)=True\nn=4: Omega_tau=4, witness=2323, Search(B)=False, Search(B-1)=True\nn=5: Omega_tau=4, witness=22323, Search(B)=False, Search(B-1)=True\nn=6: Omega_tau=8, witness=222322, Search(B)=False, Search(B-1)=True\nn=7: Omega_tau=8, witness=2222322, Search(B)=False, Search(B-1)=True\nn=8: Omega_tau=58, witness=23222323, Search(B)=False, Search(B-1)=True\nn=9: Omega_tau=59, witness=223222323, Search(B)=False, Search(B-1)=True\nn=10: Omega_tau=60, witness=2323222322, Search(B)=False, Search(B-1)=True\nn=11: Omega_tau=112, witness=22323222322, Search(B)=False, Search(B-1)=True\nn=12: Omega_tau=112, witness=322323222322, Search(B)=False, Search(B-1)=True\nALL_CHECKS_PASSED\n",
+    "isolation": "seatbelt",
+    "codeHash": "75d9eab2b8a7c9902fb5993bff0e94a48a22febebeae2dc3ff4fae1d47e7272b"
+  }
+]

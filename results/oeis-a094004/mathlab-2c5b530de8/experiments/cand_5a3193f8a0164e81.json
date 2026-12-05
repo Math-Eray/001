@@ -1,0 +1,16 @@
+[
+  {
+    "purpose": "Verify the referee's residual-seed witness S_0 = 23222323 (n = 8, r_0 = 5, 222 at index 11 = 2 r_0 + 1, tau = 58), the S2/S3 boundary witnesses (22 and 2323), and the D5 lookback counterexample (23 vs 2323).",
+    "ok": true,
+    "stdout": "WITNESSES_VERIFIED {'tau_23222323': 58, 'prefix_c': [2, 2, 2, 3, 2]}\n",
+    "isolation": "seatbelt",
+    "codeHash": "40d66869a41188427c107b5d02e9a6bcae22afa83e3d3af3a4124c8b2d264ede"
+  },
+  {
+    "purpose": "Auditable L11c certificate-tree generator AND independent certificate verifier (checking exact partition sum 2^{n-|V|} == 2^n, C1 traces, C2 explicit period-mismatch indices i_{m,p}, C3/C4 boundary-safe r_0/s_0 checks, all-seed bound B(n), and exact maximum M* = max tau(S_0)) for n = 1..16 as a reproducible baseline before scaling toward n <= 80.",
+    "ok": true,
+    "stdout": "n=1: leaves=2, certified_max_tau=0, witness=2\nn=2: leaves=4, certified_max_tau=2, witness=22\nn=3: leaves=6, certified_max_tau=2, witness=322\nn=4: leaves=12, certified_max_tau=4, witness=2323\nn=5: leaves=17, certified_max_tau=4, witness=22323\nn=6: leaves=35, certified_max_tau=8, witness=222322\nn=7: leaves=45, certified_max_tau=8, witness=2222322\nn=8: leaves=85, certified_max_tau=58, witness=23222323\nn=9: leaves=119, certified_max_tau=59, witness=223222323\nn=10: leaves=197, certified_max_tau=60, witness=2323222322\nn=11: leaves=261, certified_max_tau=112, witness=22323222322\nn=12: leaves=455, certified_max_tau=112, witness=322323222322\n",
+    "isolation": "seatbelt",
+    "codeHash": "9760d83f29aa93c041e3e1f0d300350d044ba33c109fc4c104907d008e3f48f9"
+  }
+]

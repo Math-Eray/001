@@ -1,0 +1,9 @@
+[
+  {
+    "purpose": "Exact iterative verification script: (1) exhaustive enumeration of Omega_tau(n) and attaining witnesses for 1 <= n <= 12 under A3 (confirming L11 for n = 1..4 and verifying the #_{22} = 2 firewall-bypass witness 32232232); (2) full L10 cross-checks via iterative search_iter(n, B, f0=2) for 1 <= n <= 7; (3) regression check for (n=5, B=4, f0=2) (total-order sort key); (4) regression check for (n=1500, B=0, f0=1500) confirming no RecursionError.",
+    "ok": true,
+    "stdout": "EXHAUSTIVE n=1 Omega_tau=0 witness=2\nEXHAUSTIVE n=2 Omega_tau=2 witness=22\nEXHAUSTIVE n=3 Omega_tau=2 witness=322\nEXHAUSTIVE n=4 Omega_tau=4 witness=2323\nEXHAUSTIVE n=5 Omega_tau=4 witness=22323\nEXHAUSTIVE n=6 Omega_tau=8 witness=222322\nEXHAUSTIVE n=7 Omega_tau=8 witness=2222322\nEXHAUSTIVE n=8 Omega_tau=58 witness=23222323\nEXHAUSTIVE n=9 Omega_tau=59 witness=223222323\nEXHAUSTIVE n=10 Omega_tau=60 witness=2323222322\nEXHAUSTIVE n=11 Omega_tau=112 witness=22323222322\nEXHAUSTIVE n=12 Omega_tau=112 witness=322323222322\nL10_CHECK n=1 B=0 ok=True\nL10_CHECK n=2 B=2 ok=True\nL10_CHECK n=3 B=2 ok=True\nL10_CHECK n=4 B=4 ok=True\nL10_CHECK n=5 B=4 ok=True\nL10_CHECK n=6 B=8 ok=True\nL10_CHECK n=7 B=8 ok=True\nALL_CHECKS_PASSED\n",
+    "isolation": "seatbelt",
+    "codeHash": "27388c96e80a01a3bbdf461d9e72103b6e6d9529c54078a41923bcf16c280dd6"
+  }
+]

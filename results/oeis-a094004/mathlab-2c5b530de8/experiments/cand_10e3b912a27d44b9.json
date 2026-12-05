@@ -1,0 +1,9 @@
+[
+  {
+    "purpose": "Reproduce the exact exhaustive table of internal maxima Omega_tau(n) for 1 <= n <= 12 under A3, run total-order-safe Search_{n, B, f_0} cross-checks for 1 <= n <= 8, and verify L8b's k_0 = 7 frontier witness 3223223322322322332232232 and the 222-containing witness 232223232.",
+    "ok": true,
+    "stdout": "n=1: Omega_tau=0, witness=2\nn=2: Omega_tau=2, witness=22\nn=3: Omega_tau=2, witness=322\nn=4: Omega_tau=4, witness=2323\nn=5: Omega_tau=4, witness=22323\nn=6: Omega_tau=8, witness=222322\nn=7: Omega_tau=8, witness=2222322\nn=8: Omega_tau=58, witness=23222323\nn=9: Omega_tau=59, witness=223222323\nn=10: Omega_tau=60, witness=2323222322\nn=11: Omega_tau=112, witness=22323222322\nn=12: Omega_tau=112, witness=322323222322\nSearch cross-check passed for n=1, B=0\nSearch cross-check passed for n=2, B=2\nSearch cross-check passed for n=3, B=2\nSearch cross-check passed for n=4, B=4\nSearch cross-check passed for n=5, B=4\nSearch cross-check passed for n=6, B=8\nSearch cross-check passed for n=7, B=8\nSearch cross-check passed for n=8, B=58\ntau(w1) = 11 tau(w2) = 57\n",
+    "isolation": "seatbelt",
+    "codeHash": "9914b6e89f2c0d9af7c8a5bdd0563da8786347575b7a2e8d3e3eba77507f0e49"
+  }
+]
