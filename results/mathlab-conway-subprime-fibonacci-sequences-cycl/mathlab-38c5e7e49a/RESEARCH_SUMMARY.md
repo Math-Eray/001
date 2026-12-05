@@ -18,12 +18,10 @@ Define s(1)=1, s(m)=m if m is prime, and s(m)=m/lpf(m) if m is composite, where 
 
 ## Open issues
 
-- CRITICAL unproved-lemma @ S7 and proofLatex §5(i), acceptance record and per-seed lookup: The exhaustive coverage claim is unproved. The supplied §5(i) contains a reported acceptance record and refers to executable code in the same section, but that code and the checked certificate are absent. The record cannot establish that every ordered seed reached the listed cycle set.
-- MAJOR unproved-lemma @ S7a, sieve implementation and exact arithmetic: The least-divisor argument justifies a correctly implemented sieve. The stated transition and storage checks remain unverified without the implementation.
-- MINOR missing-hypothesis @ L9, statement and positive-height induction step: The induction requires acceptance of the return slot. Acceptance of the starting slot alone, together with a read of the stored return label, does not justify invoking the induction hypothesis at that slot.
-- MAJOR formal-alignment @ L10, S8a-orientation, S8a and proofLatex §5(ii): The generic Lean formalisation is missing. The equality-orientation observation is correct for its displayed types, while the actual Lean branch and declarations remain unproved.
-- CRITICAL formal-alignment @ L10, S8b and proofLatex §5(ii), concrete bounded application: The required bounded Lean application is unproved. Even if the reported ECMAScript run were independently reproduced, it would leave the concrete Lean acceptance obligation open under the stated formalisation requirement.
-- MINOR definition @ proofLatex §5(i), acceptance record: The record leaves `outside`, `maxReturn`, and `maxSum` undefined.
+- CRITICAL formal-alignment @ S8a and proofLatex §5(ii), covering L12, L13, L9, and L8: The required Lean soundness theorem is unproved.
+- CRITICAL formal-alignment @ S8b and proofLatex §5(ii), at the application of S7-coverage and S7-classification: Lean acceptance of the concrete certificate and the bounded application remain unproved.
+- MINOR hidden-assumption @ Assumptions, third bullet, and proofLatex §5(i), `first(i)` in the slot decoder: The assertion that every intermediate arithmetic quantity is exactly representable is false.
+- MINOR definition @ L13, L9, and L8, first uses of \(R\) and \(U\): The lemmas use \(R\) and \(U\) before explicitly defining them.
 
 ## Next possible directions
 

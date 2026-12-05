@@ -1,7 +1,7 @@
 {
   "format": "mathlab-evidence-ledger/1",
   "researchId": "res_38c5e7e49a1a45b8",
-  "generatedAt": "2026-12-05T02:08:15.211Z",
+  "generatedAt": "2026-12-05T02:41:12.486Z",
   "problem": {
     "title": "Conway subprime Fibonacci sequences: cycle verification and classification for starting pairs below 10000",
     "statement": "Define s(1)=1, s(m)=m if m is prime, and s(m)=m/lpf(m) if m is composite, where lpf(m) is the least prime factor of m. A subprime Fibonacci sequence is x_0, x_1, ... with x_k = s(x_{k-1} + x_{k-2}) for k>=2. Prove, for every starting pair (x_0, x_1) with 0 < x_0, x_1 < 10000, that the sequence eventually enters a cycle (equivalently, some consecutive pair repeats), and classify the cycles attained, their lengths and first-entry times. The full conjecture, that every starting pair eventually cycles, is NOT the target; the target is the finite verification plus a Lean formalisation of the cycle-detection argument for the bounded range.",
@@ -22,7 +22,7 @@
   "budgetUsage": {
     "contextTokensMax": 16153,
     "costUsd": 0,
-    "modelCalls": 42,
+    "modelCalls": 52,
     "toolExecutions": 8
   },
   "claims": [
@@ -204,6 +204,41 @@
             "relation": "supports",
             "level": "NONE",
             "ref": null
+          },
+          {
+            "node": "hn_08d87bead74a4fc9",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_4e4c579b08db4dd4",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_dcc0ef3276214f22",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_70b80f0bc9fa415c",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_a91c8c2adc264331",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
           }
         ]
       },
@@ -222,7 +257,7 @@
       "provider": "codex-cli",
       "model": "gpt-6.2-sol",
       "reportedModel": "gpt-6.2-sol",
-      "calls": 28
+      "calls": 38
     },
     {
       "provider": "muse-email",
@@ -338,6 +373,26 @@
     "node:hn_0186268f9eb44550": {
       "type": "ProofCandidate",
       "hash": "c9ccb80cc00c25d73c4b1a20a65eae8f7c41f50e7d488c689a7ae8161e13fea6"
+    },
+    "node:hn_08d87bead74a4fc9": {
+      "type": "ProofCandidate",
+      "hash": "a0c973fda1de24b246b8c13a28d799fb58201c1af1144fabe590c8cdde30797b"
+    },
+    "node:hn_4e4c579b08db4dd4": {
+      "type": "ProofCandidate",
+      "hash": "9e0177c48852821a175a3dc8cf044949b972d963978f81be67b525ba33ec8c80"
+    },
+    "node:hn_dcc0ef3276214f22": {
+      "type": "ProofCandidate",
+      "hash": "0385b18cb98431ee0eb01d3bafcb4fd6b8886b05022be96fccd84bbc4f6e528c"
+    },
+    "node:hn_70b80f0bc9fa415c": {
+      "type": "ProofCandidate",
+      "hash": "b8f0082d357d888d551d0a02cef206f07c578dd10cb3af34c99e909acea19f40"
+    },
+    "node:hn_a91c8c2adc264331": {
+      "type": "ProofCandidate",
+      "hash": "fc6f11facb02756c21f0b6094552ee1b7adaac0a3e604b9b7c44a0985675ca29"
     },
     "action:act_37ecd52d277f41f0": {
       "type": "action:model:PLANNING",
@@ -542,7 +597,47 @@
     "action:act_20de500e224d4f55": {
       "type": "action:model:ADVERSARIAL_REVIEW",
       "hash": "c80b26692fc81f9276edb3f183638242ec57342b17fc66ce4d91b71f3639d1bd"
+    },
+    "action:act_3a1545337ccc4cb6": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "4376bc3ca29c9c23cb22fa64e17fcf7d9c3d747d7d42fff8502b5baeba70f889"
+    },
+    "action:act_1b26e35bbe1d4030": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "e60c8e62b1d99f3d1d5b0d0dc1eb07fd4c574684a3c5e169521cdae63cf52607"
+    },
+    "action:act_4478994f42ff4ec6": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "63273d6dac61793e42396d81a21c2b7201cf39b98914c0a2690bbb3f36bb870c"
+    },
+    "action:act_f9e065982745498f": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "4ad33e4cd96d7b600cb856c7496cd1cd2966a4727821ea077e57304d6a9248d2"
+    },
+    "action:act_93faa3825e3f4e6a": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "5c6a49192fd8b0cedaea3a43e6874e9db025453da841397f9a399a93308c8c18"
+    },
+    "action:act_3dca4e14e76a4132": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "70b079efa36e0c70c93c73f1e7b0d265de145c635ce8d48ba270c7348109b807"
+    },
+    "action:act_e8be2db4b8484d5c": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "039ced9733befed0d6bb51d1a99bf4dac475c67ad83a4849af26b854db4c3a61"
+    },
+    "action:act_907747ad2f634a53": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "f475d57577738d50679f84ccae7b195d08c4ef2080c6a90b397f0bf7e46726d9"
+    },
+    "action:act_d6abf201617d444f": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "62752ebb7956ca7258109739c080c589701e79a035679282f7d308dc01c1d3d4"
+    },
+    "action:act_69be8b12bcda441e": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "2be7140e99a4c5e2618f9183ac8bd9217e96f7ce364646e9eeb9d6835a188ec8"
     }
   },
-  "rootHash": "5910352380eac9bd44f2351558334ea6ffeca63fd1bbf2fdbeea0fa4faad28d1"
+  "rootHash": "e14a4ad1f9bab7296d3ec5ac271dfb651f0b37c022d0b94eabd8a49f48b80903"
 }
