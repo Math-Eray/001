@@ -1,10 +1,11 @@
 # Novelty report
 
-- **Theorem 1**: IMPLIED_BY_KNOWN_RESULT — Mathematically equivalent to the n=3 case of the Erdos-Szekeres theorem (Erdos and Szekeres, 1935). Setting n=3 in the general statement gives precisely: every sequence of 5 distinct real numbers contains an increasing or decreasing subsequence of length 3. No weakening, strengthening, extra hypothesis, or different conclusion is present. The bound is also sharp in the general theory, and the 5-term case is the smallest nontrivial instance beyond n=2.
+- **Theorem-1-five-term-Erdos-Szekeres**: KNOWN — Mathematically equivalent to the n=3 case of Erdos and Szekeres (1935). No weakening, strengthening or variant: same hypotheses (5 distinct reals) and same conclusion (monotone subsequence of length 3).
+- **Step-2-label-injectivity**: KNOWN — Equivalent to the key lemma of the standard proof of the general Erdos-Szekeres theorem; it is not a separate mathematical claim beyond that proof step.
 
-- limitation: Several provided literature entries contain only a title or a truncated abstract, so textual comparison for those entries is limited.
-- limitation: No full text of the original 1935 Erdos-Szekeres paper was in the provided literature; the audit relies on the general statement as quoted in the provided sources and on established knowledge of that theorem.
-- limitation: The manuscript contains only one main claim, so no other claims were audited.
-- limitation: This audit assesses novelty only; it does not formally verify the proof, and the manuscript itself states it is NOT formally verified (UNFORMALIZED).
+- limitation: Only the literature provided was audited; no independent exhaustive database search was performed in this reply.
+- limitation: Several provided items had title/DOI only and no full text, so textual comparison for those items is limited.
+- limitation: Novelty classification is based on the provided literature and general knowledge, not on a complete survey of textbooks and lecture notes where this standard proof also appears.
+- limitation: This audit assesses novelty only, not correctness or formal verification; the manuscript itself states it is UNFORMALIZED and not formally verified.
 
 A novelty audit can only report what its searches covered; it cannot prove that no one has obtained the result before.
