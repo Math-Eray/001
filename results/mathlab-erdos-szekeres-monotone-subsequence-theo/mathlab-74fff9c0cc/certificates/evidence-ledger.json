@@ -1,7 +1,7 @@
 {
   "format": "mathlab-evidence-ledger/1",
   "researchId": "res_74fff9c0cc104269",
-  "generatedAt": "2026-12-05T06:43:26.300Z",
+  "generatedAt": "2026-12-05T06:44:22.368Z",
   "problem": {
     "title": "Erdos-Szekeres monotone subsequence theorem for 5 terms",
     "statement": "Prove that every sequence of 5 distinct real numbers contains an increasing subsequence of length 3 or a decreasing subsequence of length 3.",
@@ -22,7 +22,7 @@
   "budgetUsage": {
     "contextTokensMax": 9229,
     "costUsd": 0,
-    "modelCalls": 21,
+    "modelCalls": 23,
     "toolExecutions": 1
   },
   "claims": [
@@ -190,18 +190,18 @@
     }
   ],
   "manuscript": {
-    "hash": "a08b1f79795ee85c86059aa5de7981d1fc8abe761adc37cffbe41c0d4f316dc0",
+    "hash": "1bdb37be0307aa4ca0bacc43105e4fab3807f200516504674b3aa84292db9578",
     "claims": [
       {
-        "id": "C1",
+        "id": "lit_9f03f52d8a3f4a38",
         "mapsTo": "main"
       },
       {
-        "id": "S1",
+        "id": "L1",
         "mapsTo": "main"
       },
       {
-        "id": "S2",
+        "id": "L2",
         "mapsTo": "main"
       },
       {
@@ -229,7 +229,7 @@
       "provider": "codex-cli",
       "model": "gpt-6.2-sol",
       "reportedModel": "gpt-6.2-sol",
-      "calls": 10
+      "calls": 12
     },
     {
       "provider": "muse-email",
@@ -419,7 +419,23 @@
     "action:act_a44aa652e43a45ec": {
       "type": "action:model:FINAL_REVIEW",
       "hash": "e15dd8d78a3fc6d3952d45ba48d6b0d2727aad27f00cbea859f7582ae4827721"
+    },
+    "action:act_40aa707ffbac4dca": {
+      "type": "action:model:MANUSCRIPT_GENERATION",
+      "hash": "0c653c0abc5d25a0763963f77334e891480d871daad7b4dd6a146b727b7ffaaf"
+    },
+    "action:act_bb942ab454a04e0f": {
+      "type": "action:tool:CITATION_CHECK",
+      "hash": "29b7470b9c6091edf066e824f7777a55c62177d7367f3b142df508dc25fa8c4e"
+    },
+    "action:act_0a914407873e42b3": {
+      "type": "action:tool:MANUSCRIPT_BUILD",
+      "hash": "169e6fe80d635cbaf72d125d60106b1bfb1ae7ab7de312c93bcccfd5a1c6172a"
+    },
+    "action:act_88c816136ce84570": {
+      "type": "action:model:FINAL_REVIEW",
+      "hash": "b880b59823278d7a390f377dd9ba247166b1a7979c878561a57ed8dcd341dca5"
     }
   },
-  "rootHash": "e1576f908ed26d2b0d4ecf8a02f7434f87f7e58c3a0f39f603de8efec862fdf5"
+  "rootHash": "46f6cd172da0089f5195ff00bd31ebb65f7e182294085e5d8a84e3b5154e46ba"
 }
