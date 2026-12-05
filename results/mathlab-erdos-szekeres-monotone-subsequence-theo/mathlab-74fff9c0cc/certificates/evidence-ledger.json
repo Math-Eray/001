@@ -1,7 +1,7 @@
 {
   "format": "mathlab-evidence-ledger/1",
   "researchId": "res_74fff9c0cc104269",
-  "generatedAt": "2026-12-05T06:31:39.520Z",
+  "generatedAt": "2026-12-05T06:35:19.755Z",
   "problem": {
     "title": "Erdos-Szekeres monotone subsequence theorem for 5 terms",
     "statement": "Prove that every sequence of 5 distinct real numbers contains an increasing subsequence of length 3 or a decreasing subsequence of length 3.",
@@ -20,9 +20,9 @@
     "mode": "exploratory"
   },
   "budgetUsage": {
-    "contextTokensMax": 8692,
+    "contextTokensMax": 9110,
     "costUsd": 0,
-    "modelCalls": 8,
+    "modelCalls": 13,
     "toolExecutions": 1
   },
   "claims": [
@@ -40,6 +40,10 @@
           "label": "EMPIRICALLY_SUPPORTED",
           "meaning": "Computations agree on the tested cases only. Not a proof.",
           "qualifier": "1 successful sandboxed computation(s)"
+        },
+        {
+          "label": "KNOWN_RESULT",
+          "meaning": "The novelty audit matched it to known literature."
         }
       ],
       "statementVersion": 1,
@@ -186,7 +190,7 @@
     }
   ],
   "manuscript": {
-    "hash": "513ce20ae7dde9f22fe5d72914b72146b29a3279dccda1130df885c875afabe5",
+    "hash": "81da244ddacd2fada7380848acb13488271783185374fa31dfe903b39ddcce61",
     "claims": [
       {
         "id": "S1",
@@ -221,13 +225,13 @@
       "provider": "codex-cli",
       "model": "gpt-6.2-sol",
       "reportedModel": "gpt-6.2-sol",
-      "calls": 4
+      "calls": 6
     },
     {
       "provider": "muse-email",
       "model": null,
       "reportedModel": null,
-      "calls": 1
+      "calls": 3
     },
     {
       "provider": "muse-email",
@@ -239,6 +243,12 @@
       "provider": "antigravity-cli",
       "model": "gemini-4-neon-high",
       "reportedModel": "gemini-4-neon-high",
+      "calls": 1
+    },
+    {
+      "provider": "muse-email",
+      "model": null,
+      "reportedModel": "Muse (email reply 2026-12-05T06:33:28.000Z, DKIM/SPF pass)",
       "calls": 1
     }
   ],
@@ -311,7 +321,35 @@
     "action:act_5572f14db292434d": {
       "type": "action:model:FINAL_REVIEW",
       "hash": "e2db944bb91e8328a01b2494350c128d83f44fea82051619525978973168a1f3"
+    },
+    "action:act_6827d17b343d4f23": {
+      "type": "action:tool:NOVELTY_DB",
+      "hash": "d4a2989434edb833e20730305e7ce1d00c6a3c7e83ddec389e6e548e580142bb"
+    },
+    "action:act_8172a278b5c644af": {
+      "type": "action:model:NOVELTY_AUDIT",
+      "hash": "7295b6eb7e5f1dca74206cc86c3770cf50346a36c6bb01890abbae933f316de8"
+    },
+    "action:act_f033c932640d45e3": {
+      "type": "action:model:NOVELTY_AUDIT",
+      "hash": "7a1b88acbbcb374f9a439f7b9ed9147b3b15b8cb1b85ab0a6b479acf61f5f690"
+    },
+    "action:act_3623e19bbc2148a3": {
+      "type": "action:model:MANUSCRIPT_GENERATION",
+      "hash": "29b05853bc337c38789c30ef8190d4f294d917f380a303f3d087460b1f145028"
+    },
+    "action:act_3e6e5b753d9c458c": {
+      "type": "action:tool:CITATION_CHECK",
+      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "action:act_e495d71d64db4b19": {
+      "type": "action:tool:MANUSCRIPT_BUILD",
+      "hash": "883f1885f08de0c076cf8f8e2fe0c3c6c19974fc8410b8fba9dababb5b4fd8d2"
+    },
+    "action:act_a388249a036d41f1": {
+      "type": "action:model:FINAL_REVIEW",
+      "hash": "9edb8c8e4ce2985aea5859c18f1dc6f9257a09ce751ed07b8b402dd3c8e8ade7"
     }
   },
-  "rootHash": "9a905440e7e79b970fe7db26af7287e246c559c8b4dc653ad260d0350a157292"
+  "rootHash": "b47100409af664de4719d1283a4f4e18b784a43ac215e4f335173c40716b0d9f"
 }

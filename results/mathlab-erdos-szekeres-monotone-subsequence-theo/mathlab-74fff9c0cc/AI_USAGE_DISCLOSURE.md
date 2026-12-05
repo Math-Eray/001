@@ -4,11 +4,12 @@ This package was produced by MathLab Studio, which orchestrates third-party AI m
 
 | Slot | Provider | Model (as reported) | Effort | Calls | Tokens |
 |---|---|---|---|---|---|
-| final:claude | codex-cli | gpt-6.2-sol | medium | 1 | 13153 |
+| final:claude | codex-cli | gpt-6.2-sol | medium | 2 | 26617 |
 | literature | muse-email | Muse (email reply 2026-12-05T06:27:45.000Z, DKIM/SPF pass) | — | 1 | 0 |
+| novelty | muse-email | Muse (email reply 2026-12-05T06:33:28.000Z, DKIM/SPF pass) | — | 1 | 0 |
 | planner | codex-cli | gpt-6.2-sol | medium | 1 | 14086 |
 | reviewer:claude | codex-cli | gpt-6.2-sol | medium | 1 | 20279 |
 | solver:gemini | antigravity-cli | gemini-4-neon-high | — | 1 | 44191 |
-| writer | codex-cli | gpt-6.2-sol | medium | 1 | 23555 |
+| writer | codex-cli | gpt-6.2-sol | medium | 2 | 47973 |
 
 Manual handoff results are labelled "(user-reported)" for the model name. The human researcher is responsible for the final content and for any submission decision.
