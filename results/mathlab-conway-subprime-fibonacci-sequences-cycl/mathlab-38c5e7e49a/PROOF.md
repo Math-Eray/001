@@ -4,157 +4,27 @@ Evidence for the main statement: UNVERIFIED — No evidence beyond a model's cla
 
 > Status labels are produced from MathLab's evidence ledger. A reviewed proof is not a machine-checked proof unless marked FORMALLY_VERIFIED.
 
-\paragraph{§5(i) Exhaustive certificate and classification.} The first-return certificate is generated and checked by the code below. This addresses iss\_782f10a1a3a9422c at S7-retained, S7-classification, and §5(i). The slot bijection, factor predicates, first-return checks, rank descent, and minimality are justified above. The acceptance pass returned \(99{,}980{,}001\) covered slots, \(24{,}999{,}412\) transition occurrences sourced outside the box, and \(10{,}248\) rank-zero slots. The maximum first-entry index was 444, attained at \((3723,7377)\). The counts in class order \(0,1,2,3,4,5,7\) were \((46976286,47314027,2238032,3090300,34518,6308,320530)\).
+\textbf{§1. Concrete bounded acceptance (proved).} The reproduced execution accepted a single compact certificate. The ordered audit gave $39{,}193{,}030$ non-coprime seeds, $21{,}886{,}327$ coprime base seeds, $32{,}116{,}210$ outside-base coprime seeds of composite sum, and $6{,}784{,}434$ outside-base prime-sum seeds. The base loop checks every required row. The prime loop enumerates every required ordered split by $\max(1,m-N)\le a\le\min(N,m-1)$ and $b=m-a$, excluding the base. The catalogue, base and prime passes evaluated respectively $250$, $31{,}801{,}373$ and $45{,}288{,}560$ exact transition occurrences. The base and prime passes evaluated respectively $3{,}382{,}169$ and $29{,}448{,}816$ occurrences sourced outside $R_N$. The largest tested sum was $3{,}120{,}275$ and $12$ calls used the trial-division branch. The largest base rank, base return length and prime descent length were $442$, $90$ and $108$. Exhaustiveness follows from the loop bounds, guards and reductions in S7-coverage.
 
-The six nonsingleton cycles are specified by their initial pair and least period. In each row the remaining states are obtained by taking the indicated number of successive states starting at the representative, using the exact transition below. The witness columns give the allowed seed, first-entry index, and entry pair.
-\[
-\begin{array}{c|r|c|r|c}
-\text{representative}&\lambda&\text{seed}&\mu&\text{entry pair}\\
-(13,61)&18&(1,1)&37&(48,13)\\
-(7,31)&136&(1,4)&6&(11,9)\\
-(89,433)&56&(1,36)&25&(119,109)\\
-(17,43)&19&(1,62)&10&(23,27)\\
-(37,199)&11&(1,6946)&41&(37,199)\\
-(127,509)&10&(4,3099)&7&(757,257)
-\end{array}
-\]
-The remaining cycles are precisely \(\{(d,d)\}\) for \(2\le d\le9999\), each with least period 1 and witness \((d,d)\) at index zero. For any allowed seed, \verb|accepted.lookup(a,b)| returns its full cycle in the checked rotation, its entry pair, its least period, and its first-entry index.
+\textbf{§2. Exact per-seed lookup (proved).} A positive base row of rank $r$ gives an exact prefix of length $t>0$ avoiding $U$, followed by an equal-label row of rank $r-t$, certified by additive equality. Strong induction on rank gives exact first entry. Outside the base, composite steps strictly decrease $\Phi$ and accepted prime segments strictly decrease $\Phi$ at their endpoint. The earlier prime-segment states have $\Phi\ge 2(B+1)>2B+1\ge\Phi(u)$ for every $u\in U$. Strong induction on $\Phi$ gives exact classification for all bounded coprime seeds. The non-coprime prefix either enters an allowed fixed diagonal or adds its length to the exact coprime classification. The executable lookup returns the canonical cycle, $\lambda$, $\mu$, $P_\mu$ and $\mu+\lambda$. For $(9999,9998)$ the run returned the period-$19$ cycle, $\mu=50$, $P_\mu=(17,43)$ and first-repeat index $69$.
 
-\begin{verbatim}
-function verify() {
-  const B=9999, N=B*B, M=2048**2, BUSY=65535, FUEL=1024;
-  const spec=[[13,61,18,1,1,37],[7,31,136,1,4,6],
-    [89,433,56,1,36,25],[17,43,19,1,62,10],
-    [37,199,11,1,6946,41],[127,509,10,4,3099,7]];
-  const must=(ok,msg)=>{if(!ok) throw Error(msg);};
-  const f=new Uint16Array(M+1);
-  for(let p=2;p*p<=M;p++) if(f[p]===0)
-    for(let n=p*p;n<=M;n+=p) if(f[n]===0) f[n]=p;
-  for(let n=2;n<=M;n++) {
-    const p=f[n];
-    must(p===0 || (p>=2 && p<n && n%p===0),'divisor');
-  }
-  for(let p=2;p*p<=M;p++) if(f[p]===0)
-    for(let n=p*p;n<=M;n+=p)
-      must(f[n]>0 && f[n]<=p,'least divisor');
+\textbf{§3. Complete catalogue (proved).} There are $10{,}004$ attained cycles up to rotation. For every $2\le d\le9999$, the cycle $[(d,d)]$ has least period $1$, witness $(d,d)$ and witness entry index $0$. Each list below represents the ordered cycle of pairs $(u_i,u_{i+1\bmod\lambda})$ in canonical rotation. The triples give least period, allowed witness and witness first-entry index. Total lookup and checked witnesses give both directions of catalogue exactness.
 
-  function next(a,b) {
-    const n=a+b;
-    must(Number.isInteger(a) && Number.isInteger(b) &&
-      a>0 && b>0 && n<=M,'sum guard');
-    return f[n]===0 ? n : n/f[n];
-  }
-  const inside=(a,b)=>1<=a && a<=B && 1<=b && b<=B;
-  const id=(a,b)=>(a-1)*B+b-1;
-  const first=i=>Math.floor(i/B)+1;
-  const second=i=>i%B+1;
-  const W=new Uint16Array(N);
-  const roots=[];
-  const cycles=[];
-  function root(a,b,c) {
-    must(inside(a,b),'cycle outside box');
-    const i=id(a,b);
-    must(W[i]===0,'overlapping cycle states');
-    W[i]=c+1;
-    roots.push([i,c+1]);
-  }
-  for(let c=0;c<spec.length;c++) {
-    const [u,v,period]=spec[c];
-    let a=u,b=v;
-    const cycle=[];
-    for(let k=0;k<period;k++) {
-      root(a,b,c);
-      cycle.push([a,b]);
-      const t=next(a,b); a=b; b=t;
-    }
-    must(a===u && b===v,'cycle closure');
-    cycles.push(cycle);
-  }
-  for(let d=2;d<=B;d++) {
-    root(d,d,7);
-    must(next(d,d)===d,'fixed point');
-  }
+$(10,(4,3099),7)$ \quad $[127,509,318,827,229,528,757,257,507,382]$.
 
-  let length=0, outside=0;
-  function segment(i) {
-    let a=first(i),b=second(i);
-    for(length=1;length<=FUEL;length++) {
-      if(length>1) outside++;
-      const t=next(a,b); a=b; b=t;
-      if(inside(a,b)) return id(a,b);
-    }
-    throw Error('return fuel');
-  }
-  // Generator
-  const path=[], lengths=[];
-  for(let i=0;i<N;i++) {
-    let j=i;
-    while(W[j]===0) {
-      W[j]=BUSY;
-      path.push(j);
-      j=segment(j);
-      lengths.push(length);
-    }
-    let value=W[j];
-    must(value!==BUSY,'unlisted cycle');
-    while(path.length) {
-      value+=8*lengths.pop();
-      must(value<BUSY,'storage');
-      W[path.pop()]=value;
-    }
-  }
+$(11,(2,615),8)$ \quad $[37,199,118,317,145,231,188,419,607,513,560]$.
 
-  // Acceptance pass. Count only transitions in checked return segments.
-  outside=0;
-  let zeros=0,maxRank=0,maxSeed=0;
-  const counts=Array(8).fill(0);
-  for(const [i,value] of roots) must(W[i]===value,'root label');
-  for(let i=0;i<N;i++) {
-    const value=W[i];
-    must(value>0 && value<BUSY,'label');
-    const c=(value-1)%8,h=Math.floor((value-1)/8);
-    must(c!==6,'class');
-    counts[c]++;
-    if(h>maxRank) {maxRank=h;maxSeed=i;}
-    if(h===0) zeros++;
-    else {
-      const j=segment(i);
-      must(value===W[j]+8*length,'return label');
-    }
-  }
-  must(zeros===roots.length,'extra roots');
+$(18,(1,1),37)$ \quad $[13,61,37,49,43,46,89,45,67,56,41,97,69,83,76,53,43,48]$.
 
-  function lookup(a,b) {
-    must(Number.isInteger(a) && Number.isInteger(b) && inside(a,b),'seed');
-    const v=W[id(a,b)]-1;
-    const mu=Math.floor(v/8),c=v%8;
-    for(let k=0;k<mu;k++) {const t=next(a,b); a=b; b=t;}
-    const entry=[a,b];
-    if(c===7) {
-      must(a===b && 2<=a && a<=B,'fixed entry');
-      return {cycle:[entry],period:1,mu,entry};
-    }
-    const cycle=cycles[c];
-    must(cycle.some(([u,w])=>u===a && w===b),'cycle entry');
-    return {cycle:cycle.map(pair=>pair.slice()),period:cycle.length,mu,entry};
-  }
+$(19,(1,62),10)$ \quad $[17,43,30,73,103,88,191,93,142,47,63,55,59,57,58,23,27,25,26]$.
 
-  const witnesses=spec.map(([u,v,p,a,b,mu])=>{
-    const w=lookup(a,b);
-    must(w.mu===mu && w.period===p &&
-      w.cycle[0][0]===u && w.cycle[0][1]===v,'witness');
-    return {seed:[a,b],mu:w.mu,entry:w.entry};
-  });
-  return {lookup,report:{covered:N, outside, zeros, maxRank,
-    maxSeed:[first(maxSeed),second(maxSeed)], counts,witnesses}};
-}
-const accepted=verify();
-console.log(JSON.stringify(accepted.report));
-\end{verbatim}
+$(56,(1,36),25)$ \quad $[89,433,261,347,304,217,521,369,445,407,426,119,109,114,223,337,280,617,299,458,757,405,581,493,537,515,526,347,291,319,305,312,617,929,773,851,812,1663,825,1244,2069,3313,2691,3002,5693,1739,3716,1091,437,764,1201,655,928,1583,837,1210]$.
 
-\paragraph{§5(ii) Lean obligations.} Issue iss\_1652779b4e454d6b remains open at S8a and S8a-orientation because the transition and rank soundness proofs above have no kernel-checked Lean declarations. Issue iss\_7ce2ae9d15d14400 remains open at S8b and L14 because the concrete acceptance facts have no Lean proofs and the bounded application has no kernel check.
+$(136,(1,4),6)$ \quad $[7,31,19,25,22,47,23,35,29,32,61,31,46,11,19,15,17,16,11,9,10,19,29,24,53,11,32,43,25,34,59,31,45,38,83,11,47,29,38,67,35,51,43,47,45,46,13,59,36,19,11,15,13,14,9,23,16,13,29,21,25,23,24,47,71,59,65,62,127,63,95,79,87,83,85,84,13,97,55,76,131,69,100,13,113,63,88,151,239,195,217,206,141,347,244,197,147,172,29,67,48,23,71,47,59,53,56,109,55,82,137,73,105,89,97,93,95,94,63,157,110,89,199,144,49,193,121,157,139,148,41,63,52,23,25,24]$.
+
+\textbf{§4. Lean soundness and concrete application (unproved).} The remaining obligations are kernel-checked proofs of transition agreement and checker soundness, then concrete acceptance and ordered-domain exhaustion for the shared certificate and their application in \texttt{mathlab\_main}.
 
 ## Known limitations
 
-- The finite verification and exact classification component was completed with the included ECMAScript checker and the proved soundness argument. The full frozen statement, which also requires Lean formalisation and concrete kernel acceptance, remains partial.
-- For iss_782f10a1a3a9422c the supplied code is a checked replacement for the unavailable retained implementation. It uses the same first-return rank argument and adds one to the stored rank word so that zero can mark an unfilled slot.
+- The different statement consisting of bounded eventual repetition and exact classification without the Lean requirement is proved by the exhaustive executable check and the mathematical soundness argument. The frozen statement remains partial because Lean soundness and concrete Lean acceptance have no kernel-checked proof here.
+- The certificate is delivered by deterministic regeneration with implicit segment expansion. The JavaScript body ran in V8. The Python and Node wrapper was not executed in this environment.

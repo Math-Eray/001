@@ -1,8 +1,8 @@
 {
   "natural": "Define s(1)=1, s(m)=m if m is prime, and s(m)=m/lpf(m) if m is composite, where lpf(m) is the least prime factor of m. A subprime Fibonacci sequence is x_0, x_1, ... with x_k = s(x_{k-1} + x_{k-2}) for k>=2. Prove, for every starting pair (x_0, x_1) with 0 < x_0, x_1 < 10000, that the sequence eventually enters a cycle (equivalently, some consecutive pair repeats), and classify the cycles attained, their lengths and first-entry times. The full conjecture, that every starting pair eventually cycles, is NOT the target; the target is the finite verification plus a Lean formalisation of the cycle-detection argument for the bounded range.",
   "statementHash": "8037bd954bf09bf3196f2baf3c6ad567f3dbe1e8ac6eb9bad6d6de4131badd93",
-  "lean": "theorem mathlab_main :\n  let Seed",
-  "leanStatementHash": "568c5868c4296464587b335b0915b7714ab20a0ac7f8e1948371c3acbc3baf02",
+  "lean": "theorem mathlab_main :\n  let subprime : ℕ → ℕ",
+  "leanStatementHash": "035fd624aa492f054c444082d15f58d6e8fc6d0da5b2e8b058f3c5c82702c0ef",
   "aligned": false,
   "branches": [
     {

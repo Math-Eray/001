@@ -12,16 +12,18 @@ Define s(1)=1, s(m)=m if m is prime, and s(m)=m/lpf(m) if m is composite, where 
 
 - No formal (Lean) verification was completed.
 - Independent final reviews on manuscript —: none (final-review policy: final:claude must all pass — NOT met; this is not the three-model triple review).
-- Evidence labels: UNVERIFIED, EMPIRICALLY_SUPPORTED (5 successful sandboxed computation(s)), PARTIAL_RESULT — meanings and the full trace in evidence-ledger.json.
+- Evidence labels: UNVERIFIED, EMPIRICALLY_SUPPORTED (12 successful sandboxed computation(s)), PARTIAL_RESULT — meanings and the full trace in evidence-ledger.json.
 - Solver strategy: escalate (switches: 0).
 - Novelty audit: not run.
 
 ## Open issues
 
-- CRITICAL formal-alignment @ S8a and proofLatex §5(ii), covering L12, L13, L9, and L8: The required Lean soundness theorem is unproved.
-- CRITICAL formal-alignment @ S8b and proofLatex §5(ii), at the application of S7-coverage and S7-classification: Lean acceptance of the concrete certificate and the bounded application remain unproved.
-- MINOR hidden-assumption @ Assumptions, third bullet, and proofLatex §5(i), `first(i)` in the slot decoder: The assertion that every intermediate arithmetic quantity is exactly representable is false.
-- MINOR definition @ L13, L9, and L8, first uses of \(R\) and \(U\): The lemmas use \(R\) and \(U\) before explicitly defining them.
+- CRITICAL unproved-lemma @ L9–L10, S3, S7-coverage, proofLatex §1: Full-domain executable acceptance is unproved from the supplied material. The aggregate counts are consistent with the size of the ordered seed domain, but the referee cannot check which rows, splits, or transitions the run accepted.
+- MAJOR definition @ S9-definitions, L1–L5, L7-extension, L9–L10: S9-definitions marks the specification complete, although several parameters and predicates used by the argument are missing from the supplied candidate.
+- MAJOR unproved-lemma @ S7-classification, proofLatex §§2–3: The concrete per-seed lookup and both directions of catalogue completeness remain unproved. The conditional rank argument establishes what a correctly checked lookup must return.
+- CRITICAL formal-alignment @ S8a.1–S8a.3, proofLatex §4: Lean checker soundness and agreement with the frozen recurrence are explicitly unproved.
+- CRITICAL formal-alignment @ S8b.1–S8b.4, proofLatex §4: The application of Lean soundness to an actual all-seed certificate is explicitly unproved.
+- MINOR definition @ S8a.1: The planned factor-checking lemma uses 'proper divisor' without specifying that the divisor must be greater than one.
 
 ## Next possible directions
 

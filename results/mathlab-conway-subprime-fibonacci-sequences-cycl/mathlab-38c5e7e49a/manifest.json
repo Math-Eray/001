@@ -1,20 +1,26 @@
 {
   "researchId": "res_38c5e7e49a1a45b8",
   "milestone": "research-summary",
-  "generatedAt": "2026-12-05T02:41:12.499Z",
+  "generatedAt": "2026-12-05T04:55:08.524Z",
   "files": {
-    "results/mathlab-conway-subprime-fibonacci-sequences-cycl/mathlab-38c5e7e49a/AI_USAGE_DISCLOSURE.md": "b86b4a2c54c4b6c70c41199079634808f9bdc92eb1619f455f1c62bbc84fd852",
+    "results/mathlab-conway-subprime-fibonacci-sequences-cycl/mathlab-38c5e7e49a/AI_USAGE_DISCLOSURE.md": "abbba9f8fed6efa85670286e0b1815839613e3f8b8235893cae3d672bed13d16",
     "results/mathlab-conway-subprime-fibonacci-sequences-cycl/mathlab-38c5e7e49a/LIMITATIONS.md": "d9193c88dc6e20d3f905cc77fa125826362af5cb78b7e2fd5babd2a2ec20b543",
     "results/mathlab-conway-subprime-fibonacci-sequences-cycl/mathlab-38c5e7e49a/NOVELTY_REPORT.md": "76d401cfa4bb6d3aa9b1f3daacc1ad2c589b5fe011e875237cea2560fecb9459",
-    "results/mathlab-conway-subprime-fibonacci-sequences-cycl/mathlab-38c5e7e49a/PROOF.md": "8338b2946a4d8884cbcf01a75820b8393e8278adee7c3002c46a21643a103b4c",
+    "results/mathlab-conway-subprime-fibonacci-sequences-cycl/mathlab-38c5e7e49a/PROOF.md": "bc5e1fd43460ed986d0091849b7e9a84472014bf390622ffab540bece8546528",
     "results/mathlab-conway-subprime-fibonacci-sequences-cycl/mathlab-38c5e7e49a/README.md": "a05d59e4c913e7c12ee47ca6adae3836679aff38c5308069b6e5d008b8b0d5cc",
-    "results/mathlab-conway-subprime-fibonacci-sequences-cycl/mathlab-38c5e7e49a/RESEARCH_SUMMARY.md": "7216f46510a15ef3fae3eebe1964b61314a7985e6a3ec79f3c149beb968cc3e4",
-    "results/mathlab-conway-subprime-fibonacci-sequences-cycl/mathlab-38c5e7e49a/certificates/evidence-ledger.json": "07d50b47407a4327d9844d64d870fbfe131715049d79aa08da8ef11ce5903fa8",
+    "results/mathlab-conway-subprime-fibonacci-sequences-cycl/mathlab-38c5e7e49a/RESEARCH_SUMMARY.md": "67ac472de12d0fab7fae696df3bf0c70349a311ae8bb249e60e4c2677eff5c8e",
+    "results/mathlab-conway-subprime-fibonacci-sequences-cycl/mathlab-38c5e7e49a/certificates/evidence-ledger.json": "a866a8aeb8393adcf0e4cceba127d3027caad2e98a16ce421e70f3921dd9de04",
     "results/mathlab-conway-subprime-fibonacci-sequences-cycl/mathlab-38c5e7e49a/certificates/formal-verification.json": "3f2386ffb4832f9e307543997547344b26419a5a40ef8006d8f70504a66b33f6",
-    "results/mathlab-conway-subprime-fibonacci-sequences-cycl/mathlab-38c5e7e49a/certificates/theorem-statements.json": "314d6889514293cb5a99bd7a95bb651296cb4e08629821ecaedcc8b63ada76c2",
+    "results/mathlab-conway-subprime-fibonacci-sequences-cycl/mathlab-38c5e7e49a/certificates/theorem-statements.json": "11dd7cf4c58af1c9007da4c786cec4d0c0ed207c94585a446802750228db0b0b",
+    "results/mathlab-conway-subprime-fibonacci-sequences-cycl/mathlab-38c5e7e49a/experiments/cand_165c047cc24e4a6c.json": "9f1c4ee957144519cdec67346386590c581e26cacb3c4fe42f74c0fcf2849fc6",
     "results/mathlab-conway-subprime-fibonacci-sequences-cycl/mathlab-38c5e7e49a/experiments/cand_63cb0546a1c541c2.json": "8a2aab25667b3f7bad4d10d4c616fa93952e6ad76a27d198cfde330437aec4b7",
+    "results/mathlab-conway-subprime-fibonacci-sequences-cycl/mathlab-38c5e7e49a/experiments/cand_77d599bf0e1d4898.json": "6fff014a794fd4199ea5d191efe3fc812c715c024251ba73351c258194c1d733",
+    "results/mathlab-conway-subprime-fibonacci-sequences-cycl/mathlab-38c5e7e49a/experiments/cand_8117f6636dbe4146.json": "b9099ece97c45f08f188f43f02f76d06775511f8c6bc31f61bb93c1867a44097",
+    "results/mathlab-conway-subprime-fibonacci-sequences-cycl/mathlab-38c5e7e49a/experiments/cand_903515d2e675409a.json": "7a3c97c5d944f6d85bacfa880130de96793d62ffb89efdf863c7ab104d860e20",
     "results/mathlab-conway-subprime-fibonacci-sequences-cycl/mathlab-38c5e7e49a/experiments/cand_a385293a7abd42fd.json": "fee395da49e85b8ac9ca9ae1ac6dc0e844cde24164c662b3e44ec13b21bcf6ec",
+    "results/mathlab-conway-subprime-fibonacci-sequences-cycl/mathlab-38c5e7e49a/experiments/cand_ae66f011c8d54d69.json": "77e0b3b77db37b7acf11b504e4999a655cea81d39f2b344df5aa6d272e4bd560",
     "results/mathlab-conway-subprime-fibonacci-sequences-cycl/mathlab-38c5e7e49a/experiments/cand_c9bc898472c144b3.json": "bf2d229087f08b65418b03432022d68de075d1bd10696eeee564a8602a3c0a61",
+    "results/mathlab-conway-subprime-fibonacci-sequences-cycl/mathlab-38c5e7e49a/experiments/cand_df4fd8cd3df2419a.json": "b74bebfae2452a1c88fd764ddf6f8f3236a9b892eb2daf9e218870e7166a0d46",
     "results/mathlab-conway-subprime-fibonacci-sequences-cycl/mathlab-38c5e7e49a/experiments/cand_eb3abcc59a8d496a.json": "c9921593836b898cdccf601434a99162bf69bbb8d6de4670fd2a9f2497b454c5"
   }
 }

@@ -1,7 +1,7 @@
 {
   "format": "mathlab-evidence-ledger/1",
   "researchId": "res_38c5e7e49a1a45b8",
-  "generatedAt": "2026-12-05T02:41:12.486Z",
+  "generatedAt": "2026-12-05T04:55:08.508Z",
   "problem": {
     "title": "Conway subprime Fibonacci sequences: cycle verification and classification for starting pairs below 10000",
     "statement": "Define s(1)=1, s(m)=m if m is prime, and s(m)=m/lpf(m) if m is composite, where lpf(m) is the least prime factor of m. A subprime Fibonacci sequence is x_0, x_1, ... with x_k = s(x_{k-1} + x_{k-2}) for k>=2. Prove, for every starting pair (x_0, x_1) with 0 < x_0, x_1 < 10000, that the sequence eventually enters a cycle (equivalently, some consecutive pair repeats), and classify the cycles attained, their lengths and first-entry times. The full conjecture, that every starting pair eventually cycles, is NOT the target; the target is the finite verification plus a Lean formalisation of the cycle-detection argument for the bounded range.",
@@ -20,10 +20,10 @@
     "mode": "exploratory"
   },
   "budgetUsage": {
-    "contextTokensMax": 16153,
+    "contextTokensMax": 17903,
     "costUsd": 0,
-    "modelCalls": 52,
-    "toolExecutions": 8
+    "modelCalls": 69,
+    "toolExecutions": 16
   },
   "claims": [
     {
@@ -39,7 +39,7 @@
         {
           "label": "EMPIRICALLY_SUPPORTED",
           "meaning": "Computations agree on the tested cases only. Not a proof.",
-          "qualifier": "5 successful sandboxed computation(s)"
+          "qualifier": "12 successful sandboxed computation(s)"
         },
         {
           "label": "PARTIAL_RESULT",
@@ -64,6 +64,23 @@
               "hn_cd7e65eb9d624c62",
               "hn_7739c3ec2a9a40e8",
               "hn_4e73971abadb49de"
+            ],
+            "candidate": null,
+            "failure": null
+          },
+          {
+            "route": "hr_e689a170abaf4a4e",
+            "status": "OPEN",
+            "stepLevel": "NONE",
+            "stepRef": null,
+            "premises": [
+              "hn_27623b885f654757",
+              "hn_66e8f877f84c4b46",
+              "hn_1ba9b68f1e3f461e",
+              "hn_9edbae4087264bf5",
+              "hn_a1af1b3255a44551",
+              "hn_477d60cad4474024",
+              "hn_20cf8b0d114a47bb"
             ],
             "candidate": null,
             "failure": null
@@ -239,6 +256,48 @@
             "relation": "supports",
             "level": "NONE",
             "ref": null
+          },
+          {
+            "node": "hn_43180c47c4ef4f89",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_b4c7712d73ee4d4c",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_f049615b36ff4a46",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_5bdde4d9096f4658",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_539183625e744304",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_2b4f36651ce141d4",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
           }
         ]
       },
@@ -257,13 +316,13 @@
       "provider": "codex-cli",
       "model": "gpt-6.2-sol",
       "reportedModel": "gpt-6.2-sol",
-      "calls": 38
+      "calls": 52
     },
     {
       "provider": "muse-email",
       "model": null,
       "reportedModel": null,
-      "calls": 1
+      "calls": 2
     },
     {
       "provider": "muse-email",
@@ -275,13 +334,19 @@
       "provider": "antigravity-cli",
       "model": "gemini-4-neon-high",
       "reportedModel": "gemini-4-neon-high",
-      "calls": 1
+      "calls": 2
     },
     {
       "provider": "antigravity-cli",
       "model": "gemini-4-neon-medium",
       "reportedModel": "gemini-4-neon-medium",
       "calls": 10
+    },
+    {
+      "provider": "muse-email",
+      "model": null,
+      "reportedModel": "Muse (email reply 2026-12-05T04:02:00.000Z, DKIM/SPF pass)",
+      "calls": 1
     }
   ],
   "toolchain": [
@@ -393,6 +458,30 @@
     "node:hn_a91c8c2adc264331": {
       "type": "ProofCandidate",
       "hash": "fc6f11facb02756c21f0b6094552ee1b7adaac0a3e604b9b7c44a0985675ca29"
+    },
+    "node:hn_43180c47c4ef4f89": {
+      "type": "ProofCandidate",
+      "hash": "ea5177fb7a6737647a39755648149e471f44e507380bf710bd1ce2593bbf474e"
+    },
+    "node:hn_b4c7712d73ee4d4c": {
+      "type": "ProofCandidate",
+      "hash": "fd2fbf271ba7c27d4ee95f25ed9761805a28b3c05655de1f15b30aeb2a210ae9"
+    },
+    "node:hn_f049615b36ff4a46": {
+      "type": "ProofCandidate",
+      "hash": "263436f4ac0e4ef4cecb0c8245b23f45eac3582a60b6f247b2fd1d32c12c7189"
+    },
+    "node:hn_5bdde4d9096f4658": {
+      "type": "ProofCandidate",
+      "hash": "44a6cc6b0ff3cfeca404a39c2e55a49069140b5a064636f172fe901312b683ca"
+    },
+    "node:hn_539183625e744304": {
+      "type": "ProofCandidate",
+      "hash": "e0fee219d511f1be0717eb4ad27877afbdf913fe08722c153a9eb91350fb8023"
+    },
+    "node:hn_2b4f36651ce141d4": {
+      "type": "ProofCandidate",
+      "hash": "a9840fb613c0e0a353a2d869d595a50ece88fb77bf9b6dc9b8cdf627a277f2f8"
     },
     "action:act_37ecd52d277f41f0": {
       "type": "action:model:PLANNING",
@@ -637,7 +726,111 @@
     "action:act_69be8b12bcda441e": {
       "type": "action:model:ADVERSARIAL_REVIEW",
       "hash": "2be7140e99a4c5e2618f9183ac8bd9217e96f7ce364646e9eeb9d6835a188ec8"
+    },
+    "action:act_77278f18031d44b7": {
+      "type": "action:model:PLANNING",
+      "hash": "26650c000cae3541491f4b5962fc028ff42c5c5dbc497c6b1f0abd02c8235753"
+    },
+    "action:act_44283d86f1fb4c71": {
+      "type": "action:tool:LITERATURE_DB",
+      "hash": "7bc108ea8ab3b7ec56abf188cc72582bc3e9e663df8e17802ef42ad6c6bc390e"
+    },
+    "action:act_252b920fecf84b7c": {
+      "type": "action:model:LITERATURE_MUSE",
+      "hash": "afa24764c09056cf9184b5301c9fe598ea65e4e06aecadb94f464e0d9bd02459"
+    },
+    "action:act_072ce91ff3da435e": {
+      "type": "action:model:LITERATURE_MUSE",
+      "hash": "d3ea204b18dc8c2a99e4c6c97e5fd116df40ea4a1cade445453fcc1ffbe08412"
+    },
+    "action:act_2b41779e6dae491c": {
+      "type": "action:model:FORMALIZE_STATEMENT",
+      "hash": "3e405cd0abdf6337bce3b3a2edf555405bbdd6b8c96c9acfe2abac087348dd0a"
+    },
+    "action:act_b14125fe190c4478": {
+      "type": "action:model:STATEMENT_ALIGNMENT",
+      "hash": "c83303d8190e37681f7b6899f797bdf373f139092220e5c047dd716aab931dc3"
+    },
+    "action:act_64a7e57766fb4e73": {
+      "type": "action:model:PARALLEL_PROVING",
+      "hash": "7c86c1ae8c46dd5f0b2a7978cd0d74618587c555c336d7baa4c84b758a076cd8"
+    },
+    "action:act_7624f3c45f1c4b72": {
+      "type": "action:tool:SYMPY",
+      "hash": "69132f8e4b238302c871054fdc84ebe9a6ceeb3ddc33245d8b204a53d17ae985"
+    },
+    "action:act_80637d6aa0074599": {
+      "type": "action:tool:SYMPY",
+      "hash": "23c2d2d161fd81d5924fd20fa388e5c153067843e6b9ce787fb5c65a2744a50b"
+    },
+    "action:act_676131867ff84034": {
+      "type": "action:tool:SYMPY",
+      "hash": "4a9a686bdf349d2d67847ec128397cc1e5e9c9fd95aa55241b9593d53d689dcf"
+    },
+    "action:act_0748bc7e703d42a0": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "0e5df9b13f1fd2f7fb1bef31570d3f5b1ed3cd8bcc02f875d5ed5a4bd77b66e0"
+    },
+    "action:act_d4a0f9525bff4f35": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "83c537ecf23b550d4da6e580328df229dbe2f816ad19899c94aa55a3751bc1a0"
+    },
+    "action:act_45cc88a39a3c458a": {
+      "type": "action:tool:SYMPY",
+      "hash": "828663dffebf121cf8a7ba4216339b05affe5eb36849633c501c05d178bed59f"
+    },
+    "action:act_03d3c8a1091d4394": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "08f05f1c19bc0eccaba36f07c5c4f6c236daa5913cd9df391d96afe3f8844c42"
+    },
+    "action:act_99719059b647405c": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "9fdbf09e3c935708698049108cd406dad4e2bf53870222bb97042513b0cff298"
+    },
+    "action:act_782637f7ed764444": {
+      "type": "action:tool:SYMPY",
+      "hash": "a6fd9b308cbd201d211c1cb31bc630528fbc1aff8fb20cc934c0e0486f8cce43"
+    },
+    "action:act_229b0a9802f04f0d": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "c9f1ac155bfb966cab909fe112d03a0c2abd9201bd339332a87887e3b3bfa5d9"
+    },
+    "action:act_967d6e2ea3e84f62": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "eb01179230aa43f4fb96de288e20a33f2b34c91968c3e07e54483e9ad45f69c2"
+    },
+    "action:act_bcc6777feb7044c6": {
+      "type": "action:tool:SYMPY",
+      "hash": "a6fd9b308cbd201d211c1cb31bc630528fbc1aff8fb20cc934c0e0486f8cce43"
+    },
+    "action:act_9d61af7e0ca04be9": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "8bf1c47476ada528a26663a09bcaf4dba452e89035ca7d9215ababc21956c8cb"
+    },
+    "action:act_00dcadea178e452e": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "0c3170be758b3f477fc0ca9f7700f25e137335df01cfff27956f63c393f64e30"
+    },
+    "action:act_43300d3a978840eb": {
+      "type": "action:tool:SYMPY",
+      "hash": "0e944cd22630df01a6090a050130bec4310e7342d689c3540f7e30f140696f63"
+    },
+    "action:act_17b510c74797464f": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "f96cbd645dc3ef8d55514738bc532fc6615babb4a75dd099bac855c62c825383"
+    },
+    "action:act_baeb1b60ec794323": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "2613a38fc0438583530ead26b26116b3f94aa62d0dd9c0e1c6c15e72544c890f"
+    },
+    "action:act_e2f49262d4334fbd": {
+      "type": "action:tool:SYMPY",
+      "hash": "0e944cd22630df01a6090a050130bec4310e7342d689c3540f7e30f140696f63"
+    },
+    "action:act_675de0f77a164681": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "417c06c72a6bf2f37b73e0a084533f6c8443fd167a785e208867966f9aac95ac"
     }
   },
-  "rootHash": "e14a4ad1f9bab7296d3ec5ac271dfb651f0b37c022d0b94eabd8a49f48b80903"
+  "rootHash": "bb6ef7862c51d192339fd8bf36c05b692d9d059f96424d1eaf023a84189197dd"
 }
