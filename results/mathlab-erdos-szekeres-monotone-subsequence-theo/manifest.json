@@ -1,0 +1,333 @@
+{
+  "researchId": "res_74fff9c0cc104269",
+  "packageType": "FULL",
+  "createdAt": "2026-12-05T18:03:04.075Z",
+  "state": "COMPLETED",
+  "reason": "GitHub sync (research-summary)",
+  "mainResultStatus": "REVIEWED_UNFORMALIZED",
+  "isMockRun": false,
+  "evidence": {
+    "labels": [
+      "AI_REVIEWED",
+      "EMPIRICALLY_SUPPORTED (1 successful sandboxed computation(s))",
+      "HUMAN_REVIEWED",
+      "KNOWN_RESULT"
+    ],
+    "lemmaClaims": 4,
+    "ledgerRootHash": "1b8d0957df7b19e619f07dc4844c94de73d7156973ba12550bd0e8e7f9744493",
+    "note": "Hashes prove the records were not changed, not that their content is correct."
+  },
+  "ablations": {
+    "literature": true,
+    "adversarialReview": true
+  },
+  "evaluationRun": false,
+  "artifactHashes": {
+    "ai-usage-disclosure.md": "8702b86eb3f5ce37f59954c7217489fe05fa677726d7c862bd6d04fc07817e5a",
+    "claude-review.json": "e56e17bebdcd5a123b0c089e404704283e018985d7c5188d2069817a6ddd40ec",
+    "evidence-ledger.json": "50269058c5e7b53d85e4a7afa458c331d986530c6bc0da54e9229ee72bb67b0b",
+    "experiments/cand_c518ec56ed9545fc.json": "7b80d1837870394b5641b98a9081fa56cd65220f51dffa0a8cb3fed974e3e6a2",
+    "failed-approaches.json": "dac43cfe83906bf1bbc23eb281c7d2b84fde42965d80e3c7ea0f44e117aaa099",
+    "final-review-final-claude.json": "e56e17bebdcd5a123b0c089e404704283e018985d7c5188d2069817a6ddd40ec",
+    "formal-verification.json": "3f2386ffb4832f9e307543997547344b26419a5a40ef8006d8f70504a66b33f6",
+    "gemini-review.json": "ee07729c2062520dc756a9ac6db73e4e53b0f0e5c4fae31412a5c9ff4ccd52ac",
+    "gpt-review.json": "cbcbf77a905ad9ad3b0b68b9d7b484218d10b2ea9a43d9336bbaf530f6144e6f",
+    "limitations.md": "7764de4d4ba4643c34500c74ceaa9ad282cfc80e07c18df5777dec6befe1871a",
+    "literature-report.json": "abdbb7b1488a91a1c24a6c7a109521e93e8c7ed756fea7b0f40627603bc2c202",
+    "novelty-report.json": "29ded1c89b5f1b861aa27558417fbebaf61c8d51299e081e5231bc55560ef854",
+    "original-problem.json": "dbebaec6009c094f886658e8211c8f9ac14b7a6e8eb3c10dc981a647b6fffdc9",
+    "paper.pdf": "3bc3bc9a0257c4657def66f1a170e2dbb4cdf44f7496a4f67e702d90e94b9c9d",
+    "paper.tex": "9d8474eb3a5e5e40eb0ef72fac95d799c8954fb189485cc24c1c97f87b6ab4b6",
+    "references.bib": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reproduce.sh": "9d87ec351ebe53bb8f53e573171be6086ad09283aca90e9746e73b825a9b3d12",
+    "research-summary.md": "d284428361ebb54f91f07f5172682f9139dee6a1bb7c6b328dd8715855294fa1",
+    "theorem-statements.json": "2160c1f3e3cc430079c0d897e5aeab48d563b77b645ab837492b2f546ccd3363"
+  },
+  "manuscriptHash": "9d8474eb3a5e5e40eb0ef72fac95d799c8954fb189485cc24c1c97f87b6ab4b6",
+  "modelVersions": [
+    {
+      "slot": "final:claude",
+      "provider": "codex-cli",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "calls": 11,
+      "tokens": 151719
+    },
+    {
+      "slot": "literature",
+      "provider": "muse-email",
+      "model": "Muse (email reply 2026-12-05T06:27:45.000Z, DKIM/SPF pass)",
+      "effort": null,
+      "calls": 1,
+      "tokens": 0
+    },
+    {
+      "slot": "novelty",
+      "provider": "muse-email",
+      "model": "Muse (email reply 2026-12-05T06:33:28.000Z, DKIM/SPF pass)",
+      "effort": null,
+      "calls": 1,
+      "tokens": 0
+    },
+    {
+      "slot": "novelty",
+      "provider": "muse-email",
+      "model": "Muse (email reply 2026-12-05T06:37:21.000Z, DKIM/SPF pass)",
+      "effort": null,
+      "calls": 1,
+      "tokens": 0
+    },
+    {
+      "slot": "novelty",
+      "provider": "muse-email",
+      "model": "Muse (email reply 2026-12-05T06:41:00.000Z, DKIM/SPF pass)",
+      "effort": null,
+      "calls": 1,
+      "tokens": 0
+    },
+    {
+      "slot": "novelty",
+      "provider": "muse-email",
+      "model": "Muse (email reply 2026-12-05T06:46:36.000Z, DKIM/SPF pass)",
+      "effort": null,
+      "calls": 1,
+      "tokens": 0
+    },
+    {
+      "slot": "novelty",
+      "provider": "muse-email",
+      "model": "Muse (email reply 2026-12-05T06:50:31.000Z, DKIM/SPF pass)",
+      "effort": null,
+      "calls": 1,
+      "tokens": 0
+    },
+    {
+      "slot": "novelty",
+      "provider": "muse-email",
+      "model": "Muse (email reply 2026-12-05T06:52:34.000Z, DKIM/SPF pass)",
+      "effort": null,
+      "calls": 1,
+      "tokens": 0
+    },
+    {
+      "slot": "novelty",
+      "provider": "muse-email",
+      "model": "Muse (email reply 2026-12-05T09:55:27.000Z, DKIM/SPF pass)",
+      "effort": null,
+      "calls": 1,
+      "tokens": 0
+    },
+    {
+      "slot": "novelty",
+      "provider": "muse-email",
+      "model": "Muse (email reply 2026-12-05T17:55:36.000Z, DKIM/SPF pass)",
+      "effort": null,
+      "calls": 1,
+      "tokens": 0
+    },
+    {
+      "slot": "novelty",
+      "provider": "muse-email",
+      "model": "Muse (email reply 2026-12-05T18:01:53.000Z, DKIM/SPF pass)",
+      "effort": null,
+      "calls": 1,
+      "tokens": 0
+    },
+    {
+      "slot": "planner",
+      "provider": "codex-cli",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "calls": 1,
+      "tokens": 14086
+    },
+    {
+      "slot": "reviewer:claude",
+      "provider": "codex-cli",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "calls": 1,
+      "tokens": 20279
+    },
+    {
+      "slot": "solver:gemini",
+      "provider": "antigravity-cli",
+      "model": "gemini-4-neon-high",
+      "effort": null,
+      "calls": 1,
+      "tokens": 44191
+    },
+    {
+      "slot": "writer",
+      "provider": "codex-cli",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "calls": 11,
+      "tokens": 267523
+    }
+  ],
+  "researchConfiguration": {
+    "mode": "exploratory",
+    "runMode": "subscription",
+    "slots": [
+      {
+        "slot": "planner",
+        "role": "planner",
+        "provider": "codex-cli",
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "billing": "subscription"
+      },
+      {
+        "slot": "solver:gemini",
+        "role": "solver",
+        "provider": "antigravity-cli",
+        "model": "gemini-4-neon-high",
+        "billing": "subscription"
+      },
+      {
+        "slot": "reviewer:claude",
+        "role": "reviewer",
+        "provider": "codex-cli",
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "billing": "subscription"
+      },
+      {
+        "slot": "repairer:gemini",
+        "role": "repairer",
+        "provider": "antigravity-cli",
+        "model": "gemini-4-neon-medium",
+        "billing": "subscription"
+      },
+      {
+        "slot": "formalizer",
+        "role": "formalizer",
+        "provider": "codex-cli",
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "billing": "subscription"
+      },
+      {
+        "slot": "writer",
+        "role": "writer",
+        "provider": "codex-cli",
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "billing": "subscription"
+      },
+      {
+        "slot": "final:gpt",
+        "role": "final-reviewer",
+        "provider": "codex-cli",
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "billing": "subscription"
+      },
+      {
+        "slot": "final:gemini",
+        "role": "final-reviewer",
+        "provider": "antigravity-cli",
+        "model": "gemini-4-neon-medium",
+        "billing": "subscription"
+      },
+      {
+        "slot": "final:claude",
+        "role": "final-reviewer",
+        "provider": "codex-cli",
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "billing": "subscription"
+      },
+      {
+        "slot": "literature",
+        "role": "literature",
+        "provider": "muse-email",
+        "billing": "manual"
+      },
+      {
+        "slot": "novelty",
+        "role": "novelty",
+        "provider": "muse-email",
+        "billing": "manual"
+      }
+    ],
+    "budget": {
+      "maxRounds": 20,
+      "maxModelCalls": 200,
+      "maxRuntimeMinutes": 1440,
+      "maxApiCostUsd": 0,
+      "maxParallelSolvers": 2,
+      "maxParallelReviewers": 3,
+      "maxContextTokens": 60000,
+      "maxToolExecutions": 500,
+      "maxRepairAttempts": 8,
+      "stagnationThreshold": 5,
+      "escalateAfterRepairs": 3,
+      "maxBranches": 4,
+      "maxActionsPerBranch": 12,
+      "maxLemmaAttempts": 3,
+      "paidApiFallback": false
+    },
+    "trustedAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "requireHumanApproval": true,
+    "solverStrategy": "escalate",
+    "finalReviewers": [
+      "final:claude"
+    ],
+    "searchPolicy": "best-first",
+    "routingPolicy": "static",
+    "formalAlignment": "ai-reverse",
+    "independentFormalization": false,
+    "routingRules": {},
+    "ablations": {
+      "literature": true,
+      "adversarialReview": true
+    }
+  },
+  "verificationStatus": {
+    "leanPassed": false,
+    "leanStatementAligned": false,
+    "toolchain": null,
+    "axioms": null
+  },
+  "reviewStatus": {
+    "policy": [
+      "final:claude"
+    ],
+    "policyPass": true,
+    "strictTriplePass": false,
+    "finals": [
+      {
+        "slot": "final:claude",
+        "model": "gpt-6.2-sol",
+        "verdict": "PASS",
+        "hash": "9d8474eb3a5e5e40eb0ef72fac95d799c8954fb189485cc24c1c97f87b6ab4b6"
+      }
+    ],
+    "openIssues": 3
+  },
+  "noveltyAuditStatus": {
+    "classes": [
+      "Theorem-5-3-monotone-subsequence:IMPLIED_BY_KNOWN_RESULT",
+      "Proof-labelling-pigeonhole-method:KNOWN"
+    ],
+    "reclassification": "EDUCATIONAL_RESULT"
+  },
+  "requiredDependencies": {
+    "lean": "leanprover/lean4:v4.36.0",
+    "latex": "tectonic",
+    "python": "sympy==1.14.0 mpmath==1.3.0 z3-solver==5.4.1.0 (only for experiments)"
+  },
+  "softwareVersions": {
+    "mathlab": "0.1.0",
+    "node": "v24.14.1",
+    "leanVersion": null
+  },
+  "reproduction": "sh reproduce.sh",
+  "submission": "MathLab never submits anywhere. The human researcher decides whether and where to submit."
+}

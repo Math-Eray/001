@@ -1,0 +1,18 @@
+[
+  {
+    "kind": "approach",
+    "description": "Contiguous monotone triple / local extremum search",
+    "reason": "Failed because non-contiguous subsequences are required: (2, 4, 1, 5, 3) alternates up-down-up-down and contains no 3 consecutive monotone terms, though (2, 4, 5) is a valid increasing subsequence of length 3.",
+    "verification_status": "MODEL_CLAIMED",
+    "retry_conditions": null,
+    "created_at": "2026-12-05T06:30:44.379Z"
+  },
+  {
+    "kind": "approach",
+    "description": "Direct induction from n=4 to n=5 on the same statement",
+    "reason": "Failed as a direct inductive step because the statement is false for n=4 (counterexample (2, 1, 4, 3)); an inductive route requires strengthening the statement to general two-parameter monotone lengths (r, s).",
+    "verification_status": "MODEL_CLAIMED",
+    "retry_conditions": null,
+    "created_at": "2026-12-05T06:30:44.380Z"
+  }
+]

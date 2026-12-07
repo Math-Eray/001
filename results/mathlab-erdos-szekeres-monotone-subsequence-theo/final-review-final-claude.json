@@ -1,0 +1,25 @@
+{
+  "reviewId": "rev_95e876d8b5ad4c36",
+  "reviewer": "final:claude",
+  "provider": "codex-cli",
+  "model": "gpt-6.2-sol",
+  "manuscriptHash": "9d8474eb3a5e5e40eb0ef72fac95d799c8954fb189485cc24c1c97f87b6ab4b6",
+  "verdict": "PASS",
+  "issues": [
+    {
+      "id": "iss_2209ebe0fa5c48e9",
+      "severity": "MINOR",
+      "category": "exposition",
+      "location": "Limitations paragraph, final sentence",
+      "description": "The final sentence lacks terminal punctuation.",
+      "evidence": "Formal verification: NOT COMPLETED — the result is UNFORMALIZED",
+      "requiredRepair": "Add a period after “UNFORMALIZED.”"
+    }
+  ],
+  "coverage": "Theorem 1 matches the frozen statement. The proof uses five pairwise distinct real entries, the usual real order with trichotomy and transitivity, existence of maxima for nonempty finite sets of positive integers, the pigeonhole principle, and classical reasoning by contradiction. Existence and attainment of the endpoint maxima, injectivity of the label map, and the bounds under the negation are proved. The pigeonhole step correctly invokes the named standard principle, and the contradiction proves the conclusion. The general Erdős–Szekeres theorem is explicitly unproved here. The manuscript contains no bibliographic citations or originality claims. The verification box reports that the result is unformalized, so there is no Lean statement to compare.",
+  "summary": "The endpoint-label proof establishes the original statement as written. The only issue is missing terminal punctuation in the Limitations paragraph.",
+  "modelVerdict": "PASS",
+  "ruleAdjustments": [],
+  "provenance": "live-call",
+  "sessionId": "01a24759-edcc-79a0-9db7-7849a66df6cc"
+}
