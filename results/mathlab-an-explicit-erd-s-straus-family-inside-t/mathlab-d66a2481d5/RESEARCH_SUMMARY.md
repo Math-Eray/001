@@ -1,8 +1,23 @@
 # An explicit Erdős-Straus family inside the uncovered class 121 mod 840
 
 Research ID: res_d66a2481d5ec413f
-Final state: **COMPLETED**
+Final state: **PARTIAL_RESULT**
 Main result status: **REVIEWED_UNFORMALIZED**
+
+## Contribution & Significance Assessment (成果含金量评估)
+
+- **Rating / 评级**: B 级 · 新证法 / 局部新命题（短注或技术报告级） (Tier B · Alternative Proof / Narrow New Proposition)
+- **Summary / 一句话定位**: 主体结论已由前人覆盖（3 条已知），但给出了更清晰的自洽证法及 1 条局部潜在新命题
+- **Caliber / 大致水平**: 大致相当于：本科科研/课程项目报告、技术短注（Note）、或冲击更大开放问题前的热身引理；通常不足以单独投主流原创期刊。
+- **Basis / 评估依据**: 证明已通过终审，但未做 Lean 4 形式化；主体结论可由前人定理特化/推得，因此不适合把主定理包装成原创突破。
+- **How to raise impact / 提升建议**: 如果想大幅提高含金量，不要停留在前人定理的特例上，可以沿着这条工具去攻克前人尚未覆盖的剩余类/开放情形，并加上 Lean 4 形式化。
+
+### Claim-by-claim novelty breakdown (逐条结论原创度)
+
+- **Theorem 1 - main representation on a(x) = 170520x - 42719** — `IMPLIED_BY_KNOWN_RESULT` · Low. The manuscript gives a self-contained verification through the polynomial identity (4y - 1)a + 1 = 4AB and elementary lower bounds for A and B. That is an alternative verification of already stated formulas, not a new method for producing Erdős-Straus decompositions.
+- **Lemma general - representation for all x,y,z >= 1 in the p2 family** — `IMPLIED_BY_KNOWN_RESULT` · Low. The proof uses only polynomial expansion and elementary inequalities. It is a clean alternative proof of a known identity, not a new construction or technique.
+- **Residue computation - a(x) congruent to 121 mod 840** — `IMPLIED_BY_KNOWN_RESULT` · None. The residue is obtained by one division with remainder. The observation that the chosen (120,89) specialization lands in the 121 mod 840 class is a routine check, not a new method.
+- **Proposition uniqueness - polynomial split with largest denominator aAB is unique** — `POSSIBLY_NOVEL` · Low to modest. The proof is a standard divisor argument in the UFD Z[x,y,z]: clearing denominators, factoring A and B as irreducible linear polynomials, and evaluating at y = 1/4 to restrict the divisor D = (4y - 1)b - AB to A or AB^2. The argument is elementary and the technique is standard; any novelty, if present, would lie in the narrow statement itself, not in the method.
 
 ## Original statement
 
@@ -12,7 +27,7 @@ For every integer x >= 1, let a(x) = 4 p2(x, 120, 89) + 1 = 170520x - 42719, whe
 
 - No formal (Lean) verification was completed.
 - Independent final reviews on manuscript 3f2508e584cf8e9f: final:claude=PASS (final-review policy: final:claude must all pass — met; this is not the three-model triple review).
-- Evidence labels: AI_REVIEWED, EMPIRICALLY_SUPPORTED (7 successful sandboxed computation(s)), HUMAN_REVIEWED — meanings and the full trace in evidence-ledger.json.
+- Evidence labels: AI_REVIEWED, EMPIRICALLY_SUPPORTED (7 successful sandboxed computation(s)), PARTIAL_RESULT, HUMAN_REVIEWED — meanings and the full trace in evidence-ledger.json.
 - Solver strategy: escalate (switches: 0).
 - Novelty audit: Theorem 1 - main representation on a(x) = 170520x - 42719:IMPLIED_BY_KNOWN_RESULT, Lemma general - representation for all x,y,z >= 1 in the p2 family:IMPLIED_BY_KNOWN_RESULT, Residue computation - a(x) congruent to 121 mod 840:IMPLIED_BY_KNOWN_RESULT, Proposition uniqueness - polynomial split with largest denominator aAB is unique:POSSIBLY_NOVEL → reclassified as ALTERNATIVE_PROOF.
 

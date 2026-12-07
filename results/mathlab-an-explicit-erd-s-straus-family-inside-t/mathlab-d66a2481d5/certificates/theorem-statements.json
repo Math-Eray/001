@@ -1,9 +1,9 @@
 {
   "natural": "For every integer x >= 1, let a(x) = 4 p2(x, 120, 89) + 1 = 170520x - 42719, where p2(x, y, z) = x(4yz - z - 1) - yz. Then a(x) ≡ 121 (mod 840) and there exist positive integers b(x), c(x), d(x), given by Ghermoul's explicit solution for the p2 family, such that 4/a(x) = 1/b(x) + 1/c(x) + 1/d(x).",
   "statementHash": "9310cec0a45b95ebc31ef30b668b9497d59491a3f0d0ca09b0425e6170b84378",
-  "lean": null,
-  "leanStatementHash": null,
-  "aligned": false,
+  "lean": "def mathlab_p2 (x y z : Int) : Int :=\n  x * (4 * y * z - z - 1) - y * z\n\ndef mathlab_p2_a (x : Int) : Int :=\n  4 * mathlab_p2 x 120 89 + 1\n\ndef mathlab_p2_factor (x : Int) : Int :=\n  4 * x * 120 - x - 120\n\ndef mathlab_p2_coefficient : Int :=\n  (4 * 120 - 1) * 89 - 1\n\ntheorem mathlab_main (x : Int) (hx : 1 ≤ x) :\n    mathlab_p2_a x = 170520 * x - 42719 ∧\n    mathlab_p2_a x % 840 = 121 ∧\n    (∃ b c d : Int,\n      b = 89 * mathlab_p2_factor x ∧\n      c = mathlab_p2_factor x * mathlab_p2_coefficient * mathlab_p2_a x ∧\n      d = 89 * mathlab_p2_factor x * mathlab_p2_coefficient ∧\n      0 < b ∧ 0 < c ∧ 0 < d ∧\n      4 * b * c * d = mathlab_p2_a x * (c * d + b * d + b * c))",
+  "leanStatementHash": "3638f1721d280fd22d55814e65044de0cad3c909195b51b179e89a6f579de939",
+  "aligned": true,
   "branches": [
     {
       "id": "br_11b0bf19bd4242f6",

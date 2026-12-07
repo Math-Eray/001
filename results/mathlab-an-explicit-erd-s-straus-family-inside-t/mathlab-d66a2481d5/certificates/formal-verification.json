@@ -1,5 +1,8 @@
 {
   "status": "NOT_RUN_OR_NOT_PASSED",
-  "attempts": 0,
-  "lastErrors": []
+  "attempts": 4,
+  "lastErrors": [
+    "statement-lock: The locked statement was not found verbatim in the file (the goal may have been changed). Copy it exactly, then `:=` and the proof.",
+    "statement-lock: The locked statement was not found verbatim in the file (the goal may have been changed). Copy it exactly, then `:=` and the proof."
+  ]
 }
