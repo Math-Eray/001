@@ -1,0 +1,74 @@
+[
+  {
+    "kind": "approach",
+    "description": "Type II polynomial Erdős-Straus decomposition (a dividing two of b,c,d) with b = x(4yz-z-1) or b = z(4xy-x-y)",
+    "reason": "Failed as a general identity in (x,y,z). For b = x(4yz-z-1), at (x,y,z)=(1,2,2) we get a=37, b=13, (4b-a)/b = 15/13 > 1 which admits no two-unit-fraction decomposition (and 15/(37*13) = 15/481 also admits none since no divisor of 481^2 is congruent to -481 = 14 mod 15). For b = z(4xy-x-y), at (x,y,z)=(3,2,2) we get b=38, 4b-a=11, and 11/38 has no two-unit-fraction decomposition since no divisor of 38^2 = 1444 is congruent to -38 = 6 mod 11.",
+    "verification_status": "MODEL_CLAIMED",
+    "retry_conditions": null,
+    "created_at": "2026-12-07T03:53:25.860Z"
+  },
+  {
+    "kind": "approach",
+    "description": "Bibliographic verification of Ghermoul's printed Section 3 / 3.1 formulas in arXiv:2508.07383",
+    "reason": "Blocked because only the abstract of arXiv:2508.07383 (and an unverified secondary summary) is present in the provided materials, not the body text of Section 3 / 3.1. Cannot honestly claim textual identity with Ghermoul's printed equations without consulting the source text.",
+    "verification_status": "MODEL_CLAIMED",
+    "retry_conditions": null,
+    "created_at": "2026-12-07T03:53:25.861Z"
+  },
+  {
+    "kind": "step",
+    "description": "L5 / S6 / Step 5: The frozen statement requires b, c, d to be the ones given by Ghermoul's explicit p2 solution. The candidate never checks that its (b, c, d) = (zA, zAB, aAB) is Ghermoul's formula. L5 and S6 are marked unproved, and the unresolved obligation says so. The mathematical core is therefore a proof of a related statement: for every x >= 1, some positive integers b, c, d exist that solve the equation. It is not a proof of the frozen statement's clause 'given by Ghermoul's explicit solution'. The candidate is honest about this gap.",
+    "reason": "L5 proof field: 'Unproved from the materials available in this session'. S6 status: unproved. Step 5 in proofLatex says the same.",
+    "verification_status": "MODEL_CLAIMED",
+    "retry_conditions": "Obtain the actual text of arXiv:2508.07383 Sec. 3 and transcribe its p2 formulas. Show them equal to (zA, zAB, aAB) up to permutation, or verify the identity, positivity and integrality of Ghermoul's exact formula at (120, 89) for all x >= 1. Alternatively, state explicitly that the proved result is a weaker, different statement (existence of some solution) and not the frozen one.",
+    "created_at": "2026-12-07T03:53:55.104Z"
+  },
+  {
+    "kind": "approach",
+    "description": "L5 / S6 / Step 5: The frozen statement requires b, c, d to be the ones given by Ghermoul's explicit p2 solution. The candidate never checks that its (b, c, d) = (zA, zAB, aAB) is Ghermoul's formula. L5 and S6 are marked unproved, and the unresolved obligation says so. The mathematical core is therefore a proof of a related statement: for every x >= 1, some positive integers b, c, d exist that solve the equation. It is not a proof of the frozen statement's clause 'given by Ghermoul's explicit solution'. The candidate is honest about this gap.: Repair attempt on L5 / S6 / Step 5 (iss_3473a4ac40f94fdd): verifying Ghermoul's printed Section 3 p2 formulas against (zA, zAB, aAB) or evaluating Ghermoul's exact printed formulas at (y,z) = (120,89)",
+    "reason": "Failed at the bibliographic retrieval step: the retry condition in fail_b0fe563e795745fc (obtaining the actual text of arXiv:2508.07383 Section 3) is NOT met in this turn because only the abstract (lit_c220e4476b42473a) and an unverified secondary summary are supplied and no external tools are permitted. To honor the referee's alternative requirement without altering the frozen statement, the proved core is explicitly labeled as a strictly weaker, different statement (existence of an explicit polynomial solution) rather than a proof of the frozen statement. Unblocking requires providing the verbatim text of arXiv:2508.07383 Section 3 (specifically the printed p2 denominator formulas and any domain hypotheses).",
+    "verification_status": "MODEL_CLAIMED",
+    "retry_conditions": null,
+    "created_at": "2026-12-07T03:55:27.616Z"
+  },
+  {
+    "kind": "approach",
+    "description": "L5 / S6 / Step 5: The frozen statement requires b, c, d to be the ones given by Ghermoul's explicit p2 solution. The candidate never checks that its (b, c, d) = (zA, zAB, aAB) is Ghermoul's formula. L5 and S6 are marked unproved, and the unresolved obligation says so. The mathematical core is therefore a proof of a related statement: for every x >= 1, some positive integers b, c, d exist that solve the equation. It is not a proof of the frozen statement's clause 'given by Ghermoul's explicit solution'. The candidate is honest about this gap.: Targeted repair of L5 / S6 / Step 5 (iss_3473a4ac40f94fdd): verifying whether Ghermoul's printed Section 3 p_2 formulas in arXiv:2508.07383 coincide with (zA, zAB, aAB) or evaluating Ghermoul's exact printed formulas at (y,z) = (120,89), and explicitly separating the weaker proved statement from the frozen statement",
+    "reason": "Failed at the bibliographic retrieval step: the retry condition of fail_b0fe563e795745fc and fail_a12918124f964d19 (obtaining the verbatim body text of arXiv:2508.07383 Section 3) is NOT met in this turn, because only the truncated abstract (lit_c220e4476b42473a) and an unverified secondary summary are supplied and no tools are permitted. To satisfy the referee's alternative requirement without altering or weakening the frozen statement, the proved mathematical core (Lemmas L1-L4, Steps S1-S5) is explicitly labeled as a strictly weaker, different statement (existence of an explicit polynomial solution) rather than a proof of the frozen statement. Unblocking requires providing the verbatim text of arXiv:2508.07383 Section 3 containing the printed p_2 denominator formulas and any domain hypotheses.",
+    "verification_status": "MODEL_CLAIMED",
+    "retry_conditions": null,
+    "created_at": "2026-12-07T03:58:19.349Z"
+  },
+  {
+    "kind": "approach",
+    "description": "L5 / S6 / Step 5: The frozen statement requires b, c, d to be the ones given by Ghermoul's explicit p2 solution. The candidate never checks that its (b, c, d) = (zA, zAB, aAB) is Ghermoul's formula. L5 and S6 are marked unproved, and the unresolved obligation says so. The mathematical core is therefore a proof of a related statement: for every x >= 1, some positive integers b, c, d exist that solve the equation. It is not a proof of the frozen statement's clause 'given by Ghermoul's explicit solution'. The candidate is honest about this gap.: Targeted repair of L5 / S6 / Step 5 (iss_3473a4ac40f94fdd) using researcher-supplied Section 3 formulas from arXiv:2508.07383",
+    "reason": "Failed at the source-text check: the retry condition of fail_b0fe563e795745fc, fail_a12918124f964d19, and fail_5c045c2f9a7943fa (obtaining the verbatim Section 3 text/formulas of arXiv:2508.07383) is still NOT met. The researcher guidance contains only the unfilled placeholder '[请把论文里的具体公式/定理粘贴到这里]' instead of the paper's actual p2 formulas and hypotheses, only the truncated abstract (lit_c220e4476b42473a) and an unverified secondary summary are in context, and no tools are permitted. To satisfy the referee's alternative requirement honestly without altering or weakening the frozen statement, the unconditionally proved mathematical core (Lemmas L1-L4, Steps S1-S5) is explicitly labeled as a strictly weaker, different statement (existence of an explicit polynomial solution) rather than a proof of the frozen statement. Unblocking requires replacing the placeholder with the verbatim p2 formulas and domain hypotheses from arXiv:2508.07383 Section 3.",
+    "verification_status": "MODEL_CLAIMED",
+    "retry_conditions": null,
+    "created_at": "2026-12-07T04:05:10.086Z"
+  },
+  {
+    "kind": "approach",
+    "description": "L5 / S6 / Step 5: The frozen statement requires b, c, d to be the ones given by Ghermoul's explicit p2 solution. The candidate never checks that its (b, c, d) = (zA, zAB, aAB) is Ghermoul's formula. L5 and S6 are marked unproved, and the unresolved obligation says so. The mathematical core is therefore a proof of a related statement: for every x >= 1, some positive integers b, c, d exist that solve the equation. It is not a proof of the frozen statement's clause 'given by Ghermoul's explicit solution'. The candidate is honest about this gap.: Targeted repair of L5 / S6 / Step 5 (iss_3473a4ac40f94fdd) using the newly pulled HTML excerpt of arXiv:2508.07383 in Researcher Guidance",
+    "reason": "Failed at the source-text extraction check: the retry condition of fail_b0fe563e795745fc, fail_a12918124f964d19, fail_5c045c2f9a7943fa, and fail_c9b1d32b50bf4994 (obtaining the verbatim Section 3 / 3.1 / 3.2 text and printed p_2 denominator formulas of arXiv:2508.07383) is still NOT met. Although Researcher Guidance now includes a fetch from https://arxiv.org/html/2508.07383, that excerpt was truncated mid-Abstract (ending at 'confirms that e') and contains only the page navigation, Table of Contents (listing Sections 3, 3.1, 3.2, 4, 5), author/title metadata, and truncated Abstract—none of the body text or equations of Sections 3.1 or 3.2. The earlier placeholder '[请把论文里的具体公式/定理粘贴到这里]' also remains unfilled, and no tools are permitted. To honor the referee's alternative requirement without altering or weakening the frozen statement, the unconditionally proved mathematical core (Lemmas L1-L4, Steps S1-S5) is explicitly labeled as a strictly weaker, different statement (existence of an explicit polynomial solution) rather than a proof of the frozen statement. Unblocking requires pasting the verbatim text and equations of Section 3.1 and Section 3.2 of arXiv:2508.07383v1 containing the definition of p_2(x,y,z), the explicit formulas for b, c, d, and any stated domain hypotheses on (x,y,z).",
+    "verification_status": "MODEL_CLAIMED",
+    "retry_conditions": null,
+    "created_at": "2026-12-07T04:25:53.997Z"
+  },
+  {
+    "kind": "approach",
+    "description": "L5 / S6 / Step 5: The frozen statement requires b, c, d to be the ones given by Ghermoul's explicit p2 solution. The candidate never checks that its (b, c, d) = (zA, zAB, aAB) is Ghermoul's formula. L5 and S6 are marked unproved, and the unresolved obligation says so. The mathematical core is therefore a proof of a related statement: for every x >= 1, some positive integers b, c, d exist that solve the equation. It is not a proof of the frozen statement's clause 'given by Ghermoul's explicit solution'. The candidate is honest about this gap.: Targeted repair of L5 / S6 / Step 5 (iss_3473a4ac40f94fdd) by checking the Researcher Guidance HTML excerpts from https://arxiv.org/html/2508.07383 for Ghermoul's Section 3 / 3.1 / 3.2 p2 formulas",
+    "reason": "Failed at the source-text extraction check: the retry condition of fail_b0fe563e795745fc, fail_a12918124f964d19, fail_5c045c2f9a7943fa, fail_c9b1d32b50bf4994, and fail_6b239cf4d1ec4777 (having the actual verbatim text and printed p2 denominator formulas of arXiv:2508.07383 Section 3 / 3.1 / 3.2) is still NOT met. Both pasted HTML excerpts from https://arxiv.org/html/2508.07383 in Researcher Guidance are identical and truncated mid-Abstract at 'confirms that e', containing only page navigation, the Table of Contents, author/title metadata, and the truncated Abstract, with none of the body text or equations of Sections 3.1, 3.2, or 5. The earlier placeholder '[请把论文里的具体公式/定理粘贴到这里]' also remains unfilled, and no tools are permitted. To satisfy the referee's alternative requirement without altering or weakening the frozen statement, the unconditionally proved mathematical core (Lemmas L1-L4, Steps S1-S5) is explicitly labeled as a strictly weaker, different statement (existence of an explicit polynomial solution) rather than a proof of the frozen statement. Unblocking requires pasting the verbatim text and equations of Sections 3.1 and 3.2 of arXiv:2508.07383v1 containing the printed definition of p2(x,y,z), the explicit formulas for b, c, d, and any stated domain hypotheses on (x,y,z) without truncating the fetch before Section 3.",
+    "verification_status": "MODEL_CLAIMED",
+    "retry_conditions": null,
+    "created_at": "2026-12-07T04:51:39.753Z"
+  },
+  {
+    "kind": "approach",
+    "description": "L5 / S6 / Step 5: The frozen statement requires b, c, d to be the ones given by Ghermoul's explicit p2 solution. The candidate never checks that its (b, c, d) = (zA, zAB, aAB) is Ghermoul's formula. L5 and S6 are marked unproved, and the unresolved obligation says so. The mathematical core is therefore a proof of a related statement: for every x >= 1, some positive integers b, c, d exist that solve the equation. It is not a proof of the frozen statement's clause 'given by Ghermoul's explicit solution'. The candidate is honest about this gap.: Bibliographic verification of Ghermoul's printed Section 3 / 3.1 / 3.2 p2 formulas against the newly added third HTML excerpt from https://arxiv.org/html/2508.07383 in Researcher Guidance",
+    "reason": "Failed at the source-text extraction check: the retry condition of fail_b0fe563e795745fc through fail_f2987358029a4a20 (obtaining the verbatim text and printed formulas for p_2(x,y,z) and its explicit denominators b_2(x,y,z), c_2(x,y,z), d_2(x,y,z) from Section 3.1 and Section 3.2 Case 2 of arXiv:2508.07383v1) is STILL NOT MET. Excerpts 1 and 2 are identical and truncate mid-Abstract at 'confirms that e'. The new Excerpt 3 starts too late—mid-Case 3 at '}+\\frac{1}{d_{3}(x,y,z)},$ where $b_{3}(x,y,z)=(4x-3)(3y-1)$' (equations (31)-(33) for p_3), followed by Case 4 (p_4), Section 4 Conclusion, References, and Section 5.1 Supplementary Section—completely skipping Section 3.1 and Section 3.2 Cases 1 and 2. The earlier placeholder '[请把论文里的具体公式/定理粘贴到这里]' remains unfilled, and no tools are permitted. What would unblock this obligation: paste the missing middle slice of https://arxiv.org/html/2508.07383v1 between the Abstract and equation (31), specifically Section 3.1 (definition of p_2(x,y,z) and domain hypotheses) and Section 3.2 equation (9) plus Case 2 (printed formulas for b_2(x,y,z), c_2(x,y,z), d_2(x,y,z)).",
+    "verification_status": "MODEL_CLAIMED",
+    "retry_conditions": null,
+    "created_at": "2026-12-07T05:23:26.775Z"
+  }
+]
