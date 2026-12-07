@@ -1,6 +1,6 @@
 # Proof
 
-Evidence for the main statement: AI_REVIEWED — An AI referee in an isolated context found no remaining error. Not a proof; models can be wrong.; EMPIRICALLY_SUPPORTED — Computations agree on the tested cases only. Not a proof..
+Evidence for the main statement: AI_REVIEWED — An AI referee in an isolated context found no remaining error. Not a proof; models can be wrong.; EMPIRICALLY_SUPPORTED — Computations agree on the tested cases only. Not a proof.; HUMAN_REVIEWED — A person approved the result in MathLab..
 
 > Status labels are produced from MathLab's evidence ledger. A reviewed proof is not a machine-checked proof unless marked FORMALLY_VERIFIED.
 

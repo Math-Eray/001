@@ -1,7 +1,7 @@
 # An explicit Erdős-Straus family inside the uncovered class 121 mod 840
 
 Research ID: res_d66a2481d5ec413f
-Final state: **NOVELTY_AUDIT**
+Final state: **COMPLETED**
 Main result status: **REVIEWED_UNFORMALIZED**
 
 ## Original statement
@@ -12,9 +12,9 @@ For every integer x >= 1, let a(x) = 4 p2(x, 120, 89) + 1 = 170520x - 42719, whe
 
 - No formal (Lean) verification was completed.
 - Independent final reviews on manuscript 3f2508e584cf8e9f: final:claude=PASS (final-review policy: final:claude must all pass — met; this is not the three-model triple review).
-- Evidence labels: AI_REVIEWED, EMPIRICALLY_SUPPORTED (7 successful sandboxed computation(s)) — meanings and the full trace in evidence-ledger.json.
+- Evidence labels: AI_REVIEWED, EMPIRICALLY_SUPPORTED (7 successful sandboxed computation(s)), HUMAN_REVIEWED — meanings and the full trace in evidence-ledger.json.
 - Solver strategy: escalate (switches: 0).
-- Novelty audit: thm-main:IMPLIED_BY_KNOWN_RESULT, lem-poly:IMPLIED_BY_KNOWN_RESULT, lem-ident:KNOWN, lem-match:IMPLIED_BY_KNOWN_RESULT, lem-spec:IMPLIED_BY_KNOWN_RESULT, prop-unique:POSSIBLY_NOVEL, background-mordell:KNOWN → reclassified as ALTERNATIVE_PROOF.
+- Novelty audit: Theorem 1 - main representation on a(x) = 170520x - 42719:IMPLIED_BY_KNOWN_RESULT, Lemma general - representation for all x,y,z >= 1 in the p2 family:IMPLIED_BY_KNOWN_RESULT, Residue computation - a(x) congruent to 121 mod 840:IMPLIED_BY_KNOWN_RESULT, Proposition uniqueness - polynomial split with largest denominator aAB is unique:POSSIBLY_NOVEL → reclassified as ALTERNATIVE_PROOF.
 
 ## Open issues
 

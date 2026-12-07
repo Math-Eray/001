@@ -319,13 +319,13 @@ References:
 **Conjecture**: For every integer x >= 1, let a(x) = 4 p2(x, 120, 89) + 1 = 170520x - 42719, where p2(x, y, z) = x(4yz - z - 1) - yz. Then a(x) ≡ 121 (mod 840) and there exist positive integers b(x), c(x), d(x), give
 
 <!-- mathlab:begin an-explicit-erd-s-straus-family-inside-t -->
-#### MathLab results (DRAFT)
+#### MathLab results
 
 Original conjecture status: **PARTIAL** — partial results; full conjecture open. Updated 2026-12-07 from MathLab study `res_d66a2481d5ec413f`.
 
 | Result | Status |
 |---|---|
-| For every integer x >= 1, let a(x) = 4 p2(x, 120, 89) + 1 = 170520x - 42719, where p2(x, y, z) = x(4yz - z - 1) - yz. Then a(x) ≡ 121 (mod 840) and there exist positive integers b(x), c(x), d(x), given by Ghermoul's explicit solution for the p2 family, such that 4/a(x) = 1/b(x) + 1/c(x) + 1/d(x). | 🟨 AI_REVIEWED, EMPIRICALLY_SUPPORTED |
+| For every integer x >= 1, let a(x) = 4 p2(x, 120, 89) + 1 = 170520x - 42719, where p2(x, y, z) = x(4yz - z - 1) - yz. Then a(x) ≡ 121 (mod 840) and there exist positive integers b(x), c(x), d(x), given by Ghermoul's explicit solution for the p2 family, such that 4/a(x) = 1/b(x) + 1/c(x) + 1/d(x). | 🟨 AI_REVIEWED, EMPIRICALLY_SUPPORTED, HUMAN_REVIEWED |
 | For all indeterminates x, y, z, setting A = 4xy - x - y, B = 4yz - z - 1, p_2 = xB - yz, and a = 4p_2 + 1, we have the polynomial identities p_2 = zA - x, a = 4zA - (4x - 1), and (4y - 1)a + 1 = 4AB. | 🟨 AI_REVIEWED |
 | For all integers x, y, z >= 1, with A = 4xy - x - y, B = 4yz - z - 1, and a = 4p_2(x, y, z) + 1, the quantities b = zA, c = zAB, and d = aAB are pairwise distinct positive integers satisfying 0 < b < c < d and 4/a = 1/b + 1/c + 1/d. | 🟨 AI_REVIEWED |
 | For A = 4xy - x - y and B = 4yz - z - 1 in Z[x, y, z], the only unordered pair of nonzero polynomials {b, c} in Z[x, y, z] satisfying 1/b + 1/c = (4y - 1)/(AB) in Q(x, y, z) is {zA, zAB}. | 🟨 AI_REVIEWED |

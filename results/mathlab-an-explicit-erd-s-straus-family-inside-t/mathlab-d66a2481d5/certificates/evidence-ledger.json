@@ -1,7 +1,7 @@
 {
   "format": "mathlab-evidence-ledger/1",
   "researchId": "res_d66a2481d5ec413f",
-  "generatedAt": "2026-12-07T06:00:55.375Z",
+  "generatedAt": "2026-12-07T07:02:09.621Z",
   "problem": {
     "title": "An explicit Erdős-Straus family inside the uncovered class 121 mod 840",
     "statement": "For every integer x >= 1, let a(x) = 4 p2(x, 120, 89) + 1 = 170520x - 42719, where p2(x, y, z) = x(4yz - z - 1) - yz. Then a(x) ≡ 121 (mod 840) and there exist positive integers b(x), c(x), d(x), given by Ghermoul's explicit solution for the p2 family, such that 4/a(x) = 1/b(x) + 1/c(x) + 1/d(x).",
@@ -22,7 +22,7 @@
   "budgetUsage": {
     "contextTokensMax": 17315,
     "costUsd": 0,
-    "modelCalls": 24,
+    "modelCalls": 25,
     "toolExecutions": 7
   },
   "claims": [
@@ -40,6 +40,10 @@
           "label": "EMPIRICALLY_SUPPORTED",
           "meaning": "Computations agree on the tested cases only. Not a proof.",
           "qualifier": "7 successful sandboxed computation(s)"
+        },
+        {
+          "label": "HUMAN_REVIEWED",
+          "meaning": "A person approved the result in MathLab."
         }
       ],
       "statementVersion": 1,
@@ -289,6 +293,12 @@
       "model": null,
       "reportedModel": "Muse (email reply 2026-12-07T05:57:36.000Z, DKIM/SPF pass)",
       "calls": 1
+    },
+    {
+      "provider": "muse-email",
+      "model": null,
+      "reportedModel": "Muse (email reply 2026-12-07T06:02:42.000Z, DKIM/SPF pass)",
+      "calls": 1
     }
   ],
   "toolchain": [
@@ -484,7 +494,15 @@
     "action:act_7ce01571d4fa48c1": {
       "type": "action:model:FINAL_REVIEW",
       "hash": "a0a6eaee81dd1d0d93e289bcc8b9e33aa395223113478020d3ad5e203b1770b6"
+    },
+    "action:act_e52bbf8ae5f843c3": {
+      "type": "action:model:NOVELTY_AUDIT",
+      "hash": "2cd672d367bc73135f418fe9e8d0e5a4fda9fa402a4d721464fa0836bce02545"
+    },
+    "action:act_7d53125f1ee84251": {
+      "type": "action:model:NOVELTY_AUDIT",
+      "hash": "6341f1ccd81ed038e32bbccecb300dc2c8686c3b431c05389343036c817bba0e"
     }
   },
-  "rootHash": "85fd4be4673a64d43226fc1468b0d64e0122c7d3cb29792519d0e1b2661d7c72"
+  "rootHash": "c8b63496c9cba4d7297f5b7d746bda58c85f3359ca04bb6979052c30ad07365b"
 }
