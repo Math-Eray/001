@@ -11,10 +11,10 @@ For every integer x >= 1, let a(x) = 4 p2(x, 120, 89) + 1 = 170520x - 42719, whe
 ## What was established
 
 - No formal (Lean) verification was completed.
-- Independent final reviews on manuscript 98e3e916cb60fd4b: final:claude=PASS (final-review policy: final:claude must all pass — met; this is not the three-model triple review).
+- Independent final reviews on manuscript 3f2508e584cf8e9f: final:claude=PASS (final-review policy: final:claude must all pass — met; this is not the three-model triple review).
 - Evidence labels: AI_REVIEWED, EMPIRICALLY_SUPPORTED (7 successful sandboxed computation(s)) — meanings and the full trace in evidence-ledger.json.
 - Solver strategy: escalate (switches: 0).
-- Novelty audit: not run.
+- Novelty audit: thm-main:IMPLIED_BY_KNOWN_RESULT, lem-poly:IMPLIED_BY_KNOWN_RESULT, lem-ident:KNOWN, lem-match:IMPLIED_BY_KNOWN_RESULT, lem-spec:IMPLIED_BY_KNOWN_RESULT, prop-unique:POSSIBLY_NOVEL, background-mordell:KNOWN → reclassified as ALTERNATIVE_PROOF.
 
 ## Open issues
 
@@ -24,8 +24,10 @@ For every integer x >= 1, let a(x) = 4 p2(x, 120, 89) + 1 = 170520x - 42719, whe
 - MINOR unverifiable-citation @ L5 / Step 5 / S6: The excerpt of Ghermoul supplied to me prints eqs. (26)-(28) in full. Eq. (29) is cut off right after the formula for d_2, so its number is not visible. The proof's remark that eq. (28) reproduces '22 terms' and that substituting into eq. (9) gives the same three denominators are not shown in the text. The proof does not depend on any of these remarks.
 - MINOR exposition @ L3 / S5 / Step 3: The uniqueness lemma on 'Type I' solutions is never used to prove the frozen statement. 'Type I' is not defined. The primitivity and irreducibility claims for A and B are stated with little justification. Including L3 and S5 makes the proof look as if it needs them.
 - MINOR exposition @ L2 / Step 2: The proof shows a>z but only uses it for the ordering c<d. The statement does not require distinctness or ordering, so the extra claim is harmless. The bound B>=3z-1 is used implicitly in a-z=(4x-1)B-2z.
-- MINOR exposition @ Section 'Verification status and limitations', Limitations item (1), sentence 'Proposition~\ref{prop:unique} shows that it is the only polynomial split with $d=aAB$': Proposition 7 is stated for splits of $(4y-1)/(AB)$, not for representations with $d=aAB$. To get from one to the other you need $4/a-1/(aAB)=(4y-1)/(AB)$. This follows from $(4y-1)a+1=4AB$ (Lemma 2), but the manuscript never writes this step out.
-- MINOR exposition @ Lemma 3 (Explicit representation) vs. Lemma 4 / Theorem 1: Lemma 3 uses the names $c=zAB$ and $d=aAB$. These are the reverse of Ghermoul's $c_2=aAB$ and $d_2=zAB$. The manuscript handles the swap correctly through Lemma 4. Still, the opposite naming makes the text harder to read, and readers could mix up the ordering $b<c<d$ with $b_2<d_2<c_2$.
+- MINOR exposition @ Section 'Verification status and limitations', Limitations item (1); Abstract; 'Research contribution' section: Proposition 7 (uniqueness of the split with one denominator aAB) is a result proved here that is not part of Ghermoul's specialization. However, Limitation (1) lists the new content as only the mod-840 computation and the self-contained proof, and the Research-contribution section withdraws all originality claims. The disclosure does not mention or classify the uniqueness remark.
+- MINOR exposition @ Abstract, sentence on uniqueness: The abstract says the result holds among splits with *largest* denominator aAB. Proposition 7 assumes only that one denominator equals aAB, with b,d in Z[x,y,z]\{0}, which is a stronger statement. The abstract's paraphrase is weaker than the proposition and does not match its hypotheses.
+- MINOR exposition @ Title: The title uses set inclusion for a polynomial, which is an abuse of notation.
+- MINOR exposition @ Section 'Verification status and limitations', Status, first bullet: The manuscript makes a claim about its own review process ('the review raised only minor issues, which are addressed above') that readers cannot verify. It could be mistaken for peer review.
 
 ## Next possible directions
 

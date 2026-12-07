@@ -1,7 +1,7 @@
 {
   "format": "mathlab-evidence-ledger/1",
   "researchId": "res_d66a2481d5ec413f",
-  "generatedAt": "2026-12-07T05:52:58.805Z",
+  "generatedAt": "2026-12-07T06:00:55.375Z",
   "problem": {
     "title": "An explicit Erdős-Straus family inside the uncovered class 121 mod 840",
     "statement": "For every integer x >= 1, let a(x) = 4 p2(x, 120, 89) + 1 = 170520x - 42719, where p2(x, y, z) = x(4yz - z - 1) - yz. Then a(x) ≡ 121 (mod 840) and there exist positive integers b(x), c(x), d(x), given by Ghermoul's explicit solution for the p2 family, such that 4/a(x) = 1/b(x) + 1/c(x) + 1/d(x).",
@@ -22,7 +22,7 @@
   "budgetUsage": {
     "contextTokensMax": 17315,
     "costUsd": 0,
-    "modelCalls": 19,
+    "modelCalls": 24,
     "toolExecutions": 7
   },
   "claims": [
@@ -223,7 +223,7 @@
     }
   ],
   "manuscript": {
-    "hash": "98e3e916cb60fd4bef6ead60c24c8392342fa59529d8ce6cdc4f9fbd2426b584",
+    "hash": "3f2508e584cf8e9fde3a06448c2c39e9584fadf3c9403e6ef9f3e410ecdae087",
     "claims": [
       {
         "id": "C1",
@@ -252,13 +252,13 @@
       "provider": "claude-cli",
       "model": "claude-opus-5-5",
       "reportedModel": "claude-opus-5-5",
-      "calls": 7
+      "calls": 9
     },
     {
       "provider": "muse-email",
       "model": null,
       "reportedModel": null,
-      "calls": 1
+      "calls": 3
     },
     {
       "provider": "muse-email",
@@ -283,6 +283,12 @@
       "model": "gemini-4-neon-medium",
       "reportedModel": "gemini-4-neon-medium",
       "calls": 7
+    },
+    {
+      "provider": "muse-email",
+      "model": null,
+      "reportedModel": "Muse (email reply 2026-12-07T05:57:36.000Z, DKIM/SPF pass)",
+      "calls": 1
     }
   ],
   "toolchain": [
@@ -450,7 +456,35 @@
     "action:act_bccbf06ed38c4383": {
       "type": "action:model:FINAL_REVIEW",
       "hash": "e08beaaa47eff8b5d74aee752f661846345fb2118921e8848367e6fdbb11243c"
+    },
+    "action:act_d05a6f8be2c340db": {
+      "type": "action:tool:NOVELTY_DB",
+      "hash": "50e7d149a3897cefcf63e9573a3c8be2135d6af1bd809cdd2a0006d34dba6525"
+    },
+    "action:act_1b7f396df6da47de": {
+      "type": "action:model:NOVELTY_AUDIT",
+      "hash": "a08f74469aa25534c5134f28ebc405b69d5ea17bd0f4aae5a89881c6e7ba6485"
+    },
+    "action:act_909a543826354603": {
+      "type": "action:model:NOVELTY_AUDIT",
+      "hash": "238b9d0c44e978aff27ee0645464c0402fc04100d3b03d6082f603ed6daed175"
+    },
+    "action:act_e4998ea6814e4a48": {
+      "type": "action:model:MANUSCRIPT_GENERATION",
+      "hash": "45af7488016026da2c818e8ce2e2190f95979fa175347a749fd51c736aecf140"
+    },
+    "action:act_7d042eb7456143b8": {
+      "type": "action:tool:CITATION_CHECK",
+      "hash": "29959b9bfca4e91a2e4bc650c4e2354b6edaeaea6dddaf1b52c937aca45abeac"
+    },
+    "action:act_7db76595c57f4f08": {
+      "type": "action:tool:MANUSCRIPT_BUILD",
+      "hash": "787fe53815d04cdcbf054bfb85b8d85f6bcb83b691555f2c8cbf5ef1a77fc04e"
+    },
+    "action:act_7ce01571d4fa48c1": {
+      "type": "action:model:FINAL_REVIEW",
+      "hash": "a0a6eaee81dd1d0d93e289bcc8b9e33aa395223113478020d3ad5e203b1770b6"
     }
   },
-  "rootHash": "632001e3dd3ad8cb8f939ba1f9f48217f54c06d6fcf624267dd07741aa378099"
+  "rootHash": "85fd4be4673a64d43226fc1468b0d64e0122c7d3cb29792519d0e1b2661d7c72"
 }
