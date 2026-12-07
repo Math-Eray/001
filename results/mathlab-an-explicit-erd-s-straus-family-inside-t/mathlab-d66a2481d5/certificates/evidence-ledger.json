@@ -1,0 +1,430 @@
+{
+  "format": "mathlab-evidence-ledger/1",
+  "researchId": "res_d66a2481d5ec413f",
+  "generatedAt": "2026-12-07T05:50:15.966Z",
+  "problem": {
+    "title": "An explicit Erdős-Straus family inside the uncovered class 121 mod 840",
+    "statement": "For every integer x >= 1, let a(x) = 4 p2(x, 120, 89) + 1 = 170520x - 42719, where p2(x, y, z) = x(4yz - z - 1) - yz. Then a(x) ≡ 121 (mod 840) and there exist positive integers b(x), c(x), d(x), given by Ghermoul's explicit solution for the p2 family, such that 4/a(x) = 1/b(x) + 1/c(x) + 1/d(x).",
+    "statementHash": "9310cec0a45b95ebc31ef30b668b9497d59491a3f0d0ca09b0425e6170b84378",
+    "frozenAt": "2026-12-07T03:41:20.543Z"
+  },
+  "strategy": {
+    "engine": "mathlab-2.0-phase1",
+    "searchPolicy": "best-first",
+    "routingPolicy": "static",
+    "solverStrategy": "escalate",
+    "schedulerWeights": "w0-2026-12-01",
+    "finalReviewers": [
+      "final:claude"
+    ],
+    "mode": "exploratory"
+  },
+  "budgetUsage": {
+    "contextTokensMax": 17315,
+    "costUsd": 0,
+    "modelCalls": 17,
+    "toolExecutions": 7
+  },
+  "claims": [
+    {
+      "claimId": "main",
+      "nodeId": "hn_592a66bf8e0c4b25",
+      "label": "Main statement",
+      "statement": "For every integer x >= 1, let a(x) = 4 p2(x, 120, 89) + 1 = 170520x - 42719, where p2(x, y, z) = x(4yz - z - 1) - yz. Then a(x) ≡ 121 (mod 840) and there exist positive integers b(x), c(x), d(x), given by Ghermoul's explicit solution for the p2 family, such that 4/a(x) = 1/b(x) + 1/c(x) + 1/d(x).",
+      "labels": [
+        {
+          "label": "AI_REVIEWED",
+          "meaning": "An AI referee in an isolated context found no remaining error. Not a proof; models can be wrong."
+        },
+        {
+          "label": "EMPIRICALLY_SUPPORTED",
+          "meaning": "Computations agree on the tested cases only. Not a proof.",
+          "qualifier": "7 successful sandboxed computation(s)"
+        }
+      ],
+      "statementVersion": 1,
+      "statementHash": "9310cec0a45b95ebc31ef30b668b9497d59491a3f0d0ca09b0425e6170b84378",
+      "status": "ESTABLISHED",
+      "level": "REVIEWED",
+      "chain": {
+        "routes": [
+          {
+            "route": "hr_b739c127b8ea44f4",
+            "status": "OPEN",
+            "stepLevel": "NONE",
+            "stepRef": null,
+            "premises": [
+              "hn_e2fde9ba023d443e",
+              "hn_476ee334d166418b",
+              "hn_929d5a304ad24d6e",
+              "hn_f3d39afc4fe14b9e",
+              "hn_f425209ae2e14b07",
+              "hn_c0c02b447d4f4d4a",
+              "hn_c83981fdec5b4135",
+              "hn_f05dd3d77ee44685"
+            ],
+            "candidate": null,
+            "failure": null
+          },
+          {
+            "route": "hr_5a193d9d14f042fc",
+            "status": "ESTABLISHED",
+            "stepLevel": "REVIEWED",
+            "stepRef": "rev_9224d6950b5345ad",
+            "premises": [
+              "hn_a182aa5c9f90477c",
+              "hn_e99c11d1417d4a9f",
+              "hn_bb8dda2478b94c46",
+              "hn_047cb135143f45ad",
+              "hn_5bfd35ad7fb4436e"
+            ],
+            "candidate": "cand_5a4dc2cf43fb4218",
+            "failure": null
+          }
+        ],
+        "candidates": [
+          "cand_5a4dc2cf43fb4218"
+        ],
+        "reviews": [
+          "rev_9224d6950b5345ad"
+        ],
+        "verification": [
+          {
+            "node": "hn_5657d9a224f04151",
+            "kind": "ProofCandidate",
+            "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          }
+        ]
+      },
+      "dependencies": [
+        "hn_a182aa5c9f90477c",
+        "hn_e99c11d1417d4a9f",
+        "hn_bb8dda2478b94c46",
+        "hn_047cb135143f45ad",
+        "hn_5bfd35ad7fb4436e"
+      ]
+    },
+    {
+      "claimId": "lemma:hn_a182aa5c9f90477c",
+      "nodeId": "hn_a182aa5c9f90477c",
+      "label": "L1",
+      "statement": "For all indeterminates x, y, z, setting A = 4xy - x - y, B = 4yz - z - 1, p_2 = xB - yz, and a = 4p_2 + 1, we have the polynomial identities p_2 = zA - x, a = 4zA - (4x - 1), and (4y - 1)a + 1 = 4AB.",
+      "labels": [
+        {
+          "label": "AI_REVIEWED",
+          "meaning": "An AI referee in an isolated context found no remaining error. Not a proof; models can be wrong."
+        }
+      ],
+      "statementVersion": 1,
+      "statementHash": "4f35885232693a44a59df7b63ae00a9bd14431632ff9e6645335ef98f442089b",
+      "status": "ESTABLISHED",
+      "level": "REVIEWED",
+      "chain": {
+        "routes": [],
+        "candidates": [],
+        "reviews": [],
+        "verification": []
+      },
+      "dependencies": []
+    },
+    {
+      "claimId": "lemma:hn_e99c11d1417d4a9f",
+      "nodeId": "hn_e99c11d1417d4a9f",
+      "label": "L2",
+      "statement": "For all integers x, y, z >= 1, with A = 4xy - x - y, B = 4yz - z - 1, and a = 4p_2(x, y, z) + 1, the quantities b = zA, c = zAB, and d = aAB are pairwise distinct positive integers satisfying 0 < b < c < d and 4/a = 1/b + 1/c + 1/d.",
+      "labels": [
+        {
+          "label": "AI_REVIEWED",
+          "meaning": "An AI referee in an isolated context found no remaining error. Not a proof; models can be wrong."
+        }
+      ],
+      "statementVersion": 1,
+      "statementHash": "9c5d29f01b73329e3e71c826a388f439f657d9bea5dbe3f419564e0fd74a9c9a",
+      "status": "ESTABLISHED",
+      "level": "REVIEWED",
+      "chain": {
+        "routes": [],
+        "candidates": [],
+        "reviews": [],
+        "verification": []
+      },
+      "dependencies": []
+    },
+    {
+      "claimId": "lemma:hn_bb8dda2478b94c46",
+      "nodeId": "hn_bb8dda2478b94c46",
+      "label": "L3",
+      "statement": "For A = 4xy - x - y and B = 4yz - z - 1 in Z[x, y, z], the only unordered pair of nonzero polynomials {b, c} in Z[x, y, z] satisfying 1/b + 1/c = (4y - 1)/(AB) in Q(x, y, z) is {zA, zAB}.",
+      "labels": [
+        {
+          "label": "AI_REVIEWED",
+          "meaning": "An AI referee in an isolated context found no remaining error. Not a proof; models can be wrong."
+        }
+      ],
+      "statementVersion": 1,
+      "statementHash": "7f6bb6b6094095f6130a5190dac3c48b174acfcd2285e2ea62c0032bd9298406",
+      "status": "ESTABLISHED",
+      "level": "REVIEWED",
+      "chain": {
+        "routes": [],
+        "candidates": [],
+        "reviews": [],
+        "verification": []
+      },
+      "dependencies": []
+    },
+    {
+      "claimId": "lemma:hn_047cb135143f45ad",
+      "nodeId": "hn_047cb135143f45ad",
+      "label": "L4",
+      "statement": "At (y, z) = (120, 89), for every integer x we have p_2(x, 120, 89) = 42630x - 10680, a(x) = 4p_2(x, 120, 89) + 1 = 170520x - 42719, and a(x) = 840(203x - 51) + 121 ≡ 121 (mod 840). For every integer x >= 1, a(x) >= 127801 > 0.",
+      "labels": [
+        {
+          "label": "AI_REVIEWED",
+          "meaning": "An AI referee in an isolated context found no remaining error. Not a proof; models can be wrong."
+        }
+      ],
+      "statementVersion": 1,
+      "statementHash": "4d68bc79318a90446997f4f1f2fae0aadebac8deb6d95676861abc31aaeff3cb",
+      "status": "ESTABLISHED",
+      "level": "REVIEWED",
+      "chain": {
+        "routes": [],
+        "candidates": [],
+        "reviews": [],
+        "verification": []
+      },
+      "dependencies": []
+    },
+    {
+      "claimId": "lemma:hn_5bfd35ad7fb4436e",
+      "nodeId": "hn_5bfd35ad7fb4436e",
+      "label": "L5",
+      "statement": "In Ghermoul (arXiv:2508.07383v1, Section 3.1 eqs. (9)–(12) and Section 3.2 Case 2 eqs. (26)–(29)), the polynomial p_2(x,y,z) coincides identically with x(4yz - z - 1) - yz over the full domain x, y, z >= 1 with no additional side conditions, and Ghermoul's printed explicit denominators (b_2(x,y,z), c_2(x,y,z), d_2(x,y,z)) coincide identically with (zA, aAB, zAB), i.e., with (b, c, d) = (zA, zAB, aAB) of Lemma L2 up to swapping the second and third denominators (b_2 = b, c_2 = d, d_2 = c).",
+      "labels": [
+        {
+          "label": "AI_REVIEWED",
+          "meaning": "An AI referee in an isolated context found no remaining error. Not a proof; models can be wrong."
+        }
+      ],
+      "statementVersion": 1,
+      "statementHash": "ee2e5c921e5ddef3d70ac428c1d965cf21aca20099a2456edccd40b1b52887b4",
+      "status": "ESTABLISHED",
+      "level": "REVIEWED",
+      "chain": {
+        "routes": [],
+        "candidates": [],
+        "reviews": [],
+        "verification": []
+      },
+      "dependencies": []
+    }
+  ],
+  "manuscript": {
+    "hash": "e06c749a09be0b4d570fd2cbf050f220d1f196a20a2bb513220835ddd1995151",
+    "claims": [
+      {
+        "id": "C1",
+        "mapsTo": "main"
+      },
+      {
+        "id": "C2",
+        "mapsTo": "main"
+      },
+      {
+        "id": "C3",
+        "mapsTo": "main"
+      },
+      {
+        "id": "C4",
+        "mapsTo": "main"
+      }
+    ]
+  },
+  "models": [
+    {
+      "provider": "claude-cli",
+      "model": "claude-opus-5-5",
+      "reportedModel": "claude-opus-5-5",
+      "calls": 4
+    },
+    {
+      "provider": "muse-email",
+      "model": null,
+      "reportedModel": null,
+      "calls": 1
+    },
+    {
+      "provider": "muse-email",
+      "model": null,
+      "reportedModel": "Muse (email reply 2026-12-07T03:47:03.000Z, DKIM/SPF pass)",
+      "calls": 1
+    },
+    {
+      "provider": "antigravity-cli",
+      "model": "gemini-4-neon-high",
+      "reportedModel": "gemini-4-neon-high",
+      "calls": 1
+    },
+    {
+      "provider": "claude-cli",
+      "model": "claude-sonnet-5-5",
+      "reportedModel": "claude-sonnet-5-5",
+      "calls": 2
+    },
+    {
+      "provider": "antigravity-cli",
+      "model": "gemini-4-neon-medium",
+      "reportedModel": "gemini-4-neon-medium",
+      "calls": 7
+    },
+    {
+      "provider": "claude-cli",
+      "model": "claude-opus-5-5",
+      "reportedModel": null,
+      "calls": 1
+    }
+  ],
+  "toolchain": [
+    {
+      "runner": "uv",
+      "uv": "uv 0.11.7 (9d177269e 2026-04-15 aarch64-apple-darwin)",
+      "python": "3.12.13",
+      "executable": null,
+      "packages": {
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0",
+        "z3": "5.4.1"
+      }
+    }
+  ],
+  "records": {
+    "candidate:cand_5a4dc2cf43fb4218": {
+      "type": "candidate",
+      "hash": "99428795329ea6ff0fb94f4f7759cb54f03692503d8e19f3717954c2d8cef722"
+    },
+    "review:rev_9224d6950b5345ad": {
+      "type": "review",
+      "hash": "c37238e3a0fd4e56081d5915e58018e97dd3d78dde2a944bd73e8bcf792b4c81"
+    },
+    "node:hn_5657d9a224f04151": {
+      "type": "ProofCandidate",
+      "hash": "2b00340f8fb86e620eba3ee941476ff67df2e3d3bf4866a637fc798ff1faf12e"
+    },
+    "action:act_19cfc244965c478f": {
+      "type": "action:model:PLANNING",
+      "hash": "3aebc3f11a51460719a2a76db3fa9b6ce7ec60f86dd0e2ebdf07966e5ac32f4e"
+    },
+    "action:act_9218562528354248": {
+      "type": "action:tool:LITERATURE_DB",
+      "hash": "91ad97857696767a1958648089d7660bce237beb8d2fcdc31fba39b84bf8ba3b"
+    },
+    "action:act_ed35c67d93c34348": {
+      "type": "action:model:LITERATURE_MUSE",
+      "hash": "838eadcec77b2eb5dc5c3bd61844d8bcd5134908674255d2e57d744fcfbf4ac8"
+    },
+    "action:act_4fc1d834800f4e0e": {
+      "type": "action:model:LITERATURE_MUSE",
+      "hash": "de3f2a495b01fb889784dd771da002acfaaa4584d1bc0184ea38b234aea26e81"
+    },
+    "action:act_aefb0476a6ea43f8": {
+      "type": "action:model:PARALLEL_PROVING",
+      "hash": "c9c89d098ab87fea121930c88831bcb35dac63ac64ac04da1391d8205cd9df5c"
+    },
+    "action:act_d438f2383a8643d5": {
+      "type": "action:tool:SYMPY",
+      "hash": "7ce27ab080ee2e5a56c99a0400119542c819e9dfb1289f5ada48e8491734dc9b"
+    },
+    "action:act_e9a14b8c55f948e9": {
+      "type": "action:tool:SYMPY",
+      "hash": "af425436c3564add0febbea27e0e619b809f9d0a37f08899eac0188b911ecb2c"
+    },
+    "action:act_c22a6ebbf21c4f62": {
+      "type": "action:tool:SYMPY",
+      "hash": "558777dafb4b40411e7e30511451ca205ea5f0d5d5b4000f6c5dcc660ab92053"
+    },
+    "action:act_697be1a1291547ad": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "4b83b3b773bd6af74580d04db55b1fb8bb966886d1664fc1a0db2d457aababa3"
+    },
+    "action:act_70028bce03534431": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "4412efec5ac1724fe4a1f453c118f2904904f2e56fb2b8bd63251914c1299133"
+    },
+    "action:act_805af8860add483e": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "30fd14d6efce36c9bb3aec05525f570c9d9d0aa2c26ec423546af88be7b46e6c"
+    },
+    "action:act_f9a4128b3fb4466d": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "5b2542f2bb6b24b570acaaf03528d12cc9121ff07b973d1ded62d83b7d96e81d"
+    },
+    "action:act_9e006193a1da463b": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "6226214d7babe08341cba9714176bdf36b98965390ec01bbd8ba57b6ef74d3f5"
+    },
+    "action:act_b15994b1bda047e0": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "a35586772f094e744d9c1b40a8b63387526aa941f97a143ce693155dee6f3011"
+    },
+    "action:act_9596d56444864f14": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "f7a9f4a1af2a0d5e69669fa7893bccefad91e56896d27b46eb580a1e0b47c4a2"
+    },
+    "action:act_0bbffa9474274557": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "9f938f18e83eeb046cdd497005288c9ebb0040d5a66c1bf9079044ca2a143b7d"
+    },
+    "action:act_43789a49cb2b4d81": {
+      "type": "action:tool:SYMPY",
+      "hash": "7ce27ab080ee2e5a56c99a0400119542c819e9dfb1289f5ada48e8491734dc9b"
+    },
+    "action:act_bbe484fc42774824": {
+      "type": "action:tool:SYMPY",
+      "hash": "af425436c3564add0febbea27e0e619b809f9d0a37f08899eac0188b911ecb2c"
+    },
+    "action:act_b40bb51c4bd14175": {
+      "type": "action:tool:SYMPY",
+      "hash": "558777dafb4b40411e7e30511451ca205ea5f0d5d5b4000f6c5dcc660ab92053"
+    },
+    "action:act_ed70585fc84544a8": {
+      "type": "action:tool:SYMPY",
+      "hash": "024985ea378ebfb7f563ae87fd461321d39f9ac80c62f0f2ef2807488766b5d4"
+    },
+    "action:act_d3431266d15247f6": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "01d4cc9ef423859977b3f4aa2cdeef865f9af61e87b3fcf46464f253157f00b4"
+    },
+    "action:act_5b3f3b9a9222400b": {
+      "type": "action:model:MANUSCRIPT_GENERATION",
+      "hash": "2275aed85af1a0021a2c40188809161154666b81a67cbbe5b4a36513d0646f4d"
+    },
+    "action:act_ff966f0150f74f59": {
+      "type": "action:tool:CITATION_CHECK",
+      "hash": "04435b62ab282566aeda2ce98a5ac85563eb541791f565062e8a320e84dfbd99"
+    },
+    "action:act_7fe5d76a994449f6": {
+      "type": "action:tool:MANUSCRIPT_BUILD",
+      "hash": "169cf4ae8cef36d23b264470000975e249dec47c70955cc1b74f34b60d195f5b"
+    },
+    "action:act_2261a690aad841a6": {
+      "type": "action:model:MANUSCRIPT_GENERATION",
+      "hash": "274a65d13cf7aa65788028e596ee696e6cf20f5c9c86528f8ad2ab2284114321"
+    },
+    "action:act_18774388ef004a8e": {
+      "type": "action:tool:CITATION_CHECK",
+      "hash": "04435b62ab282566aeda2ce98a5ac85563eb541791f565062e8a320e84dfbd99"
+    },
+    "action:act_c6df5b5c555e44a0": {
+      "type": "action:tool:MANUSCRIPT_BUILD",
+      "hash": "852f53a8d93466c0c97519ed08061caa269f4570e19b7f22b83d5fc42000695e"
+    },
+    "action:act_abf2e1e0314c419f": {
+      "type": "action:model:FINAL_REVIEW",
+      "hash": "635f8b321b8e7c78ab0bcac7cbf67d6742aa58125308e0950e04b0c736cc2522"
+    }
+  },
+  "rootHash": "f7235ab01c7aec87919a23ed6c76439040db5fa84fe74b2ce8b6e0cf8ac0df38"
+}
