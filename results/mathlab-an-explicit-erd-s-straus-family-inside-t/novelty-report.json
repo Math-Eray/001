@@ -1,0 +1,104 @@
+{
+  "theorems": [
+    {
+      "claimId": "Theorem 1 - main representation on a(x) = 170520x - 42719",
+      "classification": "IMPLIED_BY_KNOWN_RESULT",
+      "textSimilarity": "High in substance, low in verbatim wording. The manuscript states explicitly that the representation is obtained by setting (y,z) = (120,89) in Ghermoul and claims no originality for it. The abstract and Section 1 frame it as a direct specialization.",
+      "formulaSimilarity": "Very high. With A = 4xy - x - y and B = 4yz - z - 1, the denominators b(x) = 89(479x - 120), d(x) = 42630 * 89 * (479x - 120) and c(x) = 42630 * (479x - 120) * (170520x - 42719) are exactly Ghermoul Case 2 formulas b2 = zA, d2 = zAB and c2 = aAB evaluated at (120,89), up to the stated ordering b2 < d2 < c2.",
+      "equivalenceAnalysis": "Mathematically equivalent to the (y,z) = (120,89) instance of Ghermoul p2 theorem in arXiv:2508.07383. Substituting y = 120 and z = 89 into p2(x,y,z) = x(4yz - z - 1) - yz gives 42630x - 10680, hence a(x) = 4p2 + 1 = 170520x - 42719, and the same substitution in the Case 2 denominators gives the stated b(x), c(x), d(x). No extra mathematical content is needed beyond that substitution.",
+      "impliedBy": "Ghermoul, Exact Polynomial Families Solving the Erdos-Straus Equation, arXiv:2508.07383, Section 3.2 Case 2, equations (26)-(29) as cited in the manuscript, applied to the p2 family at (y,z) = (120,89). The zbMATH record zbmath:902804516 describes the same work.",
+      "methodNovelty": "Low. The manuscript gives a self-contained verification through the polynomial identity (4y - 1)a + 1 = 4AB and elementary lower bounds for A and B. That is an alternative verification of already stated formulas, not a new method for producing Erdős-Straus decompositions.",
+      "matchedPapers": [
+        "arxiv:2508.07383",
+        "zbmath:902804516"
+      ]
+    },
+    {
+      "claimId": "Lemma general - representation for all x,y,z >= 1 in the p2 family",
+      "classification": "IMPLIED_BY_KNOWN_RESULT",
+      "textSimilarity": "High in substance. The lemma restates Ghermoul Case 2 in the compact notation A, B, a, with b2 = zA, d2 = zAB, c2 = aAB and 0 < b2 < d2 < c2.",
+      "formulaSimilarity": "Identical after the notational change A = 4xy - x - y and B = 4yz - z - 1. The key identity (4y - 1)a + 1 = 4AB is an algebraic rearrangement of the Ghermoul formulas, and 1/(zA) + 1/(zAB) = (4y - 1)/(AB) is the corresponding two-term split.",
+      "equivalenceAnalysis": "Equivalent to Ghermoul Case 2 for the p2 family for all x,y,z >= 1. The positivity and ordering claims are immediate consequences of A >= 2, B >= 2 and a > z in that range, as shown in the manuscript, and add no case beyond the cited theorem.",
+      "impliedBy": "Ghermoul arXiv:2508.07383 Section 3.2 Case 2 for p2. The manuscript itself labels the denominator formulas as cited from that source.",
+      "methodNovelty": "Low. The proof uses only polynomial expansion and elementary inequalities. It is a clean alternative proof of a known identity, not a new construction or technique.",
+      "matchedPapers": [
+        "arxiv:2508.07383",
+        "zbmath:902804516"
+      ]
+    },
+    {
+      "claimId": "Residue computation - a(x) congruent to 121 mod 840",
+      "classification": "IMPLIED_BY_KNOWN_RESULT",
+      "textSimilarity": "No matching textual statement was found in the provided literature for this specific progression. The context that 121 mod 840 is one of Mordell six residue classes is standard background and is also mentioned in arXiv:2610.41027.",
+      "formulaSimilarity": "Low as a literature match, trivial as arithmetic. The computation is 170520 = 203 * 840 and -42719 = -51 * 840 + 121, so a(x) = 840(203x - 51) + 121. The formula for a(x) itself is the Ghermoul specialization above.",
+      "equivalenceAnalysis": "Not equivalent to any theorem in the provided literature. It is a direct arithmetic consequence of the definition a(x) = 170520x - 42719. It shows only that this thin progression, of modulus 170520 = 203 * 840, lies inside the class 121 mod 840; it says nothing about the rest of that class.",
+      "impliedBy": "Elementary modular arithmetic applied to the Ghermoul specialization a(x) = 170520x - 42719. No separate literature result is needed.",
+      "methodNovelty": "None. The residue is obtained by one division with remainder. The observation that the chosen (120,89) specialization lands in the 121 mod 840 class is a routine check, not a new method.",
+      "matchedPapers": [
+        "arxiv:2508.07383",
+        "arxiv:2610.41027"
+      ]
+    },
+    {
+      "claimId": "Proposition uniqueness - polynomial split with largest denominator aAB is unique",
+      "classification": "POSSIBLY_NOVEL",
+      "textSimilarity": "No textual match was found in the provided literature. None of the provided papers states a uniqueness claim for polynomial Erdős-Straus splits with a fixed largest denominator aAB.",
+      "formulaSimilarity": "No matching formula was found in the provided literature. The statement is framed in the manuscript own notation: for b,d in Z[x,y,z] with 1/b + 1/d + 1/(aAB) = 4/a, the pair {b,d} equals {zA, zAB}. The reduction to (4y - 1)/(AB) uses the identity (4y - 1)a + 1 = 4AB.",
+      "equivalenceAnalysis": "Not shown to be equivalent to any known theorem in the provided literature. The scope is narrow by construction: it fixes one denominator to aAB, concerns polynomial denominators only, and says nothing about other denominator shapes or about individual integer values of x, where other solutions can exist. It is therefore not a uniqueness theorem for Erdős-Straus decompositions in general.",
+      "impliedBy": "No known result in the provided literature was found to imply it. This is a negative search result over the provided list only, not a proof of originality, and coverage is insufficient to exclude a match elsewhere.",
+      "methodNovelty": "Low to modest. The proof is a standard divisor argument in the UFD Z[x,y,z]: clearing denominators, factoring A and B as irreducible linear polynomials, and evaluating at y = 1/4 to restrict the divisor D = (4y - 1)b - AB to A or AB^2. The argument is elementary and the technique is standard; any novelty, if present, would lie in the narrow statement itself, not in the method.",
+      "matchedPapers": []
+    }
+  ],
+  "searchQueries": [
+    "Ghermoul p2 Erdős-Straus polynomial family Case 2 denominators",
+    "Erdős-Straus 170520x - 42719 121 mod 840 progression",
+    "Erdős-Straus uniqueness polynomial denominators unit fractions",
+    "Mordell residue classes 121 mod 840 Erdős-Straus",
+    "Ghermoul 2508.07383 p2 explicit solution"
+  ],
+  "databases": [
+    "arXiv",
+    "zbMATH Open",
+    "OpenAlex",
+    "Crossref"
+  ],
+  "coverage": "Coverage is limited to the literature list supplied with this task plus general knowledge. The supplied list contains 17 items, several of which are irrelevant or withdrawn (astrophysics, withdrawn arXiv submissions) and none of which, apart from arXiv:2508.07383 and its zbMATH record, contains the p2 formulas. No independent full-database search was performed in this audit, so absence of a match for the uniqueness proposition is not proof of originality. The transcription of Ghermoul formulas was not independently verified against the arXiv PDF version.",
+  "limitations": [
+    "The main representation is a direct specialization of Ghermoul and is not original, as the manuscript itself states.",
+    "The residue computation is trivial arithmetic on the specialized formula and covers only a thin subprogression of the 121 mod 840 class.",
+    "The uniqueness proposition is narrow: it fixes the largest denominator to aAB and applies to polynomial denominators only.",
+    "Coverage is insufficient to certify that the uniqueness proposition is original; it is classified POSSIBLY_NOVEL only on the basis of no match in the provided literature.",
+    "The match of the manuscript formulas to Ghermoul Case 2 relies on the manuscript transcription of the arXiv HTML text, which was not independently checked against the PDF in this audit.",
+    "Several supplied literature items are irrelevant or withdrawn and contribute nothing to the novelty assessment."
+  ],
+  "suggestedReclassification": "ALTERNATIVE_PROOF",
+  "databaseSearch": [
+    {
+      "name": "semanticscholar",
+      "ok": false,
+      "count": 0,
+      "error": "Semantic Scholar rate limit (429)"
+    },
+    {
+      "name": "openalex",
+      "ok": true,
+      "count": 2
+    },
+    {
+      "name": "zbmath",
+      "ok": false,
+      "count": 2,
+      "error": "zbMATH Open HTTP 404"
+    },
+    {
+      "name": "arxiv",
+      "ok": true,
+      "count": 18
+    }
+  ],
+  "provenance": "manual-handoff",
+  "reportedModel": "Muse (email reply 2026-12-07T06:02:42.000Z, DKIM/SPF pass)",
+  "manuscriptHash": "3f2508e584cf8e9fde3a06448c2c39e9584fadf3c9403e6ef9f3e410ecdae087",
+  "disclaimer": "A novelty audit can only report what its searches covered; it cannot prove that no one has obtained the result before."
+}

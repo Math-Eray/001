@@ -1,0 +1,52 @@
+{
+  "reviewId": "rev_67212be2aea545ed",
+  "reviewer": "final:claude",
+  "provider": "claude-cli",
+  "model": "claude-opus-5-5",
+  "manuscriptHash": "3f2508e584cf8e9fde3a06448c2c39e9584fadf3c9403e6ef9f3e410ecdae087",
+  "verdict": "PASS",
+  "issues": [
+    {
+      "id": "U1",
+      "severity": "MINOR",
+      "category": "exposition",
+      "location": "Section 'Verification status and limitations', Limitations item (1); Abstract; 'Research contribution' section",
+      "description": "Proposition 7 (uniqueness of the split with one denominator aAB) is a result proved here that is not part of Ghermoul's specialization. However, Limitation (1) lists the new content as only the mod-840 computation and the self-contained proof, and the Research-contribution section withdraws all originality claims. The disclosure does not mention or classify the uniqueness remark.",
+      "evidence": "'The new content is limited to the mod-$840$ computation for one subprogression and to the self-contained proof.' vs. Abstract: 'We also prove a small uniqueness remark'",
+      "requiredRepair": "List Proposition 7 in Limitation (1) and the contribution statement. Mark its novelty as unassessed, or attribute it if it is known."
+    },
+    {
+      "id": "U2",
+      "severity": "MINOR",
+      "category": "exposition",
+      "location": "Abstract, sentence on uniqueness",
+      "description": "The abstract says the result holds among splits with *largest* denominator aAB. Proposition 7 assumes only that one denominator equals aAB, with b,d in Z[x,y,z]\\{0}, which is a stronger statement. The abstract's paraphrase is weaker than the proposition and does not match its hypotheses.",
+      "evidence": "'among polynomial splits with largest denominator $aAB$, Ghermoul's split is the only one'",
+      "requiredRepair": "Rephrase as 'among polynomial representations (in Z[x,y,z]) with one denominator equal to aAB'."
+    },
+    {
+      "id": "T1",
+      "severity": "MINOR",
+      "category": "exposition",
+      "location": "Title",
+      "description": "The title uses set inclusion for a polynomial, which is an abuse of notation.",
+      "evidence": "'progression $170520x-42719\\subset 121 \\pmod{840}$'",
+      "requiredRepair": "Write e.g. 'the progression 170520x-42719 in the class 121 mod 840'."
+    },
+    {
+      "id": "S1",
+      "severity": "MINOR",
+      "category": "exposition",
+      "location": "Section 'Verification status and limitations', Status, first bullet",
+      "description": "The manuscript makes a claim about its own review process ('the review raised only minor issues, which are addressed above') that readers cannot verify. It could be mistaken for peer review.",
+      "evidence": "'They were reviewed, and the review raised only minor issues, which are addressed above.'",
+      "requiredRepair": "Remove the sentence or replace it with a neutral pointer to the verification box (AI review only)."
+    }
+  ],
+  "coverage": "Checked the whole manuscript line by line. Covered: Definition 1 (transcription, consistent with the Section 3.1 relabelling), Lemma 1 (both expansions), Remark on naming, Lemma 2 (all four identities, including (4x-1)(4y-1)-1=4A), Lemma 3 (lower bounds A,B>=2, p2>=1, a-z=(4x-1)B-2z>=7z-3, ordering, identity), Theorem 1 (all numerical constants: B=42630, 89*479=42631, 42630*42631=1817359530, 42630*10680=455288400, 840*203=170520, 840*51=42840, a(1)=127801, 479*42719=20462401), and Proposition 7 (product identity, D nonzero, irreducibility of A and B via primitivity, the units ±1, the y=1/4 evaluation forcing i=1 and ε(-1)^j=1, the three cases). Also checked the novelty disclosure, the status section, and the consistency with the frozen statement. No Lean statement is present (UNFORMALIZED), so there was no formal alignment to check. Previously resolved issues (citation transcription, bibliography file, naming swap) were not re-raised.",
+  "summary": "The mathematics is correct and complete. The specialization at (y,z)=(120,89), the congruence a(x)≡121 (mod 840), positivity, the ordering b<d<c, and the identity 4/a=1/b+1/c+1/d all follow rigorously from elementary polynomial identities, which I checked by hand. The uniqueness proposition is also correct. The attribution to Ghermoul rests on a disclosed, uncheckable transcription; this was resolved earlier. Only minor exposition issues remain. The uniqueness remark is not listed in the novelty and limitations disclosure. The abstract paraphrases it with a weaker hypothesis ('largest'). The title uses ⊂ for a polynomial. One sentence makes a self-referential claim about the review. No CRITICAL or MAJOR issues.",
+  "modelVerdict": "PASS",
+  "ruleAdjustments": [],
+  "provenance": "live-call",
+  "sessionId": "2c22233e-02bf-4ff5-a7fd-1dee6affe0ac"
+}

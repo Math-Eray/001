@@ -1,0 +1,287 @@
+{
+  "researchId": "res_d66a2481d5ec413f",
+  "packageType": "FULL",
+  "createdAt": "2026-12-07T07:02:09.622Z",
+  "state": "COMPLETED",
+  "reason": "GitHub sync (research-summary)",
+  "mainResultStatus": "REVIEWED_UNFORMALIZED",
+  "isMockRun": false,
+  "evidence": {
+    "labels": [
+      "AI_REVIEWED",
+      "EMPIRICALLY_SUPPORTED (7 successful sandboxed computation(s))",
+      "HUMAN_REVIEWED"
+    ],
+    "lemmaClaims": 5,
+    "ledgerRootHash": "c8b63496c9cba4d7297f5b7d746bda58c85f3359ca04bb6979052c30ad07365b",
+    "note": "Hashes prove the records were not changed, not that their content is correct."
+  },
+  "ablations": {
+    "literature": true,
+    "adversarialReview": true
+  },
+  "evaluationRun": false,
+  "artifactHashes": {
+    "ai-usage-disclosure.md": "375701829ec8a36ff500310c877c1aee672cdc944895753faab26fc64264c1d7",
+    "claude-review.json": "bcd5123ecbf3a53c682331faa9aabb4dd6534627ad28bb9dcd5f4b56d7a20ccc",
+    "evidence-ledger.json": "ebf2d44626cd5b31b205060d98942c22a68bf61e584baa2e7cce907e6de6a8ac",
+    "experiments/cand_42cd2d822d514d5e.json": "04df5dcfbc1f8b8a72fffe854affdc91c7fe116133aac3392b041138d621604f",
+    "experiments/cand_5a4dc2cf43fb4218.json": "36a4da52039ca55cc6c8b1ce7dfda0b92d8018899cd61252ca2a36e28e9e0313",
+    "failed-approaches.json": "85e0c0ff5d88a2f178129a01bbd8b5fc3f531c5702ae7e688b6b6d69e2099a6b",
+    "final-review-final-claude.json": "bcd5123ecbf3a53c682331faa9aabb4dd6534627ad28bb9dcd5f4b56d7a20ccc",
+    "formal-verification.json": "3f2386ffb4832f9e307543997547344b26419a5a40ef8006d8f70504a66b33f6",
+    "gemini-review.json": "ee07729c2062520dc756a9ac6db73e4e53b0f0e5c4fae31412a5c9ff4ccd52ac",
+    "gpt-review.json": "cbcbf77a905ad9ad3b0b68b9d7b484218d10b2ea9a43d9336bbaf530f6144e6f",
+    "limitations.md": "7764de4d4ba4643c34500c74ceaa9ad282cfc80e07c18df5777dec6befe1871a",
+    "literature-report.json": "0eaf0b937f4cc4b9b567a661157f56eb6e6638afd03b91a982c2c9765c1fa2db",
+    "novelty-report.json": "1bc9c0c6f81fabcafecbb849641ab60cdffd68485fafe4645ff64ac6d68db1a0",
+    "original-problem.json": "66fcf70d6b7bb58e803fdffb36b3f1a2cceda55bd39549e014169e2b57c91341",
+    "paper.pdf": "817678795c6ce833a72adf3d124fa3bbb126c17c19744dfd92e2c8d8a251b35f",
+    "paper.tex": "3f2508e584cf8e9fde3a06448c2c39e9584fadf3c9403e6ef9f3e410ecdae087",
+    "references.bib": "604bd9ab7fd7af5ff9461d7c9ee789c55d9d70bb369cd73da0356c598c3b1e62",
+    "reproduce.sh": "9d87ec351ebe53bb8f53e573171be6086ad09283aca90e9746e73b825a9b3d12",
+    "research-summary.md": "53475433641d10148f3061071b5bc6f68df81f065c158f8291c9a81e722871c5",
+    "theorem-statements.json": "c1ddfc68a323670b659ced4b2760c1cd44c409eb47cca2fe3bbe062a78bd3185"
+  },
+  "manuscriptHash": "3f2508e584cf8e9fde3a06448c2c39e9584fadf3c9403e6ef9f3e410ecdae087",
+  "modelVersions": [
+    {
+      "slot": "final:claude",
+      "provider": "claude-cli",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "calls": 3,
+      "tokens": 89194
+    },
+    {
+      "slot": "literature",
+      "provider": "muse-email",
+      "model": "Muse (email reply 2026-12-07T03:47:03.000Z, DKIM/SPF pass)",
+      "effort": null,
+      "calls": 1,
+      "tokens": 0
+    },
+    {
+      "slot": "novelty",
+      "provider": "muse-email",
+      "model": "Muse (email reply 2026-12-07T05:57:36.000Z, DKIM/SPF pass)",
+      "effort": null,
+      "calls": 1,
+      "tokens": 0
+    },
+    {
+      "slot": "novelty",
+      "provider": "muse-email",
+      "model": "Muse (email reply 2026-12-07T06:02:42.000Z, DKIM/SPF pass)",
+      "effort": null,
+      "calls": 1,
+      "tokens": 0
+    },
+    {
+      "slot": "planner",
+      "provider": "claude-cli",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "calls": 1,
+      "tokens": 30034
+    },
+    {
+      "slot": "repairer:gemini",
+      "provider": "antigravity-cli",
+      "model": "gemini-4-neon-medium",
+      "effort": null,
+      "calls": 7,
+      "tokens": 400494
+    },
+    {
+      "slot": "reviewer:claude",
+      "provider": "claude-cli",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "calls": 2,
+      "tokens": 81649
+    },
+    {
+      "slot": "solver:gemini",
+      "provider": "antigravity-cli",
+      "model": "gemini-4-neon-high",
+      "effort": null,
+      "calls": 1,
+      "tokens": 88651
+    },
+    {
+      "slot": "writer",
+      "provider": "claude-cli",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "calls": 5,
+      "tokens": 288445
+    }
+  ],
+  "researchConfiguration": {
+    "mode": "exploratory",
+    "runMode": "subscription",
+    "slots": [
+      {
+        "slot": "planner",
+        "role": "planner",
+        "provider": "claude-cli",
+        "model": "claude-opus-5-5",
+        "effort": "medium",
+        "billing": "subscription"
+      },
+      {
+        "slot": "solver:gemini",
+        "role": "solver",
+        "provider": "antigravity-cli",
+        "model": "gemini-4-neon-high",
+        "billing": "subscription"
+      },
+      {
+        "slot": "reviewer:claude",
+        "role": "reviewer",
+        "provider": "claude-cli",
+        "model": "claude-sonnet-5-5",
+        "effort": "medium",
+        "billing": "subscription"
+      },
+      {
+        "slot": "repairer:gemini",
+        "role": "repairer",
+        "provider": "antigravity-cli",
+        "model": "gemini-4-neon-medium",
+        "billing": "subscription"
+      },
+      {
+        "slot": "formalizer",
+        "role": "formalizer",
+        "provider": "codex-cli",
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "billing": "subscription"
+      },
+      {
+        "slot": "writer",
+        "role": "writer",
+        "provider": "claude-cli",
+        "model": "claude-opus-5-5",
+        "effort": "medium",
+        "billing": "subscription"
+      },
+      {
+        "slot": "final:gpt",
+        "role": "final-reviewer",
+        "provider": "codex-cli",
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "billing": "subscription"
+      },
+      {
+        "slot": "final:gemini",
+        "role": "final-reviewer",
+        "provider": "antigravity-cli",
+        "model": "gemini-4-neon-medium",
+        "billing": "subscription"
+      },
+      {
+        "slot": "final:claude",
+        "role": "final-reviewer",
+        "provider": "claude-cli",
+        "model": "claude-opus-5-5",
+        "effort": "medium",
+        "billing": "subscription"
+      },
+      {
+        "slot": "literature",
+        "role": "literature",
+        "provider": "muse-email",
+        "billing": "manual"
+      },
+      {
+        "slot": "novelty",
+        "role": "novelty",
+        "provider": "muse-email",
+        "billing": "manual"
+      }
+    ],
+    "budget": {
+      "maxRounds": 20,
+      "maxModelCalls": 200,
+      "maxRuntimeMinutes": 1440,
+      "maxApiCostUsd": 0,
+      "maxParallelSolvers": 2,
+      "maxParallelReviewers": 3,
+      "maxContextTokens": 60000,
+      "maxToolExecutions": 500,
+      "maxRepairAttempts": 38,
+      "stagnationThreshold": 5,
+      "escalateAfterRepairs": 3,
+      "maxBranches": 4,
+      "maxActionsPerBranch": 12,
+      "maxLemmaAttempts": 3,
+      "paidApiFallback": false
+    },
+    "trustedAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "requireHumanApproval": true,
+    "solverStrategy": "escalate",
+    "finalReviewers": [
+      "final:claude"
+    ],
+    "searchPolicy": "best-first",
+    "routingPolicy": "static",
+    "formalAlignment": "ai-reverse",
+    "independentFormalization": false,
+    "routingRules": {},
+    "ablations": {
+      "literature": true,
+      "adversarialReview": true
+    }
+  },
+  "verificationStatus": {
+    "leanPassed": false,
+    "leanStatementAligned": false,
+    "toolchain": null,
+    "axioms": null
+  },
+  "reviewStatus": {
+    "policy": [
+      "final:claude"
+    ],
+    "policyPass": true,
+    "strictTriplePass": false,
+    "finals": [
+      {
+        "slot": "final:claude",
+        "model": "claude-opus-5-5",
+        "verdict": "PASS",
+        "hash": "3f2508e584cf8e9fde3a06448c2c39e9584fadf3c9403e6ef9f3e410ecdae087"
+      }
+    ],
+    "openIssues": 10
+  },
+  "noveltyAuditStatus": {
+    "classes": [
+      "Theorem 1 - main representation on a(x) = 170520x - 42719:IMPLIED_BY_KNOWN_RESULT",
+      "Lemma general - representation for all x,y,z >= 1 in the p2 family:IMPLIED_BY_KNOWN_RESULT",
+      "Residue computation - a(x) congruent to 121 mod 840:IMPLIED_BY_KNOWN_RESULT",
+      "Proposition uniqueness - polynomial split with largest denominator aAB is unique:POSSIBLY_NOVEL"
+    ],
+    "reclassification": "ALTERNATIVE_PROOF"
+  },
+  "requiredDependencies": {
+    "lean": "leanprover/lean4:v4.36.0",
+    "latex": "tectonic",
+    "python": "sympy==1.14.0 mpmath==1.3.0 z3-solver==5.4.1.0 (only for experiments)"
+  },
+  "softwareVersions": {
+    "mathlab": "0.1.0",
+    "node": "v24.14.1",
+    "leanVersion": null
+  },
+  "reproduction": "sh reproduce.sh",
+  "submission": "MathLab never submits anywhere. The human researcher decides whether and where to submit."
+}
