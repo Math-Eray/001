@@ -17,8 +17,9 @@ d_2(x, 120, 89) &= 42630 \cdot 89(479x - 120) = 1817359530x - 455288400,
 \end{align*}
 are pairwise distinct positive integers ($0 < b_2 < d_2 < c_2$) satisfying
 \[
-\frac{4}{a(x)} = \frac{1}{b_2(x, 120, 89)} + \frac{1}{c_2(x, 120, 89)} + \frac{1}{d_2(x, 120, 89)}.
+\frac{4}{a(x)} = \frac{1}{b_2(x, 120, 89)} + \frac{1}{c_2(x, 120, 89)} + \frac{1}{d_2(x, 120, 89)},
 \]
+or equivalently in cleared-denominator integer form, $4 b_2 c_2 d_2 = a(x)(c_2 d_2 + b_2 d_2 + b_2 c_2)$.
 
 \medskip
 \noindent\textbf{Proof.}
@@ -62,7 +63,7 @@ Since $170520 = 840 \cdot 203$ and $-42719 = 840 \cdot (-51) + 121$, we have
 \[
 a(x) = 840(203x - 51) + 121 \equiv 121 \pmod{840}
 \]
-for every integer $x$. Substituting $(y, z) = (120, 89)$ into Step 2 gives $b(x) = 89(479x - 120) = 42631x - 10680$, $c(x) = 42630 \cdot 89(479x - 120) = 1817359530x - 455288400$, and $d(x) = 42630(479x - 120)(170520x - 42719)$, which are pairwise distinct positive integers for all $x \ge 1$ satisfying $4/a(x) = 1/b(x) + 1/c(x) + 1/d(x)$.
+for every integer $x$ (so the Euclidean remainder $a(x) \bmod 840$ equals $121$). Substituting $(y, z) = (120, 89)$ into Step 2 gives $b(x) = 89(479x - 120) = 42631x - 10680$, $c(x) = 42630 \cdot 89(479x - 120) = 1817359530x - 455288400$, and $d(x) = 42630(479x - 120)(170520x - 42719)$, which are pairwise distinct positive integers for all $x \ge 1$ satisfying $4/a(x) = 1/b(x) + 1/c(x) + 1/d(x)$.
 
 \emph{Step 5 (Exact match with Ghermoul's $p_2$ solution in arXiv:2508.07383v1; proved, citing Section~3.1 eqs.~(9)--(12) and Section~3.2 eqs.~(26)--(29)).}
 In Ghermoul (arXiv:2508.07383v1, Section~3.1, eqs.~(9)--(12)), the second polynomial is derived from $\kappa, z_0, s \in \mathbb{N}^*$ via $4z_0 + 1 = (4\gamma - 1)(4s - 1)$ ($\gamma \ge 1$), giving $q = (\gamma(4s - 1) - s)\kappa - s$, and relabeling $(s, \gamma, \kappa) \to (x, y, z) \in (\mathbb{N}^*)^3$ yields
@@ -83,7 +84,13 @@ Since $(4y - 1)z - 1 = 4yz - z - 1 = B$ and $(4x - 1)(4yz - 1) - 4xz = 16xyz - 4
 \[
 b_2(x, y, z) = zA = b(x, y, z), \qquad c_2(x, y, z) = aAB = d(x, y, z), \qquad d_2(x, y, z) = zAB = c(x, y, z).
 \]
-Thus Ghermoul's explicit $p_2$ solution coincides verbatim with the triple $(b, c, d)$ of Step~2 up to swapping the second and third denominators. Specializing to $(y, z) = (120, 89)$ for every integer $x \ge 1$ and invoking Step~4 establishes that $b_2(x, 120, 89)$, $c_2(x, 120, 89)$, and $d_2(x, 120, 89)$ are pairwise distinct positive integers ($0 < b_2 < d_2 < c_2$) satisfying $4/a(x) = 1/b_2(x, 120, 89) + 1/c_2(x, 120, 89) + 1/d_2(x, 120, 89)$, completing the proof. \hfill$\square$
+
+\emph{Step 6 (Cleared-denominator integer verification for the locked formal statement; proved).}
+Setting $f(x) = 4 \cdot 120 x - x - 120 = 479x - 120$ and $k = (4 \cdot 120 - 1) \cdot 89 - 1 = 42630$, the witnesses $b = 89 f(x)$, $c = f(x) k a(x)$, and $d = 89 f(x) k$ satisfy $f(x) \ge 359 > 0$, $k = 42630 > 0$, and $a(x) \ge 127801 > 0$ for all $x \ge 1$, hence $0 < b$, $0 < c$, $0 < d$. Moreover, since $k + 1 = 89 \cdot 479$ and $479 a(x) + 1 = 4 k f(x)$, we obtain directly in $\mathbb{Z}[x]$
+\[
+a(x)(cd + bd + bc) = a(x) \cdot 89 f(x)^2 k \bigl((k+1)a(x) + 89\bigr) = a(x) \cdot 89^2 f(x)^2 k (479 a(x) + 1) = 4 \cdot 89^2 f(x)^3 k^2 a(x) = 4bcd,
+\]
+which discharges every conjunct of the locked statement verbatim and completes the proof. \hfill$\square$
 
 ## Known limitations
 

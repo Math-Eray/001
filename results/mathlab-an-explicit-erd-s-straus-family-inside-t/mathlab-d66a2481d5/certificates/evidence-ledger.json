@@ -1,7 +1,7 @@
 {
   "format": "mathlab-evidence-ledger/1",
   "researchId": "res_d66a2481d5ec413f",
-  "generatedAt": "2026-12-07T22:03:52.374Z",
+  "generatedAt": "2026-12-08T03:09:33.627Z",
   "problem": {
     "title": "An explicit Erdős-Straus family inside the uncovered class 121 mod 840",
     "statement": "For every integer x >= 1, let a(x) = 4 p2(x, 120, 89) + 1 = 170520x - 42719, where p2(x, y, z) = x(4yz - z - 1) - yz. Then a(x) ≡ 121 (mod 840) and there exist positive integers b(x), c(x), d(x), given by Ghermoul's explicit solution for the p2 family, such that 4/a(x) = 1/b(x) + 1/c(x) + 1/d(x).",
@@ -22,8 +22,8 @@
   "budgetUsage": {
     "contextTokensMax": 17315,
     "costUsd": 0,
-    "modelCalls": 36,
-    "toolExecutions": 11
+    "modelCalls": 42,
+    "toolExecutions": 20
   },
   "claims": [
     {
@@ -39,7 +39,7 @@
         {
           "label": "EMPIRICALLY_SUPPORTED",
           "meaning": "Computations agree on the tested cases only. Not a proof.",
-          "qualifier": "7 successful sandboxed computation(s)"
+          "qualifier": "12 successful sandboxed computation(s)"
         },
         {
           "label": "PARTIAL_RESULT",
@@ -88,13 +88,31 @@
             ],
             "candidate": "cand_5a4dc2cf43fb4218",
             "failure": null
+          },
+          {
+            "route": "hr_80c8044bf44e453b",
+            "status": "ESTABLISHED",
+            "stepLevel": "REVIEWED",
+            "stepRef": "rev_f37720030bc547b2",
+            "premises": [
+              "hn_a182aa5c9f90477c",
+              "hn_e99c11d1417d4a9f",
+              "hn_bb8dda2478b94c46",
+              "hn_047cb135143f45ad",
+              "hn_5bfd35ad7fb4436e",
+              "hn_9feeebea1c7f4aeb"
+            ],
+            "candidate": "cand_f47ddc25ed7d45fc",
+            "failure": null
           }
         ],
         "candidates": [
-          "cand_5a4dc2cf43fb4218"
+          "cand_5a4dc2cf43fb4218",
+          "cand_f47ddc25ed7d45fc"
         ],
         "reviews": [
-          "rev_9224d6950b5345ad"
+          "rev_9224d6950b5345ad",
+          "rev_f37720030bc547b2"
         ],
         "verification": [
           {
@@ -111,7 +129,8 @@
         "hn_e99c11d1417d4a9f",
         "hn_bb8dda2478b94c46",
         "hn_047cb135143f45ad",
-        "hn_5bfd35ad7fb4436e"
+        "hn_5bfd35ad7fb4436e",
+        "hn_9feeebea1c7f4aeb"
       ]
     },
     {
@@ -228,6 +247,29 @@
         "verification": []
       },
       "dependencies": []
+    },
+    {
+      "claimId": "lemma:hn_9feeebea1c7f4aeb",
+      "nodeId": "hn_9feeebea1c7f4aeb",
+      "label": "L6",
+      "statement": "For every integer x >= 1, with the locked integer definitions f(x) = mathlab_p2_factor(x) = 4*x*120 - x - 120, k = mathlab_p2_coefficient = (4*120 - 1)*89 - 1, a(x) = mathlab_p2_a(x) = 4*mathlab_p2(x, 120, 89) + 1, b = 89*f(x), c = f(x)*k*a(x), and d = 89*f(x)*k, we have: (i) a(x) = 170520*x - 42719, (ii) the Euclidean remainder a(x) % 840 = 121, (iii) 0 < b, 0 < c, 0 < d, and (iv) the exact cleared-denominator integer identity 4*b*c*d = a(x)*(c*d + b*d + b*c).",
+      "labels": [
+        {
+          "label": "AI_REVIEWED",
+          "meaning": "An AI referee in an isolated context found no remaining error. Not a proof; models can be wrong."
+        }
+      ],
+      "statementVersion": 1,
+      "statementHash": "7666bfa8abf09510f6f7893fca2f3df20277c585ebe96c38fe5195be16964c5c",
+      "status": "ESTABLISHED",
+      "level": "REVIEWED",
+      "chain": {
+        "routes": [],
+        "candidates": [],
+        "reviews": [],
+        "verification": []
+      },
+      "dependencies": []
     }
   ],
   "manuscript": {
@@ -284,13 +326,13 @@
       "provider": "claude-cli",
       "model": "claude-sonnet-5-5",
       "reportedModel": "claude-sonnet-5-5",
-      "calls": 6
+      "calls": 7
     },
     {
       "provider": "antigravity-cli",
       "model": "gemini-4-neon-medium",
       "reportedModel": "gemini-4-neon-medium",
-      "calls": 7
+      "calls": 8
     },
     {
       "provider": "muse-email",
@@ -308,7 +350,7 @@
       "provider": "codex-cli",
       "model": "gpt-6.2-sol",
       "reportedModel": "gpt-6.2-sol",
-      "calls": 6
+      "calls": 10
     }
   ],
   "toolchain": [
@@ -334,9 +376,17 @@
       "type": "candidate",
       "hash": "99428795329ea6ff0fb94f4f7759cb54f03692503d8e19f3717954c2d8cef722"
     },
+    "candidate:cand_f47ddc25ed7d45fc": {
+      "type": "candidate",
+      "hash": "58ea5eb5d4876c261c3a77de9817472e6ec964153218ee9c4bd1da495f5eebec"
+    },
     "review:rev_9224d6950b5345ad": {
       "type": "review",
       "hash": "c37238e3a0fd4e56081d5915e58018e97dd3d78dde2a944bd73e8bcf792b4c81"
+    },
+    "review:rev_f37720030bc547b2": {
+      "type": "review",
+      "hash": "89530f754edc2ccdb15265d6e25da009417a0acd0d65a5991b3320dc0c5ed6cb"
     },
     "node:hn_5657d9a224f04151": {
       "type": "ProofCandidate",
@@ -577,7 +627,67 @@
     "action:act_c0933e0f94bd4c9f": {
       "type": "action:tool:LEAN_VERIFY",
       "hash": "0b324c14db85396c34c0626d42a431655768907fe8e07bea9c206487ba4968c6"
+    },
+    "action:act_6326230419a844cf": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "a04fcbb019e5040b441bb4998673be6e73a78adc9c759a51d84f765b9cb14c19"
+    },
+    "action:act_63a3ec8c3ab64a26": {
+      "type": "action:tool:SYMPY",
+      "hash": "7ce27ab080ee2e5a56c99a0400119542c819e9dfb1289f5ada48e8491734dc9b"
+    },
+    "action:act_cdec9557e3b44fa7": {
+      "type": "action:tool:SYMPY",
+      "hash": "af425436c3564add0febbea27e0e619b809f9d0a37f08899eac0188b911ecb2c"
+    },
+    "action:act_6a6a4b0eb9a94385": {
+      "type": "action:tool:SYMPY",
+      "hash": "558777dafb4b40411e7e30511451ca205ea5f0d5d5b4000f6c5dcc660ab92053"
+    },
+    "action:act_c44109376316480c": {
+      "type": "action:tool:SYMPY",
+      "hash": "024985ea378ebfb7f563ae87fd461321d39f9ac80c62f0f2ef2807488766b5d4"
+    },
+    "action:act_d4bc224a5a05420d": {
+      "type": "action:tool:SYMPY",
+      "hash": "fa55c8736adc7f2c9fe5f1bc21e2f599f0972ef3c3c2101d5135424066f1addf"
+    },
+    "action:act_e1e7e1fd75f44c41": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "30d05c951905770988ccc0d36aa4cb5c8b3be8343b68d3cf37b2628501b262fe"
+    },
+    "action:act_e01ac76d294040af": {
+      "type": "action:model:FORMAL_VERIFICATION",
+      "hash": "42190f4d14b630bdb72ae348a93755995ce4981cea75744073345f65b5019590"
+    },
+    "action:act_3fd2f79ae13b4dcf": {
+      "type": "action:tool:LEAN_VERIFY",
+      "hash": "bfd98a530de0692fd128a60d3cf4b85edefccffaddffe50da2c3b2536c5c9773"
+    },
+    "action:act_eb9cf90bb1164334": {
+      "type": "action:model:FORMAL_VERIFICATION",
+      "hash": "f0bd1e073c52b20ac2a43b69e2d0b6f9276498a743c67322c42a245c438f050f"
+    },
+    "action:act_accd4a278b4a4b44": {
+      "type": "action:tool:LEAN_VERIFY",
+      "hash": "482265b47b5ca8b17851481cbc60bcffddb200a8ef37607920298fc0488f67a9"
+    },
+    "action:act_1074ea27b91e440e": {
+      "type": "action:model:FORMAL_VERIFICATION",
+      "hash": "84a7da2a4857f292de11e8bcf8ea09cb2fdab5d713904e2cf351104365d272f7"
+    },
+    "action:act_abd7cd94d8694908": {
+      "type": "action:tool:LEAN_VERIFY",
+      "hash": "0a68b5d7fa01b4afb2ea9b22173ce35e1ba619d8002fca1a1adbe48f1e8cd864"
+    },
+    "action:act_6fc79cad3b5e4e0b": {
+      "type": "action:model:FORMAL_VERIFICATION",
+      "hash": "dfb08cd83b8bf4f1724338fa94f1860b56eae7093ddf791d49ec245e1795887f"
+    },
+    "action:act_f54da1c4dd934b56": {
+      "type": "action:tool:LEAN_VERIFY",
+      "hash": "8728b8638ebefc3f3c1d3f89f2872f410253b6e1c482db0f38203db9873c2720"
     }
   },
-  "rootHash": "4c53ab1e8f08f7083fce0e5ae8e9ba15e96af6377233b038dba6229da73f9c05"
+  "rootHash": "44e14848f9154ae727f24ec8afdb2593cdcf39ff907ae7b9d2620c14a9568194"
 }

@@ -321,7 +321,7 @@ References:
 <!-- mathlab:begin an-explicit-erd-s-straus-family-inside-t -->
 #### MathLab results (DRAFT)
 
-Original conjecture status: **PARTIAL** — partial results; full conjecture open. Updated 2026-12-07 from MathLab study `res_d66a2481d5ec413f`.
+Original conjecture status: **PARTIAL** — partial results; full conjecture open. Updated 2026-12-08 from MathLab study `res_d66a2481d5ec413f`.
 
 | Result | Status |
 |---|---|
@@ -331,6 +331,7 @@ Original conjecture status: **PARTIAL** — partial results; full conjecture ope
 | For A = 4xy - x - y and B = 4yz - z - 1 in Z[x, y, z], the only unordered pair of nonzero polynomials {b, c} in Z[x, y, z] satisfying 1/b + 1/c = (4y - 1)/(AB) in Q(x, y, z) is {zA, zAB}. | 🟨 AI_REVIEWED |
 | At (y, z) = (120, 89), for every integer x we have p_2(x, 120, 89) = 42630x - 10680, a(x) = 4p_2(x, 120, 89) + 1 = 170520x - 42719, and a(x) = 840(203x - 51) + 121 ≡ 121 (mod 840). For every integer x >= 1, a(x) >= 127801 > 0. | 🟨 AI_REVIEWED |
 | In Ghermoul (arXiv:2508.07383v1, Section 3.1 eqs. (9)–(12) and Section 3.2 Case 2 eqs. (26)–(29)), the polynomial p_2(x,y,z) coincides identically with x(4yz - z - 1) - yz over the full domain x, y, z >= 1 with no additional side conditions, and Ghermoul's printed explicit denominators (b_2(x,y,z),  | 🟨 AI_REVIEWED |
+| For every integer x >= 1, with the locked integer definitions f(x) = mathlab_p2_factor(x) = 4*x*120 - x - 120, k = mathlab_p2_coefficient = (4*120 - 1)*89 - 1, a(x) = mathlab_p2_a(x) = 4*mathlab_p2(x, 120, 89) + 1, b = 89*f(x), c = f(x)*k*a(x), and d = 89*f(x)*k, we have: (i) a(x) = 170520*x - 42719 | 🟨 AI_REVIEWED |
 
 Open problems:
 

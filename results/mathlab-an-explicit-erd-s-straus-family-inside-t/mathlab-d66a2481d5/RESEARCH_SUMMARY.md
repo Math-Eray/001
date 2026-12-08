@@ -27,7 +27,7 @@ For every integer x >= 1, let a(x) = 4 p2(x, 120, 89) + 1 = 170520x - 42719, whe
 
 - No formal (Lean) verification was completed.
 - Independent final reviews on manuscript 3f2508e584cf8e9f: final:claude=PASS (final-review policy: final:claude must all pass — met; this is not the three-model triple review).
-- Evidence labels: AI_REVIEWED, EMPIRICALLY_SUPPORTED (7 successful sandboxed computation(s)), PARTIAL_RESULT, HUMAN_REVIEWED — meanings and the full trace in evidence-ledger.json.
+- Evidence labels: AI_REVIEWED, EMPIRICALLY_SUPPORTED (12 successful sandboxed computation(s)), PARTIAL_RESULT, HUMAN_REVIEWED — meanings and the full trace in evidence-ledger.json.
 - Solver strategy: escalate (switches: 0).
 - Novelty audit: Theorem 1 - main representation on a(x) = 170520x - 42719:IMPLIED_BY_KNOWN_RESULT, Lemma general - representation for all x,y,z >= 1 in the p2 family:IMPLIED_BY_KNOWN_RESULT, Residue computation - a(x) congruent to 121 mod 840:IMPLIED_BY_KNOWN_RESULT, Proposition uniqueness - polynomial split with largest denominator aAB is unique:POSSIBLY_NOVEL → reclassified as ALTERNATIVE_PROOF.
 
@@ -43,6 +43,9 @@ For every integer x >= 1, let a(x) = 4 p2(x, 120, 89) + 1 = 170520x - 42719, whe
 - MINOR exposition @ Abstract, sentence on uniqueness: The abstract says the result holds among splits with *largest* denominator aAB. Proposition 7 assumes only that one denominator equals aAB, with b,d in Z[x,y,z]\{0}, which is a stronger statement. The abstract's paraphrase is weaker than the proposition and does not match its hypotheses.
 - MINOR exposition @ Title: The title uses set inclusion for a polynomial, which is an abuse of notation.
 - MINOR exposition @ Section 'Verification status and limitations', Status, first bullet: The manuscript makes a claim about its own review process ('the review raised only minor issues, which are addressed above') that readers cannot verify. It could be mistaken for peer review.
+- MINOR unverifiable-citation @ L5 / Step 5 / S6: L5 calls the cited text 'verbatim', but the supplied excerpt is elided in places. Eq. (9) is shown only from its middle. The label of the d_2 formula is cut off, and the eq. (28) expansion is partly truncated. The candidate's claims about eq. (29) and about 'all 22 terms' go slightly beyond what the pasted text shows.
+- MINOR exposition @ S5 / L3: S5 says the pair {zA, zAB} is unique 'among Type I solutions with d = aAB'. L3 only treats pairs {b,c} with 1/b + 1/c = (4y-1)/(AB), and does not treat d. The result is also not used anywhere in the proof of the frozen statement.
+- MINOR formal-alignment @ S7 (Lean script) and S3/L2 naming: The Lean tactic script is described but was not compiled. The 'ring' step for hid needs 479*a+1 = 4*k*f as an explicit lemma, because mathlab_p2_a is a def. Separately, L2 names c = zAB and d = aAB, while the locked Lean statement and Ghermoul use c = aAB and d = zAB. S6 reconciles this by swapping, but the naming is confusing. The statement is symmetric in (b,c,d), so correctness is unaffected.
 
 ## Next possible directions
 
