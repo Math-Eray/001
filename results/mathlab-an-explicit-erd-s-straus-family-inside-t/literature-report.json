@@ -1,0 +1,563 @@
+[
+  {
+    "url": "https://arxiv.org/abs/2508.07383",
+    "from": "Muse candidate",
+    "candidate": "cand_95c4337be4974969",
+    "verification": "VERIFIED",
+    "source": "muse-discovery"
+  },
+  {
+    "url": "https://arxiv.org/abs/2508.07383",
+    "from": "Muse candidate",
+    "candidate": "cand_95c4337be4974969",
+    "verification": "VERIFIED",
+    "source": "muse-discovery"
+  },
+  {
+    "url": "https://arxiv.org/abs/2608.24035",
+    "from": "Muse candidate",
+    "candidate": "cand_95c4337be4974969",
+    "verification": "VERIFIED",
+    "source": "muse-discovery"
+  },
+  {
+    "doi": "10.48550/arxiv.2608.24035",
+    "arxivId": null,
+    "authors": [
+      "Benjamin Dahan"
+    ],
+    "publicationDate": "2026-08-19",
+    "sourceUrl": "https://arxiv.org/abs/2608.24035",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "For primes $n\\equiv1\\pmod{24}$, we study the depth of explicit, factorization-free searches for a decomposition of $4/n$ into three positive unit fractions. Let $E_2(N;J)$ be the set of such primes $n\\le N$ for which no coprime pair $1\\le u,a\\le J$ admits a divisor $s\\mid an+u$ with $s\\equiv-1\\pmod{4ua}$. For every fixed $J$, we prove $|E_2(N;J)|\\ll_J N/(\\log N)^{1+A(J)/2}$, where $A(J)$ counts the coprime pairs in $[1,J]^2$. The proof uses a fixed-point-free involution and identifies the exact dimension of the covering. We also establish a dual Type I divisor criterion and an unconditional obstruction: at the fixed shift $c=7$, both branches of the cofactor criterion fail for $\\asymp N/(\\log N)^{3/2}$ primes. At growing depth, an exact reciprocal-totient asymptotic with leading constant $9/(2π^2)$ improves the explicit large-sieve bounds to $O(N\\exp(-0.0942(\\log N)^{2/3}))$ at cutoff $p>J^5$, and to $O_\\varepsilon(N\\exp(-(0.1093-\\varepsilon)(\\log N)^{2/3}))$ at cutoff $p>J^{4+\\varepsilon}$ for fixed sufficiently small $\\varepsilon>0$. Finally, combining a truncated Type I pass with a sparse residual search yields a complete, factorization-free batch decision procedure for all primes in $[N,2N]$, using $O(N^2(\\log N)^2\\exp(-c_0(\\log N)^{2/3}))=o(N^2)$ arithmetic operations for some $c_0>0$. The conjecture itself remains open.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "openalex:W7203781147",
+    "title": "Sieve dimension and search depth for the Erdős-Straus conjecture, $n \\equiv 1 \\pmod{24}$",
+    "source": "openalex"
+  },
+  {
+    "doi": null,
+    "arxivId": null,
+    "authors": [
+      "Bilal Ghermoul"
+    ],
+    "publicationDate": "2025",
+    "sourceUrl": "https://zbmath.org/902804516",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "Summary: The Erdős-Straus conjecture, proposed in 1948 by Paul Erdős and Ernst G. Straus, asks whether the Diophantine equation \\[ \\frac{4}{a} = \\frac{1}{b} + \\frac{1}{c} + \\frac{1}{d} \\] admits positive integer solutions $b, c, d \\in \\mathbb{N}^*$ for every integer $a \\geq 2$. While the conjecture has been confirmed for all even integers and for all integers congruent to $3 \\pmod{4}$, the case $a \\equiv 1 \\pmod{4}$ remains the central open challenge. In this work, we construct four explicit unbounded multivariable polynomials $p_1(x,y,z), p_2(x,y,z), p_3(x,y,z), p_4(x,y,z)$ with $x, y, z \\geq 1$, such that each of the first three -- when inserted into the form $a = 4p_i(x,y,z)+1$ -- always produces values of $a$ for which the Erdős--Straus equation admits an explicit solution. Thus, the first three polynomials individually satisfy the conjecture for all their outputs. We further conjecture that the values \\[ 4p_1(x,y,z)+1,\\quad 4p_2(x,y,z)+1,\\quad 4p_3(x,y,z)+1,\\quad 4p_4(x,y,z)+1 \\] collectively cover all integers congruent to $1 \\pmod{4}$. Extensive computational verification up to $q = 10^9$ confirms that every integer of the form $4q+1$ within this range arises from at least one of these families. One of the polynomials alone generates all such prime values up to at least $1.2 \\times 10^{10}$. These results offer strong computational evidence and explicit constructions relevant to the resolution of the conjecture.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "zbmath:902804516",
+    "title": "Exact Polynomial Families Solving the Erdos-Straus Equation",
+    "source": "zbmath"
+  },
+  {
+    "doi": null,
+    "arxivId": "2508.07367",
+    "authors": [
+      "Bilal Ghermoul"
+    ],
+    "publicationDate": "2025-08-10",
+    "sourceUrl": "https://arxiv.org/abs/2508.07367",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "The generalized Erdős-Straus conjecture, proposed by Wacław Sierpiński in 1956, asks whether the Diophantine equation \\[ \\frac{5}{a} = \\frac{1}{b} + \\frac{1}{c} + \\frac{1}{d} \\] admits positive integer solutions $b,c,d \\in \\mathbb{N}$ for every integer $a \\ge 2$. In this work we present explicit solutions for all integers $a \\ge 2$. We begin with the simplest known cases where $a \\equiv i \\pmod{5}$ for $i \\in \\{0,2,3,4\\}$, providing direct decompositions. The remaining open case, $a \\equiv 1 \\pmod{5}$, is addressed for $a = 5q + 1$ with $q \\not\\equiv 0 \\pmod{252}$, where we give explicit decompositions, often with $q$ expressed as three-variable polynomials. For $q \\equiv 0 \\pmod{252}$, we conjecture that a specific polynomial $p_{1}(x,y,z)=z (x (5 y-1)-y)-x,~ x,y,z \\in \\mathbb{N}^*$, which exactly satisfies the generalized Erdős--Straus equation, generates all such multiples of $252$. This conjecture has been verified computationally for $5q+1$ up to approximately $10^{10}$, and the corresponding \\textit{Mathematica} implementation is included.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "arxiv:2508.07367",
+    "title": "Almost a Complete Proof of the Generalized Erdős-Straus Conjecture: ${5}/{a} = {1}/{b} + {1}/{c} + {1}/{d}$",
+    "source": "arxiv"
+  },
+  {
+    "doi": null,
+    "arxivId": "1906.00561",
+    "authors": [
+      "Kyle Bradford"
+    ],
+    "publicationDate": "2019-06-03",
+    "sourceUrl": "https://arxiv.org/abs/1906.00561",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "This paper makes a fundamental assertion about the Erdős-Straus conjecture. Suppose that for a prime $p$ there exists $x,y,z \\in \\mathbb{N}$ with $x \\leq y \\leq z$ so that $$ \\frac{4}{p} = \\frac{1}{x} + \\frac{1}{y} + \\frac{1}{z}. $$ The main contribution of this paper is that, under this assumption, the Erdős-Straus conjecture can be reduced by one variable. For example, it is necessarily true that $$ z = \\frac{xyp}{\\gcd(y,p) \\gcd \\left( xy, x+y \\right)}.$$ Considering other reductions of the Erdős-Straus conjecture, this paper suggests a method for proof.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "arxiv:1906.00561",
+    "title": "A note on the Erdő-Straus Conjecture",
+    "source": "arxiv"
+  },
+  {
+    "doi": null,
+    "arxivId": "2107.05400",
+    "authors": [
+      "Kyle Bradford"
+    ],
+    "publicationDate": "2021-07-12",
+    "sourceUrl": "https://arxiv.org/abs/2107.05400",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "This paper is a preliminary expository paper that outlines the relationship between solutions to the Erdős-Straus conjecture for a given prime $p$ and their corresponding Pythagorean triples. This paper also uses Bézout Coefficients to find a relationship between the solutions to the conjecture and roots of a second degree polynomial.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "arxiv:2107.05400",
+    "title": "Pythagorean Triples, Bézout Coefficients and the Erdős-Straus Conjeceture",
+    "source": "arxiv"
+  },
+  {
+    "doi": "10.1112/blms.12374",
+    "arxivId": "1908.02526",
+    "authors": [
+      "Martin Bright",
+      "Daniel Loughran"
+    ],
+    "publicationDate": "2019-08-07",
+    "sourceUrl": "https://arxiv.org/abs/1908.02526",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "We study the failure of the integral Hasse principle and strong approximation for the Erdős-Straus conjecture using the Brauer-Manin obstruction.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "arxiv:1908.02526",
+    "title": "Brauer-Manin obstruction for Erdős-Straus surfaces",
+    "source": "arxiv"
+  },
+  {
+    "doi": null,
+    "arxivId": "1304.1836",
+    "authors": [
+      "Tairen Sun"
+    ],
+    "publicationDate": "2013-04-06",
+    "sourceUrl": "https://arxiv.org/abs/1304.1836",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "This submission has been withdrawn by arXiv administrators because it contains fictitious content and was submitted under a pseudonym, which is against arXiv policy.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "arxiv:1304.1836",
+    "title": "A Simulation and Modeling of Access Points with Definition Language",
+    "source": "arxiv"
+  },
+  {
+    "doi": "10.1016/j.physc.2010.10.010",
+    "arxivId": "1005.0280",
+    "authors": [
+      "Boris V. Vasiliev"
+    ],
+    "publicationDate": "2010-05-03",
+    "sourceUrl": "https://arxiv.org/abs/1005.0280",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "This paper has been administratively withdrawn by arXiv, duplicate of arXiv:1008.2691.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "arxiv:1005.0280",
+    "title": "Superconductivity as a consequence of an ordering of the electron gas zero-point oscillations",
+    "source": "arxiv"
+  },
+  {
+    "doi": null,
+    "arxivId": "1011.5746",
+    "authors": [
+      "Nayyar Mehmood",
+      "I. H Qureshi"
+    ],
+    "publicationDate": "2010-11-26",
+    "sourceUrl": "https://arxiv.org/abs/1011.5746",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "This article has been withdrawn by arXiv administrators due to plagiarized content from arXiv:1010.2469.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "arxiv:1011.5746",
+    "title": "Intutionistic Fuzzy Ideals in Γ-semiring",
+    "source": "arxiv"
+  },
+  {
+    "doi": null,
+    "arxivId": "1001.2258",
+    "authors": [
+      "A. D. Potgantwar",
+      "Vijay M. Wadhai"
+    ],
+    "publicationDate": "2010-01-13",
+    "sourceUrl": "https://arxiv.org/abs/1001.2258",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "This article has been withdrawn by arXiv administrators due to plagiarized content from arXiv:1009.3448.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "arxiv:1001.2258",
+    "title": "Internal Location Based System For Mobile Devices Using Passive RFID And Wireless Technology",
+    "source": "arxiv"
+  },
+  {
+    "doi": null,
+    "arxivId": "gr-qc/0703020",
+    "authors": [
+      "G. Felici"
+    ],
+    "publicationDate": "2007-03-03",
+    "sourceUrl": "https://arxiv.org/abs/gr-qc/0703020",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "This submission has been removed because 'G. Felici' is an apparent pseudonym, in violation of arXiv policies.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "arxiv:gr-qc/0703020",
+    "title": "The meaning of systematic errors, a comment to \"Reply to On the Systematic Errors in the Detection of the Lense-Thirring Effect with a Mars Orbiter\", by Lorenzo Iorio",
+    "source": "arxiv"
+  },
+  {
+    "doi": null,
+    "arxivId": "alg-geom/9506021",
+    "authors": [
+      "H. Lange"
+    ],
+    "publicationDate": "1995-06-26",
+    "sourceUrl": "https://arxiv.org/abs/alg-geom/9506021",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "The paper studies a rank 2 vector bundle on P1 x P3. Similarly to the Horrocks - Mumford bundle on P4 this vector bundle encodes a lot of geometric information. It is defined via the Serre construction by an abelian surface in P1 x P3. The bundle is stable with respect to O(1,1), its jumping lines are determined. Morover it is shown that it is closely related to a double structue on P1 x P1 embedded in P1 x P3 as well as to a certain pencil of quadrics of degree 4 in P3.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "arxiv:alg-geom/9506021",
+    "title": "A Vector Bundle of Rank 2 on P1 x P3",
+    "source": "arxiv"
+  },
+  {
+    "doi": "10.1109/ICNP.2018.00063",
+    "arxivId": "1807.08870",
+    "authors": [
+      "Jeferson Santiago da Silva",
+      "Thibaut Stimpfling",
+      "Thomas Luinaud",
+      "Bachir Fradj",
+      "Bochra Boughzala"
+    ],
+    "publicationDate": "2018-07-24",
+    "sourceUrl": "https://arxiv.org/abs/1807.08870",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "The P4 community has recently put significant effort to increase the diversity of targets on which P4 programs can be implemented. These include fixed function and programmable ASICs, FPGAs, NICs, and CPUs. However, P4 programs are written according to the set of functionalities supported by the target for which they are compiled. For instance, a P4 program targeting a programmable ASIC cannot be extended with user-defined processing modules, which limits the flexibility and the abstraction of P4 programs. To address these shortcomings, we propose a heterogeneous P4 programmable data plane comprised of different targets that together appear as a single logical unit. The proposed data plane broadens the range of functionalities available to P4 programmers by combining the strength of each target. We demonstrate the feasibility of the proposed P4 data plane by coupling an FPGA with a soft switch which emulates a programmable ASIC. The proposed data plane is demonstrated with the implementation of a simplified L2 switch. The emulated ASIC match-table capacity is extended by the FPGA by an order of magnitude.The FPGA also integrates a proprietary module using a P4 extern.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "arxiv:1807.08870",
+    "title": "One for All, All for One: A Heterogeneous Data Plane for Flexible P4 Processing",
+    "source": "arxiv"
+  },
+  {
+    "doi": "10.1086/504422",
+    "arxivId": "astro-ph/0512491",
+    "authors": [
+      "M. W. Buie",
+      "W. M. Grundy",
+      "E. F. Young",
+      "L. A. Young",
+      "S. A. Stern"
+    ],
+    "publicationDate": "2005-12-20",
+    "sourceUrl": "https://arxiv.org/abs/astro-ph/0512491",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "We present new astrometry of Pluto's three satellites from images taken of the Pluto system during 2002-3 with the High Resolution Camera (HRC) mode of the Advanced Camera for Surveys (ACS) instrument on the Hubble Space Telescope. The observations were designed to produce an albedo map of Pluto but they also contain images of Charon and the two recently discovered satellites, S/2005 P1 and S/2005 P2. Orbits fitted to all three satellites are nearly co-planar and, for Charon and P2, have eccentricities consistent with zero. The orbit of the outermost satellite, P1, has a significant eccentricity of 0.0052 +/- 0.0011. Orbital periods of P1, P2, and Charon are 38.2065 +/- 0.0014, 24.8562 +/- 00013, and 6.3872304 +/- 0.0000011 days, respectively. The total system mass based on Charon's orbit is 1.4570 +/- 0.0009 x 10^22 kg. We confirm previous results that orbital periods are close to the ratio of 6:4:1 (P1:P2:Charon) indicative of mean-motion resonances, but our results formally preclude precise integer period ratios. The orbits of P1 and P2, being about the barycenter rather than Pluto, enable us to measure the Charon/Pluto mass ratio as 0.1165 +/- 0.0055. This new mass ratio implies a density of 1.65 +/- 0.06 g cm^-3 for Charon (603.6 km radius) and 2.03 +/- 0.06 g cm^-3 for Pluto (1153 km radius) thus adding confirmation that Charon is significantly less dense than Pluto. Finally, by stacking all images, we can extract globally averaged photometry. P1 has a mean opposition magnitude of V=24.39 +/- 0.09 and color of (B-V) = 0.64 +/- 0.12. P2 has a mean opposition magnitude of V=24.55 +/- 0.10 and color of (B-V) = 0.91 +/- 0.15.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "arxiv:astro-ph/0512491",
+    "title": "Orbits and photometry of Pluto's satellites: Charon, S/2005 P1 and S/2005 P2",
+    "source": "arxiv"
+  },
+  {
+    "doi": "10.48550/arxiv.2610.41027",
+    "arxivId": null,
+    "authors": [
+      "Andres Ventas"
+    ],
+    "publicationDate": "2026-10-29",
+    "sourceUrl": "https://arxiv.org/abs/2610.41027",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "We examine modular inversion of strict Grid certificates in a ceiling continued-fraction construction for the Erdős--Straus equation. The six Mordell classes modulo $840$ form four inversion orbits. Prime-input pattern frequencies in the pairs $121 \\leftrightarrow361 $ and $289 \\leftrightarrow 529$ have equal asymptotic limits for every fixed cutoff.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "openalex:W7225080889",
+    "title": "Erdős--Straus Conjecture: Modular Inversion in Mordell Classes",
+    "source": "openalex"
+  },
+  {
+    "doi": "10.5281/zenodo.21478102",
+    "arxivId": null,
+    "authors": [
+      "Rodney N"
+    ],
+    "publicationDate": "2026-07-21",
+    "sourceUrl": "https://doi.org/10.5281/zenodo.21478102",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "The Erdős–Straus conjecture asserts that for every integer 𝑛 ≥ 2 the Diophantine equation4/n=1/x+1/y+1/z admits a solution in positive integers 𝑥, 𝑦, 𝑧. Following the classical reductionsof Mordell, the conjecture is known to hold for every 𝑛 outside a thin system of residue classesmodulo 840, generated by the six residues 𝑛 ≡ 1, 121, 169, 289, 361, 529 (mod 840) — each aperfect square, and each therefore immune to the polynomial congruence identities that resolveevery other class. In this paper we develop two complementary tools aimed at this residual class. First, we establish the Full Divisor Criterion (Theorem 7), a necessary-and-sufficient condition,in terms of a divisor search inside 𝑥2, for a prime 𝑛 in one of these six classes to be good. Second,building on this criterion, we derive several closed-form families (Theorems 8–10) and combinethem with an extensive independent covering-system computation, across the primes 5, 7, 11, 13,17, 19, and 23, which together close more than 98.5% of the residue classes making up this finalcase, together with a genuine, unconditional partial theorem (the 𝐷 = 1 criterion) that resolvesa substantial share of cases outright with no search required. Three small combined systemsare enumerated completely: mod (5×7×11) leaves 36 exceptional classes, mod (5×7×13) leaves52, and mod (5×7×23) leaves 78. We additionally report a mechanical search that appliesthe Full Divisor Criterion directly, well beyond the range of the hand-built families above; itreproduces every documented closure but finds no new ones, a negative result reported honestlyrather than omitted. What remains is a residual set of density under 1.5%, for which directcomputation finds a solution in every case tested but for which no unconditional covering oranalytic argument is yet supplied. This paper therefore falls short of a complete proof of theErdős–Straus conjecture; what it offers instead is a fully explicit reduction of the conjectureto this residual set, a verified toolkit for attacking it, and, in the closing sections, an honestaccount of the gap that remains.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "openalex:W7169870292",
+    "title": "The Full Divisor Criterion for the Erdős–Straus Conjecture: Covering-System Closures and Their Limits",
+    "source": "openalex"
+  },
+  {
+    "doi": "10.5281/zenodo.19962611",
+    "arxivId": null,
+    "authors": [
+      "Elias Oulad Brahim"
+    ],
+    "publicationDate": "2026-05-02",
+    "sourceUrl": "https://doi.org/10.5281/zenodo.19962611",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "The provided paper introduces the Brahim Framework Erdős–Straus Algebra, a mathematical framework designed to analyze the most difficult cases of the Erdős–Straus conjecture. The author demonstrates that the challenging \"hard residues\" modulo 840 are actually quadratic residues of the unit group, linking them algebraically to Heegner residues through additive negation and Frobenius exponentiation. Beyond these theoretical connections, the work presents a three-operator decomposition pipeline that successfully generated unit fraction triples for over 93,000 primes. These central algebraic theorems are rigorously verified using the Lean 4 proof assistant, ensuring their computational validity. Ultimately, the text organizes empirical data into a series of new conjectures while offering a more structured, symbolic understanding of a long-standing problem in number theory. The sources describe a three-operator decomposition pipeline (also referred to as three-operator factoring) used to construct explicit Egyptian fraction triples for \"hard primes\". These three sequential operators are: 1. Operator $\\hat{X}$: This operator is responsible for choosing the first integer ($x$) of the triple. It employs two implementations: a modulo-8 recipe ($X̂ \\text{ mod } 8$), which exploits the fact that Mordell residues are congruent to $1 \\pmod 8$, and a boundary search ($X̂ \\text{ boundary}$) used as a fallback for exceptional primes. 2. Operator $\\hat{Y}$: Once $x$ is chosen, this operator derives the second denominator, $y$, in closed form. 3. Operator $\\hat{Z}$: This operator derives the final denominator, $z$ also in closed form. Together, $\\hat{Y}$ and $\\hat{Z}$ are defined as the divisor decomposition operator $\\widehat{YZ}$, which functions by enumerating every pair of positive integers $(y, z)$ that satisfies the equation $4/p = 1/x + 1/y + 1/z$ through the analysis of a quadratic discriminant. While these three operators form the practical decomposition pipeline, the sources also define a broader suite of five operators acting on the ring of integers modulo 840: Residue Projector ($\\hat{R}$): Assigns an integer its residue class modulo 840. Additive Mirror ($\\hat{W}$): Performs additive negation modulo 840. Frobenius Exponentiation ($\\hat{\\Phi}$): Raises an argument to the 29th power modulo 840. Radial Offset ($\\hat{M}_K$): Subtracts the framework constant $K$ (107) from an integer. Divisor Decomposition $\\widehat{YZ}$: The combined action of the second and third pipeline operators. These sources document the theoretical system that identifies a unified structural constant, $\\beta = 2\\phi$, connecting two seemingly unrelated scientific fields. This resonance amplitude is shown to precisely model a specific vibrational anomaly in actinium monofluoride (AcF) reported by CERN-ISOLDE, while simultaneously partitioning prime number residues within the Erdős-Straus conjecture. By utilizing Lucas weights and an 840-state manifold, the research demonstrates that certain numerical classes are \"forced\" into valid decompositions, a finding supported by a database of over 600,000 verified primes. The documents further explore a \"W-mirror\" symmetry that explains why certain mathematical sets are more obstinate than others, linking these behaviors to elliptic curve ranks and BSD-grading. Ultimately, the materials present a cross-domain bridge where the same mathematical constants govern both molecular spectroscopy and Diophantine equations with high statistical accuracy. This empirical alignment suggests that the 840-manifold structure may represent a deeper, universal law of resonance across different physical and mathematical scales.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "openalex:W7159637447",
+    "title": "A Cross-Domain Resonance Amplitude β = 2φ: Connecting AcF Vibrational Spectroscopy to Erdős-Straus Decomposition over (Z/840)∗",
+    "source": "openalex"
+  },
+  {
+    "doi": "10.48550/arxiv.1001.1100",
+    "arxivId": null,
+    "authors": [
+      "Eugen J. Ionaşcu",
+      "Andrew Wilson"
+    ],
+    "publicationDate": "2010-01-07",
+    "sourceUrl": "http://arxiv.org/abs/1001.1100",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "Paul Erdos conjectured that for every n in N, n>1, there exist a, b, c natural numbers, not necessarily distinct, so that 4/n=1/a+1/b+1/c (see \\cite{rg}). In this paper we prove an extension of Mordell's theorem and formulate a conjecture which is stronger than Erdos' conjecture.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "openalex:W2303233140",
+    "title": "On the Erdos-Straus conjecture",
+    "source": "openalex"
+  },
+  {
+    "doi": "10.1017/s1446788712000468",
+    "arxivId": null,
+    "authors": [
+      "Christian Elsholtz",
+      "Terence Tao"
+    ],
+    "publicationDate": "2013-02-01",
+    "sourceUrl": "https://doi.org/10.1017/s1446788712000468",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "For any positive integer $n$ , let $f(n)$ denote the number of solutions to the Diophantine equation $$\\begin{eqnarray*}\\frac{4}{n} = \\frac{1}{x} + \\frac{1}{y} + \\frac{1}{z}\\end{eqnarray*}$$ with $x, y, z$ positive integers. The Erdős–Straus conjecture asserts that $f(n)\\gt 0$ for every $n\\geq 2$ . In this paper we obtain a number of upper and lower bounds for $f(n)$ or $f(p)$ for typical values of natural numbers $n$ and primes $p$ . For instance, we establish that $$\\begin{eqnarray*}N\\hspace{0.167em} {\\mathop{\\log }\\nolimits }^{2} N\\ll \\displaystyle \\sum _{p\\leq N}f(p)\\ll N\\hspace{0.167em} {\\mathop{\\log }\\nolimits }^{2} N\\log \\log N.\\end{eqnarray*}$$ These upper and lower bounds show that a typical prime has a small number of solutions to the Erdős–Straus Diophantine equation; small, when compared with other additive problems, like Waring’s problem.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "openalex:W2963784650",
+    "title": "COUNTING THE NUMBER OF SOLUTIONS TO THE ERDŐS–STRAUS EQUATION ON UNIT FRACTIONS",
+    "source": "openalex"
+  },
+  {
+    "doi": "10.1145/3573105.3575682",
+    "arxivId": "2209.15492",
+    "authors": [
+      "Anne Baanen",
+      "Alex J. Best",
+      "Nirvana Coppola",
+      "Sander R. Dahmen"
+    ],
+    "publicationDate": "2022-09-30",
+    "sourceUrl": "https://arxiv.org/abs/2209.15492",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "Diophantine equations are a popular and active area of research in number theory. In this paper we consider Mordell equations, which are of the form $y^2=x^3+d$, where $d$ is a (given) nonzero integer number and all solutions in integers $x$ and $y$ have to be determined. One non-elementary approach for this problem is the resolution via descent and class groups. Along these lines we formalized in Lean 3 the resolution of Mordell equations for several instances of $d<0$. In order to achieve this, we needed to formalize several other theories from number theory that are interesting on their own as well, such as ideal norms, quadratic fields and rings, and explicit computations of the class number. Moreover we introduced new computational tactics in order to carry out efficiently computations in quadratic rings and beyond.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "arxiv:2209.15492",
+    "title": "Formalized Class Group Computations and Integral Points on Mordell Elliptic Curves",
+    "source": "arxiv"
+  },
+  {
+    "doi": null,
+    "arxivId": "2509.00128",
+    "authors": [
+      "Spiridon Mihnea",
+      "Dumitru C. Bogdan"
+    ],
+    "publicationDate": "2025-08-29",
+    "sourceUrl": "https://arxiv.org/abs/2509.00128",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "We provide empirical evidence for the Erdős-Straus conjecture by improving computational bounds to $10^{18}$ and by evaluating the solution-counting function $f(p)$ for this conjecture.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "arxiv:2509.00128",
+    "title": "Further verification and empirical evidence for the Erdős-Straus conjecture",
+    "source": "arxiv"
+  },
+  {
+    "paperId": "arXiv:2602.20036",
+    "doi": null,
+    "arxivId": "2602.20036",
+    "title": "A unified parametric approach to the Erdos-Straus conjecture with explicit solutions for a set of integers of natural density one",
+    "authors": [
+      "Philemon Urbain Mballa"
+    ],
+    "publicationDate": "2026-02-23",
+    "sourceUrl": "https://arxiv.org/abs/2602.20036",
+    "source": "muse-handoff",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "For n congruent to 1 mod 4, constructs explicit symmetric solutions based on the existence of a divisor b congruent to 3 mod 4, and shows that condition is satisfied for almost all such integers, so the set of exceptions has natural density zero. The Erdos-Straus conjecture is therefore verified for a proportion of integers tending to 1 in this class.",
+    "relevantTheorems": [
+      "Abstract result: density-one explicit solutions for n congruent to 1 mod 4 via a divisor congruent to 3 mod 4; no specific (120, 89) progression or residue class 121 mod 840 is stated in the abstract"
+    ],
+    "location": "Abstract",
+    "evidence": "arXiv API metadata and abstract verified; full text not read",
+    "relevance": 0.65,
+    "verification": "UNVERIFIED"
+  },
+  {
+    "paperId": "arXiv:2404.01508",
+    "doi": null,
+    "arxivId": "2404.01508",
+    "title": "A Complete Congruence System for the Erdos-Straus Conjecture",
+    "authors": [
+      "Miguel Angel Lopez"
+    ],
+    "publicationDate": "2024-04-01",
+    "sourceUrl": "https://arxiv.org/abs/2404.01508",
+    "source": "muse-handoff",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "Defines a system of congruences for which there are always solutions to the Erdos-Straus conjecture and conjectures it includes all prime numbers, using a result due to Mordell that limits congruences admitting polynomial identities to those that are not quadratic residues, and defines two new types of solutions, Type A and B, conjecturing every prime has at least one solution of Type A or B.",
+    "relevantTheorems": [
+      "Abstract: congruence system conjectured to include all primes; Type A and Type B solutions; Mordell quadratic-residue limitation on polynomial identities noted in the abstract"
+    ],
+    "location": "Abstract",
+    "evidence": "arXiv API metadata and abstract verified; full text not read",
+    "relevance": 0.55,
+    "verification": "UNVERIFIED"
+  },
+  {
+    "paperId": "arXiv:1107.1010",
+    "doi": null,
+    "arxivId": "1107.1010",
+    "title": "Counting the number of solutions to the Erdos-Straus equation on unit fractions",
+    "authors": [
+      "Christian Elsholtz",
+      "Terence Tao"
+    ],
+    "publicationDate": "2011-07-06",
+    "sourceUrl": "https://arxiv.org/abs/1107.1010",
+    "source": "muse-handoff",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "Let f(n) be the number of solutions of 4/n = 1/x + 1/y + 1/z in positive integers. Establishes N log^2 N << sum_{p <= N} f(p) << N log^2 N log log N, so a typical prime has a relatively small number of solutions.",
+    "relevantTheorems": [
+      "Main asymptotic bounds on the sum of f(p); no explicit family and no result for a specific residue class mod 840 is stated in the abstract"
+    ],
+    "location": "Abstract",
+    "evidence": "arXiv API metadata and abstract verified; full text not read",
+    "relevance": 0.45,
+    "verification": "UNVERIFIED"
+  },
+  {
+    "doi": "10.5281/zenodo.22148361",
+    "arxivId": null,
+    "authors": [
+      "J. N. Pfeiffer"
+    ],
+    "publicationDate": "2026-08-28",
+    "sourceUrl": "https://doi.org/10.5281/zenodo.22148361",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "Abstract The Erdős–Straus conjecture asks whether, for every integer n ≥ 2, there exist positive integers x, y, and z such that: 4/n = 1/x + 1/y + 1/z. (1) Despite extensive theoretical study and reported computational verification through 10¹⁸, the conjecture continues to be regarded as open. Recent work has further clarified its modular structure, developed exact parametric solution families, and established modular characterizations of the underlying Diophantine equation. A constraint-matrix coverage framework organizes constructive approaches to the Erdős–Straus conjecture. For a selected modulus M, rows of a binary incidence matrix represent residue classes of n, while columns represent verified constructive identities or modular solution families. An entry records whether a family certifies the Erdős–Straus equation throughout the corresponding residue class. The resulting coverage matrix exposes uncovered classes and supports quantitative analysis of coverage multiplicity, overlap, redundancy, residue refinement, and minimal-cover formulations. A second component converts these uncovered classes into targets for constructive search. After selecting a first denominator x and defining A = 4x − n, the remaining two-unit-fraction equation admits the factorization: [(4x - n)y - nx] [(4x - n)z - nx] = n^2 x^2. (2) This factorization converts the determination of y and z into divisibility and congruence conditions and provides a systematic mechanism for searching for parametric identities tailored to uncovered residue classes. No proof of the conjecture follows from the framework alone. Its role is to integrate established modular coverage, matrix-based structural analysis, discrete optimization, and targeted symbolic search into a reproducible method for identifying where existing constructive families apply, where they overlap, and where additional identities are required.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "openalex:W7204554814",
+    "title": "VI- A CONSTRAINT-MATRIX COVERAGE FRAMEWORK FOR THE ERDŐS–STRAUS CONJECTURE",
+    "source": "openalex"
+  },
+  {
+    "doi": "10.1071/AS01024",
+    "arxivId": "astro-ph/0101352",
+    "authors": [
+      "L. V. E. Koopmans",
+      "the CLASS collaboration"
+    ],
+    "publicationDate": "2001-01-19",
+    "sourceUrl": "https://arxiv.org/abs/astro-ph/0101352",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "One of the main objectives of the Cosmic Lens All-Sky Survey (CLASS) collaboration has been to find gravitational lens (GL) systems at radio wavelengths that are suitable for the determination of time delays between image pairs. The survey is now near completion and at least 18 GL systems have been found. Here, I will discuss our efforts to measure time delays from several of these systems with the ultimate aim of constraining the Hubble Constant (H0). Thus far three CLASS GL systems (i.e. B0218+357, B1600+434 and B1608+656) have yielded measurements of time delays, from which values of H0=60-70 km/s/Mpc have been estimated. Although most GL systems give similar values of H0, statistical and systematic uncertainties are still considerable. To reduce these uncertainties, I will shortly mention two monitoring programs that we are undertaking to (re)measure time delays in 15 CLASS GL systems and address several important issues for the near future.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "arxiv:astro-ph/0101352",
+    "title": "The Hubble Constant from (CLASS) Gravitational Lenses",
+    "source": "arxiv"
+  },
+  {
+    "doi": null,
+    "arxivId": "1407.7158",
+    "authors": [
+      "Yuanyou Cheng",
+      "Glenn J. Fox",
+      "Mehdi Hassani"
+    ],
+    "publicationDate": "2014-07-26",
+    "sourceUrl": "https://arxiv.org/abs/1407.7158",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "This submission has been withdrawn by arXiv admins due to fraudulent affiliation claims by the original submitter.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "arxiv:1407.7158",
+    "title": "Explicit estimates on prime numbers",
+    "source": "arxiv"
+  }
+]

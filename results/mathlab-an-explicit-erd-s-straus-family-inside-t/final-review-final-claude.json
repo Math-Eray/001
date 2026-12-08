@@ -1,0 +1,52 @@
+{
+  "reviewId": "rev_0625c919b868499d",
+  "reviewer": "final:claude",
+  "provider": "claude-cli",
+  "model": "claude-opus-5-5",
+  "manuscriptHash": "0366c0e075f0d0db59ad3abe0eb36da58647557aea4749400dfa56e109d047b4",
+  "verdict": "PASS",
+  "issues": [
+    {
+      "id": "m1",
+      "severity": "MINOR",
+      "category": "unverifiable-citation",
+      "location": "Proof of Lemma 3 (Agreement with Ghermoul's printed formulas), sentence 'Ghermoul imposes no side conditions on $x,y,z$ beyond $x,y,z\\ge 1$.'",
+      "description": "This is a claim about what the source contains. By the manuscript's own account, the excerpt it used breaks off at the label of eq. (29), so it cannot show that no side conditions come later in the paper. The mathematics does not depend on this claim, because Lemma 2 proves the representation for all $x,y,z\\ge1$. The claim only affects the attribution.",
+      "evidence": "'The excerpt we used breaks off just after the factored form of $d_2$, at the label of eq.~(29).' alongside 'Ghermoul imposes no side conditions on $x,y,z$ beyond $x,y,z\\ge 1$.'",
+      "requiredRepair": "Change the wording to 'in the excerpt consulted, no side conditions beyond $x,y,z\\ge1$ are stated', or remove the sentence."
+    },
+    {
+      "id": "m2",
+      "severity": "MINOR",
+      "category": "overgeneralization",
+      "location": "Section 'Limitations', item 3 (Scope), last sentence",
+      "description": "The 'Mordell–Schinzel obstruction' is stated loosely and without a citation. Schinzel's result concerns polynomial identities in the progression parameter, with conditions on the leading coefficients. 'A single polynomial identity cannot cover a whole class' paraphrases it imprecisely, and the conclusion 'so only proper subprogressions ... can be covered in this way' depends on that paraphrase. The text labels this as background only and the main result does not use it, so the severity is minor.",
+      "evidence": "'A single polynomial identity cannot cover a whole class whose representative is a square modulo the modulus (the Mordell–Schinzel obstruction; background only), so only proper subprogressions like this one can be covered in this way.'",
+      "requiredRepair": "State Schinzel's theorem precisely, including the polynomial-in-the-parameter setting and the positivity/leading-coefficient hypotheses, and give a citation. Otherwise, shorten the sentence to a hedged remark with no conclusion drawn."
+    },
+    {
+      "id": "m3",
+      "severity": "MINOR",
+      "category": "unverifiable-citation",
+      "location": "Section 1, paragraph 'Background (not used logically)'",
+      "description": "The claim about Mordell's identities, that the conjecture holds outside the six classes modulo 840, has no citation. The claim is correct and is not used in any proof.",
+      "evidence": "'By Mordell's classical identities, the Erdős–Straus conjecture holds for every $n$ outside the classes $n\\equiv 1,121,169,289,361,529\\pmod{840}$.'",
+      "requiredRepair": "Add a standard reference (for example Mordell's Diophantine Equations) or mark the claim as uncited background."
+    },
+    {
+      "id": "m4",
+      "severity": "MINOR",
+      "category": "formal-alignment",
+      "location": "Remark after the proof of Theorem 1; Lean theorem mathlab_main",
+      "description": "The Lean statement establishes (i), (ii), the explicit forms, positivity and the cleared-denominator identity. It does not formalize the ordering $b_2<d_2<c_2$ or pairwise distinctness, which Theorem 1(iii) and the abstract assert. The original statement does not require the ordering, and the Remark correctly lists what is formalized. Still, readers should know that the ordering is proved only on paper. I checked that the Lean definitions match the paper: mathlab_p2_factor $=479x-120=A$ and mathlab_p2_coefficient $=42630=B$. Since $b,c,d>0$ and $a(x)>0$, the cleared form is equivalent to the reciprocal identity.",
+      "evidence": "Lean conclusion contains only '0 < b ∧ 0 < c ∧ 0 < d ∧ 4 * b * c * d = ...'; Theorem 1(iii) claims '$0<b_2(x)<d_2(x)<c_2(x)$'.",
+      "requiredRepair": "Optionally add a sentence saying that the ordering and distinctness are proved in the text but not in the Lean file."
+    }
+  ],
+  "coverage": "I checked every step. Theorem 1(i): $B=42630$, $p_2=42630x-10680$. Theorem 1(ii): $840\\\\cdot203=170520$ and $42840-42719=121$. Theorem 1(iii): all numerical constants, namely $89\\\\cdot479=42631$, $42630\\\\cdot42631=1817359530$, $42630\\\\cdot10680=455288400$ and $479\\\\cdot42719-1=480\\\\cdot42630$. Lemma 1: the polynomial identities. Lemma 2: the positivity bounds ($A,B\\\\ge2$, $p_2\\\\ge1$, $a-z\\\\ge7z-3$) and the reciprocal identity. Lemma 3: the expansion of $(4x-1)(4yz-1)-4xz=a$. Proposition 7: the factorization $(kb-AB)(kc-AB)=A^2B^2$, the irreducibility and non-associateness of $A$ and $B$, the evaluation at $y=1/4$, and the case analysis $D\\\\in\\\\{A,-AB,AB^2\\\\}$. I also checked that the Lean statement matches the natural-language theorem and the original statement, and that the known-result disclosure is consistent throughout: no originality claims, and Proposition 7 is labelled 'novelty not assessed'. I did not re-raise any resolved issue.",
+  "summary": "I found no critical or major problems, so the verdict is PASS. I checked every step by hand and all the mathematics is correct.\n\n**What I checked**\n- **The progression:** the formula $a(x)=170520x-42719$ and its residue $121 \\\\bmod 840$ are right.\n- **The general representation (Lemmas 1–3):** the identities, positivity, integrality and the reciprocal identity hold for all $x,y,z\\\\ge1$.\n- **The specialization at $(y,z)=(120,89)$:** all numerical constants check out.\n- **Proposition 7 (the uniqueness remark):** the proof is valid.\n- **The Lean statement:** it faithfully captures the original research statement. Since $b,c,d$ and $a(x)$ are all positive, the cleared-denominator equation is equivalent to $4/a=1/b+1/c+1/d$.\n- **Novelty disclosure:** it is consistent throughout. No new result is claimed, and the uniqueness remark is labelled 'novelty not assessed'.\n\n**Minor issues (4)**\n1. **Ghermoul's side conditions:** the claim that Ghermoul imposes no side conditions beyond $x,y,z\\\\ge1$ goes beyond what the truncated source excerpt can show.\n2. **Schinzel obstruction:** the background remark on the Mordell–Schinzel obstruction is imprecise and has no citation.\n3. **Mordell background:** the claim about Mordell's identities has no citation. It is correct and is not used in any proof.\n4. **Ordering not in Lean:** the ordering $b_2<d_2<c_2$ is proved on paper but not in the Lean file.",
+  "modelVerdict": "PASS",
+  "ruleAdjustments": [],
+  "provenance": "live-call",
+  "sessionId": "6c2f943c-2f4b-4ba9-87ac-ceb5179fae20"
+}

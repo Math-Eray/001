@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "stage": "passed",
+  "guardIssues": [],
+  "statementLocked": true,
+  "compileOutput": "/Users/guodong/.mathlab/research-projects/res_d66a2481d5ec413f/formalization/attempt-4/Proof.lean:30:49: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n/Users/guodong/.mathlab/research-projects/res_d66a2481d5ec413f/formalization/attempt-4/Proof.lean:30:49: warning: Unused tactic linter: `<;>` can be replaced with `;`.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n'mathlab_main' depends on axioms: [propext, Classical.choice, Quot.sound]\n\n",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "untrustedAxioms": [],
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "leanVersion": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "isolation": "seatbelt",
+  "fileHash": "654e75c0c25c1ed6e582fe3d505eb6954b1e49a680b2b877ce1a6360b96de880",
+  "statementHash": "77171c1ad110fd99b3a82ce0f9813aa2687654884f76c2702fd726c77c7be941",
+  "theoremName": "mathlab_main",
+  "durationMs": 100082,
+  "verifiedAt": "2026-12-08T04:43:04.789Z",
+  "mathlib": {
+    "tag": "v4.36.0",
+    "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "projectDir": "/Users/guodong/.mathlab/research-projects/res_d66a2481d5ec413f/formalization/attempt-4"
+}

@@ -1,0 +1,9 @@
+{
+  "researchId": "res_d66a2481d5ec413f",
+  "title": "An explicit Erdős-Straus family inside the uncovered class 121 mod 840",
+  "statement": "For every integer x >= 1, let a(x) = 4 p2(x, 120, 89) + 1 = 170520x - 42719, where p2(x, y, z) = x(4yz - z - 1) - yz. Then a(x) ≡ 121 (mod 840) and there exist positive integers b(x), c(x), d(x), given by Ghermoul's explicit solution for the p2 family, such that 4/a(x) = 1/b(x) + 1/c(x) + 1/d(x).",
+  "inputKind": "conjecture",
+  "attachments": [],
+  "statementHash": "9310cec0a45b95ebc31ef30b668b9497d59491a3f0d0ca09b0425e6170b84378",
+  "frozenAt": "2026-12-07T03:41:20.512Z"
+}

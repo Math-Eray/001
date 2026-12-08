@@ -1,0 +1,350 @@
+{
+  "researchId": "res_d66a2481d5ec413f",
+  "packageType": "PARTIAL",
+  "createdAt": "2026-12-08T04:45:05.704Z",
+  "state": "NOVELTY_AUDIT",
+  "reason": "GitHub sync (paper-final)",
+  "mainResultStatus": "FORMALLY_VERIFIED",
+  "isMockRun": false,
+  "significance": {
+    "tier": "B",
+    "labelZh": "B 级 · 新证法 / 局部新命题（短注或技术报告级）",
+    "labelEn": "Tier B · Alternative Proof / Narrow New Proposition",
+    "headlineZh": "主体结论已由前人覆盖（3 条已知），但给出了更清晰的自洽证法及 1 条局部潜在新命题",
+    "headlineEn": "Main result is implied by prior work (3 known), with a cleaner self-contained proof and 1 narrow possibly-novel proposition(s)",
+    "detailZh": "证明已通过 Lean 4 验证，逻辑可靠性很高，但因为主体定理已被前人涵盖，原创度主要集中在局部命题或证法本身。",
+    "detailEn": "The proof is Lean-verified, so rigor is high, though originality is confined to the proof method or a narrow sub-claim.",
+    "benchmarkZh": "大致相当于：本科科研/课程项目报告、技术短注（Note）、或冲击更大开放问题前的热身引理；通常不足以单独投主流原创期刊。",
+    "benchmarkEn": "Comparable to an undergraduate research / technical note, an expository verification, or a stepping-stone lemma — usually not sufficient on its own for an original research journal paper.",
+    "nextStepZh": "如果想大幅提高含金量，不要停留在前人定理的特例上，可以沿着这条工具去攻克前人尚未覆盖的剩余类/开放情形，并加上 Lean 4 形式化。",
+    "nextStepEn": "To substantially raise impact, move beyond specializations of known families to attack genuinely uncovered cases or open regimes, and formalize in Lean 4.",
+    "formalVerified": true,
+    "finalReviewPassed": true,
+    "noveltyAudited": true,
+    "reclassification": "ALTERNATIVE_PROOF",
+    "theorems": [
+      {
+        "claimId": "Theorem 1 - main representation on a(x) = 170520x - 42719",
+        "classification": "IMPLIED_BY_KNOWN_RESULT",
+        "methodNovelty": "Low. The manuscript gives a self-contained verification through the polynomial identity (4y - 1)a + 1 = 4AB and elementary lower bounds for A and B. That is an alternative verification of already stated formulas, not a new method for producing Erdős-Straus decompositions.",
+        "impliedBy": "Ghermoul, Exact Polynomial Families Solving the Erdos-Straus Equation, arXiv:2508.07383, Section 3.2 Case 2, equations (26)-(29) as cited in the manuscript, applied to the p2 family at (y,z) = (120,89). The zbMATH record zbmath:902804516 describes the same work."
+      },
+      {
+        "claimId": "Lemma general - representation for all x,y,z >= 1 in the p2 family",
+        "classification": "IMPLIED_BY_KNOWN_RESULT",
+        "methodNovelty": "Low. The proof uses only polynomial expansion and elementary inequalities. It is a clean alternative proof of a known identity, not a new construction or technique.",
+        "impliedBy": "Ghermoul arXiv:2508.07383 Section 3.2 Case 2 for p2. The manuscript itself labels the denominator formulas as cited from that source."
+      },
+      {
+        "claimId": "Residue computation - a(x) congruent to 121 mod 840",
+        "classification": "IMPLIED_BY_KNOWN_RESULT",
+        "methodNovelty": "None. The residue is obtained by one division with remainder. The observation that the chosen (120,89) specialization lands in the 121 mod 840 class is a routine check, not a new method.",
+        "impliedBy": "Elementary modular arithmetic applied to the Ghermoul specialization a(x) = 170520x - 42719. No separate literature result is needed."
+      },
+      {
+        "claimId": "Proposition uniqueness - polynomial split with largest denominator aAB is unique",
+        "classification": "POSSIBLY_NOVEL",
+        "methodNovelty": "Low to modest. The proof is a standard divisor argument in the UFD Z[x,y,z]: clearing denominators, factoring A and B as irreducible linear polynomials, and evaluating at y = 1/4 to restrict the divisor D = (4y - 1)b - AB to A or AB^2. The argument is elementary and the technique is standard; any novelty, if present, would lie in the narrow statement itself, not in the method.",
+        "impliedBy": "No known result in the provided literature was found to imply it. This is a negative search result over the provided list only, not a proof of originality, and coverage is insufficient to exclude a match elsewhere."
+      }
+    ]
+  },
+  "evidence": {
+    "labels": [
+      "FORMALLY_VERIFIED (formal ↔ natural-language alignment checked by an AI reviewer only)",
+      "AI_REVIEWED",
+      "EMPIRICALLY_SUPPORTED (22 successful sandboxed computation(s))",
+      "HUMAN_REVIEWED"
+    ],
+    "lemmaClaims": 6,
+    "ledgerRootHash": "f001367bca4d1f07a9df0b236bbd62b95f3cd04ee7c2168d962d5176ee05ec08",
+    "note": "Hashes prove the records were not changed, not that their content is correct."
+  },
+  "ablations": {
+    "literature": true,
+    "adversarialReview": true
+  },
+  "evaluationRun": false,
+  "artifactHashes": {
+    "ai-usage-disclosure.md": "fc1980e27550c25b2271e14898cdc7f6758e5f726e346e4944ee61f3b47c04c7",
+    "claude-review.json": "8e35eb6b2606eee3d6ad9bb9ac0d506cfbf8f699410d4b9d0c55a4a074d98fd8",
+    "evidence-ledger.json": "4d47202e92a651014e1c553cc44e1c23c520acd3faf4421637c0bd36f2d76818",
+    "experiments/cand_0aef1e00de7142bb.json": "84eab6dd662ecae611f977933715df94d5c13446beb986267c7bd9860be0c540",
+    "experiments/cand_42cd2d822d514d5e.json": "04df5dcfbc1f8b8a72fffe854affdc91c7fe116133aac3392b041138d621604f",
+    "experiments/cand_484e825bf038493f.json": "bf74f84b4b8ebe73b3806d57ff62ab4ea42d4102a160bbb05d1cd056c4c1bd3b",
+    "experiments/cand_5a4dc2cf43fb4218.json": "36a4da52039ca55cc6c8b1ce7dfda0b92d8018899cd61252ca2a36e28e9e0313",
+    "experiments/cand_f47ddc25ed7d45fc.json": "bf74f84b4b8ebe73b3806d57ff62ab4ea42d4102a160bbb05d1cd056c4c1bd3b",
+    "failed-approaches.json": "85e0c0ff5d88a2f178129a01bbd8b5fc3f531c5702ae7e688b6b6d69e2099a6b",
+    "final-review-final-claude.json": "8e35eb6b2606eee3d6ad9bb9ac0d506cfbf8f699410d4b9d0c55a4a074d98fd8",
+    "formal-verification.json": "164c4acf2e9832c34772f66ea3db5093daf9ac4d99441dd818a1eada7cf5c773",
+    "gemini-review.json": "ee07729c2062520dc756a9ac6db73e4e53b0f0e5c4fae31412a5c9ff4ccd52ac",
+    "gpt-review.json": "cbcbf77a905ad9ad3b0b68b9d7b484218d10b2ea9a43d9336bbaf530f6144e6f",
+    "lakefile.toml": "d20e090fbe3fd2b946cbe21c66c6f3d8fb007d1828af8f3aa715a90753e5d274",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "limitations.md": "53ecd5b9ede7c72ed467733fc3a74d55cba160f11bbba5e161fb1758df10252e",
+    "literature-report.json": "0eaf0b937f4cc4b9b567a661157f56eb6e6638afd03b91a982c2c9765c1fa2db",
+    "novelty-report.json": "1bc9c0c6f81fabcafecbb849641ab60cdffd68485fafe4645ff64ac6d68db1a0",
+    "original-problem.json": "66fcf70d6b7bb58e803fdffb36b3f1a2cceda55bd39549e014169e2b57c91341",
+    "paper.pdf": "2f477ecb7b66033ee8a585dd241cfccbd64f746568ee27e4f0e2e64622e952ba",
+    "paper.tex": "0366c0e075f0d0db59ad3abe0eb36da58647557aea4749400dfa56e109d047b4",
+    "proof.lean": "654e75c0c25c1ed6e582fe3d505eb6954b1e49a680b2b877ce1a6360b96de880",
+    "references.bib": "46cfacd829f74c230d2b46d6ba6706407e1572345690cdfe0b803a847ab70046",
+    "reproduce.sh": "9d87ec351ebe53bb8f53e573171be6086ad09283aca90e9746e73b825a9b3d12",
+    "research-summary.md": "0040e6de8a05ade6f57257d7314ade39e687acb1623b0d8f4508b315d38a6c8a",
+    "theorem-statements.json": "a241211d45c4bf0c23ee45a3fcf9f4a8d78456f73f68a6d81e65fbf95f325f69",
+    "verification-certificate.json": "f891fbdfc84fd640bdecd5ca63830b894824375b5132402c525a62421c5bad0b"
+  },
+  "manuscriptHash": "0366c0e075f0d0db59ad3abe0eb36da58647557aea4749400dfa56e109d047b4",
+  "modelVersions": [
+    {
+      "slot": "final:claude",
+      "provider": "claude-cli",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "calls": 4,
+      "tokens": 123889
+    },
+    {
+      "slot": "formalizer",
+      "provider": "codex-cli",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "calls": 18,
+      "tokens": 1257699
+    },
+    {
+      "slot": "literature",
+      "provider": "muse-email",
+      "model": "Muse (email reply 2026-12-07T03:47:03.000Z, DKIM/SPF pass)",
+      "effort": null,
+      "calls": 1,
+      "tokens": 0
+    },
+    {
+      "slot": "novelty",
+      "provider": "muse-email",
+      "model": "Muse (email reply 2026-12-07T05:57:36.000Z, DKIM/SPF pass)",
+      "effort": null,
+      "calls": 1,
+      "tokens": 0
+    },
+    {
+      "slot": "novelty",
+      "provider": "muse-email",
+      "model": "Muse (email reply 2026-12-07T06:02:42.000Z, DKIM/SPF pass)",
+      "effort": null,
+      "calls": 1,
+      "tokens": 0
+    },
+    {
+      "slot": "planner",
+      "provider": "claude-cli",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "calls": 1,
+      "tokens": 30034
+    },
+    {
+      "slot": "repairer:gemini",
+      "provider": "antigravity-cli",
+      "model": "gemini-4-neon-medium",
+      "effort": null,
+      "calls": 10,
+      "tokens": 626451
+    },
+    {
+      "slot": "reviewer:claude",
+      "provider": "claude-cli",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "calls": 9,
+      "tokens": 334048
+    },
+    {
+      "slot": "solver:gemini",
+      "provider": "antigravity-cli",
+      "model": "gemini-4-neon-high",
+      "effort": null,
+      "calls": 2,
+      "tokens": 117126
+    },
+    {
+      "slot": "writer",
+      "provider": "claude-cli",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "calls": 6,
+      "tokens": 356779
+    }
+  ],
+  "researchConfiguration": {
+    "mode": "strict-formal",
+    "runMode": "subscription",
+    "slots": [
+      {
+        "slot": "planner",
+        "role": "planner",
+        "provider": "claude-cli",
+        "model": "claude-opus-5-5",
+        "effort": "medium",
+        "billing": "subscription"
+      },
+      {
+        "slot": "solver:gemini",
+        "role": "solver",
+        "provider": "antigravity-cli",
+        "model": "gemini-4-neon-high",
+        "billing": "subscription"
+      },
+      {
+        "slot": "reviewer:claude",
+        "role": "reviewer",
+        "provider": "claude-cli",
+        "model": "claude-sonnet-5-5",
+        "effort": "medium",
+        "billing": "subscription"
+      },
+      {
+        "slot": "repairer:gemini",
+        "role": "repairer",
+        "provider": "antigravity-cli",
+        "model": "gemini-4-neon-medium",
+        "billing": "subscription"
+      },
+      {
+        "slot": "formalizer",
+        "role": "formalizer",
+        "provider": "codex-cli",
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "billing": "subscription"
+      },
+      {
+        "slot": "writer",
+        "role": "writer",
+        "provider": "claude-cli",
+        "model": "claude-opus-5-5",
+        "effort": "medium",
+        "billing": "subscription"
+      },
+      {
+        "slot": "final:gpt",
+        "role": "final-reviewer",
+        "provider": "codex-cli",
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "billing": "subscription"
+      },
+      {
+        "slot": "final:gemini",
+        "role": "final-reviewer",
+        "provider": "antigravity-cli",
+        "model": "gemini-4-neon-medium",
+        "billing": "subscription"
+      },
+      {
+        "slot": "final:claude",
+        "role": "final-reviewer",
+        "provider": "claude-cli",
+        "model": "claude-opus-5-5",
+        "effort": "medium",
+        "billing": "subscription"
+      },
+      {
+        "slot": "literature",
+        "role": "literature",
+        "provider": "muse-email",
+        "billing": "manual"
+      },
+      {
+        "slot": "novelty",
+        "role": "novelty",
+        "provider": "muse-email",
+        "billing": "manual"
+      }
+    ],
+    "budget": {
+      "maxRounds": 20,
+      "maxModelCalls": 280,
+      "maxRuntimeMinutes": 1832,
+      "maxApiCostUsd": 0,
+      "maxParallelSolvers": 2,
+      "maxParallelReviewers": 3,
+      "maxContextTokens": 60000,
+      "maxToolExecutions": 660,
+      "maxRepairAttempts": 53,
+      "stagnationThreshold": 5,
+      "escalateAfterRepairs": 3,
+      "maxBranches": 4,
+      "maxActionsPerBranch": 12,
+      "maxLemmaAttempts": 3,
+      "paidApiFallback": false
+    },
+    "trustedAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "requireHumanApproval": true,
+    "solverStrategy": "escalate",
+    "finalReviewers": [
+      "final:claude"
+    ],
+    "searchPolicy": "best-first",
+    "routingPolicy": "static",
+    "formalAlignment": "ai-reverse",
+    "independentFormalization": false,
+    "routingRules": {},
+    "ablations": {
+      "literature": true,
+      "adversarialReview": true
+    }
+  },
+  "verificationStatus": {
+    "leanPassed": true,
+    "leanStatementAligned": true,
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "reviewStatus": {
+    "policy": [
+      "final:claude"
+    ],
+    "policyPass": true,
+    "strictTriplePass": false,
+    "finals": [
+      {
+        "slot": "final:claude",
+        "model": "claude-opus-5-5",
+        "verdict": "PASS",
+        "hash": "0366c0e075f0d0db59ad3abe0eb36da58647557aea4749400dfa56e109d047b4"
+      }
+    ],
+    "openIssues": 20
+  },
+  "noveltyAuditStatus": {
+    "classes": [
+      "Theorem 1 - main representation on a(x) = 170520x - 42719:IMPLIED_BY_KNOWN_RESULT",
+      "Lemma general - representation for all x,y,z >= 1 in the p2 family:IMPLIED_BY_KNOWN_RESULT",
+      "Residue computation - a(x) congruent to 121 mod 840:IMPLIED_BY_KNOWN_RESULT",
+      "Proposition uniqueness - polynomial split with largest denominator aAB is unique:POSSIBLY_NOVEL"
+    ],
+    "reclassification": "ALTERNATIVE_PROOF"
+  },
+  "requiredDependencies": {
+    "lean": "leanprover/lean4:v4.36.0",
+    "latex": "tectonic",
+    "python": "sympy==1.14.0 mpmath==1.3.0 z3-solver==5.4.1.0 (only for experiments)"
+  },
+  "softwareVersions": {
+    "mathlab": "0.1.0",
+    "node": "v24.14.1",
+    "leanVersion": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+  },
+  "reproduction": "sh reproduce.sh",
+  "submission": "MathLab never submits anywhere. The human researcher decides whether and where to submit."
+}
