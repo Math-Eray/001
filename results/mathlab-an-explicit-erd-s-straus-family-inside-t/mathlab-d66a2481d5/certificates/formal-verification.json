@@ -3,6 +3,6 @@
   "attempts": 4,
   "lastErrors": [
     "statement-lock: The locked statement was not found verbatim in the file (the goal may have been changed). Copy it exactly, then `:=` and the proof.",
-    "statement-lock: The locked statement was not found verbatim in the file (the goal may have been changed). Copy it exactly, then `:=` and the proof."
+    "guard: Lean file rejected by the guard before compiling: definition-substitution (the file defines `mathlab_p2`, which the locked statement uses); definition-substitution (the file defines `mathlab_p2_a`, which the locked statement uses); definition-substitution (the file defines `mathlab_p2_factor`, which the locked statement uses); definition-substitution (the file defines `mathlab_p2_coefficient`, which the locked statement uses)."
   ]
 }

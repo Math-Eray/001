@@ -57,24 +57,21 @@ If $b, c \in \mathbb{Z}[x, y, z] \setminus \{0\}$ satisfy $1/b + 1/c = (4y - 1)/
 \emph{Step 4 (Specialization to $(y, z) = (120, 89)$ and congruence mod $840$; proved).}
 At $(y, z) = (120, 89)$ we compute $yz = 10680$, $B(120, 89) = 42720 - 90 = 42630$, $A(x, 120) = 479x - 120$, $p_2(x, 120, 89) = 42630x - 10680$, and
 \[
-a(x) = 4(42630x - 10680) + 1 = 170520x - 42719.
+a(x) = 4(42630x - 10680) + 1 = 170520x - 42719 = 840(203x - 51) + 121 \equiv 121 \pmod{840}.
 \]
-Since $170520 = 840 \cdot 203$ and $-42719 = 840 \cdot (-51) + 121$, we have
-\[
-a(x) = 840(203x - 51) + 121 \equiv 121 \pmod{840}
-\]
-for every integer $x$ (so the Euclidean remainder $a(x) \bmod 840$ equals $121$). Substituting $(y, z) = (120, 89)$ into Step 2 gives $b(x) = 89(479x - 120) = 42631x - 10680$, $c(x) = 42630 \cdot 89(479x - 120) = 1817359530x - 455288400$, and $d(x) = 42630(479x - 120)(170520x - 42719)$, which are pairwise distinct positive integers for all $x \ge 1$ satisfying $4/a(x) = 1/b(x) + 1/c(x) + 1/d(x)$.
+For $x \ge 1$, $A(x, 120) = 479x - 120 \ge 359 > 0$ and $a(x) \ge 127801 > 0$.
 
-\emph{Step 5 (Exact match with Ghermoul's $p_2$ solution in arXiv:2508.07383v1; proved, citing Section~3.1 eqs.~(9)--(12) and Section~3.2 eqs.~(26)--(29)).}
-In Ghermoul (arXiv:2508.07383v1, Section~3.1, eqs.~(9)--(12)), the second polynomial is derived from $\kappa, z_0, s \in \mathbb{N}^*$ by setting $4z_0 + 1 = (4\gamma - 1)(4s - 1)$ with $\gamma \ge 1$ and $\kappa \ge 1$, giving $q = (\gamma(4s - 1) - s)\kappa - s$, and relabeling $(s, \gamma, \kappa) \to (x, y, z)$ with no side conditions beyond $x, y, z \ge 1$. Direct expansion gives $p_2(x, y, z) = (y(4x - 1) - x)z - x = 4xyz - xz - yz - x = x(4yz - z - 1) - yz$. In Section~3.2, Case~2, eqs.~(26)--(29), Ghermoul gives $4p_2 + 1 = (4x - 1)(4yz - 1) - 4xz = a(x, y, z)$ and the explicit denominators
+\emph{Step 5 (Exact match with Ghermoul's $p_2$ formulas in arXiv:2508.07383v1; cited and proved).}
+In arXiv:2508.07383v1, Section~3.1 eqs.~(9)--(12) and Section~3.2 Case~2 eqs.~(26)--(29) (cited), Ghermoul defines $p_2(x, y, z) = (y(4x - 1) - x)z - x = x(4yz - z - 1) - yz$ for all integers $x, y, z \ge 1$ with no additional side conditions, writes $4p_2 + 1 = (4x - 1)(4yz - 1) - 4xz = a(x, y, z)$, and gives the explicit denominators
 \begin{align*}
 b_2(x, y, z) &= z(4xy - x - y) = zA, \\
 c_2(x, y, z) &= (4xy - x - y)((4y - 1)z - 1)((4x - 1)(4yz - 1) - 4xz) = aAB, \\
-d_2(x, y, z) &= z(4xy - x - y)((4y - 1)z - 1) = zAB,
+d_2(x, y, z) &= z(4xy - x - y)((4y - 1)z - 1) = zAB.
 \end{align*}
-which coincide identically in $\mathbb{Z}[x, y, z]$ with $(b, d, c)$ of Step 2 (and hence at $(y, z) = (120, 89)$ with $(b(x), d(x), c(x))$ of Step 4). By commutativity of addition, $4/a(x) = 1/b_2(x, 120, 89) + 1/c_2(x, 120, 89) + 1/d_2(x, 120, 89)$ with $0 < b_2 < d_2 < c_2$ for all $x \ge 1$.
+Thus $(b_2, c_2, d_2) = (b, d, c)$ identically in $\mathbb{Z}[x, y, z]$. Evaluating at $(y, z) = (120, 89)$ yields $b_2(x, 120, 89) = 89(479x - 120)$, $c_2(x, 120, 89) = 42630(479x - 120)(170520x - 42719)$, and $d_2(x, 120, 89) = 89 \cdot 42630(479x - 120)$, which are pairwise distinct positive integers ($0 < b_2 < d_2 < c_2$) satisfying $4/a(x) = 1/b_2 + 1/c_2 + 1/d_2$ for every integer $x \ge 1$.
 
-\emph{Step 6 (Verbatim locked Lean 4 formalization; proved).}
+\emph{Step 6 (Verbatim Lean 4 statement-lock formalization; proved).}
+The locked Lean~4 definitions and theorem statement are reproduced verbatim below, followed directly by \texttt{:= by} and a complete proof in Lean~4 core:
 \begin{verbatim}
 def mathlab_p2 (x y z : Int) : Int :=
   x * (4 * y * z - z - 1) - y * z
@@ -115,17 +112,16 @@ theorem mathlab_main (x : Int) (hx : 1 ≤ x) :
   refine ⟨ha, hmod, 89 * mathlab_p2_factor x, mathlab_p2_factor x * mathlab_p2_coefficient * mathlab_p2_a x, 89 * mathlab_p2_factor x * mathlab_p2_coefficient, rfl, rfl, rfl, ?_, ?_, ?_, ?_⟩
   · omega
   · exact Int.mul_pos (Int.mul_pos hf_pos hk_pos) ha_pos
-  · rw [hk]
-    omega
-  · set f := mathlab_p2_factor x
-    set k := mathlab_p2_coefficient
-    set a := mathlab_p2_a x
-    have hlin : 479 * a + 1 = 4 * k * f := by
+  · exact Int.mul_pos (Int.mul_pos (by decide : (0 : Int) < 89) hf_pos) hk_pos
+  · have hlin : 479 * mathlab_p2_a x + 1 = 4 * mathlab_p2_coefficient * mathlab_p2_factor x := by
       rw [ha, hf, hk]
       omega
-    have hsum : k * a + 89 + a = 89 * (479 * a + 1) := by
+    have hsum : mathlab_p2_coefficient * mathlab_p2_a x + 89 + mathlab_p2_a x = 89 * (479 * mathlab_p2_a x + 1) := by
       rw [hk]
       omega
+    generalize mathlab_p2_factor x = f at hlin ⊢
+    generalize mathlab_p2_coefficient = k at hlin hsum ⊢
+    generalize mathlab_p2_a x = a at hlin hsum ⊢
     have h1 : f * k * a * (89 * f * k) = (89 * f * f * k) * (k * a) := by
       simp only [Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
     have h2 : 89 * f * (89 * f * k) = (89 * f * f * k) * 89 := by
@@ -135,7 +131,7 @@ theorem mathlab_main (x : Int) (hx : 1 ≤ x) :
     rw [h1, h2, h3, ← Int.mul_add, ← Int.mul_add, hsum, hlin]
     simp only [Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
 \end{verbatim}
-\hfill $\square$
+\hfill$\square$
 
 ## Known limitations
 
