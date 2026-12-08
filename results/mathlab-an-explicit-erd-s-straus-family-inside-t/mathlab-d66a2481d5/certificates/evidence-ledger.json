@@ -1,7 +1,7 @@
 {
   "format": "mathlab-evidence-ledger/1",
   "researchId": "res_d66a2481d5ec413f",
-  "generatedAt": "2026-12-08T03:09:33.627Z",
+  "generatedAt": "2026-12-08T03:20:03.335Z",
   "problem": {
     "title": "An explicit Erdős-Straus family inside the uncovered class 121 mod 840",
     "statement": "For every integer x >= 1, let a(x) = 4 p2(x, 120, 89) + 1 = 170520x - 42719, where p2(x, y, z) = x(4yz - z - 1) - yz. Then a(x) ≡ 121 (mod 840) and there exist positive integers b(x), c(x), d(x), given by Ghermoul's explicit solution for the p2 family, such that 4/a(x) = 1/b(x) + 1/c(x) + 1/d(x).",
@@ -20,10 +20,10 @@
     "mode": "strict-formal"
   },
   "budgetUsage": {
-    "contextTokensMax": 17315,
+    "contextTokensMax": 18432,
     "costUsd": 0,
-    "modelCalls": 42,
-    "toolExecutions": 20
+    "modelCalls": 48,
+    "toolExecutions": 29
   },
   "claims": [
     {
@@ -39,7 +39,7 @@
         {
           "label": "EMPIRICALLY_SUPPORTED",
           "meaning": "Computations agree on the tested cases only. Not a proof.",
-          "qualifier": "12 successful sandboxed computation(s)"
+          "qualifier": "17 successful sandboxed computation(s)"
         },
         {
           "label": "PARTIAL_RESULT",
@@ -104,15 +104,33 @@
             ],
             "candidate": "cand_f47ddc25ed7d45fc",
             "failure": null
+          },
+          {
+            "route": "hr_a78bd09cdbc745e4",
+            "status": "ESTABLISHED",
+            "stepLevel": "REVIEWED",
+            "stepRef": "rev_12e2bc3e28554613",
+            "premises": [
+              "hn_a182aa5c9f90477c",
+              "hn_e99c11d1417d4a9f",
+              "hn_bb8dda2478b94c46",
+              "hn_047cb135143f45ad",
+              "hn_5bfd35ad7fb4436e",
+              "hn_9feeebea1c7f4aeb"
+            ],
+            "candidate": "cand_484e825bf038493f",
+            "failure": null
           }
         ],
         "candidates": [
           "cand_5a4dc2cf43fb4218",
-          "cand_f47ddc25ed7d45fc"
+          "cand_f47ddc25ed7d45fc",
+          "cand_484e825bf038493f"
         ],
         "reviews": [
           "rev_9224d6950b5345ad",
-          "rev_f37720030bc547b2"
+          "rev_f37720030bc547b2",
+          "rev_12e2bc3e28554613"
         ],
         "verification": [
           {
@@ -326,13 +344,13 @@
       "provider": "claude-cli",
       "model": "claude-sonnet-5-5",
       "reportedModel": "claude-sonnet-5-5",
-      "calls": 7
+      "calls": 8
     },
     {
       "provider": "antigravity-cli",
       "model": "gemini-4-neon-medium",
       "reportedModel": "gemini-4-neon-medium",
-      "calls": 8
+      "calls": 9
     },
     {
       "provider": "muse-email",
@@ -350,7 +368,7 @@
       "provider": "codex-cli",
       "model": "gpt-6.2-sol",
       "reportedModel": "gpt-6.2-sol",
-      "calls": 10
+      "calls": 14
     }
   ],
   "toolchain": [
@@ -380,6 +398,10 @@
       "type": "candidate",
       "hash": "58ea5eb5d4876c261c3a77de9817472e6ec964153218ee9c4bd1da495f5eebec"
     },
+    "candidate:cand_484e825bf038493f": {
+      "type": "candidate",
+      "hash": "eee95f7ae3dd3e7d8e2ab1c82173a89c92c5604a3089aa6a1077a348be9b8a4e"
+    },
     "review:rev_9224d6950b5345ad": {
       "type": "review",
       "hash": "c37238e3a0fd4e56081d5915e58018e97dd3d78dde2a944bd73e8bcf792b4c81"
@@ -387,6 +409,10 @@
     "review:rev_f37720030bc547b2": {
       "type": "review",
       "hash": "89530f754edc2ccdb15265d6e25da009417a0acd0d65a5991b3320dc0c5ed6cb"
+    },
+    "review:rev_12e2bc3e28554613": {
+      "type": "review",
+      "hash": "f1623821675d34f51cc5a46abd6a35fb6662881484d646837b8c72fea5193131"
     },
     "node:hn_5657d9a224f04151": {
       "type": "ProofCandidate",
@@ -687,7 +713,67 @@
     "action:act_f54da1c4dd934b56": {
       "type": "action:tool:LEAN_VERIFY",
       "hash": "8728b8638ebefc3f3c1d3f89f2872f410253b6e1c482db0f38203db9873c2720"
+    },
+    "action:act_81b6a3bbca0a470c": {
+      "type": "action:model:PROOF_REPAIR",
+      "hash": "db346ed1fe6721944ec754809a47f9b12f51b58e4ab67acb06f650ee8749b47c"
+    },
+    "action:act_10e2ff35357944ff": {
+      "type": "action:tool:SYMPY",
+      "hash": "7ce27ab080ee2e5a56c99a0400119542c819e9dfb1289f5ada48e8491734dc9b"
+    },
+    "action:act_463f8b3224c640f2": {
+      "type": "action:tool:SYMPY",
+      "hash": "af425436c3564add0febbea27e0e619b809f9d0a37f08899eac0188b911ecb2c"
+    },
+    "action:act_3bf05cd73e854a88": {
+      "type": "action:tool:SYMPY",
+      "hash": "558777dafb4b40411e7e30511451ca205ea5f0d5d5b4000f6c5dcc660ab92053"
+    },
+    "action:act_97f7c09e08d241ca": {
+      "type": "action:tool:SYMPY",
+      "hash": "024985ea378ebfb7f563ae87fd461321d39f9ac80c62f0f2ef2807488766b5d4"
+    },
+    "action:act_f1a9c058bca94c03": {
+      "type": "action:tool:SYMPY",
+      "hash": "fa55c8736adc7f2c9fe5f1bc21e2f599f0972ef3c3c2101d5135424066f1addf"
+    },
+    "action:act_f466a6861f8645c9": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "92655b72cfadc21bceeffc05117737c38b61a0c4d71670899a1b6bc69f894126"
+    },
+    "action:act_e80051e4d0154b17": {
+      "type": "action:model:FORMAL_VERIFICATION",
+      "hash": "5b6bacef529b025217b3694d2469ac1cc50b045ae41369adafc1d1c7453e0015"
+    },
+    "action:act_4df4f96515b645c3": {
+      "type": "action:tool:LEAN_VERIFY",
+      "hash": "c9777fddef57ddd820da5b8f35e3eba8168c96474e0987c2f896aebd56e2eb31"
+    },
+    "action:act_cb95785af0c449ba": {
+      "type": "action:model:FORMAL_VERIFICATION",
+      "hash": "70f5cf3691f0ed8c4eea8c58787da18eeaf9779736f88660740c504dac1e4013"
+    },
+    "action:act_26e51ca813b744aa": {
+      "type": "action:tool:LEAN_VERIFY",
+      "hash": "c28913489282f27bbf168b4c155c1288567a6f9dd1f3e0c764eaa4793e5f0d62"
+    },
+    "action:act_ef90142276a04eee": {
+      "type": "action:model:FORMAL_VERIFICATION",
+      "hash": "532bcafc4803a2c2e5be87686f2466d738f6b62008f07f086f98338ff94557e2"
+    },
+    "action:act_0fc0ac69e4c846e7": {
+      "type": "action:tool:LEAN_VERIFY",
+      "hash": "299318d1587b5ddae34f5000881b8ad0c722df0f057679f8514cca41363a6b48"
+    },
+    "action:act_76b50d576df44eb7": {
+      "type": "action:model:FORMAL_VERIFICATION",
+      "hash": "9744ba7b9306052b307613f264bb8cbcff10df3c87ddadcb53058d0c59bdf0a6"
+    },
+    "action:act_7b52aed929ce4578": {
+      "type": "action:tool:LEAN_VERIFY",
+      "hash": "17f8e3cc2f0f0a0f14941ca67aa8db10367fc83c01d4dda4dd311535cb4eec3a"
     }
   },
-  "rootHash": "44e14848f9154ae727f24ec8afdb2593cdcf39ff907ae7b9d2620c14a9568194"
+  "rootHash": "40fa4c9b78b97a95e2ec107470e0ce5ec37b1fa4ca73d7c38f3f9d7eebb34336"
 }
