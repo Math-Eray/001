@@ -1,7 +1,7 @@
 {
   "format": "mathlab-evidence-ledger/1",
   "researchId": "res_d66a2481d5ec413f",
-  "generatedAt": "2026-12-08T04:19:19.049Z",
+  "generatedAt": "2026-12-08T04:43:05.502Z",
   "problem": {
     "title": "An explicit Erdős-Straus family inside the uncovered class 121 mod 840",
     "statement": "For every integer x >= 1, let a(x) = 4 p2(x, 120, 89) + 1 = 170520x - 42719, where p2(x, y, z) = x(4yz - z - 1) - yz. Then a(x) ≡ 121 (mod 840) and there exist positive integers b(x), c(x), d(x), given by Ghermoul's explicit solution for the p2 family, such that 4/a(x) = 1/b(x) + 1/c(x) + 1/d(x).",
@@ -20,10 +20,10 @@
     "mode": "strict-formal"
   },
   "budgetUsage": {
-    "contextTokensMax": 19356,
+    "contextTokensMax": 19980,
     "costUsd": 0,
-    "modelCalls": 54,
-    "toolExecutions": 38
+    "modelCalls": 55,
+    "toolExecutions": 42
   },
   "claims": [
     {
@@ -32,6 +32,11 @@
       "label": "Main statement",
       "statement": "For every integer x >= 1, let a(x) = 4 p2(x, 120, 89) + 1 = 170520x - 42719, where p2(x, y, z) = x(4yz - z - 1) - yz. Then a(x) ≡ 121 (mod 840) and there exist positive integers b(x), c(x), d(x), given by Ghermoul's explicit solution for the p2 family, such that 4/a(x) = 1/b(x) + 1/c(x) + 1/d(x).",
       "labels": [
+        {
+          "label": "FORMALLY_VERIFIED",
+          "meaning": "The Lean 4 kernel accepted a proof of the locked formal statement with only the trusted axioms.",
+          "qualifier": "formal ↔ natural-language alignment checked by an AI reviewer only"
+        },
         {
           "label": "AI_REVIEWED",
           "meaning": "An AI referee in an isolated context found no remaining error. Not a proof; models can be wrong."
@@ -42,10 +47,6 @@
           "qualifier": "22 successful sandboxed computation(s)"
         },
         {
-          "label": "PARTIAL_RESULT",
-          "meaning": "Only part of the statement (or a weaker statement) was established."
-        },
-        {
           "label": "HUMAN_REVIEWED",
           "meaning": "A person approved the result in MathLab."
         }
@@ -53,7 +54,7 @@
       "statementVersion": 1,
       "statementHash": "9310cec0a45b95ebc31ef30b668b9497d59491a3f0d0ca09b0425e6170b84378",
       "status": "ESTABLISHED",
-      "level": "REVIEWED",
+      "level": "FORMAL",
       "chain": {
         "routes": [
           {
@@ -155,6 +156,13 @@
             "node": "hn_5657d9a224f04151",
             "kind": "ProofCandidate",
             "relation": "supports",
+            "level": "NONE",
+            "ref": null
+          },
+          {
+            "node": "hn_494b534d808a4256",
+            "kind": "FormalProof",
+            "relation": "formalizes",
             "level": "NONE",
             "ref": null
           }
@@ -387,6 +395,12 @@
       "model": "gpt-6.2-sol",
       "reportedModel": "gpt-6.2-sol",
       "calls": 18
+    },
+    {
+      "provider": "claude-cli",
+      "model": "claude-opus-5-5",
+      "reportedModel": null,
+      "calls": 1
     }
   ],
   "toolchain": [
@@ -405,6 +419,14 @@
       "lean": "",
       "toolchain": "leanprover/lean4:v4.36.0",
       "mathlib": null
+    },
+    {
+      "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": {
+        "tag": "v4.36.0",
+        "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+      }
     }
   ],
   "records": {
@@ -443,6 +465,10 @@
     "node:hn_5657d9a224f04151": {
       "type": "ProofCandidate",
       "hash": "2b00340f8fb86e620eba3ee941476ff67df2e3d3bf4866a637fc798ff1faf12e"
+    },
+    "node:hn_494b534d808a4256": {
+      "type": "FormalProof",
+      "hash": "5f9a216ccc89722f47f7c801e2ff76faddbd238c7141778802eea49501f910a7"
     },
     "action:act_19cfc244965c478f": {
       "type": "action:model:PLANNING",
@@ -859,7 +885,23 @@
     "action:act_50c78c4b547d4ca4": {
       "type": "action:tool:LEAN_VERIFY",
       "hash": "461d4b9c53d416a1ac6c32bbcc6a7c3397cea5c4889d31dfb5e242bda849d2dd"
+    },
+    "action:act_d124cf5fbeb7492f": {
+      "type": "action:tool:LEAN_VERIFY",
+      "hash": "44f3aa628ff4d0ae9809acd3d1c655f2bff5f777b6fb7ec5a4d1625c6a0876c3"
+    },
+    "action:act_95231fd13bf54ae1": {
+      "type": "action:tool:LEAN_VERIFY",
+      "hash": "84f485b5fb98d666038285c1c79a390eab89b76e1029f6ae3c6b7512ae24319f"
+    },
+    "action:act_6e111dbe113c45cc": {
+      "type": "action:tool:LEAN_VERIFY",
+      "hash": "4702e23f66d286ae0436bfe1e44a132ae2260985e711f111aaa85b3b0e70903e"
+    },
+    "action:act_c275d093bc2946dd": {
+      "type": "action:tool:LEAN_VERIFY",
+      "hash": "e165f67da4d4e5d90da0bb6cb3f2ca3028988a70fe4179cc87d2241ecbb543bf"
     }
   },
-  "rootHash": "ac7bd7f8c4b066c9ed7b041332d2e69d4e94e5b4d5c4f6a453b77000ea8cfde6"
+  "rootHash": "6be4d2f4b321259d8b0a2833bfc26fabb2db2ddb895c4cfa79f9721894e5e269"
 }

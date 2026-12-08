@@ -1,15 +1,15 @@
 # An explicit Erdős-Straus family inside the uncovered class 121 mod 840
 
 Research ID: res_d66a2481d5ec413f
-Final state: **PARTIAL_RESULT**
-Main result status: **REVIEWED_UNFORMALIZED**
+Final state: **MANUSCRIPT_GENERATION**
+Main result status: **FORMALLY_VERIFIED**
 
 ## Contribution & Significance Assessment (成果含金量评估)
 
 - **Rating / 评级**: B 级 · 新证法 / 局部新命题（短注或技术报告级） (Tier B · Alternative Proof / Narrow New Proposition)
 - **Summary / 一句话定位**: 主体结论已由前人覆盖（3 条已知），但给出了更清晰的自洽证法及 1 条局部潜在新命题
 - **Caliber / 大致水平**: 大致相当于：本科科研/课程项目报告、技术短注（Note）、或冲击更大开放问题前的热身引理；通常不足以单独投主流原创期刊。
-- **Basis / 评估依据**: 证明已通过终审，但未做 Lean 4 形式化；主体结论可由前人定理特化/推得，因此不适合把主定理包装成原创突破。
+- **Basis / 评估依据**: 证明已通过 Lean 4 验证，逻辑可靠性很高，但因为主体定理已被前人涵盖，原创度主要集中在局部命题或证法本身。
 - **How to raise impact / 提升建议**: 如果想大幅提高含金量，不要停留在前人定理的特例上，可以沿着这条工具去攻克前人尚未覆盖的剩余类/开放情形，并加上 Lean 4 形式化。
 
 ### Claim-by-claim novelty breakdown (逐条结论原创度)
@@ -25,9 +25,29 @@ For every integer x >= 1, let a(x) = 4 p2(x, 120, 89) + 1 = 170520x - 42719, whe
 
 ## What was established
 
-- No formal (Lean) verification was completed.
+- Lean 4 kernel-checked proof of the locked statement `def mathlab_p2 (x y z : Int) : Int :=
+  x * (4 * y * z - z - 1) - y * z
+
+def mathlab_p2_a (x : Int) : Int :=
+  4 * mathlab_p2 x 120 89 + 1
+
+def mathlab_p2_factor (x : Int) : Int :=
+  4 * x * 120 - x - 120
+
+def mathlab_p2_coefficient : Int :=
+  (4 * 120 - 1) * 89 - 1
+
+theorem mathlab_main (x : Int) (hx : 1 ≤ x) :
+    mathlab_p2_a x = 170520 * x - 42719 ∧
+    mathlab_p2_a x % 840 = 121 ∧
+    (∃ b c d : Int,
+      b = 89 * mathlab_p2_factor x ∧
+      c = mathlab_p2_factor x * mathlab_p2_coefficient * mathlab_p2_a x ∧
+      d = 89 * mathlab_p2_factor x * mathlab_p2_coefficient ∧
+      0 < b ∧ 0 < c ∧ 0 < d ∧
+      4 * b * c * d = mathlab_p2_a x * (c * d + b * d + b * c))`.
 - Independent final reviews on manuscript 3f2508e584cf8e9f: final:claude=PASS (final-review policy: final:claude must all pass — met; this is not the three-model triple review).
-- Evidence labels: AI_REVIEWED, EMPIRICALLY_SUPPORTED (22 successful sandboxed computation(s)), PARTIAL_RESULT, HUMAN_REVIEWED — meanings and the full trace in evidence-ledger.json.
+- Evidence labels: FORMALLY_VERIFIED (formal ↔ natural-language alignment checked by an AI reviewer only), AI_REVIEWED, EMPIRICALLY_SUPPORTED (22 successful sandboxed computation(s)), HUMAN_REVIEWED — meanings and the full trace in evidence-ledger.json.
 - Solver strategy: escalate (switches: 0).
 - Novelty audit: Theorem 1 - main representation on a(x) = 170520x - 42719:IMPLIED_BY_KNOWN_RESULT, Lemma general - representation for all x,y,z >= 1 in the p2 family:IMPLIED_BY_KNOWN_RESULT, Residue computation - a(x) congruent to 121 mod 840:IMPLIED_BY_KNOWN_RESULT, Proposition uniqueness - polynomial split with largest denominator aAB is unique:POSSIBLY_NOVEL → reclassified as ALTERNATIVE_PROOF.
 

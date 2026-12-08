@@ -1,0 +1,46 @@
+{
+  "format": "mathlab-verification-certificate/1",
+  "researchId": "res_d66a2481d5ec413f",
+  "certifies": "Lean 4 kernel check of `mathlab_main` with the locked formal statement below, using only the listed axioms.",
+  "doesNotCertify": "that the formal statement means the same as the natural-language statement — see alignment",
+  "naturalStatementHash": "9310cec0a45b95ebc31ef30b668b9497d59491a3f0d0ca09b0425e6170b84378",
+  "formalStatement": "def mathlab_p2 (x y z : Int) : Int :=\n  x * (4 * y * z - z - 1) - y * z\n\ndef mathlab_p2_a (x : Int) : Int :=\n  4 * mathlab_p2 x 120 89 + 1\n\ndef mathlab_p2_factor (x : Int) : Int :=\n  4 * x * 120 - x - 120\n\ndef mathlab_p2_coefficient : Int :=\n  (4 * 120 - 1) * 89 - 1\n\ntheorem mathlab_main (x : Int) (hx : 1 ≤ x) :\n    mathlab_p2_a x = 170520 * x - 42719 ∧\n    mathlab_p2_a x % 840 = 121 ∧\n    (∃ b c d : Int,\n      b = 89 * mathlab_p2_factor x ∧\n      c = mathlab_p2_factor x * mathlab_p2_coefficient * mathlab_p2_a x ∧\n      d = 89 * mathlab_p2_factor x * mathlab_p2_coefficient ∧\n      0 < b ∧ 0 < c ∧ 0 < d ∧\n      4 * b * c * d = mathlab_p2_a x * (c * d + b * d + b * c))",
+  "formalStatementHash": "3638f1721d280fd22d55814e65044de0cad3c909195b51b179e89a6f579de939",
+  "proofFileHash": "654e75c0c25c1ed6e582fe3d505eb6954b1e49a680b2b877ce1a6360b96de880",
+  "lockedStatementHash": "77171c1ad110fd99b3a82ce0f9813aa2687654884f76c2702fd726c77c7be941",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "leanVersion": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": {
+    "tag": "v4.36.0",
+    "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "axiomsUsed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "trustedAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "isolation": "seatbelt",
+  "verifiedAt": "2026-12-08T04:43:04.789Z",
+  "alignment": {
+    "checks": [
+      {
+        "check": "ai-comparison",
+        "equivalent": true,
+        "detail": "EQUIVALENT: The Lean statement fixes the witnesses explicitly: b = 89F, c = F*K*a, d = 89*F*K, with F = 479x - 120 and K = 42630. The natural statement only says the witnesses are \"given by Ghermoul's explicit solution\" and does not write the formulas. The attribution to Ghermoul cannot be encoded or checked in Lean. The Lean version is therefore a concrete instance of the existence claim, which is slightly more specific but not mathematically different.; Lean states the Diophantine identity as 4bcd = a(cd+bd+bc) instead of 4/a = 1/b+1/c+1/d. These are equivalent here because a, b, c, d are all positive, so none is zero. a > 0 for x ≥ 1 since 170520 - 42719 > 0, and F = 479x - 120 > 0 for x ≥ 1.; Lean works over Int rather than positive integers. Positivity of b, c, d is stated explicitly, and x ≥ 1 is a hypothesis. The Int `%` by 840 gives 121 correctly, and the value is nonnegative.; I checked the formulas by hand. The expansion 4*p2(x,120,89)+1 = 170520x - 42719 is correct. 170520 = 840*203 and -42719 ≡ 121 (mod 840), so the congruence holds. In the identity, 1/b + 1/d = 479/(FK) and 1/b + 1/c + 1/d = (479a+1)/(FKa). Also 4FK = 479a+1, since both equal 81679080x - 20462400. So the Lean witnesses satisfy the claim."
+      },
+      {
+        "check": "blind-back-translation",
+        "equivalent": true,
+        "detail": "EQUIVALENT: The original says the witnesses are \"given by Ghermoul's explicit solution\" without writing the formulas. The Lean statement fixes specific formulas: b = 89f, c = f·k·a, d = 89·f·k, with f = 479x − 120 and k = 42630. The attribution to Ghermoul cannot be formalized and I did not check it. Pinning the witnesses makes the formal existence claim slightly more specific than bare existence. That matches the original's wording \"given by the explicit solution\".; The Lean equation 4bcd = a(cd+bd+bc) is the cleared-denominator form of 4/a = 1/b+1/c+1/d. The two are equivalent here because a, b, c, d > 0, and the Lean statement requires b, c, d > 0 explicitly. a > 0 holds for x ≥ 1.; Lean works over Int with x ≥ 1, which is the same domain as integers x ≥ 1. Int.emod by 840 equals 121 is the same as a ≡ 121 (mod 840), because 121 lies in [0, 839]. There are no truncation problems.; I checked by hand that the formulas hold. a = 170520x − 42719, 170520 = 840·203, and −42719 ≡ 121 (mod 840). 4fk = 479a + 1 = 170520·479x − 20462400, so the identity holds. f > 0 for x ≥ 1, so b, c, d > 0."
+      }
+    ],
+    "basis": "AI judgement (no person has confirmed the formal statement)"
+  },
+  "recheck": "sh reproduce.sh  (runs `lean Proof.lean` with the pinned toolchain; the output must list exactly axiomsUsed)",
+  "certificateHash": "0df98d437521aca32c9da0dfdac13bbbf823c421394630d721ace354ab7fab1d"
+}

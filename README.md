@@ -321,11 +321,11 @@ References:
 <!-- mathlab:begin an-explicit-erd-s-straus-family-inside-t -->
 #### MathLab results (DRAFT)
 
-Original conjecture status: **PARTIAL** — partial results; full conjecture open. Updated 2026-12-08 from MathLab study `res_d66a2481d5ec413f`.
+Original conjecture status: **PROVED** — proved (Lean). Updated 2026-12-08 from MathLab study `res_d66a2481d5ec413f`.
 
 | Result | Status |
 |---|---|
-| For every integer x >= 1, let a(x) = 4 p2(x, 120, 89) + 1 = 170520x - 42719, where p2(x, y, z) = x(4yz - z - 1) - yz. Then a(x) ≡ 121 (mod 840) and there exist positive integers b(x), c(x), d(x), given by Ghermoul's explicit solution for the p2 family, such that 4/a(x) = 1/b(x) + 1/c(x) + 1/d(x). | 🟨 AI_REVIEWED, EMPIRICALLY_SUPPORTED, PARTIAL_RESULT, HUMAN_REVIEWED |
+| For every integer x >= 1, let a(x) = 4 p2(x, 120, 89) + 1 = 170520x - 42719, where p2(x, y, z) = x(4yz - z - 1) - yz. Then a(x) ≡ 121 (mod 840) and there exist positive integers b(x), c(x), d(x), given by Ghermoul's explicit solution for the p2 family, such that 4/a(x) = 1/b(x) + 1/c(x) + 1/d(x). (`mathlab_main`) | ✅ FORMALLY_VERIFIED, AI_REVIEWED, EMPIRICALLY_SUPPORTED, HUMAN_REVIEWED |
 | For all indeterminates x, y, z, setting A = 4xy - x - y, B = 4yz - z - 1, p_2 = xB - yz, and a = 4p_2 + 1, we have the polynomial identities p_2 = zA - x, a = 4zA - (4x - 1), and (4y - 1)a + 1 = 4AB. | 🟨 AI_REVIEWED |
 | For all integers x, y, z >= 1, with A = 4xy - x - y, B = 4yz - z - 1, and a = 4p_2(x, y, z) + 1, the quantities b = zA, c = zAB, and d = aAB are pairwise distinct positive integers satisfying 0 < b < c < d and 4/a = 1/b + 1/c + 1/d. | 🟨 AI_REVIEWED |
 | For A = 4xy - x - y and B = 4yz - z - 1 in Z[x, y, z], the only unordered pair of nonzero polynomials {b, c} in Z[x, y, z] satisfying 1/b + 1/c = (4y - 1)/(AB) in Q(x, y, z) is {zA, zAB}. | 🟨 AI_REVIEWED |
@@ -344,7 +344,13 @@ Open problems:
 - ⬜ S5: Specialise to (y,z) = (120,89). Prove that b(x), c(x), d(x) are integers for every integer x >= 1. If any formula has a denominator, prove the required divisibi
 - ⬜ S6: Numerical spot check, not a proof: for x = 1..10^4, compute b, c, d exactly with integer and Fraction arithmetic and confirm the identity, integrality and posit
 
-Files: [Proof](results/mathlab-an-explicit-erd-s-straus-family-inside-t/mathlab-d66a2481d5/PROOF.md) · [Limitations](results/mathlab-an-explicit-erd-s-straus-family-inside-t/mathlab-d66a2481d5/LIMITATIONS.md) · [Paper (PDF)](results/mathlab-an-explicit-erd-s-straus-family-inside-t/mathlab-d66a2481d5/paper/paper-en.pdf)
+Files: [Proof](results/mathlab-an-explicit-erd-s-straus-family-inside-t/mathlab-d66a2481d5/PROOF.md) · [Limitations](results/mathlab-an-explicit-erd-s-straus-family-inside-t/mathlab-d66a2481d5/LIMITATIONS.md) · [Paper (PDF)](results/mathlab-an-explicit-erd-s-straus-family-inside-t/mathlab-d66a2481d5/paper/paper-en.pdf) · [Lean](results/mathlab-an-explicit-erd-s-straus-family-inside-t/mathlab-d66a2481d5/formalization/proof.lean) · [Certificates](results/mathlab-an-explicit-erd-s-straus-family-inside-t/mathlab-d66a2481d5/certificates/verification-certificate.json)
+
+Reproduce:
+
+```sh
+cd results/mathlab-an-explicit-erd-s-straus-family-inside-t/mathlab-d66a2481d5/formalization && lake env lean proof.lean
+```
 
 References:
 
