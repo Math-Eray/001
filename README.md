@@ -319,7 +319,7 @@ References:
 **Conjecture**: For every integer x >= 1, let a(x) = 4 p2(x, 120, 89) + 1 = 170520x - 42719, where p2(x, y, z) = x(4yz - z - 1) - yz. Then a(x) ≡ 121 (mod 840) and there exist positive integers b(x), c(x), d(x), give
 
 <!-- mathlab:begin an-explicit-erd-s-straus-family-inside-t -->
-#### MathLab results (DRAFT)
+#### MathLab results
 
 Original conjecture status: **PROVED** — proved (Lean). Updated 2026-12-08 from MathLab study `res_d66a2481d5ec413f`.
 

@@ -1,23 +1,23 @@
 # An explicit Erdős-Straus family inside the uncovered class 121 mod 840
 
 Research ID: res_d66a2481d5ec413f
-Final state: **NOVELTY_AUDIT**
+Final state: **COMPLETED**
 Main result status: **FORMALLY_VERIFIED**
 
 ## Contribution & Significance Assessment (成果含金量评估)
 
 - **Rating / 评级**: B 级 · 新证法 / 局部新命题（短注或技术报告级） (Tier B · Alternative Proof / Narrow New Proposition)
-- **Summary / 一句话定位**: 主体结论已由前人覆盖（3 条已知），但给出了更清晰的自洽证法及 1 条局部潜在新命题
+- **Summary / 一句话定位**: 主体结论本身是已知的，主要价值在于给出了不同的自洽证法或整理
 - **Caliber / 大致水平**: 大致相当于：本科科研/课程项目报告、技术短注（Note）、或冲击更大开放问题前的热身引理；通常不足以单独投主流原创期刊。
 - **Basis / 评估依据**: 证明已通过 Lean 4 验证，逻辑可靠性很高，但因为主体定理已被前人涵盖，原创度主要集中在局部命题或证法本身。
 - **How to raise impact / 提升建议**: 如果想大幅提高含金量，不要停留在前人定理的特例上，可以沿着这条工具去攻克前人尚未覆盖的剩余类/开放情形，并加上 Lean 4 形式化。
 
 ### Claim-by-claim novelty breakdown (逐条结论原创度)
 
-- **Theorem 1 - main representation on a(x) = 170520x - 42719** — `IMPLIED_BY_KNOWN_RESULT` · Low. The manuscript gives a self-contained verification through the polynomial identity (4y - 1)a + 1 = 4AB and elementary lower bounds for A and B. That is an alternative verification of already stated formulas, not a new method for producing Erdős-Straus decompositions.
-- **Lemma general - representation for all x,y,z >= 1 in the p2 family** — `IMPLIED_BY_KNOWN_RESULT` · Low. The proof uses only polynomial expansion and elementary inequalities. It is a clean alternative proof of a known identity, not a new construction or technique.
-- **Residue computation - a(x) congruent to 121 mod 840** — `IMPLIED_BY_KNOWN_RESULT` · None. The residue is obtained by one division with remainder. The observation that the chosen (120,89) specialization lands in the 121 mod 840 class is a routine check, not a new method.
-- **Proposition uniqueness - polynomial split with largest denominator aAB is unique** — `POSSIBLY_NOVEL` · Low to modest. The proof is a standard divisor argument in the UFD Z[x,y,z]: clearing denominators, factoring A and B as irreducible linear polynomials, and evaluating at y = 1/4 to restrict the divisor D = (4y - 1)b - AB to A or AB^2. The argument is elementary and the technique is standard; any novelty, if present, would lie in the narrow statement itself, not in the method.
+- **Theorem 1(i): a(x) = 170520x - 42719 from p2(x,120,89)** — `IMPLIED_BY_KNOWN_RESULT` · None claimed by the manuscript; elementary substitution and expansion.
+- **Theorem 1(ii): a(x) \equiv 121 \pmod{840}** — `IMPLIED_BY_KNOWN_RESULT` · None; a routine congruence computation, and the manuscript claims no originality for it.
+- **Theorem 1(iii) and Lemmas gen and gh: Ghermoul p2 denominators at (120,89) give 4/a(x)=1/b2+1/c2+1/d2 with positive distinct denominators** — `KNOWN` · The manuscript contribution is a self-contained re-verification of the identity, integrality and positivity by the elementary identity (4y-1)a+1=4AB; this is an alternative proof of a known identity, not a new result or method.
+- **Proposition unique: with one polynomial denominator equal to aAB, the other two are forced to be zA and zAB** — `INCONCLUSIVE` · Method is standard: clearing denominators, factoring in a UFD, and using irreducibility of A and B and evaluation at y=1/4. No novel method is demonstrated, and coverage is insufficient to assess whether the statement itself is new.
 
 ## Original statement
 
@@ -49,7 +49,7 @@ theorem mathlab_main (x : Int) (hx : 1 ≤ x) :
 - Independent final reviews on manuscript 0366c0e075f0d0db: final:claude=PASS (final-review policy: final:claude must all pass — met; this is not the three-model triple review).
 - Evidence labels: FORMALLY_VERIFIED (formal ↔ natural-language alignment checked by an AI reviewer only), AI_REVIEWED, EMPIRICALLY_SUPPORTED (22 successful sandboxed computation(s)), HUMAN_REVIEWED — meanings and the full trace in evidence-ledger.json.
 - Solver strategy: escalate (switches: 0).
-- Novelty audit: Theorem 1 - main representation on a(x) = 170520x - 42719:IMPLIED_BY_KNOWN_RESULT, Lemma general - representation for all x,y,z >= 1 in the p2 family:IMPLIED_BY_KNOWN_RESULT, Residue computation - a(x) congruent to 121 mod 840:IMPLIED_BY_KNOWN_RESULT, Proposition uniqueness - polynomial split with largest denominator aAB is unique:POSSIBLY_NOVEL → reclassified as ALTERNATIVE_PROOF.
+- Novelty audit: Theorem 1(i): a(x) = 170520x - 42719 from p2(x,120,89):IMPLIED_BY_KNOWN_RESULT, Theorem 1(ii): a(x) \equiv 121 \pmod{840}:IMPLIED_BY_KNOWN_RESULT, Theorem 1(iii) and Lemmas gen and gh: Ghermoul p2 denominators at (120,89) give 4/a(x)=1/b2+1/c2+1/d2 with positive distinct denominators:KNOWN, Proposition unique: with one polynomial denominator equal to aAB, the other two are forced to be zA and zAB:INCONCLUSIVE → reclassified as ALTERNATIVE_PROOF.
 
 ## Open issues
 

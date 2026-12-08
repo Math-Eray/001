@@ -2,7 +2,7 @@
 
 **Original conjecture.** For every integer x >= 1, let a(x) = 4 p2(x, 120, 89) + 1 = 170520x - 42719, where p2(x, y, z) = x(4yz - z - 1) - yz. Then a(x) ≡ 121 (mod 840) and there exist positive integers b(x), c(x), d(x), give
 
-**Current status.** PROVED — proved (Lean) (DRAFT/PARTIAL: not a proof of the full conjecture).
+**Current status.** PROVED — proved (Lean).
 
 ## Results
 

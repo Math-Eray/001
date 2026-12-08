@@ -1,15 +1,13 @@
 # Novelty report
 
-- **Theorem 1 - main representation on a(x) = 170520x - 42719**: IMPLIED_BY_KNOWN_RESULT — Mathematically equivalent to the (y,z) = (120,89) instance of Ghermoul p2 theorem in arXiv:2508.07383. Substituting y = 120 and z = 89 into p2(x,y,z) = x(4yz - z - 1) - yz gives 42630x - 10680, hence a(x) = 4p2 + 1 = 170520x - 42719, and the same substitution in the Case 2 denominators gives the stated b(x), c(x), d(x). No extra mathematical content is needed beyond that substitution.
-- **Lemma general - representation for all x,y,z >= 1 in the p2 family**: IMPLIED_BY_KNOWN_RESULT — Equivalent to Ghermoul Case 2 for the p2 family for all x,y,z >= 1. The positivity and ordering claims are immediate consequences of A >= 2, B >= 2 and a > z in that range, as shown in the manuscript, and add no case beyond the cited theorem.
-- **Residue computation - a(x) congruent to 121 mod 840**: IMPLIED_BY_KNOWN_RESULT — Not equivalent to any theorem in the provided literature. It is a direct arithmetic consequence of the definition a(x) = 170520x - 42719. It shows only that this thin progression, of modulus 170520 = 203 * 840, lies inside the class 121 mod 840; it says nothing about the rest of that class.
-- **Proposition uniqueness - polynomial split with largest denominator aAB is unique**: POSSIBLY_NOVEL — Not shown to be equivalent to any known theorem in the provided literature. The scope is narrow by construction: it fixes one denominator to aAB, concerns polynomial denominators only, and says nothing about other denominator shapes or about individual integer values of x, where other solutions can exist. It is therefore not a uniqueness theorem for Erdős-Straus decompositions in general.
+- **Theorem 1(i): a(x) = 170520x - 42719 from p2(x,120,89)**: IMPLIED_BY_KNOWN_RESULT — Mathematically equivalent to evaluating the known p2 definition at the stated parameters; it is arithmetic expansion, not a new theorem.
+- **Theorem 1(ii): a(x) \equiv 121 \pmod{840}**: IMPLIED_BY_KNOWN_RESULT — Equivalent to the arithmetic content of (i); no independent mathematical content beyond the expansion in (i).
+- **Theorem 1(iii) and Lemmas gen and gh: Ghermoul p2 denominators at (120,89) give 4/a(x)=1/b2+1/c2+1/d2 with positive distinct denominators**: KNOWN — Mathematically the same statement as Ghermoul for the p2 family at the fixed parameters (120,89); positivity and ordering follow from x>=1, A>=359 and a(x)>=127801.
+- **Proposition unique: with one polynomial denominator equal to aAB, the other two are forced to be zA and zAB**: INCONCLUSIVE — Not shown to be equivalent to any theorem in the provided literature, and not shown to follow from Ghermoul; the proof uses a standard UFD divisor argument in Z[x,y,z] and the identity (4y-1)a+1=4AB.
 
-- limitation: The main representation is a direct specialization of Ghermoul and is not original, as the manuscript itself states.
-- limitation: The residue computation is trivial arithmetic on the specialized formula and covers only a thin subprogression of the 121 mod 840 class.
-- limitation: The uniqueness proposition is narrow: it fixes the largest denominator to aAB and applies to polynomial denominators only.
-- limitation: Coverage is insufficient to certify that the uniqueness proposition is original; it is classified POSSIBLY_NOVEL only on the basis of no match in the provided literature.
-- limitation: The match of the manuscript formulas to Ghermoul Case 2 relies on the manuscript transcription of the arXiv HTML text, which was not independently checked against the PDF in this audit.
-- limitation: Several supplied literature items are irrelevant or withdrawn and contribute nothing to the novelty assessment.
+- limitation: The provided literature consists mainly of abstracts, so full-text matches for the uniqueness proposition could not be checked.
+- limitation: The audit does not verify the correctness of Ghermoul arXiv:2508.07383 itself; it treats the cited formulas as the source to match against.
+- limitation: No claim is made that the uniqueness proposition is certainly original; INCONCLUSIVE means insufficient evidence either way.
+- limitation: Irrelevant and withdrawn items in the provided literature list were ignored as non-matching.
 
 A novelty audit can only report what its searches covered; it cannot prove that no one has obtained the result before.

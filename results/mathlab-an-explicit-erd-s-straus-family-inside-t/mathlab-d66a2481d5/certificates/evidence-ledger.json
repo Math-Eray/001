@@ -1,7 +1,7 @@
 {
   "format": "mathlab-evidence-ledger/1",
   "researchId": "res_d66a2481d5ec413f",
-  "generatedAt": "2026-12-08T04:45:05.702Z",
+  "generatedAt": "2026-12-08T04:50:49.273Z",
   "problem": {
     "title": "An explicit Erdős-Straus family inside the uncovered class 121 mod 840",
     "statement": "For every integer x >= 1, let a(x) = 4 p2(x, 120, 89) + 1 = 170520x - 42719, where p2(x, y, z) = x(4yz - z - 1) - yz. Then a(x) ≡ 121 (mod 840) and there exist positive integers b(x), c(x), d(x), given by Ghermoul's explicit solution for the p2 family, such that 4/a(x) = 1/b(x) + 1/c(x) + 1/d(x).",
@@ -22,7 +22,7 @@
   "budgetUsage": {
     "contextTokensMax": 19980,
     "costUsd": 0,
-    "modelCalls": 57,
+    "modelCalls": 58,
     "toolExecutions": 42
   },
   "claims": [
@@ -395,6 +395,12 @@
       "model": "gpt-6.2-sol",
       "reportedModel": "gpt-6.2-sol",
       "calls": 18
+    },
+    {
+      "provider": "muse-email",
+      "model": null,
+      "reportedModel": "Muse (email reply 2026-12-08T04:46:43.000Z, DKIM/SPF pass)",
+      "calls": 1
     }
   ],
   "toolchain": [
@@ -911,7 +917,15 @@
     "action:act_e4e7abdb558444bc": {
       "type": "action:model:FINAL_REVIEW",
       "hash": "b00b2b3c2395aabc28311cfe530f3efe4622c4b2a6066f6c68bde71bb695e290"
+    },
+    "action:act_6bafe86390ee49c5": {
+      "type": "action:model:NOVELTY_AUDIT",
+      "hash": "655e26cb1bbf91e2b25275b75c4821cd11dd94d2c1045182bc6894ccd7a5a090"
+    },
+    "action:act_312dfff963534dc9": {
+      "type": "action:model:NOVELTY_AUDIT",
+      "hash": "ab76a2322f107fcf4a6a85e09d75d50d6e7c4ba29f26eae525fcf99c6b15f4d7"
     }
   },
-  "rootHash": "f001367bca4d1f07a9df0b236bbd62b95f3cd04ee7c2168d962d5176ee05ec08"
+  "rootHash": "9dcb2c98a1e764101fd7eb56f1840c69ead66852c40156f21e62816a8f2ee706"
 }
