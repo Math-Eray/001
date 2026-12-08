@@ -1,0 +1,16 @@
+[
+  {
+    "purpose": "Independently evaluate the exact totient sum sum_{m=1}^{9999} phi(m) and the resulting symbolic coprime cardinality |R_{9999}^cop| = 2*sum_{m=1}^{9999} phi(m) - 1 via two distinct methods (linear sieve and direct prime-factorisation totient) to support any numerical reporting of |R_{9999}^cop| (iss_ef85d4dec54f467d).",
+    "ok": true,
+    "stdout": "TOTIENT_SUM = 30393486\nCOPRIME_PAIR_COUNT = 60786971\n",
+    "isolation": "seatbelt",
+    "codeHash": "4a4917d99f6b713a0a384da17594ec84fc3a38fccde959a316ba47696322f652"
+  },
+  {
+    "purpose": "Run an L4-reduced exact finite verification over all ordered coprime starting pairs in R_{9999}^cop (with compact arrays and explicit external-state storage), audit all L8(3) invariants [C1], [C2a], [C2b] on V = R_{9999}^cop union ext_states including explicit per-pair membership coverage of every (a,b) in R_{9999}^cop, and print the complete witnessed list of attained cycles of length >= 2, lengths, coprime basin sizes, max intermediate value, external state count, and max coprime first-entry time (iss_45611abaac3d42bd). Note: if pure Python times out on ~6*10^7 pairs, translate this exact algorithm to C/Rust and run an independent audit.",
+    "ok": false,
+    "stdout": "",
+    "isolation": "seatbelt",
+    "codeHash": "d05050a1772c8307db50badacacfe53a267f67861ddf12de79592a034149ff3f"
+  }
+]

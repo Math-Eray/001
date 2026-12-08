@@ -1,0 +1,23 @@
+[
+  {
+    "purpose": "Verify the general 3-variable symbolic Erdős-Straus identity for p_2(x, y, z), the auxiliary identity (4y-1)a + 1 = 4AB, and irreducibility of A, B, a in Z[x, y, z].",
+    "ok": true,
+    "stdout": "p2_alt_diff = 0\naux_id_diff = 0\nes_diff = 0\nA_factored = 4*x*y - x - y\nB_factored = 4*y*z - z - 1\na_factored = 16*x*y*z - 4*x*z - 4*x - 4*y*z + 1\n",
+    "isolation": "seatbelt",
+    "codeHash": "e22f7752e722aaa91c0e6734c583fb388cc844e911c824e46f770b1949c403b6"
+  },
+  {
+    "purpose": "Verify the specialization at (y, z) = (120, 89): formula for a(x), congruence mod 840, exact rational identity in Q(x), and explicit values for x = 1..10.",
+    "ok": true,
+    "stdout": "a(x) = 170520*x - 42719\na_check = 0\n170520_divmod_840 = (203, 0)\n-42719_divmod_840 = (-51, 121)\nb(x) = 42631*x - 10680\nc(x) = 1817359530*x - 455288400\nd(x) = 42630*(479*x - 120)*(170520*x - 42719)\nes_diff = 0\nALL_X_1_TO_10_OK = True\n",
+    "isolation": "seatbelt",
+    "codeHash": "4f421e2504e738a636a742c423185a71922b4aa689b05ecb3c914242011f44ec"
+  },
+  {
+    "purpose": "Verify the counterexample obstructions ruling out Type II polynomial solutions with b = x(4yz-z-1) at (1,2,2) and b = z(4xy-x-y) at (3,2,2).",
+    "ok": true,
+    "stdout": "TypeII_b_xB_at_1_2_2_rem_15_over_13 = None\nTypeII_b_xB_at_1_2_2_rem_15_over_481 = None\nTypeII_b_zA_at_3_2_2_rem_11_over_38 = None\n",
+    "isolation": "seatbelt",
+    "codeHash": "d36072014a63966c3c6a7d8dd424a91dbe988663ade4a144836adb137253a0cf"
+  }
+]

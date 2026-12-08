@@ -1,0 +1,16 @@
+[
+  {
+    "purpose": "Independently verify every exact rational and integer inequality appearing in the hand proofs of Lemmas L6, L7, and L8 (including all subcases of (3,5,7), (3,5,11), (3,5,13), and (3,5,7,p_4)).",
+    "ok": true,
+    "stdout": "FAILED: []\nALL_INEQUALITIES_VERIFIED 37\n",
+    "isolation": "seatbelt",
+    "codeHash": "778378ad4214eb579f5b9553e82219ce695202989c1607262270573031ef1115"
+  },
+  {
+    "purpose": "Zero-truncation exact rational solver over all remaining odd prime 4-tuples from Lemma L8(i),(iii) (testing all exponent tuples (a_1,a_2,a_3,a_4) in Z_{>=2}^4 with no exponent cutoff, pruned by 2-adic and 3-adic balance) to test whether any odd 4-prime core exists.",
+    "ok": true,
+    "stdout": "TUPLES_CHECKED: 434\nHITS: []\nNO_ODD_4_PRIME_CORE_CONFIRMED\n",
+    "isolation": "seatbelt",
+    "codeHash": "8572cfcd07759f4ccbf6f14cefe59a2f5c07e1778f7eb3a3e80a2ce26bd95429"
+  }
+]

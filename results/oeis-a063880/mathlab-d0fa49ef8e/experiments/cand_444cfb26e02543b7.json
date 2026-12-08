@@ -1,0 +1,9 @@
+[
+  {
+    "purpose": "Independent exact-rational sanity check of all explicit rational inequalities and mod-31 arithmetic used in the hand-proved lemmas L5, L6, and L7 (verification of hand proofs only; NOT a computational proof of omega >= 5 or the frozen statement).",
+    "ok": true,
+    "stdout": "HAND_INEQUALITIES_VERIFIED\n",
+    "isolation": "seatbelt",
+    "codeHash": "e8e95958ba9cb8f7d00556a9b22c5ae8a29262f2baa73093a50c8374ddc2312a"
+  }
+]

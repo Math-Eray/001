@@ -1,0 +1,16 @@
+[
+  {
+    "purpose": "Verify the exact totient sum sum_{m=1}^{9999} phi(m) = 30,393,486 and |R_{9999}^cop| = 60,786,971 (iss_9a27c36459484ca5), cross-check the totient sieve against sympy.totient on [1, 1000], and cross-check the SPF sieve implementation of s(m) against sympy.factorint up to 50,000.",
+    "ok": true,
+    "stdout": "TOTIENT_CHECK: OK sum_phi=30393486 coprime_count=60786971\nSPF_CROSSCHECK_50000: OK\n",
+    "isolation": "seatbelt",
+    "codeHash": "e6bab3ca04aae0595b4d515c515076e4a65c62c40a817fad270768c4f02e5dc2"
+  },
+  {
+    "purpose": "Run the complete exact finite verification over all 9999^2 = 99,980,001 ordered starting pairs in R_{9999} = {1,...,9999}^2 (including all external transitions outside R_{9999}), audit membership coverage and certificate invariants [C1]-[C2] of L8(3) over every seed, and output all attained cycles with witnesses, lengths, basin sizes, max intermediate value, external state count, and max first-entry times (iss_0ac03795a0d04da5).",
+    "ok": false,
+    "stdout": "",
+    "isolation": "seatbelt",
+    "codeHash": "248ce3fe6a2e1cb1dff1c666eb20b325214521067fb253612163175c26175ded"
+  }
+]

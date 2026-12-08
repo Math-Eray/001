@@ -1,0 +1,16 @@
+{
+  "natural": "For a finite nonempty sequence S of integers, write S = X Y^k with Y nonempty and k maximal; k is the curling number cn(S). Starting from any finite S0, define S_{m+1} = S_m followed by cn(S_m). The Curling Number Conjecture asserts that cn(S_t) = 1 for some t >= 0, i.e. the process eventually reaches 1. Scoped medium version for this attempt: prove the conjecture for all starting sequences consisting only of 2s and 3s, or, failing a full proof, prove a rigorous upper bound on the tail length tau(S0) for such sequences of length n <= 80 and rigorously verify the conjectured maximal values Omega(n) = max tau(S0) over 2-3 sequences of length n (OEIS A094004) for as many n as feasible, replacing the currently unrigorous search assumptions for n >= 49.",
+  "statementHash": "706808c078bb0dc918508a77a593cf6e7e74fb1ef7257159156466179fe04f66",
+  "lean": "theorem mathlab_main :\n  let isRepeatSuffix",
+  "leanStatementHash": "bce03cb5d07ce7d343e27cd7d2d99120c7767fe38ecda70a36a7b1c7bd4c3da1",
+  "aligned": false,
+  "branches": [
+    {
+      "id": "br_e0017b7cb0944cdd",
+      "kind": "main",
+      "statement": "For a finite nonempty sequence S of integers, write S = X Y^k with Y nonempty and k maximal; k is the curling number cn(S). Starting from any finite S0, define S_{m+1} = S_m followed by cn(S_m). The Curling Number Conjecture asserts that cn(S_t) = 1 for some t >= 0, i.e. the process eventually reaches 1. Scoped medium version for this attempt: prove the conjecture for all starting sequences consisting only of 2s and 3s, or, failing a full proof, prove a rigorous upper bound on the tail length tau(S0) for such sequences of length n <= 80 and rigorously verify the conjectured maximal values Omega(n) = max tau(S0) over 2-3 sequences of length n (OEIS A094004) for as many n as feasible, replacing the currently unrigorous search assumptions for n >= 49.",
+      "status": "ACTIVE",
+      "note": "original statement"
+    }
+  ]
+}

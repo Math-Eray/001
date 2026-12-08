@@ -1,0 +1,20 @@
+{
+  "researchId": "res_74fff9c0cc104269",
+  "milestone": "research-summary",
+  "generatedAt": "2026-12-05T18:03:04.090Z",
+  "files": {
+    "results/mathlab-erdos-szekeres-monotone-subsequence-theo/mathlab-74fff9c0cc/AI_USAGE_DISCLOSURE.md": "8702b86eb3f5ce37f59954c7217489fe05fa677726d7c862bd6d04fc07817e5a",
+    "results/mathlab-erdos-szekeres-monotone-subsequence-theo/mathlab-74fff9c0cc/LIMITATIONS.md": "7764de4d4ba4643c34500c74ceaa9ad282cfc80e07c18df5777dec6befe1871a",
+    "results/mathlab-erdos-szekeres-monotone-subsequence-theo/mathlab-74fff9c0cc/NOVELTY_REPORT.md": "9610f21eb24c2e477fd15732bf549b5814b9240705c7cade43894305d42096b1",
+    "results/mathlab-erdos-szekeres-monotone-subsequence-theo/mathlab-74fff9c0cc/PROOF.md": "e2baa80605ad89b1647ab491e884cb44421290406f44542140ce068350d565fc",
+    "results/mathlab-erdos-szekeres-monotone-subsequence-theo/mathlab-74fff9c0cc/README.md": "ef6fcc6efd4190d6a9d40b916ee45a457df7995806ca8d5263d6ab2785f6b0bc",
+    "results/mathlab-erdos-szekeres-monotone-subsequence-theo/mathlab-74fff9c0cc/RESEARCH_SUMMARY.md": "d284428361ebb54f91f07f5172682f9139dee6a1bb7c6b328dd8715855294fa1",
+    "results/mathlab-erdos-szekeres-monotone-subsequence-theo/mathlab-74fff9c0cc/certificates/evidence-ledger.json": "50269058c5e7b53d85e4a7afa458c331d986530c6bc0da54e9229ee72bb67b0b",
+    "results/mathlab-erdos-szekeres-monotone-subsequence-theo/mathlab-74fff9c0cc/certificates/formal-verification.json": "3f2386ffb4832f9e307543997547344b26419a5a40ef8006d8f70504a66b33f6",
+    "results/mathlab-erdos-szekeres-monotone-subsequence-theo/mathlab-74fff9c0cc/certificates/theorem-statements.json": "2160c1f3e3cc430079c0d897e5aeab48d563b77b645ab837492b2f546ccd3363",
+    "results/mathlab-erdos-szekeres-monotone-subsequence-theo/mathlab-74fff9c0cc/experiments/cand_c518ec56ed9545fc.json": "7b80d1837870394b5641b98a9081fa56cd65220f51dffa0a8cb3fed974e3e6a2",
+    "results/mathlab-erdos-szekeres-monotone-subsequence-theo/mathlab-74fff9c0cc/paper/main.tex": "9d8474eb3a5e5e40eb0ef72fac95d799c8954fb189485cc24c1c97f87b6ab4b6",
+    "results/mathlab-erdos-szekeres-monotone-subsequence-theo/mathlab-74fff9c0cc/paper/paper-en.pdf": "3bc3bc9a0257c4657def66f1a170e2dbb4cdf44f7496a4f67e702d90e94b9c9d",
+    "results/mathlab-erdos-szekeres-monotone-subsequence-theo/mathlab-74fff9c0cc/paper/references.bib": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

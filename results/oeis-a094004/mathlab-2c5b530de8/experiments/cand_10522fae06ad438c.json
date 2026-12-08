@@ -1,0 +1,9 @@
+[
+  {
+    "purpose": "Verify boundary witness trajectories (32232232 and 232223232, confirming cn(S_7) >= 2 and finding true tau(232223232)), compute exact exhaustive internal maxima Omega_tau(n) for 1 <= n <= 12 under A3, and independently cross-check the total-order-safe iterative L10 decision procedure Search_{n, B, f_0} against exhaustive enumeration for 1 <= n <= 8.",
+    "ok": true,
+    "stdout": "WITNESS 32232232: tau=4; WITNESS 232223232: c_0..c_7=[2, 2, 3, 2, 2, 2, 3, 2], tau=57\nEXHAUSTIVE n=1: Omega_tau=0, witness=2\nEXHAUSTIVE n=2: Omega_tau=2, witness=22\nEXHAUSTIVE n=3: Omega_tau=2, witness=322\nEXHAUSTIVE n=4: Omega_tau=4, witness=2323\nEXHAUSTIVE n=5: Omega_tau=4, witness=22323\nEXHAUSTIVE n=6: Omega_tau=8, witness=222322\nEXHAUSTIVE n=7: Omega_tau=8, witness=2222322\nEXHAUSTIVE n=8: Omega_tau=58, witness=23222323\nEXHAUSTIVE n=9: Omega_tau=59, witness=223222323\nEXHAUSTIVE n=10: Omega_tau=60, witness=2323222322\nEXHAUSTIVE n=11: Omega_tau=112, witness=22323222322\nEXHAUSTIVE n=12: Omega_tau=112, witness=322323222322\nL10_CROSSCHECK n=1 PASSED (B=0, f0=1)\nL10_CROSSCHECK n=2 PASSED (B=2, f0=2)\nL10_CROSSCHECK n=3 PASSED (B=2, f0=2)\nL10_CROSSCHECK n=4 PASSED (B=4, f0=2)\nL10_CROSSCHECK n=5 PASSED (B=4, f0=2)\nL10_CROSSCHECK n=6 PASSED (B=8, f0=2)\nL10_CROSSCHECK n=7 PASSED (B=8, f0=2)\nL10_CROSSCHECK n=8 PASSED (B=58, f0=2)\nALL_CHECKS_PASSED\n",
+    "isolation": "seatbelt",
+    "codeHash": "61a71e3700e1e0b95a84cede9c21aa156a8a3727f0341b9c484c7876c910f402"
+  }
+]

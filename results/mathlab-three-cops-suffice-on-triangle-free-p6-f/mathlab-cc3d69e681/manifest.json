@@ -1,0 +1,17 @@
+{
+  "researchId": "res_cc3d69e681ee4c22",
+  "milestone": "research-summary",
+  "generatedAt": "2026-12-08T17:44:09.141Z",
+  "files": {
+    "results/mathlab-three-cops-suffice-on-triangle-free-p6-f/mathlab-cc3d69e681/AI_USAGE_DISCLOSURE.md": "30ba6817df16c15cbf1aa7ce4709c58d7562214b71924d7550e1056a761a4c51",
+    "results/mathlab-three-cops-suffice-on-triangle-free-p6-f/mathlab-cc3d69e681/LIMITATIONS.md": "d9193c88dc6e20d3f905cc77fa125826362af5cb78b7e2fd5babd2a2ec20b543",
+    "results/mathlab-three-cops-suffice-on-triangle-free-p6-f/mathlab-cc3d69e681/NOVELTY_REPORT.md": "76d401cfa4bb6d3aa9b1f3daacc1ad2c589b5fe011e875237cea2560fecb9459",
+    "results/mathlab-three-cops-suffice-on-triangle-free-p6-f/mathlab-cc3d69e681/PROOF.md": "014090274b9830e3ecb4e5d839127940bb648dad486c72b7c859bac657a1eb15",
+    "results/mathlab-three-cops-suffice-on-triangle-free-p6-f/mathlab-cc3d69e681/README.md": "e65539eb36af4cc1d963a4ae182823bc282a58e312d42e6824633fa851cfccd6",
+    "results/mathlab-three-cops-suffice-on-triangle-free-p6-f/mathlab-cc3d69e681/RESEARCH_SUMMARY.md": "907dd2e6c1992b7ef34d6c7d36a3fd0807cf8a2dd8d1ef72cc56f7d67a87657f",
+    "results/mathlab-three-cops-suffice-on-triangle-free-p6-f/mathlab-cc3d69e681/certificates/evidence-ledger.json": "2b6f535eed5bb0aadd06930b8e13945706587276ab3c737ff5efd57165a4e581",
+    "results/mathlab-three-cops-suffice-on-triangle-free-p6-f/mathlab-cc3d69e681/certificates/formal-verification.json": "0e0075702e8ce7a1ae3aed0c039701b014990601142f0927d13d4188e22bcf21",
+    "results/mathlab-three-cops-suffice-on-triangle-free-p6-f/mathlab-cc3d69e681/certificates/theorem-statements.json": "418e970f2d293c05575c70a942049231f5523260e73f4857fb0f3c0bc34679b0",
+    "results/mathlab-three-cops-suffice-on-triangle-free-p6-f/mathlab-cc3d69e681/experiments/cand_69a1c27c6e66405b.json": "1d233139be8696938c0eda0054af14c3d542174623ec858b4b738f36449f4daf"
+  }
+}

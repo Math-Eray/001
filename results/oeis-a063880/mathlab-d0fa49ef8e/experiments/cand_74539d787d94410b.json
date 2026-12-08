@@ -1,0 +1,9 @@
+[
+  {
+    "purpose": "Optional independent exact-rational sanity check of the newly added hand-proved inequalities in L7(iii) for (3,5,13,p_4) (subcase a_1 <= 3 and elimination of (5,3,2), (6,3,2), (7,3,2)). None of L1-L7 depend on this script.",
+    "ok": true,
+    "stdout": "L7_NEW_ARITHMETIC_OK\n",
+    "isolation": "seatbelt",
+    "codeHash": "728b43abe099c4eb8695b2fe123bbe37c87b92f3aa121c177a0f57d8cfd5ab54"
+  }
+]

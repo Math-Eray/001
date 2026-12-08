@@ -14,6 +14,11 @@ AI-assisted work on math conjectures: Lean 4 formal verification and public writ
 | [A063880](#a063880) | $\sigma(n) = 2\cdot\mathrm{usigma}(n) \implies n \equiv 108 \pmod{216}$ | 🟨 Small-core cases proved; full conjecture open |
 | [A370630](#a370630) | Greedy sequence whose consecutive terms share exactly 1 Zeckendorf summand is a permutation of $\mathbb{Z}_{>0}$ | ✅ Proved (zero-`sorry` Lean 4 formalization + papers); asymptotics & variants open |
 | [Erdős–Straus](#erdos-straus) | $4/n = 1/x + 1/y + 1/z$ — new factorization-free Type I ($B \ge 2$) Gauss-composition parametric families | ✅ New infinite families & obstructions proved (zero-`sorry` Lean 4 formalization + audit of 2025–2026 preprints); full conjecture open |
+| [A094004](#a094004) | For a finite nonempty sequence S of integers, write S = X Y^k with Y nonempty and k maximal; k is the curling number cn(S). Starting from any finite S0, define S_{m+1} = S_m followed by cn(S_m). The C | 🟨 partial results; full conjecture open |
+| [conway-subprime-fibonacci-sequences-cycl](#conway-subprime-fibonacci-sequences-cycl) | Define s(1)=1, s(m)=m if m is prime, and s(m)=m/lpf(m) if m is composite, where lpf(m) is the least prime factor of m. A subprime Fibonacci sequence is x_0, x_1, ... with x_k = s(x_{k-1} + x_{k-2}) fo | 🟨 partial results; full conjecture open |
+| [erdos-szekeres-monotone-subsequence-theo](#erdos-szekeres-monotone-subsequence-theo) | Prove that every sequence of 5 distinct real numbers contains an increasing subsequence of length 3 or a decreasing subsequence of length 3. | 🟨 partial results; full conjecture open |
+| [an-explicit-erd-s-straus-family-inside-t](#an-explicit-erd-s-straus-family-inside-t) | For every integer x >= 1, let a(x) = 4 p2(x, 120, 89) + 1 = 170520x - 42719, where p2(x, y, z) = x(4yz - z - 1) - yz. Then a(x) ≡ 121 (mod 840) and there exist positive integers b(x), c(x), d(x), give | 🟨 partial results; full conjecture open |
+| [three-cops-suffice-on-triangle-free-p6-f](#three-cops-suffice-on-triangle-free-p6-f) | Theorem. Let G be a finite connected graph containing no induced P_6 (path on 6 vertices) and no triangle. Then c(G) <= 3. Moreover, the bound is attained: the Clebsch graph (the folded 5-cube, strong | 🟨 partial results; full conjecture open |
 
 ---
 
@@ -100,6 +105,39 @@ Paper (author: Eric Zuo): [English PDF](results/oeis-a063880/paper/A063880-en.pd
 
 Files: [MathProof/A063880.lean](MathProof/A063880.lean) · [A063880Even3.lean](MathProof/A063880Even3.lean) · [A063880Bounds.lean](MathProof/A063880Bounds.lean) · [A063880Structure.lean](MathProof/A063880Structure.lean) · [A063880InfF1.lean](MathProof/A063880InfF1.lean) · [A063880InfF2.lean](MathProof/A063880InfF2.lean) · [docs/A063880.md](docs/A063880.md) · [docs/A063880-F2-uniform.md](docs/A063880-F2-uniform.md) · [Literature](docs/A063880-literature.md)
 
+<!-- mathlab:begin A063880 -->
+#### MathLab results (DRAFT)
+
+Original conjecture status: **PARTIAL** — partial results; full conjecture open. Updated 2026-12-04 from MathLab study `res_d0fa49ef8edd47c4`.
+
+_No established results yet._
+
+Open problems:
+
+- ⬜ A063880 1: Reduction: Conjecture $\iff$ unique core is $108$ $\iff$ `4 ∣ n` and `27 ∣ n` (`mod_216_iff_exponentPinning`, etc.)
+- ⬜ A063880 2: 2-adic / 3-adic identities, local congruences, squarefree numbers are not in the sequence
+- ⬜ A063880 3: **The only core with at most 3 primes is 108** (`eq_108_of_card_primeFactors_le_three`)
+- ⬜ A063880 4: Even three-prime cores $2^a q^b s^c$ do not exist for **any** $a$ (`not_core_even_three_prime`)
+- ⬜ A063880 5: Non-vanishing tools: parity T1, sign T2/T3 ([A063880Structure.lean](MathProof/A063880Structure.lean))
+- ⬜ A063880 6: Radical bound: $\mathrm{core} < (2\cdot\mathrm{rad})^{2^{2k-1}}$
+- ⬜ A063880 7: Even-core structure theorem (all $k$): bounded primes $\implies$ bounded exponents; for $k = 3$ primes are bounded too (explicit constants N_0(k) = \lceil 36 k
+- ⬜ A063880 8: Absorption theorem for $ | F | = 1$ solutions at infinity: $(1+p^e)/(p+1)$ is squarefree, all its prime factors lie in $S$, and $\tau(e) \le v_2(e+1) - 1$
+
+Files: [Proof](results/oeis-a063880/mathlab-d0fa49ef8e/PROOF.md) · [Limitations](results/oeis-a063880/mathlab-d0fa49ef8e/LIMITATIONS.md)
+
+References:
+
+- Combined Reduced-Rank Transform (doi:10.3842/SIGMA.2006.039)
+- Q-Curvature, Spectral Invariants, and Representation Theory (doi:10.3842/SIGMA.2007.090)
+- The Fibonacci Sequence via the sigma transform (arXiv:1401.0243)
+- Effect of sigma(600)-Production in pp_bar to 3pi0 at rest (doi:10.1016/S0375-9474(00)00253-0)
+- Summary talk at the conference on the sigma resonance (arXiv:hep-ph/0008135)
+- Parametrized stochastic multi-armed bandits with binary rewards (doi:10.1109/acc.2011.5991289)
+- Finite mixture regression models and applications (doi:10.7282/t3s75fd9)
+- rjd3highfreq: Seasonal Adjustment of High Frequency Data with 'JDemetra+ 3.x' (doi:10.32614/cran.package.rjd3highfreq)
+
+<!-- mathlab:end A063880 -->
+
 ---
 
 <a id="a370630"></a>
@@ -150,3 +188,228 @@ lake env lean Axioms.lean
 ```
 
 Lean 4.33.1, with the same Mathlib version as `google-deepmind/formal-conjectures` (`0df444a3`).
+
+---
+
+<a id="a094004"></a>
+## A094004 — Curling Number Conjecture for binary 2-3 starting sequences
+
+**Conjecture**: For a finite nonempty sequence S of integers, write S = X Y^k with Y nonempty and k maximal; k is the curling number cn(S). Starting from any finite S0, define S_{m+1} = S_m followed by cn(S_m). The C
+
+<!-- mathlab:begin A094004 -->
+#### MathLab results (DRAFT)
+
+Original conjecture status: **PARTIAL** — partial results; full conjecture open. Updated 2026-12-04 from MathLab study `res_2c5b530de8104e7e`.
+
+_No established results yet._
+
+Open problems:
+
+- ⬜ cn(S) <= |S| and cn(S) >= 1 for nonempty: cn(S) <= |S| and cn(S) >= 1 for nonempty S (already in FormalConjectures).
+- ⬜ If a suffix of S is a repetition Y^k wit: If a suffix of S is a repetition Y^k with k >= 2 then the next appended term is at least 2; characterize when cn drops to 1.
+- ⬜ For 2-3 sequences, classify short forbid: For 2-3 sequences, classify short forbidden patterns that force a repeated suffix.
+- ⬜ Monotonicity / prefix lemmas for the ite: Monotonicity / prefix lemmas for the iteration S_m: length grows by exactly 1 per step.
+- ⬜ Main statement: For a finite nonempty sequence S of integers, write S = X Y^k with Y nonempty and k maximal; k is the curling number cn(S). Starting from any finite S0, define 
+- ⬜ P1: Pin down conventions. Fix the exact definitions of cn and τ, and the offset of A094004, against arXiv:1212.6102 and OEIS. Reproduce small Ω(n) by plain brute fo
+- ⬜ P2: Lookback/locality lemma. If, while computing cn(S_0), …, cn(S_t), no comparison ever reaches position |S_0| − d or further left, then every seed with the same l
+- ⬜ P3: Design a sound search. Enumerate seed suffixes from right to left (a suffix tree over {2,3}). At each node, simulate while tracking lookback depth. Close a bran
+
+Files: [Proof](results/oeis-a094004/mathlab-2c5b530de8/PROOF.md) · [Limitations](results/oeis-a094004/mathlab-2c5b530de8/LIMITATIONS.md)
+
+References:
+
+- The Curling Number Conjecture (doi:10.48550/arxiv.0912.2382)
+- The Curling Number Conjecture (arXiv:0912.2382): A Uniform Bound Under an Arithmetic-Progression Condition (doi:10.5281/zenodo.24711963)
+- The Curling Number Conjecture (arXiv:0912.2382): A Logarithmic Termination Bound for Seeds with at Most One \(22\) (doi:10.5281/zenodo.24711952)
+- The Curling Number Conjecture (Chaffin--Sloane; OEIS A094004) for Seeds with at Most One Adjacent Pair 22: Termination within N/2+18 Steps (doi:10.5281/zenodo.24703427)
+- On the Curling Number of Certain Graphs (doi:10.48550/arxiv.1506.00813)
+- On curling numbers of integer sequences
+- Adjoint motives of modular forms and the Tamagawa number conjecture (arXiv:2512.02348)
+- The Caccetta-Haggkvist conjecture and additive number theory (arXiv:math/0603469)
+
+<!-- mathlab:end A094004 -->
+
+---
+
+<a id="conway-subprime-fibonacci-sequences-cycl"></a>
+## conway-subprime-fibonacci-sequences-cycl
+
+**Conjecture**: Define s(1)=1, s(m)=m if m is prime, and s(m)=m/lpf(m) if m is composite, where lpf(m) is the least prime factor of m. A subprime Fibonacci sequence is x_0, x_1, ... with x_k = s(x_{k-1} + x_{k-2}) fo
+
+<!-- mathlab:begin conway-subprime-fibonacci-sequences-cycl -->
+#### MathLab results (DRAFT)
+
+Original conjecture status: **PARTIAL** — partial results; full conjecture open. Updated 2026-12-05 from MathLab study `res_38c5e7e49a1a45b8`.
+
+_No established results yet._
+
+Open problems:
+
+- ⬜ If (x_k, x_{k+1}) = (x_j, x_{j+1}) for j: If (x_k, x_{k+1}) = (x_j, x_{j+1}) for j < k then the sequence is eventually periodic from j.
+- ⬜ s(m) <= m for all m, with equality only : s(m) <= m for all m, with equality only for m = 1 or m prime.
+- ⬜ For a bounded starting range, the set of: For a bounded starting range, the set of attainable consecutive pairs is finite, so either a pair repeats or the sequence leaves the bound; record which occurs.
+- ⬜ Main statement: Define s(1)=1, s(m)=m if m is prime, and s(m)=m/lpf(m) if m is composite, where lpf(m) is the least prime factor of m. A subprime Fibonacci sequence is x_0, x_1
+- ⬜ pair-dynamics: Proved at the mathematical planning level. Positivity follows because \(s(m)\) is positive on positive inputs. If \(P_i=P_j\) with \(i<j\), determinism gives \(
+- ⬜ exact-transition: Unproved. Implement and verify the exact transition, including the value at 1 and the agreement between the least-prime-factor calculation and the mathematical 
+- ⬜ certificate-spec: Certificate criterion proved at the mathematical planning level. Give each certified state a unique record. At rank zero, verify that its transition is the next
+- ⬜ finite-verification: Unproved. Explore the allowed starts with exact transitions, detecting repeated pair states on the active path and reusing already classified states. Generate a
+
+Files: [Proof](results/mathlab-conway-subprime-fibonacci-sequences-cycl/mathlab-38c5e7e49a/PROOF.md) · [Limitations](results/mathlab-conway-subprime-fibonacci-sequences-cycl/mathlab-38c5e7e49a/LIMITATIONS.md)
+
+References:
+
+- Conway’s subprime Fibonacci sequences (arXiv:1207.5099)
+- Conway’s subprime Fibonacci sequences (arXiv:1207.5099)
+- Conway's Subprime Fibonacci Sequences (doi:10.4169/math.mag.87.5.323)
+- Non-Existence of Non-Trivial 2-Run Cycles in Subprime Fibonacci Sequences up to Length 80, with Non-Degeneracy of the Bilinear Casework (doi:10.5281/zenodo.22330524)
+- A tame cycle of period 15 in a subprime Tribonacci sequence (doi:10.5281/zenodo.23640622)
+- A Note on Prime Fibonacci Sequences (doi:10.1080/00150517.2016.12427839)
+- Conway's potential function via the Gassner representation (arXiv:1709.03479)
+- A new combinatorial interpretation of the Fibonacci numbers squared (arXiv:1907.06517)
+
+<!-- mathlab:end conway-subprime-fibonacci-sequences-cycl -->
+
+---
+
+<a id="erdos-szekeres-monotone-subsequence-theo"></a>
+## erdos-szekeres-monotone-subsequence-theo
+
+**Conjecture**: Prove that every sequence of 5 distinct real numbers contains an increasing subsequence of length 3 or a decreasing subsequence of length 3.
+
+<!-- mathlab:begin erdos-szekeres-monotone-subsequence-theo -->
+#### MathLab results
+
+Original conjecture status: **PARTIAL** — partial results; full conjecture open. Updated 2026-12-05 from MathLab study `res_74fff9c0cc104269`.
+
+| Result | Status |
+|---|---|
+| Prove that every sequence of 5 distinct real numbers contains an increasing subsequence of length 3 or a decreasing subsequence of length 3. | 🟨 AI_REVIEWED, EMPIRICALLY_SUPPORTED, HUMAN_REVIEWED, KNOWN_RESULT |
+| For every sequence (a_1, a_2, a_3, a_4, a_5) \in \mathbb{R}^5 of pairwise distinct real numbers and every j \in \{1,2,3,4,5\}, both sets \mathcal{L}_j^+ and \mathcal{L}_j^- are nonempty finite subsets of \{1, \dots, j\}. Consequently, both endpoint maxima I_j := \max \mathcal{L}_j^+ and D_j := \max  | 🟨 AI_REVIEWED |
+| Under the hypotheses of Lemma L1, the endpoint-label map \Phi : \{1,2,3,4,5\} \to \mathbb{Z}_{\ge 1} \times \mathbb{Z}_{\ge 1} defined by \Phi(j) = (I_j, D_j) is injective. | 🟨 AI_REVIEWED |
+| Under the hypotheses of Lemma L1, there exist indices 1 \le i < j < k \le 5 such that (a_i < a_j < a_k) \lor (a_i > a_j > a_k) if and only if there exists r \in \{1,2,3,4,5\} such that I_r \ge 3 or D_r \ge 3. | 🟨 AI_REVIEWED |
+| (Independent direct proof via pivot comparison on a_1) For every sequence (a_1, a_2, a_3, a_4, a_5) \in \mathbb{R}^5 of pairwise distinct real numbers, there exist 1 \le i < j < k \le 5 with a_i < a_j < a_k or a_i > a_j > a_k. | 🟨 AI_REVIEWED |
+
+Open problems:
+
+- ⬜ Seidenberg label injectivity: distinct p: Seidenberg label injectivity: distinct positions get distinct (x, y) labels.
+- ⬜ S1: Unproved in this plan. Establish that both endpoint maxima exist because the singleton subsequence is available and all lengths lie between 1 and the endpoint i
+- ⬜ S2: Unproved in this plan. Assume neither requested triple exists. Show that every label lies in \(\{1,2\}\times\{1,2\}\), since the first three terms of any monoto
+- ⬜ S3: Unproved in this plan. For every \(i<j\), use distinctness and trichotomy. If \(a_i<a_j\), appending \(a_j\) gives \(I_j\ge I_i+1\). If \(a_i>a_j\), it gives \(
+- ⬜ S4: Unproved in this plan. Apply the pigeonhole principle to rule out five distinct labels in a set of four and discharge the assumption that neither triple exists.
+
+Files: [Proof](results/mathlab-erdos-szekeres-monotone-subsequence-theo/mathlab-74fff9c0cc/PROOF.md) · [Limitations](results/mathlab-erdos-szekeres-monotone-subsequence-theo/mathlab-74fff9c0cc/LIMITATIONS.md) · [Paper (PDF)](results/mathlab-erdos-szekeres-monotone-subsequence-theo/mathlab-74fff9c0cc/paper/paper-en.pdf)
+
+References:
+
+- On a theorem of Erdös and Szekeres (doi:10.1016/0097-3165(73)90081-2)
+- Higher-order Erdős–Szekeres theorems (doi:10.1016/j.aim.2013.04.020)
+- Erdős–Szekeres theorem for multidimensional arrays (doi:10.4171/jems/1262)
+- A Positive Fraction Erdős–Szekeres Theorem and Its Applications (doi:10.1007/s00454-023-00510-3)
+- Monotone subsequences in high-dimensional permutations (doi:10.1017/S0963548317000517)
+- On the number of monotone sequences (doi:10.1016/j.jctb.2015.05.008)
+- On an Erdős-Szekeres game (doi:10.46298/dmtcs.14855)
+- Ramsey Theory, integer partitions and a new proof of the Erdős–Szekeres Theorem (doi:10.1016/j.aim.2014.06.008)
+
+<!-- mathlab:end erdos-szekeres-monotone-subsequence-theo -->
+
+---
+
+<a id="an-explicit-erd-s-straus-family-inside-t"></a>
+## an-explicit-erd-s-straus-family-inside-t
+
+**Conjecture**: For every integer x >= 1, let a(x) = 4 p2(x, 120, 89) + 1 = 170520x - 42719, where p2(x, y, z) = x(4yz - z - 1) - yz. Then a(x) ≡ 121 (mod 840) and there exist positive integers b(x), c(x), d(x), give
+
+<!-- mathlab:begin an-explicit-erd-s-straus-family-inside-t -->
+#### MathLab results
+
+Original conjecture status: **PROVED** — proved (Lean). Updated 2026-12-08 from MathLab study `res_d66a2481d5ec413f`.
+
+| Result | Status |
+|---|---|
+| For every integer x >= 1, let a(x) = 4 p2(x, 120, 89) + 1 = 170520x - 42719, where p2(x, y, z) = x(4yz - z - 1) - yz. Then a(x) ≡ 121 (mod 840) and there exist positive integers b(x), c(x), d(x), given by Ghermoul's explicit solution for the p2 family, such that 4/a(x) = 1/b(x) + 1/c(x) + 1/d(x). (`mathlab_main`) | ✅ FORMALLY_VERIFIED, AI_REVIEWED, EMPIRICALLY_SUPPORTED, HUMAN_REVIEWED |
+| For all indeterminates x, y, z, setting A = 4xy - x - y, B = 4yz - z - 1, p_2 = xB - yz, and a = 4p_2 + 1, we have the polynomial identities p_2 = zA - x, a = 4zA - (4x - 1), and (4y - 1)a + 1 = 4AB. | 🟨 AI_REVIEWED |
+| For all integers x, y, z >= 1, with A = 4xy - x - y, B = 4yz - z - 1, and a = 4p_2(x, y, z) + 1, the quantities b = zA, c = zAB, and d = aAB are pairwise distinct positive integers satisfying 0 < b < c < d and 4/a = 1/b + 1/c + 1/d. | 🟨 AI_REVIEWED |
+| For A = 4xy - x - y and B = 4yz - z - 1 in Z[x, y, z], the only unordered pair of nonzero polynomials {b, c} in Z[x, y, z] satisfying 1/b + 1/c = (4y - 1)/(AB) in Q(x, y, z) is {zA, zAB}. | 🟨 AI_REVIEWED |
+| At (y, z) = (120, 89), for every integer x we have p_2(x, 120, 89) = 42630x - 10680, a(x) = 4p_2(x, 120, 89) + 1 = 170520x - 42719, and a(x) = 840(203x - 51) + 121 ≡ 121 (mod 840). For every integer x >= 1, a(x) >= 127801 > 0. | 🟨 AI_REVIEWED |
+| In Ghermoul (arXiv:2508.07383v1, Section 3.1 eqs. (9)–(12) and Section 3.2 Case 2 eqs. (26)–(29)), the polynomial p_2(x,y,z) coincides identically with x(4yz - z - 1) - yz over the full domain x, y, z >= 1 with no additional side conditions, and Ghermoul's printed explicit denominators (b_2(x,y,z),  | 🟨 AI_REVIEWED |
+| For every integer x >= 1, with the locked integer definitions f(x) = mathlab_p2_factor(x) = 4*x*120 - x - 120, k = mathlab_p2_coefficient = (4*120 - 1)*89 - 1, a(x) = mathlab_p2_a(x) = 4*mathlab_p2(x, 120, 89) + 1, b = 89*f(x), c = f(x)*k*a(x), and d = 89*f(x)*k, we have: (i) a(x) = 170520*x - 42719 | 🟨 AI_REVIEWED |
+
+Open problems:
+
+- ⬜ Ghermoul p2 lemma: for all x, y, z >= 1,: Ghermoul p2 lemma: for all x, y, z >= 1, a = 4 p2(x, y, z) + 1 admits an explicit decomposition 4/a = 1/b + 1/c + 1/d (arXiv:2508.07383, section 3.1).
+- ⬜ Congruence lemma: with (y, z) = (120, 89: Congruence lemma: with (y, z) = (120, 89), a(x) = 170520x - 42719 satisfies a(x) = 121 (mod 840) for every x >= 1, by direct modular arithmetic.
+- ⬜ S1: Prove a(x) = 170520x - 42719 by expanding 4p2(x,120,89) + 1. (The planner has already checked this by hand; a CAS re-check is still needed.)
+- ⬜ S2: Prove a(x) ≡ 121 (mod 840) for all x: 170520 = 840·203 and -42719 = -51·840 + 121. Also record that the general identity 4p2+1 = (4x-1)((4y-1)z-1) - z holds.
+- ⬜ S3: Literature sanity check: obtain arXiv:2508.07383 and confirm that it exists and has this title. Locate the p2 definition and transcribe the exact explicit b, c,
+- ⬜ S4: Check symbolically that Ghermoul's general identity 4/(4p2+1) = 1/b + 1/c + 1/d holds as an identity of rational functions in x, y, z, using exact CAS simplific
+- ⬜ S5: Specialise to (y,z) = (120,89). Prove that b(x), c(x), d(x) are integers for every integer x >= 1. If any formula has a denominator, prove the required divisibi
+- ⬜ S6: Numerical spot check, not a proof: for x = 1..10^4, compute b, c, d exactly with integer and Fraction arithmetic and confirm the identity, integrality and posit
+
+Files: [Proof](results/mathlab-an-explicit-erd-s-straus-family-inside-t/mathlab-d66a2481d5/PROOF.md) · [Limitations](results/mathlab-an-explicit-erd-s-straus-family-inside-t/mathlab-d66a2481d5/LIMITATIONS.md) · [Paper (PDF)](results/mathlab-an-explicit-erd-s-straus-family-inside-t/mathlab-d66a2481d5/paper/paper-en.pdf) · [Lean](results/mathlab-an-explicit-erd-s-straus-family-inside-t/mathlab-d66a2481d5/formalization/proof.lean) · [Certificates](results/mathlab-an-explicit-erd-s-straus-family-inside-t/mathlab-d66a2481d5/certificates/verification-certificate.json)
+
+Reproduce:
+
+```sh
+cd results/mathlab-an-explicit-erd-s-straus-family-inside-t/mathlab-d66a2481d5/formalization && lake env lean proof.lean
+```
+
+References:
+
+- Exact Polynomial Families Solving the Erdős-Straus Equation (arXiv:2508.07383)
+- Exact Polynomial Families Solving the Erdős-Straus Equation (arXiv:2508.07383)
+- Sieve dimension and search depth for the Erdős-Straus conjecture, n ≡ 1 (mod 24) (arXiv:2608.24035)
+- Sieve dimension and search depth for the Erdős-Straus conjecture, $n \equiv 1 \pmod{24}$ (doi:10.48550/arxiv.2608.24035)
+- Exact Polynomial Families Solving the Erdos-Straus Equation
+- Almost a Complete Proof of the Generalized Erdős-Straus Conjecture: ${5}/{a} = {1}/{b} + {1}/{c} + {1}/{d}$ (arXiv:2508.07367)
+- A note on the Erdő-Straus Conjecture (arXiv:1906.00561)
+- Pythagorean Triples, Bézout Coefficients and the Erdős-Straus Conjeceture (arXiv:2107.05400)
+
+<!-- mathlab:end an-explicit-erd-s-straus-family-inside-t -->
+
+---
+
+<a id="three-cops-suffice-on-triangle-free-p6-f"></a>
+## three-cops-suffice-on-triangle-free-p6-f
+
+**Conjecture**: Theorem. Let G be a finite connected graph containing no induced P_6 (path on 6 vertices) and no triangle. Then c(G) <= 3. Moreover, the bound is attained: the Clebsch graph (the folded 5-cube, strong
+
+<!-- mathlab:begin three-cops-suffice-on-triangle-free-p6-f -->
+#### MathLab results (DRAFT)
+
+Original conjecture status: **PARTIAL** — partial results; full conjecture open. Updated 2026-12-08 from MathLab study `res_cc3d69e681ee4c22`.
+
+| Result | Status |
+|---|---|
+| Theorem. Let G be a finite connected graph containing no induced P_6 (path on 6 vertices) and no triangle. Then c(G) <= 3. Moreover, the bound is attained: the Clebsch graph (the folded 5-cube, strongly regular with parameters (16,5,0,2)) is triangle-free, contains no induced P_6, and has cop number | 🟨 AI_REVIEWED, EMPIRICALLY_SUPPORTED, PARTIAL_RESULT |
+| The class of (P_6, K_3)-free graphs is closed under taking induced subgraphs. Moreover: (i) every connected induced-P_6-free graph has diameter at most 4; (ii) every induced-P_6-free graph contains no induced cycle C_k with k >= 7; (iii) every non-bipartite (P_6, K_3)-free graph contains an induced  | 🟨 AI_REVIEWED |
+| Let G be a connected (P_6, K_3)-free graph. Let v_1 \in V(G), let H_1 be a connected component of G - N[v_1], let v_2 \in N(v_1) have a neighbor in H_1, let H_2 be a connected component of H_1 - N[v_2], let v_3 \in N(v_2) \cap V(H_1) have a neighbor in H_2, and let H_3 be a connected component of H_ | 🟨 AI_REVIEWED |
+| Under the hypotheses and notation of L2, let D_1 = (N(r) \cap N(v_1)) \setminus (N(v_2) \cup N(v_3)). For any two distinct vertices x_1, x_1' \in D_1, we have N(x_1') \subseteq N(x_1) \cup N(v_2). | 🟨 AI_REVIEWED |
+| Every finite connected (P_6, K_3)-free graph G satisfies c(G) <= 3 (in fact, 3 cops can guarantee capture in at most 6 cop turns). | 🟨 AI_REVIEWED |
+| The Clebsch graph Cl (on GF(2)^4 with connection set S = {e_1, e_2, e_3, e_4, (1,1,1,1)}) is isomorphic to the folded 5-cube on GF(2)^5 / <(1,1,1,1,1)>, is connected, is strongly regular with parameters (16, 5, 0, 2) (hence triangle-free), and is induced-P_6-free. | 🟨 AI_REVIEWED |
+| The Clebsch graph Cl has cop number c(Cl) = 3. | 🟨 AI_REVIEWED |
+
+Open problems:
+
+- ⬜ S0: Fix conventions as in the definitions and record that the hypothesis class is closed under induced subgraphs. Elementary facts to prove: (i) a connected induced
+- ⬜ S1: Literature sanity check (cite, do not re-prove). Find and check the exact statements and hypotheses of: (a) the Joret–Kamiński–Theis bound c <= t-2 for induced-
+- ⬜ S2: (B1) Prove that Cl is triangle-free: the sum of any two generators in {e1,e2,e3,e4,1111} is never a generator, so lambda = 0. Also check that mu = 2. This is a 
+- ⬜ S3: (B2) Show that Cl has no induced P_6. Plan: an exhaustive computer check over induced paths (16 vertices, so this is small), plus a human proof if possible. One
+- ⬜ S4: (B3) Prove c(Cl) >= 3. Sketch, to be written out in full: the robber is at v, and both cops are at positions not adjacent to v after the robber's move (the robb
+- ⬜ S5: (B4) Show c(Cl) <= 3 independently of (A). Solve the 3-cop game on Cl exactly by retrograde analysis (about 16^4 states times the player to move, with symmetry 
+- ⬜ S6: Reduction lemmas for a minimal counterexample (to be proved): (a) Twin blow-up: no induced P_6 contains two false twins, since no two vertices of P_6 have equal
+- ⬜ S7: Bipartite case: show c(G) <= 3 (ideally <= 2) for connected induced-P_6-free bipartite graphs. Possible tools: the van 't Hof–Paulusma dominating complete bipar
+
+Files: [Proof](results/mathlab-three-cops-suffice-on-triangle-free-p6-f/mathlab-cc3d69e681/PROOF.md) · [Limitations](results/mathlab-three-cops-suffice-on-triangle-free-p6-f/mathlab-cc3d69e681/LIMITATIONS.md)
+
+References:
+
+- A cop-robber game on metric graphs (arXiv:2512.18468)
+- Cops and robber on subclasses of $P_5$-free graphs (arXiv:2111.06079)
+- Capture-time Extremal Cop-Win Graphs (arXiv:1703.04427)
+- A study of cops and robbers in oriented graphs (arXiv:1811.06155)
+- Cops and robbers pebbling in graphs (arXiv:2301.00434)
+- Cops and robber on subclasses of \(P_5\)-free graphs (doi:10.1016/j.disc.2023.113353)
+- The Cops and Robber game on graphs with forbidden (induced) subgraphs (doi:10.11575/cdm.v5i2.62032)
+- A note on the Cops & Robber game on graphs embedded in non-orientable surfaces (doi:10.1007/s00373-012-1246-z)
+
+<!-- mathlab:end three-cops-suffice-on-triangle-free-p6-f -->

@@ -1,0 +1,9 @@
+[
+  {
+    "purpose": "Verify L4(1) (32223 framing and spacing-4 obstruction), L8(a), L9, and L10(iv)-(v) (exact run-length encoding equivalence and transition law, including g_0 = 0 and r = 1 boundary cases) exhaustively over all binary seeds in {2,3}^n for 1 <= n <= 12 and on boundary seeds including 232223232 and 22232.",
+    "ok": true,
+    "stdout": "seed=22232: tau=0, final_len=5, final_sym=2\nseed=232223232: tau=57, final_len=66, final_sym=2\nseed=3222322232: tau=5, final_len=15, final_sym=2\nviol_frame=0, viol_spacing4=0, viol_l10iv=0\n",
+    "isolation": "seatbelt",
+    "codeHash": "c5b6588823a00bdcb4283e4eb3d58d9e56e0cad84fb4fb473df830fc104a30be"
+  }
+]

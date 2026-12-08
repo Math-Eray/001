@@ -1,0 +1,28 @@
+{
+  "researchId": "res_d66a2481d5ec413f",
+  "milestone": "research-summary",
+  "generatedAt": "2026-12-08T04:50:49.296Z",
+  "files": {
+    "results/mathlab-an-explicit-erd-s-straus-family-inside-t/mathlab-d66a2481d5/AI_USAGE_DISCLOSURE.md": "df475f43cbbf30eb8465ba2668c0b7d5b619776fb982a5bee060bc06c00d05ac",
+    "results/mathlab-an-explicit-erd-s-straus-family-inside-t/mathlab-d66a2481d5/LIMITATIONS.md": "eb2b4fb54c7355250ab5497dbc8dd7a811c4031e75554e19579726f1b8807089",
+    "results/mathlab-an-explicit-erd-s-straus-family-inside-t/mathlab-d66a2481d5/NOVELTY_REPORT.md": "be30e70a27a728463880f96dc1d9a30489d0254d38a85176d73dbe29b94ec1f4",
+    "results/mathlab-an-explicit-erd-s-straus-family-inside-t/mathlab-d66a2481d5/PROOF.md": "5a35e01b0d9d20b0d1fabaf58f9662d74b47764c435e450dc7286063ce0d66df",
+    "results/mathlab-an-explicit-erd-s-straus-family-inside-t/mathlab-d66a2481d5/README.md": "5e26a1ee8c2db7a8f6c5f26bf0919f636827815d87b19c50d629b800d022cc9e",
+    "results/mathlab-an-explicit-erd-s-straus-family-inside-t/mathlab-d66a2481d5/RESEARCH_SUMMARY.md": "3403df540c9a9d415241a555c9c39ee469a03da05495b72d24c2fb2cd0c09b14",
+    "results/mathlab-an-explicit-erd-s-straus-family-inside-t/mathlab-d66a2481d5/certificates/evidence-ledger.json": "8bb3ae2757d56312cc8d7ec6e96b5cd30cdba7bcb7d3bf2eb786925c2dfb2bbf",
+    "results/mathlab-an-explicit-erd-s-straus-family-inside-t/mathlab-d66a2481d5/certificates/formal-verification.json": "164c4acf2e9832c34772f66ea3db5093daf9ac4d99441dd818a1eada7cf5c773",
+    "results/mathlab-an-explicit-erd-s-straus-family-inside-t/mathlab-d66a2481d5/certificates/theorem-statements.json": "a241211d45c4bf0c23ee45a3fcf9f4a8d78456f73f68a6d81e65fbf95f325f69",
+    "results/mathlab-an-explicit-erd-s-straus-family-inside-t/mathlab-d66a2481d5/certificates/verification-certificate.json": "f891fbdfc84fd640bdecd5ca63830b894824375b5132402c525a62421c5bad0b",
+    "results/mathlab-an-explicit-erd-s-straus-family-inside-t/mathlab-d66a2481d5/experiments/cand_0aef1e00de7142bb.json": "84eab6dd662ecae611f977933715df94d5c13446beb986267c7bd9860be0c540",
+    "results/mathlab-an-explicit-erd-s-straus-family-inside-t/mathlab-d66a2481d5/experiments/cand_42cd2d822d514d5e.json": "04df5dcfbc1f8b8a72fffe854affdc91c7fe116133aac3392b041138d621604f",
+    "results/mathlab-an-explicit-erd-s-straus-family-inside-t/mathlab-d66a2481d5/experiments/cand_484e825bf038493f.json": "bf74f84b4b8ebe73b3806d57ff62ab4ea42d4102a160bbb05d1cd056c4c1bd3b",
+    "results/mathlab-an-explicit-erd-s-straus-family-inside-t/mathlab-d66a2481d5/experiments/cand_5a4dc2cf43fb4218.json": "36a4da52039ca55cc6c8b1ce7dfda0b92d8018899cd61252ca2a36e28e9e0313",
+    "results/mathlab-an-explicit-erd-s-straus-family-inside-t/mathlab-d66a2481d5/experiments/cand_f47ddc25ed7d45fc.json": "bf74f84b4b8ebe73b3806d57ff62ab4ea42d4102a160bbb05d1cd056c4c1bd3b",
+    "results/mathlab-an-explicit-erd-s-straus-family-inside-t/mathlab-d66a2481d5/formalization/lakefile.toml": "d20e090fbe3fd2b946cbe21c66c6f3d8fb007d1828af8f3aa715a90753e5d274",
+    "results/mathlab-an-explicit-erd-s-straus-family-inside-t/mathlab-d66a2481d5/formalization/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "results/mathlab-an-explicit-erd-s-straus-family-inside-t/mathlab-d66a2481d5/formalization/proof.lean": "654e75c0c25c1ed6e582fe3d505eb6954b1e49a680b2b877ce1a6360b96de880",
+    "results/mathlab-an-explicit-erd-s-straus-family-inside-t/mathlab-d66a2481d5/paper/main.tex": "0366c0e075f0d0db59ad3abe0eb36da58647557aea4749400dfa56e109d047b4",
+    "results/mathlab-an-explicit-erd-s-straus-family-inside-t/mathlab-d66a2481d5/paper/paper-en.pdf": "2f477ecb7b66033ee8a585dd241cfccbd64f746568ee27e4f0e2e64622e952ba",
+    "results/mathlab-an-explicit-erd-s-straus-family-inside-t/mathlab-d66a2481d5/paper/references.bib": "46cfacd829f74c230d2b46d6ba6706407e1572345690cdfe0b803a847ab70046"
+  }
+}

@@ -1,0 +1,9 @@
+[
+  {
+    "purpose": "Independently verify every exact rational inequality, divisibility check, and boundary calculation used in Lemmas L2, L6, L7, the repaired L8 Steps 5-6 (including the r > (2/3)q^b chain and e = 3 => b = 5 bound), and L9.",
+    "ok": true,
+    "stdout": "ALL_LEMMA_ARITHMETIC_VERIFIED\n",
+    "isolation": "seatbelt",
+    "codeHash": "1822058761795b8b00e46bf824db91cd8339edb06de5b91cd3765ca3d7e771a2"
+  }
+]

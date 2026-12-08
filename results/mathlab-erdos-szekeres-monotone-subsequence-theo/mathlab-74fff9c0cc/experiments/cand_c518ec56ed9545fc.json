@@ -1,0 +1,9 @@
+[
+  {
+    "purpose": "Independently verify across all 5! = 120 order types (permutations of 1..5) that (1) a monotone subsequence of length 3 always exists by direct triple search, (2) the endpoint-label map j |-> (I_j, D_j) is always injective, and (3) the n=4 sequence (2, 1, 4, 3) achieves all 4 labels in {1,2}^2 with no monotone 3-subsequence (sharpness).",
+    "ok": true,
+    "stdout": "perms5_count: 120\nall_have_monotone_3: True\nall_labels_injective: True\nsharp_at_n4_(2,1,4,3): True labels4: [(1, 1), (1, 2), (2, 1), (2, 2)]\n",
+    "isolation": "seatbelt",
+    "codeHash": "9b73d5bbfe28bf584f238cb4b4051a8cb4d13ce816ad66ab535476d17a71d3b6"
+  }
+]

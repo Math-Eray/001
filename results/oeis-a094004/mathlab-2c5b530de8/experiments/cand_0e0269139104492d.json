@@ -1,0 +1,23 @@
+[
+  {
+    "purpose": "Exact brute-force computation of Omega(n), optimal witnesses, and maxima over 22-free, 222-free, and 33-free seeds for n = 1..13 to check tau conventions and verify Lemma L7 (tau <= 13 for 22-free seeds) and the behavior of 22322232.",
+    "ok": true,
+    "stdout": "tau(22322232) = 57\nn=1: Omega=0 witness=2 no22=0 no222=0 no33=0\nn=2: Omega=2 witness=22 no22=1 no222=2 no33=2\nn=3: Omega=2 witness=322 no22=2 no222=2 no33=2\nn=4: Omega=4 witness=2323 no22=4 no222=4 no33=4\nn=5: Omega=4 witness=22323 no22=4 no222=4 no33=4\nn=6: Omega=8 witness=222322 no22=4 no222=4 no33=8\nn=7: Omega=8 witness=2222322 no22=4 no222=5 no33=8\nn=8: Omega=58 witness=23222323 no22=6 no222=6 no33=58\nn=9: Omega=59 witness=223222323 no22=6 no222=6 no33=59\nn=10: Omega=60 witness=2323222322 no22=7 no222=7 no33=60\nn=11: Omega=112 witness=22323222322 no22=7 no222=7 no33=112\nn=12: Omega=112 witness=322323222322 no22=7 no222=7 no33=112\nn=13: Omega=112 witness=2322323222322 no22=7 no222=7 no33=112\n",
+    "isolation": "seatbelt",
+    "codeHash": "f0cd242dfca7d02f771e410ca3aff112beba666a7e8b5f42b9e6749bbeac2cb7"
+  },
+  {
+    "purpose": "Verify Lemma L9 (Exact Sound Static Suffix Pruning via Obs_n(U) = empty) against brute force on n = 1..12 and measure exact node counts vs 2^n up to n = 20.",
+    "ok": true,
+    "stdout": "n=1: Omega=0, nodes=2, 2^n=2, ratio=1.000000, witness=3\nn=2: Omega=2, nodes=6, 2^n=4, ratio=1.500000, witness=22\nn=3: Omega=2, nodes=10, 2^n=8, ratio=1.250000, witness=333\nn=4: Omega=4, nodes=18, 2^n=16, ratio=1.125000, witness=2323\nn=5: Omega=4, nodes=24, 2^n=32, ratio=0.750000, witness=33233\nn=6: Omega=8, nodes=56, 2^n=64, ratio=0.875000, witness=222322\nn=7: Omega=8, nodes=72, 2^n=128, ratio=0.562500, witness=2222322\nn=8: Omega=58, nodes=142, 2^n=256, ratio=0.554688, witness=23222323\nn=9: Omega=59, nodes=206, 2^n=512, ratio=0.402344, witness=223222323\nn=10: Omega=60, nodes=346, 2^n=1024, ratio=0.337891, witness=2323222322\nn=11: Omega=112, nodes=458, 2^n=2048, ratio=0.223633, witness=22323222322\nn=12: Omega=112, nodes=810, 2^n=4096, ratio=0.197754, witness=322323222322\nn=13: Omega=112, nodes=1022, 2^n=8192, ratio=0.124756, witness=2322323222322\nn=14: Omega=118, nodes=1750, 2^n=16384, ratio=0.106812, witness=22323222322323\nn=15: Omega=118, nodes=2344, 2^n=32768, ratio=0.071533, witness=222323222322323\nn=16: Omega=118, nodes=3786, 2^n=65536, ratio=0.057770, witness=2222323222322323\nn=17: Omega=118, nodes=4740, 2^n=131072, ratio=0.036163, witness=22222323222322323\nn=18: Omega=118, nodes=8262, 2^n=262144, ratio=0.031517, witness=232232322232322323\nn=19: Omega=119, nodes=10214, 2^n=524288, ratio=0.019482, witness=2232232322232232232\nn=20: Omega=119, nodes=17498, 2^n=1048576, ratio=0.016687, witness=22232232322232232232\n",
+    "isolation": "seatbelt",
+    "codeHash": "1c95e549b7032b4028bf5171dad21aa321e80d81913d32ec7e7a3b8657a6b1ce"
+  },
+  {
+    "purpose": "Verify Lemma L10 (Partial-State Period-Branching Search) for exact certification of tau(S_0) <= B on n = 1..14 and benchmark node counts.",
+    "ok": true,
+    "stdout": "n=1, B=0: exceeds_B=None (nodes=1), exceeds_B-1=False (nodes=0)\nn=2, B=2: exceeds_B=None (nodes=1), exceeds_B-1=True (nodes=1)\nn=3, B=2: exceeds_B=None (nodes=1), exceeds_B-1=True (nodes=1)\nn=4, B=4: exceeds_B=None (nodes=1), exceeds_B-1=True (nodes=1)\nn=5, B=4: exceeds_B=None (nodes=3), exceeds_B-1=True (nodes=2)\nn=6, B=8: exceeds_B=None (nodes=10), exceeds_B-1=True (nodes=4)\nn=7, B=8: exceeds_B=None (nodes=24), exceeds_B-1=True (nodes=6)\nn=8, B=66: exceeds_B=None (nodes=52), exceeds_B-1=False (nodes=52)\n",
+    "isolation": "seatbelt",
+    "codeHash": "c04e01bedb87b7304ed664063c1b2ffa50e37f1ca0d54e68d833e8c70a26d360"
+  }
+]
