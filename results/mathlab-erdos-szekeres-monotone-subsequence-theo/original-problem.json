@@ -1,0 +1,9 @@
+{
+  "researchId": "res_74fff9c0cc104269",
+  "title": "Erdos-Szekeres monotone subsequence theorem for 5 terms",
+  "statement": "Prove that every sequence of 5 distinct real numbers contains an increasing subsequence of length 3 or a decreasing subsequence of length 3.",
+  "inputKind": "conjecture",
+  "attachments": [],
+  "statementHash": "f14565b4644d557ef4990174aca7d6b1ef74b473a701808c1e02eadfe3f63d1b",
+  "frozenAt": "2026-12-05T06:24:19.885Z"
+}

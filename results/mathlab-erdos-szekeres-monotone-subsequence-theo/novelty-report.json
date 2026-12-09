@@ -1,0 +1,77 @@
+{
+  "theorems": [
+    {
+      "claimId": "Theorem-5-3-monotone-subsequence",
+      "classification": "IMPLIED_BY_KNOWN_RESULT",
+      "textSimilarity": "High. The statement is a direct verbal restatement of the classical Erdos-Szekeres theorem specialised to n=3: the provided literature states that any sequence of (n-1)^2+1 distinct real numbers contains a monotone subsequence of length n, and (3-1)^2+1=5. The manuscript itself calls it a classical result and withdraws any originality claim.",
+      "formulaSimilarity": "Identical up to specialisation. The manuscript requires a_i != a_j for 1<=i<j<=5 and indices i<j<k with a_i<a_j<a_k or a_i>a_j>a_k. This is exactly the n=3 instance of the (n-1)^2+1 bound and the monotone-subsequence definition in the provided sources.",
+      "equivalenceAnalysis": "Mathematically equivalent to the n=3 case of the Erdos-Szekeres theorem (1935), as cited in the provided literature. No weakening, strengthening, or additional hypothesis is present: 5 distinct reals, monotone subsequence of length 3, strict inequalities. It is also the m=n=2 case of the tournament generalisation described in zbmath:3296253.",
+      "impliedBy": "The classical Erdos-Szekeres theorem with n=3, as stated in openalex:W4293843154, openalex:W4200634610 and openalex:W3006117964. Substituting n=3 gives exactly 5 distinct reals and a monotone subsequence of length 3.",
+      "methodNovelty": "No method novelty claimed or found. The manuscript states its contribution is exposition or replication and that the originality claim is withdrawn.",
+      "matchedPapers": [
+        "openalex:W4293843154",
+        "openalex:W4200634610",
+        "openalex:W3006117964",
+        "zbmath:3296253"
+      ]
+    },
+    {
+      "claimId": "Proof-labelling-pigeonhole-method",
+      "classification": "KNOWN",
+      "textSimilarity": "High. Labelling each index j by (I_j, D_j), the maximum lengths of increasing and decreasing subsequences ending at j, and applying the pigeonhole principle to the four labels in {1,2} x {1,2}, is the standard textbook proof of the Erdos-Szekeres theorem.",
+      "formulaSimilarity": "Identical in structure to the standard proof: I_j and D_j in {1,2} under the negation of a length-3 monotone subsequence, injectivity of Phi(j)=(I_j,D_j), and a collision among 5 indices and 4 labels.",
+      "equivalenceAnalysis": "The argument is the standard Seidenberg-style pigeonhole proof. The provided zbmath:3296253 entry explicitly notes that its proof hardly differs from the proof by A. Seidenberg (1959) of the original Erdos-Szekeres theorem. The manuscript adds no new lemma, bound, or proof idea.",
+      "impliedBy": "The standard Seidenberg pigeonhole proof of the Erdos-Szekeres theorem, as referenced in zbmath:3296253, and the general theorem in openalex:W4293843154.",
+      "methodNovelty": "None. The endpoint-length definitions, injectivity step, bound under negation, and pigeonhole step are all standard. No novel technique, generalisation, or simplification beyond the usual exposition is identified.",
+      "matchedPapers": [
+        "zbmath:3296253",
+        "openalex:W4293843154"
+      ]
+    }
+  ],
+  "searchQueries": [
+    "Erdos-Szekeres theorem monotone subsequence (n-1)^2+1",
+    "Seidenberg pigeonhole proof monotone subsequence labelling I_j D_j",
+    "five distinct real numbers increasing decreasing subsequence length 3"
+  ],
+  "databases": [
+    "OpenAlex (provided literature)",
+    "zbMATH (provided literature)"
+  ],
+  "coverage": "Sufficient for the classifications given, but not exhaustive: the provided set contains 21 items, several title-only, and no full-text systematic search was performed. Coverage is sufficient here because the general Erdos-Szekeres theorem and the standard proof are directly stated or referenced in the provided literature, and the manuscript itself presents the result as known. Coverage is insufficient to support any claim that the result is certainly original, and no such claim is made.",
+  "limitations": [
+    "Provided literature is a selective set, not an exhaustive search; several entries are title-only with no abstract or full text.",
+    "No independent verification of the 1935 Erdos-Szekeres paper or the 1959 Seidenberg paper beyond the citations in the provided literature was performed in this audit.",
+    "Novelty is assessed only against the provided literature and general knowledge; an exhaustive literature search could in principle find closer expositional parallels.",
+    "This audit assesses novelty only, not correctness or formal verification; the manuscript states it is UNFORMALIZED and not formally verified."
+  ],
+  "suggestedReclassification": "EDUCATIONAL_RESULT",
+  "databaseSearch": [
+    {
+      "name": "openalex",
+      "ok": true,
+      "count": 18
+    },
+    {
+      "name": "semanticscholar",
+      "ok": false,
+      "count": 0,
+      "error": "Semantic Scholar rate limit (429)"
+    },
+    {
+      "name": "arxiv",
+      "ok": false,
+      "count": 0,
+      "error": "arXiv HTTP 429"
+    },
+    {
+      "name": "zbmath",
+      "ok": true,
+      "count": 10
+    }
+  ],
+  "provenance": "manual-handoff",
+  "reportedModel": "Muse (email reply 2026-12-05T18:01:53.000Z, DKIM/SPF pass)",
+  "manuscriptHash": "9d8474eb3a5e5e40eb0ef72fac95d799c8954fb189485cc24c1c97f87b6ab4b6",
+  "disclaimer": "A novelty audit can only report what its searches covered; it cannot prove that no one has obtained the result before."
+}

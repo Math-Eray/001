@@ -1,0 +1,625 @@
+{
+  "format": "mathlab-evidence-ledger/1",
+  "researchId": "res_74fff9c0cc104269",
+  "generatedAt": "2026-12-05T18:03:04.073Z",
+  "problem": {
+    "title": "Erdos-Szekeres monotone subsequence theorem for 5 terms",
+    "statement": "Prove that every sequence of 5 distinct real numbers contains an increasing subsequence of length 3 or a decreasing subsequence of length 3.",
+    "statementHash": "f14565b4644d557ef4990174aca7d6b1ef74b473a701808c1e02eadfe3f63d1b",
+    "frozenAt": "2026-12-05T06:24:19.899Z"
+  },
+  "strategy": {
+    "engine": "mathlab-2.0-phase1",
+    "searchPolicy": "best-first",
+    "routingPolicy": "static",
+    "solverStrategy": "escalate",
+    "schedulerWeights": "w0-2026-12-01",
+    "finalReviewers": [
+      "final:claude"
+    ],
+    "mode": "exploratory"
+  },
+  "budgetUsage": {
+    "contextTokensMax": 9229,
+    "costUsd": 0,
+    "modelCalls": 47,
+    "toolExecutions": 1
+  },
+  "claims": [
+    {
+      "claimId": "main",
+      "nodeId": "hn_8794136ef2304c61",
+      "label": "Main statement",
+      "statement": "Prove that every sequence of 5 distinct real numbers contains an increasing subsequence of length 3 or a decreasing subsequence of length 3.",
+      "labels": [
+        {
+          "label": "AI_REVIEWED",
+          "meaning": "An AI referee in an isolated context found no remaining error. Not a proof; models can be wrong."
+        },
+        {
+          "label": "EMPIRICALLY_SUPPORTED",
+          "meaning": "Computations agree on the tested cases only. Not a proof.",
+          "qualifier": "1 successful sandboxed computation(s)"
+        },
+        {
+          "label": "HUMAN_REVIEWED",
+          "meaning": "A person approved the result in MathLab."
+        },
+        {
+          "label": "KNOWN_RESULT",
+          "meaning": "The novelty audit matched it to known literature."
+        }
+      ],
+      "statementVersion": 1,
+      "statementHash": "f14565b4644d557ef4990174aca7d6b1ef74b473a701808c1e02eadfe3f63d1b",
+      "status": "ESTABLISHED",
+      "level": "REVIEWED",
+      "chain": {
+        "routes": [
+          {
+            "route": "hr_d71d3a1b2cea48ea",
+            "status": "OPEN",
+            "stepLevel": "NONE",
+            "stepRef": null,
+            "premises": [
+              "hn_06b906fbd62c4454",
+              "hn_ff1bedf2bf904118",
+              "hn_d2d6c2b771f14853",
+              "hn_ade52719af2e455b"
+            ],
+            "candidate": null,
+            "failure": null
+          },
+          {
+            "route": "hr_c452bc4496d04639",
+            "status": "ESTABLISHED",
+            "stepLevel": "REVIEWED",
+            "stepRef": "rev_103f963ec91e4996",
+            "premises": [
+              "hn_c21783b53bcc4bbe",
+              "hn_bd387d2bf84c403e",
+              "hn_bab87bf7da6044f9",
+              "hn_f7feca09c1664a5f"
+            ],
+            "candidate": "cand_c518ec56ed9545fc",
+            "failure": null
+          }
+        ],
+        "candidates": [
+          "cand_c518ec56ed9545fc"
+        ],
+        "reviews": [
+          "rev_103f963ec91e4996"
+        ],
+        "verification": []
+      },
+      "dependencies": [
+        "hn_c21783b53bcc4bbe",
+        "hn_bd387d2bf84c403e",
+        "hn_bab87bf7da6044f9",
+        "hn_f7feca09c1664a5f"
+      ]
+    },
+    {
+      "claimId": "lemma:hn_c21783b53bcc4bbe",
+      "nodeId": "hn_c21783b53bcc4bbe",
+      "label": "L1",
+      "statement": "For every sequence (a_1, a_2, a_3, a_4, a_5) \\in \\mathbb{R}^5 of pairwise distinct real numbers and every j \\in \\{1,2,3,4,5\\}, both sets \\mathcal{L}_j^+ and \\mathcal{L}_j^- are nonempty finite subsets of \\{1, \\dots, j\\}. Consequently, both endpoint maxima I_j := \\max \\mathcal{L}_j^+ and D_j := \\max \\mathcal{L}_j^- exist and satisfy 1 \\le I_j \\le j and 1 \\le D_j \\le j.",
+      "labels": [
+        {
+          "label": "AI_REVIEWED",
+          "meaning": "An AI referee in an isolated context found no remaining error. Not a proof; models can be wrong."
+        }
+      ],
+      "statementVersion": 1,
+      "statementHash": "02a56c991e311a8edfdfed8cb118f31af505cea675295b63572d7640d276ce4c",
+      "status": "ESTABLISHED",
+      "level": "REVIEWED",
+      "chain": {
+        "routes": [],
+        "candidates": [],
+        "reviews": [],
+        "verification": []
+      },
+      "dependencies": []
+    },
+    {
+      "claimId": "lemma:hn_bd387d2bf84c403e",
+      "nodeId": "hn_bd387d2bf84c403e",
+      "label": "L2",
+      "statement": "Under the hypotheses of Lemma L1, the endpoint-label map \\Phi : \\{1,2,3,4,5\\} \\to \\mathbb{Z}_{\\ge 1} \\times \\mathbb{Z}_{\\ge 1} defined by \\Phi(j) = (I_j, D_j) is injective.",
+      "labels": [
+        {
+          "label": "AI_REVIEWED",
+          "meaning": "An AI referee in an isolated context found no remaining error. Not a proof; models can be wrong."
+        }
+      ],
+      "statementVersion": 1,
+      "statementHash": "4262c2ac353b9497bf85aa20963a76a5a676944776291ab4f00cd8f61ab83d35",
+      "status": "ESTABLISHED",
+      "level": "REVIEWED",
+      "chain": {
+        "routes": [],
+        "candidates": [],
+        "reviews": [],
+        "verification": []
+      },
+      "dependencies": []
+    },
+    {
+      "claimId": "lemma:hn_bab87bf7da6044f9",
+      "nodeId": "hn_bab87bf7da6044f9",
+      "label": "L3",
+      "statement": "Under the hypotheses of Lemma L1, there exist indices 1 \\le i < j < k \\le 5 such that (a_i < a_j < a_k) \\lor (a_i > a_j > a_k) if and only if there exists r \\in \\{1,2,3,4,5\\} such that I_r \\ge 3 or D_r \\ge 3.",
+      "labels": [
+        {
+          "label": "AI_REVIEWED",
+          "meaning": "An AI referee in an isolated context found no remaining error. Not a proof; models can be wrong."
+        }
+      ],
+      "statementVersion": 1,
+      "statementHash": "eb5ef5444e583d603ee68b8da987ebbb5db7610a329ca06df7990cc80603673f",
+      "status": "ESTABLISHED",
+      "level": "REVIEWED",
+      "chain": {
+        "routes": [],
+        "candidates": [],
+        "reviews": [],
+        "verification": []
+      },
+      "dependencies": []
+    },
+    {
+      "claimId": "lemma:hn_f7feca09c1664a5f",
+      "nodeId": "hn_f7feca09c1664a5f",
+      "label": "L4",
+      "statement": "(Independent direct proof via pivot comparison on a_1) For every sequence (a_1, a_2, a_3, a_4, a_5) \\in \\mathbb{R}^5 of pairwise distinct real numbers, there exist 1 \\le i < j < k \\le 5 with a_i < a_j < a_k or a_i > a_j > a_k.",
+      "labels": [
+        {
+          "label": "AI_REVIEWED",
+          "meaning": "An AI referee in an isolated context found no remaining error. Not a proof; models can be wrong."
+        }
+      ],
+      "statementVersion": 1,
+      "statementHash": "c31a83de8d8b4fb35415bfef2692e38dc5a8787b5cc2afd21d5b373ed856c279",
+      "status": "ESTABLISHED",
+      "level": "REVIEWED",
+      "chain": {
+        "routes": [],
+        "candidates": [],
+        "reviews": [],
+        "verification": []
+      },
+      "dependencies": []
+    }
+  ],
+  "manuscript": {
+    "hash": "9d8474eb3a5e5e40eb0ef72fac95d799c8954fb189485cc24c1c97f87b6ab4b6",
+    "claims": [
+      {
+        "id": "S1",
+        "mapsTo": "main"
+      },
+      {
+        "id": "S2",
+        "mapsTo": "main"
+      },
+      {
+        "id": "S3",
+        "mapsTo": "main"
+      },
+      {
+        "id": "S4",
+        "mapsTo": "main"
+      },
+      {
+        "id": "S5",
+        "mapsTo": "main"
+      }
+    ]
+  },
+  "models": [
+    {
+      "provider": "claude-cli",
+      "model": "claude-opus-5-5",
+      "reportedModel": null,
+      "calls": 1
+    },
+    {
+      "provider": "codex-cli",
+      "model": "gpt-6.2-sol",
+      "reportedModel": "gpt-6.2-sol",
+      "calls": 24
+    },
+    {
+      "provider": "muse-email",
+      "model": null,
+      "reportedModel": null,
+      "calls": 10
+    },
+    {
+      "provider": "muse-email",
+      "model": null,
+      "reportedModel": "Muse (email reply 2026-12-05T06:27:45.000Z, DKIM/SPF pass)",
+      "calls": 1
+    },
+    {
+      "provider": "antigravity-cli",
+      "model": "gemini-4-neon-high",
+      "reportedModel": "gemini-4-neon-high",
+      "calls": 1
+    },
+    {
+      "provider": "muse-email",
+      "model": null,
+      "reportedModel": "Muse (email reply 2026-12-05T06:33:28.000Z, DKIM/SPF pass)",
+      "calls": 1
+    },
+    {
+      "provider": "muse-email",
+      "model": null,
+      "reportedModel": "Muse (email reply 2026-12-05T06:37:21.000Z, DKIM/SPF pass)",
+      "calls": 1
+    },
+    {
+      "provider": "muse-email",
+      "model": null,
+      "reportedModel": "Muse (email reply 2026-12-05T06:41:00.000Z, DKIM/SPF pass)",
+      "calls": 1
+    },
+    {
+      "provider": "muse-email",
+      "model": null,
+      "reportedModel": "Muse (email reply 2026-12-05T06:46:36.000Z, DKIM/SPF pass)",
+      "calls": 1
+    },
+    {
+      "provider": "muse-email",
+      "model": null,
+      "reportedModel": "Muse (email reply 2026-12-05T06:50:31.000Z, DKIM/SPF pass)",
+      "calls": 1
+    },
+    {
+      "provider": "muse-email",
+      "model": null,
+      "reportedModel": "Muse (email reply 2026-12-05T06:52:34.000Z, DKIM/SPF pass)",
+      "calls": 1
+    },
+    {
+      "provider": "codex-cli",
+      "model": "gpt-6.2-sol",
+      "reportedModel": null,
+      "calls": 1
+    },
+    {
+      "provider": "muse-email",
+      "model": null,
+      "reportedModel": "Muse (email reply 2026-12-05T09:55:27.000Z, DKIM/SPF pass)",
+      "calls": 1
+    },
+    {
+      "provider": "muse-email",
+      "model": null,
+      "reportedModel": "Muse (email reply 2026-12-05T17:55:36.000Z, DKIM/SPF pass)",
+      "calls": 1
+    },
+    {
+      "provider": "muse-email",
+      "model": null,
+      "reportedModel": "Muse (email reply 2026-12-05T18:01:53.000Z, DKIM/SPF pass)",
+      "calls": 1
+    }
+  ],
+  "toolchain": [
+    {
+      "runner": "uv",
+      "uv": "uv 0.11.7 (9d177269e 2026-04-15 aarch64-apple-darwin)",
+      "python": "3.12.13",
+      "executable": null,
+      "packages": {
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0",
+        "z3": "5.4.1"
+      }
+    }
+  ],
+  "records": {
+    "candidate:cand_c518ec56ed9545fc": {
+      "type": "candidate",
+      "hash": "0ecb4cd5ad338f16ca75b0c30fd959622c35ab7c760f32184abce6b04d7dfc1a"
+    },
+    "review:rev_103f963ec91e4996": {
+      "type": "review",
+      "hash": "00e32d3550a11b508eed17215bfd8ad3ba035f5814cb9b98f766f71f888dd7bc"
+    },
+    "action:act_b5f5041da3fd4470": {
+      "type": "action:model:PLANNING",
+      "hash": "696ee77d46f9e98906dad35965ba4228aabfe90cbb9e45d747ad5f7c093d0a3d"
+    },
+    "action:act_26891134b0f14600": {
+      "type": "action:model:PLANNING",
+      "hash": "bbb8ce9f8c8fdc541899c1c21751f2e4fe68eb11512c38ed0f9dd7c7607f4e91"
+    },
+    "action:act_541d94480da040e2": {
+      "type": "action:tool:LITERATURE_DB",
+      "hash": "28f7ed0fc94addc916066828fa61de75b0988744b2089d85dee81f203268d777"
+    },
+    "action:act_c2650a51fbad4f79": {
+      "type": "action:model:LITERATURE_MUSE",
+      "hash": "2302205284535760cec90f0f4e00c478da35013d83e2dbf34f67e78f5b8f180e"
+    },
+    "action:act_9bd00abe83a64bdb": {
+      "type": "action:model:LITERATURE_MUSE",
+      "hash": "df6bd34d37d369c7a531a3fdea9a5304123c2e99a4873bf78cb5c295fc6da365"
+    },
+    "action:act_26abb577f9684ff5": {
+      "type": "action:model:PARALLEL_PROVING",
+      "hash": "9e6ebd2ffe065a4964785eb54e5178c0b259aa0082af5e301af215b40e60b156"
+    },
+    "action:act_b0e667d0b7154e1f": {
+      "type": "action:tool:SYMPY",
+      "hash": "19100566646a27067a329cfa1b40578af335b10cc3254237bb84ccd2d3aeacfd"
+    },
+    "action:act_780bd3013dda4944": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "35917b41a6ac4db5ef8322ffddd05afd6796b37c14ed2b6ddfe96cf06fa8b566"
+    },
+    "action:act_47f07ddd6bbd4397": {
+      "type": "action:model:MANUSCRIPT_GENERATION",
+      "hash": "b7e30fa2397e3699854cde6a2020dcc04564294120f0f71c8afa15095c5f2308"
+    },
+    "action:act_fad008c8365f41ac": {
+      "type": "action:tool:CITATION_CHECK",
+      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "action:act_b2ec3ab282fa42ef": {
+      "type": "action:tool:MANUSCRIPT_BUILD",
+      "hash": "b2faed7389477de2106fdad23eb2781e98dcae6bb2e3335be9b5bae96417026f"
+    },
+    "action:act_5572f14db292434d": {
+      "type": "action:model:FINAL_REVIEW",
+      "hash": "e2db944bb91e8328a01b2494350c128d83f44fea82051619525978973168a1f3"
+    },
+    "action:act_6827d17b343d4f23": {
+      "type": "action:tool:NOVELTY_DB",
+      "hash": "d4a2989434edb833e20730305e7ce1d00c6a3c7e83ddec389e6e548e580142bb"
+    },
+    "action:act_8172a278b5c644af": {
+      "type": "action:model:NOVELTY_AUDIT",
+      "hash": "7295b6eb7e5f1dca74206cc86c3770cf50346a36c6bb01890abbae933f316de8"
+    },
+    "action:act_f033c932640d45e3": {
+      "type": "action:model:NOVELTY_AUDIT",
+      "hash": "7a1b88acbbcb374f9a439f7b9ed9147b3b15b8cb1b85ab0a6b479acf61f5f690"
+    },
+    "action:act_3623e19bbc2148a3": {
+      "type": "action:model:MANUSCRIPT_GENERATION",
+      "hash": "29b05853bc337c38789c30ef8190d4f294d917f380a303f3d087460b1f145028"
+    },
+    "action:act_3e6e5b753d9c458c": {
+      "type": "action:tool:CITATION_CHECK",
+      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "action:act_e495d71d64db4b19": {
+      "type": "action:tool:MANUSCRIPT_BUILD",
+      "hash": "883f1885f08de0c076cf8f8e2fe0c3c6c19974fc8410b8fba9dababb5b4fd8d2"
+    },
+    "action:act_a388249a036d41f1": {
+      "type": "action:model:FINAL_REVIEW",
+      "hash": "9edb8c8e4ce2985aea5859c18f1dc6f9257a09ce751ed07b8b402dd3c8e8ade7"
+    },
+    "action:act_b0e03932ce324c3a": {
+      "type": "action:model:NOVELTY_AUDIT",
+      "hash": "973d34ee09bb3c4d4028809fba345cd71b5d696110d78e7aa0d9819f6d8e3195"
+    },
+    "action:act_0c9ae194a4f444ef": {
+      "type": "action:model:NOVELTY_AUDIT",
+      "hash": "2534feafb17891e136b3d076aba7c46839ba81f02a8b4a15828de3269266be3f"
+    },
+    "action:act_959f226587e04f4f": {
+      "type": "action:model:MANUSCRIPT_GENERATION",
+      "hash": "df12bebac8f2c63416f15c5fd0a9885703f2ed441a13e9cd26f51d2d942dd894"
+    },
+    "action:act_07d8e6a3d1d840bc": {
+      "type": "action:tool:CITATION_CHECK",
+      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "action:act_25c5c88dcbd643ba": {
+      "type": "action:tool:MANUSCRIPT_BUILD",
+      "hash": "868313cfad7e5397ddd3b84b36ad576c7cff3eebca32fa290117d10b4b45c452"
+    },
+    "action:act_3059bd1e4bf64c1d": {
+      "type": "action:model:FINAL_REVIEW",
+      "hash": "24a9a3f1647e29d3c3ab1bc412681b0c5db0752198bec8b9f12735706dccbd1e"
+    },
+    "action:act_f8706cd1cd6849cf": {
+      "type": "action:model:NOVELTY_AUDIT",
+      "hash": "4f5de9232f889d4504350f9042adc8a1de5b5e3fc4ac8a1735ac07f09587d0dd"
+    },
+    "action:act_c515d5404f594afe": {
+      "type": "action:model:NOVELTY_AUDIT",
+      "hash": "6e94b9d1dbee8f9d98d27b8c8c4ea9979d8850340c41f374f911ff5ead521298"
+    },
+    "action:act_7017f7b8a2e344bd": {
+      "type": "action:model:MANUSCRIPT_GENERATION",
+      "hash": "d0d6a6cdb143851902b6b4993e1de17006dd1be8912e197c49fe6ee7f227bbdd"
+    },
+    "action:act_37762214536a4298": {
+      "type": "action:tool:CITATION_CHECK",
+      "hash": "29b7470b9c6091edf066e824f7777a55c62177d7367f3b142df508dc25fa8c4e"
+    },
+    "action:act_a777b61237a74b87": {
+      "type": "action:tool:MANUSCRIPT_BUILD",
+      "hash": "3a4030c9229f0a7693b72189926a74624da56d0068a25ced1cc74c3acf60b240"
+    },
+    "action:act_a44aa652e43a45ec": {
+      "type": "action:model:FINAL_REVIEW",
+      "hash": "e15dd8d78a3fc6d3952d45ba48d6b0d2727aad27f00cbea859f7582ae4827721"
+    },
+    "action:act_40aa707ffbac4dca": {
+      "type": "action:model:MANUSCRIPT_GENERATION",
+      "hash": "0c653c0abc5d25a0763963f77334e891480d871daad7b4dd6a146b727b7ffaaf"
+    },
+    "action:act_bb942ab454a04e0f": {
+      "type": "action:tool:CITATION_CHECK",
+      "hash": "29b7470b9c6091edf066e824f7777a55c62177d7367f3b142df508dc25fa8c4e"
+    },
+    "action:act_0a914407873e42b3": {
+      "type": "action:tool:MANUSCRIPT_BUILD",
+      "hash": "169e6fe80d635cbaf72d125d60106b1bfb1ae7ab7de312c93bcccfd5a1c6172a"
+    },
+    "action:act_88c816136ce84570": {
+      "type": "action:model:FINAL_REVIEW",
+      "hash": "b880b59823278d7a390f377dd9ba247166b1a7979c878561a57ed8dcd341dca5"
+    },
+    "action:act_eb69bb5d16274311": {
+      "type": "action:model:MANUSCRIPT_GENERATION",
+      "hash": "3938c1b7e27b6ba61e8b28d597ab3696f8280cff4d48bd0d30fb4ad79dc15bef"
+    },
+    "action:act_c4d8bedf1c394e13": {
+      "type": "action:tool:CITATION_CHECK",
+      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "action:act_5c3a1d8031f547f1": {
+      "type": "action:tool:MANUSCRIPT_BUILD",
+      "hash": "e86983689334583293df28f97aed515813a2a3bd548f34dd4533a2a677036e8e"
+    },
+    "action:act_eb3327f32b754e40": {
+      "type": "action:model:FINAL_REVIEW",
+      "hash": "a6374dd46df22360d97b711d650bbf672064fe970a3e9155d3fbf697c4128115"
+    },
+    "action:act_2ecaeaac155b4cf3": {
+      "type": "action:model:NOVELTY_AUDIT",
+      "hash": "d15233662146e3aa1f72e49acaa22672a2cee2c316b46f06bdd797bffc26651a"
+    },
+    "action:act_f3cd21c8cc0f41cc": {
+      "type": "action:model:NOVELTY_AUDIT",
+      "hash": "1721f795b2ee91b7435e75fda92b1714c08114dc4d843a942608ed3127aa67ba"
+    },
+    "action:act_7daff1d4555f4e20": {
+      "type": "action:model:MANUSCRIPT_GENERATION",
+      "hash": "d7ff943c093f7cc1a413edc331086cf8dcc2158993f4c13f727368eaf9306682"
+    },
+    "action:act_b38200003b46422a": {
+      "type": "action:tool:CITATION_CHECK",
+      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "action:act_29613b9ea0ff4926": {
+      "type": "action:tool:MANUSCRIPT_BUILD",
+      "hash": "463cbaaf419d175a1877b75bc579f04094fb833c7dfe774c9a140bc28bd843cb"
+    },
+    "action:act_88b7306a009049d2": {
+      "type": "action:model:FINAL_REVIEW",
+      "hash": "238b9af488693d04aa497775be97638ff131c4107be57a0556cba1d38e415718"
+    },
+    "action:act_d06fa9c275cc4960": {
+      "type": "action:model:NOVELTY_AUDIT",
+      "hash": "80cf9613653650bad00106148ab49a68f281033ab897d58f3979b85210ad5210"
+    },
+    "action:act_81070e54f0914759": {
+      "type": "action:model:NOVELTY_AUDIT",
+      "hash": "58e59ff0b1bc4d15b516be16156a658d7969a20b39e54aedc3dade3171479e03"
+    },
+    "action:act_f97713d22633468b": {
+      "type": "action:model:MANUSCRIPT_GENERATION",
+      "hash": "fd0233aec1a95e8e18e229df0c12fee0a7d1cb2b49b6d7083b7543d0d5536445"
+    },
+    "action:act_78616048d49e4c72": {
+      "type": "action:tool:CITATION_CHECK",
+      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "action:act_b1b19e99c07d40bc": {
+      "type": "action:tool:MANUSCRIPT_BUILD",
+      "hash": "c3e1747b0d44d4f440ff07ed8da1c135bd334fa78e9991af2f7b4ec9d8c4f824"
+    },
+    "action:act_fd8148fb7a354d6f": {
+      "type": "action:model:FINAL_REVIEW",
+      "hash": "2c2791aef51d28b29bc34103a943390b8610bf9c003ba307bad09b0e59c4349b"
+    },
+    "action:act_8fd5be9454464c19": {
+      "type": "action:model:NOVELTY_AUDIT",
+      "hash": "cf064bdbdff7f2a29b220118e9a157ebe817d9a70196a4b39c1b4e618a6c0f04"
+    },
+    "action:act_933dfc3a14174e7f": {
+      "type": "action:model:NOVELTY_AUDIT",
+      "hash": "4f19188633d6814b2ceaac8d63a0ceb667ca0a234348a2c1a7f98ca7537ddfec"
+    },
+    "action:act_7ba0abcfd80243d9": {
+      "type": "action:model:MANUSCRIPT_GENERATION",
+      "hash": "f7105a433a895ff24f358452d65248077fef32018fde06e8304f0492a3401765"
+    },
+    "action:act_a497908d20a14b6b": {
+      "type": "action:model:MANUSCRIPT_GENERATION",
+      "hash": "b80972657333e54d1cb5ec0f220afa1d64e66f06638b7f5f12e7940e707bc11d"
+    },
+    "action:act_c0d93a2481d84a9b": {
+      "type": "action:tool:CITATION_CHECK",
+      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "action:act_3a06a402d2c24229": {
+      "type": "action:tool:MANUSCRIPT_BUILD",
+      "hash": "f7a0317b8f5399b6a77533ae8dd5901f1d6c7284f9cb451ae728726554c9c211"
+    },
+    "action:act_81701f0c31d54b38": {
+      "type": "action:model:FINAL_REVIEW",
+      "hash": "93dc59bab1989409bac041bdaee4e86b39b63cd881ef50dd6325e7a994622d36"
+    },
+    "action:act_6eeebaa36eca478d": {
+      "type": "action:model:NOVELTY_AUDIT",
+      "hash": "b3627012e6fe6f93af559c149e3f4741db67f5c92ec94cbdfe468312415926e7"
+    },
+    "action:act_f40ea1db7dbe45a2": {
+      "type": "action:model:NOVELTY_AUDIT",
+      "hash": "ef11b2f81a1867fc71377fabe4cc46dfd35998694c524e00a40e8675f477372b"
+    },
+    "action:act_49fec73b2fba4376": {
+      "type": "action:model:MANUSCRIPT_GENERATION",
+      "hash": "5a7dd5bcbf97c5c6c622079647efaf8895e53565554c03d2dce2ee11d8abb336"
+    },
+    "action:act_c019a3f405c6477d": {
+      "type": "action:tool:CITATION_CHECK",
+      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "action:act_7ac67039084740a8": {
+      "type": "action:tool:MANUSCRIPT_BUILD",
+      "hash": "534f153d62938db26fa4023d8e99f96e24dfabc16202ce1700ebacb2ed638930"
+    },
+    "action:act_b1fa4c1ee26c48ff": {
+      "type": "action:model:FINAL_REVIEW",
+      "hash": "d561adb3c712c2930409ec5c0cc4ec22546005b1768e50668fb44d073fb5c229"
+    },
+    "action:act_886191ba865b43da": {
+      "type": "action:model:NOVELTY_AUDIT",
+      "hash": "84658e5d277cf37ef4eb44c1631ca57049ba6faf955f6760edbd3c01acca833d"
+    },
+    "action:act_e0d6fe680e024181": {
+      "type": "action:model:NOVELTY_AUDIT",
+      "hash": "1252966fc0b642fdcd6c72f97f7566345269d250d0adc676db5735c4bf549385"
+    },
+    "action:act_72434ac5b2774b92": {
+      "type": "action:model:MANUSCRIPT_GENERATION",
+      "hash": "fb1943f1acbefba0ff7c0539ef0e4cada42b873016c45fcca99d2e73a090a05b"
+    },
+    "action:act_ed53085698954df6": {
+      "type": "action:tool:CITATION_CHECK",
+      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "action:act_26312b36b00745cc": {
+      "type": "action:tool:MANUSCRIPT_BUILD",
+      "hash": "d5e32aeb8652927f28203c058f99ce66fe332fcf12b76ed6354ccb76723fea9e"
+    },
+    "action:act_69fdd6db3682492b": {
+      "type": "action:model:FINAL_REVIEW",
+      "hash": "23da2d58a8677fb52d8e97af413e2dbf6b8d8420c6d6836a8f465bc06600b20a"
+    },
+    "action:act_f075a9fff37749ac": {
+      "type": "action:model:NOVELTY_AUDIT",
+      "hash": "6a2633dd161577ac2df605fbfeedacb6ba70747c32b28962c4b4f22df89541bc"
+    },
+    "action:act_248bbf6fb721486d": {
+      "type": "action:model:NOVELTY_AUDIT",
+      "hash": "204f2478eeaa24fd1867c22de7ee77e182531e6c19101c5bf443046fc60add85"
+    }
+  },
+  "rootHash": "1b8d0957df7b19e619f07dc4844c94de73d7156973ba12550bd0e8e7f9744493"
+}

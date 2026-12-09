@@ -1,0 +1,480 @@
+[
+  {
+    "url": "https://en.wikipedia.org/wiki/Erd%C5%91s%E2%80%93Szekeres_theorem",
+    "from": "Muse candidate",
+    "candidate": "cand_d1601a5643844f64",
+    "verification": "UNVERIFIED",
+    "source": "muse-discovery"
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Erd%C5%91s%E2%80%93Szekeres_theorem",
+    "from": "Muse candidate",
+    "candidate": "cand_d1601a5643844f64",
+    "verification": "UNVERIFIED",
+    "source": "muse-discovery"
+  },
+  {
+    "doi": "10.1016/0097-3165(73)90081-2",
+    "arxivId": null,
+    "authors": [
+      "Kenneth Kalmanson"
+    ],
+    "publicationDate": "1973-11-01",
+    "sourceUrl": "https://doi.org/10.1016/0097-3165(73)90081-2",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": null,
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "openalex:W2023916692",
+    "title": "On a theorem of Erdös and Szekeres",
+    "source": "openalex"
+  },
+  {
+    "doi": "10.1016/j.aim.2013.04.020",
+    "arxivId": null,
+    "authors": [
+      "Marek Eliáš",
+      "Jiří Matoušek"
+    ],
+    "publicationDate": "2013-05-29",
+    "sourceUrl": "https://doi.org/10.1016/j.aim.2013.04.020",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": null,
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "openalex:W2404118392",
+    "title": "Higher-order Erdős–Szekeres theorems",
+    "source": "openalex"
+  },
+  {
+    "doi": "10.4171/jems/1262",
+    "arxivId": null,
+    "authors": [
+      "Matija Bucić",
+      "Benny Sudakov",
+      "Tuan Tran"
+    ],
+    "publicationDate": "2022-08-31",
+    "sourceUrl": "https://doi.org/10.4171/jems/1262",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "The classical Erdős–Szekeres theorem dating back almost a hundred years states that any sequence of (n-1)^2 + 1 distinct real numbers contains a monotone subsequence of length n. This theorem has been generalised to higher dimensions in a variety of ways but perhaps the most natural one was proposed by Fishburn and Graham more than 25 years ago. They defined the concept of a monotone and a lex-monotone array and asked how large an array one needs in order to be able to find a monotone or a lex-monotone subarray of size n \\times \\cdots \\times n. Fishburn and Graham obtained Ackerman-type bounds in both cases. We significantly improve these results. Regardless of the dimension we obtain at most a triple exponential bound in n in the monotone case and a quadruple exponential one in the lex-monotone case.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "openalex:W4293843154",
+    "title": "Erdős–Szekeres theorem for multidimensional arrays",
+    "source": "openalex"
+  },
+  {
+    "doi": null,
+    "arxivId": null,
+    "authors": [
+      "Marek Eliáš"
+    ],
+    "publicationDate": "2012-01-01",
+    "sourceUrl": "http://www.nusl.cz/ntk/nusl-304489",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "Let P = (p1, p2, . . . , pN ) be a sequence of points in the plane, where pi = (xi, yi) and x1 < x2 < · · · < xN . A famous 1935 Erdős-Szekeres theorem asserts that every such P contains a monotone subsequence S of √ N points. Another, equally famous theorem from the same paper implies that every such P contains a convex or concave subsequence of Ω(log N) points. First we define a (k + 1)-tuple K ⊆ P to be positive if it lies on the graph of a function whose kth derivative is everywhere nonnegative, and similarly for a negative (k + 1)-tuple. Then we say that S ⊆ P is kth-order monotone if its (k + 1)- tuples are all positive or all negative. In this thesis we investigate quantitative bound for the corresponding Ramsey-type result. We obtain an Ω(log(k−1) N) lower bound ((k − 1)-times iterated logarithm). We also improve bounds for related problems: Order types and One-sided sets of hyperplanes. 1",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "UNVERIFIED",
+    "paperId": "openalex:W3006117964",
+    "title": "Erdos-Szekeres type theorems",
+    "source": "openalex"
+  },
+  {
+    "doi": "10.1007/s00454-023-00510-3",
+    "arxivId": null,
+    "authors": [
+      "Andrew Suk",
+      "Ji Zeng"
+    ],
+    "publicationDate": "2023-07-07",
+    "sourceUrl": "https://doi.org/10.1007/s00454-023-00510-3",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "A famous theorem of Erdős and Szekeres states that any sequence of n distinct real numbers contains a monotone subsequence of length at least $$\\sqrt{n}$$ . Here, we prove a positive fraction version of this theorem. For $$n>(k-1)^2$$ , any sequence A of n distinct real numbers contains a collection of subsets $$A_1,\\dots ,A_k\\subset A$$ , appearing sequentially, all of size $$s=\\Omega (n/k^2)$$ , such that every subsequence $$(a_1,\\dots ,a_k)$$ , with $$a_i\\in A_i$$ , is increasing, or every such subsequence is decreasing. The subsequence $$S=(A_1,\\dots ,A_k)$$ described above is called block-monotone of depth k and block-size s. Our theorem is asymptotically best possible and follows from a more general Ramsey-type result for monotone paths, which we find of independent interest. We also show that for any positive integer k, any finite sequence of distinct real numbers can be partitioned into $$O(k^2\\log k)$$ block-monotone subsequences of depth at least k, upon deleting at most $$(k-1)^2$$ entries. We apply our results to mutually avoiding planar point sets and biarc diagrams in graph drawing.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "openalex:W4200634610",
+    "title": "A Positive Fraction Erdős–Szekeres Theorem and Its Applications",
+    "source": "openalex"
+  },
+  {
+    "doi": "10.1017/S0963548317000517",
+    "arxivId": null,
+    "authors": [
+      "Linial, Nathan",
+      "Simkin, Michael"
+    ],
+    "publicationDate": "2018",
+    "sourceUrl": "https://zbmath.org/6827483",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "zbMATH Open Web Interface contents unavailable due to conflicting licenses.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "zbmath:6827483",
+    "title": "Monotone subsequences in high-dimensional permutations",
+    "source": "zbmath"
+  },
+  {
+    "doi": "10.1016/j.jctb.2015.05.008",
+    "arxivId": null,
+    "authors": [
+      "Samotij, Wojciech",
+      "Sudakov, Benny"
+    ],
+    "publicationDate": "2015",
+    "sourceUrl": "https://zbmath.org/6474976",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "zbMATH Open Web Interface contents unavailable due to conflicting licenses.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "zbmath:6474976",
+    "title": "On the number of monotone sequences",
+    "source": "zbmath"
+  },
+  {
+    "doi": "10.46298/dmtcs.14855",
+    "arxivId": null,
+    "authors": [
+      "Pudwell, Lara"
+    ],
+    "publicationDate": "2025",
+    "sourceUrl": "https://zbmath.org/8203053",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "Summary: We consider a 2-player permutation game inspired by the celebrated Erdős-Szekeres Theorem. The game depends on two positive integer parameters \\(a\\) and \\(b\\) and we determine the winner and give a winning strategy when \\(a \\geq b\\) and \\(b \\in \\{2,3,4,5\\}\\).",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "zbmath:8203053",
+    "title": "On an Erdős-Szekeres game",
+    "source": "zbmath"
+  },
+  {
+    "doi": "10.1016/j.aim.2014.06.008",
+    "arxivId": null,
+    "authors": [
+      "Guy Moshkovitz",
+      "Asaf Shapira"
+    ],
+    "publicationDate": "2014-06-28",
+    "sourceUrl": "https://doi.org/10.1016/j.aim.2014.06.008",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": null,
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "openalex:W1990782466",
+    "title": "Ramsey Theory, integer partitions and a new proof of the Erdős–Szekeres Theorem",
+    "source": "openalex"
+  },
+  {
+    "doi": "10.48550/arxiv.0904.1615",
+    "arxivId": null,
+    "authors": [
+      "Paul W. Beame",
+      "Eric Blais",
+      "Dang-Trinh Huynh-Ngoc"
+    ],
+    "publicationDate": "2009-04-10",
+    "sourceUrl": "http://arxiv.org/abs/0904.1615",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "The sequence a_1,...,a_m is a common subsequence in the set of permutations S = {p_1,...,p_k} on [n] if it is a subsequence of p_i(1),...,p_i(n) and p_j(1),...,p_j(n) for some distinct p_i, p_j in S. Recently, Beame and Huynh-Ngoc (2008) showed that when k>=3, every set of k permutations on [n] has a common subsequence of length at least n^{1/3}. We show that, surprisingly, this lower bound is asymptotically optimal for all constant values of k. Specifically, we show that for any k>=3 and n>=k^2 there exists a set of k permutations on [n] in which the longest common subsequence has length at most 32(kn)^{1/3}. The proof of the upper bound is constructive, and uses elementary algebraic techniques.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "openalex:W1537453950",
+    "title": "Longest Common Subsequences in Sets of Permutations",
+    "source": "openalex"
+  },
+  {
+    "doi": "10.4310/joc.2015.v6.n4.a3",
+    "arxivId": null,
+    "authors": [
+      "Kevin G. Milans",
+      "Derrick Stolee",
+      "Douglas B. West"
+    ],
+    "publicationDate": "2015-01-01",
+    "sourceUrl": "https://doi.org/10.4310/joc.2015.v6.n4.a3",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "We study an ordered version of hypergraph Ramsey numbers for linearly ordered vertex sets, due to Fox, Pach, Sudakov, and Suk. In the $k$-uniform ordered path, the edges are the sets of $k$ consecutive vertices in a linear order. Moshkovitz and Shapira described its ordered Ramsey number in terms of an enumerative problem: it equals $1$ plus the number of elements in the poset obtained by starting with a certain disjoint union of chains and repeatedly taking the poset of down-sets, $k-1$ times. After presenting a proof of this and the resulting bounds, we apply the bounds to study the minimum number of interval graphs whose union is the line graph of the $n$-vertex complete graph, proving the conjecture of Heldt, Knauer, and Ueckerdt that this grows with $n$. In fact, the growth rate is between $\\Omega \\frac{\\log \\log n}{\\log \\log \\log n)}$ and $O(\\log \\log n)$.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "openalex:W2734310267",
+    "title": "Ordered Ramsey theory and track representations of graphs",
+    "source": "openalex"
+  },
+  {
+    "doi": "10.1016/j.ejc.2020.103242",
+    "arxivId": null,
+    "authors": [
+      "Xavier Pérez‐Giménez",
+      "Paweł Prałat",
+      "Douglas B. West"
+    ],
+    "publicationDate": "2020-09-24",
+    "sourceUrl": "https://doi.org/10.1016/j.ejc.2020.103242",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": null,
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "openalex:W3088844073",
+    "title": "On-line size Ramsey number for monotone k-uniform ordered paths with uniform looseness",
+    "source": "openalex"
+  },
+  {
+    "doi": "10.48550/arxiv.2512.10438",
+    "arxivId": null,
+    "authors": [
+      "Jacob Fox",
+      "Benny Sudakov",
+      "Yuval Wigderson"
+    ],
+    "publicationDate": "2025-12-11",
+    "sourceUrl": "http://arxiv.org/abs/2512.10438",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "We study the following Ramsey-theoretic question: given a $q$-coloring of the edges of a tournament, how long of a directed path can we guarantee whose edges avoid one of the colors? Questions of this type have applications in many areas, such as vector sequences, convex geometry, and extremal hypergraph theory, and have been extensively studied over the past 50 years. We prove that if $\\varepsilon>0$ is fixed and $q$ is sufficiently large, then every $q$-edge-colored $N$-vertex tournament contains a color-avoiding directed path of length $N^{1-\\varepsilon}$. This answers a question of Gowers and Long, strengthens several of their results, and extends earlier work of Loh.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "openalex:W4417295825",
+    "title": "Color-avoiding directed paths in tournaments",
+    "source": "openalex"
+  },
+  {
+    "doi": "10.4153/CMB-1968-072-x",
+    "arxivId": null,
+    "authors": [
+      "Subbarao, M. V."
+    ],
+    "publicationDate": "1968",
+    "sourceUrl": "https://zbmath.org/3296253",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "Let \\(S\\) be a finite sequence \\(a_1, \\ldots, a_r\\) and let \\(R\\) be a relation on \\(S\\) such that for all \\(i \\ne j\\) either \\(a_i R a_j\\) or \\(a_j R a_i\\); thus \\(S\\) is a tournament with ordered vertices. Then the author proves that when \\(m n<r\\) there always exists either an ``ascending'' subsequence \\( b_1 R b_2 R \\cdots R b_{m+1}\\) of length \\(m+1\\) or a ``descending'' subsequence \\(c_1\\not R c_2\\not R \\cdots \\not R c_{n+1}\\) of length \\(n+1\\) in \\(S\\). The proof hardly differs from the proof by \\textit{A. Seidenberg} [J. Lond. Math. Soc. 34, 352 (1959; Zbl 0085.15003)] of the original theorem of \\textit{P. Erdős} and \\textit{G. Szekeres} [Compos. Math. 2, 463--470 (1935; Zbl 0012.27010)] (when the \\(a_i\\) are distinct real numbers and \\(R\\) is \\(\\leq )\\); to each \\(a_i\\) we associate the pair \\((m_i, n_i)\\) where \\(m_i\\) (respectively \\(n_i)\\) is the length of the longest ``ascending'' (respectively, ``descending'') subsequence starting (respectively, ending) at \\(a_i\\), and then use the pigeonhole principle.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "zbmath:3296253",
+    "title": "On a theorem of Erdős and Szekeres",
+    "source": "zbmath"
+  },
+  {
+    "paperId": "seidenberg-1959",
+    "doi": null,
+    "arxivId": null,
+    "title": "A simple proof of a theorem of Erdős and Szekeres",
+    "authors": [
+      "A. Seidenberg"
+    ],
+    "publicationDate": "1959",
+    "sourceUrl": null,
+    "source": "muse-handoff",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": null,
+    "relevantTheorems": [
+      "One-page pigeonhole proof of the Erdős–Szekeres theorem: label each term a_j by (I_j, D_j), the lengths of the longest increasing and decreasing subsequences ending at j; distinct terms get distinct labels, so with no monotone subsequence of length 3 all labels lie in the 2x2 grid {1,2}x{1,2}, which has only 4 labels for 5 terms."
+    ],
+    "location": "J. London Math. Soc. 34 (1959), p. 352",
+    "evidence": "Citation confirmed in multiple secondary sources, including Steele (1995) and the Canadian Mathematical Bulletin note citing Seidenberg, J. London Math. Soc. 34 (1959) 352. DOI not verified in this turn, so doi is null rather than guessed.",
+    "relevance": 0.98,
+    "verification": "UNVERIFIED"
+  },
+  {
+    "paperId": "steele-1995",
+    "doi": "10.1007/978-1-4612-0801-3_9",
+    "arxivId": null,
+    "title": "Variations on the monotone subsequence theme of Erdős and Szekeres",
+    "authors": [
+      "J. Michael Steele"
+    ],
+    "publicationDate": "1995",
+    "sourceUrl": "https://link.springer.com/chapter/10.1007/978-1-4612-0801-3_9",
+    "source": "muse-handoff",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "A review is given of the results on the length of the longest increasing subsequence and related problems. The review covers results on random and pseudorandom sequences as well as deterministic ones.",
+    "relevantTheorems": [
+      "Surveys six different proofs of the Erdős–Szekeres theorem, including the original Erdős–Szekeres proof and Seidenberg (1959); also surveys related results and open problems on longest monotone subsequences."
+    ],
+    "location": "IMA Vol. 72, pp. 111-131",
+    "evidence": "Springer chapter page confirms title, author, volume, pages and DOI 10.1007/978-1-4612-0801-3_9; abstract quoted from that page.",
+    "relevance": 0.85,
+    "verification": "UNVERIFIED"
+  },
+  {
+    "doi": "10.1016/j.ejc.2021.103456",
+    "arxivId": null,
+    "authors": [
+      "József Balogh",
+      "Felix Christian Clemen",
+      "Emily Heath",
+      "Mikhail Lavrov"
+    ],
+    "publicationDate": "2021-11-16",
+    "sourceUrl": "https://doi.org/10.1016/j.ejc.2021.103456",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": null,
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "openalex:W3214348012",
+    "title": "A strengthening of the Erdős–Szekeres Theorem",
+    "source": "openalex"
+  },
+  {
+    "doi": "10.2140/involve.2019.12.351",
+    "arxivId": null,
+    "authors": [
+      "Éva Czabarka",
+      "Zhiyu Wang"
+    ],
+    "publicationDate": "2019-01-01",
+    "sourceUrl": "https://doi.org/10.2140/involve.2019.12.351",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "We provide a cyclic permutation analogue of the Erdős–Szekeres theorem. In particular, we show that every cyclic permutation of length ( k − 1 ) ( ℓ − 1 ) + 2 has either an increasing cyclic subpermutation of length k + 1 or a decreasing cyclic subpermutation of length ℓ + 1 , and we show that the result is tight. We also characterize all maximum-length cyclic permutations that do not have an increasing cyclic subpermutation of length k + 1 or a decreasing cyclic subpermutation of length ℓ + 1 .",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "openalex:W2796145698",
+    "title": "Erdős–Szekeres theorem for cyclic permutations",
+    "source": "openalex"
+  },
+  {
+    "doi": "10.1007/s11083-013-9308-2",
+    "arxivId": null,
+    "authors": [
+      "Shaun V. Ault",
+      "Benjamin Shemmer"
+    ],
+    "publicationDate": "2013-10-17",
+    "sourceUrl": "https://doi.org/10.1007/s11083-013-9308-2",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": null,
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "openalex:W1988359236",
+    "title": "Erdős-Szekeres Tableaux",
+    "source": "openalex"
+  },
+  {
+    "doi": "10.1016/j.jctb.2024.09.004",
+    "arxivId": null,
+    "authors": [
+      "Andrzej Dudek",
+      "Jarosław Grytczuk",
+      "Andrzej Ruciński"
+    ],
+    "publicationDate": "2024-10-14",
+    "sourceUrl": "https://doi.org/10.1016/j.jctb.2024.09.004",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": null,
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "openalex:W4403403384",
+    "title": "Erdős-Szekeres type theorems for ordered uniform matchings",
+    "source": "openalex"
+  },
+  {
+    "doi": null,
+    "arxivId": null,
+    "authors": [
+      "Romik, Dan"
+    ],
+    "publicationDate": "2005",
+    "sourceUrl": "https://zbmath.org/5763158",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "Summary: We consider permutations of \\(1,2,\\dots ,n^2\\) whose longest monotone subsequence is of length n and are therefore extremal for the Erdős-Szekeres Theorem. Such permutations correspond via the Robinson-Schensted correspondence to pairs of square \\(n\\times n\\) Young tableaux. We show that all the bumping sequences are constant and therefore these permutations have a simple description in terms of the pair of square tableaux. We deduce a limit shape result for the plot of values of the typical such permutation, which in particular implies that the first value taken by such a permutation is with high probability \\((1+o(1))n^2/2\\). For the entire collection see [Zbl 1088.05001].",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "zbmath:5763158",
+    "title": "Permutations with short monotone subsequences",
+    "source": "zbmath"
+  },
+  {
+    "doi": "10.1017/CBO9781139872003",
+    "arxivId": null,
+    "authors": [
+      "Romik, Dan"
+    ],
+    "publicationDate": "2015",
+    "sourceUrl": "https://zbmath.org/6371549",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "The author has written a wonderful book, both in terms of the subject matter covered as well as the style and presentation of the book. Inspite of choosing one question, on which to base an entire book on, the text is never boring and is a very important addition to the literature in analytic combinatorics. The level mentioned by the author is about graduate level with graduate level probability theory absolutely necessary to understand the contents of the book. However, even with the recommended level of knowledge this book is not for light reading. The way the topics are introduced makes the job a bit easier for the reader, with boxed information on some of the topics discussed and references for further or background study provides enough motivation for the reader to go through with reading the book. A very nice feature of the book is that the author proves almost all of the results he needs to prove the main theorem that is presented in each chapter. This makes the book more self-contained than what is expected of such a type of book. The main point of interest in writing the book is the famous Baik-Deift-Johansson theorem which is the subject matter of Chapter 2 in the book. The theme as is evident from the title of the book are longest increasing subequences in a random permutation. If \\(\\sigma\\) is a permutation in \\(S_n\\), then we denote by \\(L(\\sigma)\\) the length of the maximal increasing subsequence of \\(\\sigma\\), and similarly \\(D(\\sigma)\\) denotes the length of the maximal decreasing subsequence of \\(\\sigma\\). The object of interest is the quantity \\[ \\ell_n=\\frac{1}{n!}\\sum_{\\sigma \\in S_n}L(\\sigma), \\] the average of \\(L(\\sigma)\\) over all permutations of order \\(n\\). The main result discussed in the book is about the asymptotic bahaviour of this quantity as \\(n\\) grows large. \\textit{S. Ulam} [``Monte Carlo calculations in problems of mathematical physics'', in: Modern mathematics for the engineers. 2nd series. New York, NY: McGraw Hill. 261--281 (1961)] was the first to suggest studying about the statistical distribution of the maximal monotone subsequence lengths in random permutations. This task was taken up by \\textit{J. M. Hammersley} [in: Proc. 6th Berkeley Sympos. math. Statist. Probab., Univ. Calif. 1970, 1, 345--394 (1972; Zbl 0236.00018)] and hence the problem is referred to as the Ulam-Hammersley problem in the book. The final answer (or, at least one form of the answer) is presented in Chapter 2, which is the famous result of \\textit{J. Baik} et al. [J. Am. Math. Soc. 12, No. 4, 1119--1178 (1999; Zbl 0932.05001)]: For each \\(n\\geq 1\\), let \\(\\sigma_n\\) denote a uniformly random permutation of order \\(n\\). Then, for any \\(x \\in \\mathbb{R}\\) as \\(n\\rightarrow \\infty\\), we have that \\[ \\mathbb{P}\\left(\\frac{L(\\sigma_n)-2\\sqrt{n}}{n^{1/6}}\\leq x\\right)\\rightarrow F_2(x). \\] Here, \\(F_2(t)=\\det (I-A_{|L^2(t,\\infty)})\\), and \\(A\\) is the Airy kernel. But before that, in Chapter 1, the author proves the first step towards the Ulam-Hammersley problem, namely the following result which was proved by \\textit{A. M. Vershik} and \\textit{S. V. Kerov} [Sov. Math., Dokl. 18, 527--531 (1977; Zbl 0406.05008); translation from Dokl. Akad. Nauk SSSR 233, 1024--1027 (1977); Funct. Anal. Appl. 19, 21--31 (1985); translation from Funkts. Anal. Prilozh. 19, No. 1, 25--36 (1985; Zbl 0592.20015)] and independently by \\textit{B. F. Logan} and \\textit{L. A. Shepp} [Adv. Math. 26, 206--222 (1977; Zbl 0363.62068)]: We have the limit \\[ \\frac{\\ell_n}{\\sqrt{n}}\\rightarrow 2 \\] as \\(n\\rightarrow \\infty\\). Also, if for each \\(n\\), \\(\\sigma_n\\) denotes a uniformly random permutation in \\(S_n\\), then \\(L(\\sigma_n)/\\sqrt{n}\\rightarrow 2\\) in probability as \\(n\\rightarrow \\infty\\). The distinguishing feature of this book and the depth of the subjects that are related to the problem which the book devotes itself on is very clear in the first chapter itself. Even to prove the result of Vershik-Kerov and Logan-Shepp, we meet Poisson point processes, the Robinson-Schensted algorithm (the full Robinson-Schensted-Knuth algorithm also appears later in the book), the hook-length formula, plancheral measures (which is an integral part of the book) and limit shapes (which is presented quite nicely towards the end of the book). The techniques which are used to prove auxillary lemmas comes from calculus of variation, probability theory and a little bit of fractional calculus as well. The author, not only proves the result mentioned above, but even proves a limit shape theorem for Plancheral-random Young diagrams which is of independent interest as well. In the proof of the Baik-Deift-Johansson theorem, we get to meet many different mathematical concepts like the Tracy-Wildom distribution, determinantal point processes and classical special function, the Bessel and Airy functions. The book gets difficult at this point and we are given a crash course on many different objects while obtaining the proof of the main result. As was the case in the first chapter, the author actually proves a much more stronger result than what suffices. This is a recurrent theme in the book, and the reviewer feels that this is a nice motivation for the reader as well to learn a bit more than what was expected. At this point, the reader may be a bit worried that what would the remaining three chapters cover if the main result has already been proved. Like as in a fine dinner, so also in this book; the latter bit (the reviewer here alludes to the dessert) is as interesting if not more than what was covered in the first part. Chapter 3 is devoted to a special class of permutations called Erdős-Szekeres permutations, these are the permutations where the longest monotone subsequence is the shortest possible ones, thus exhibiting extremal cases. The name comes from the celebrated theorem of Erdős and Szekeres which is also discussed in Chapter 1 of the book under review. The methods that were developed in Chapter 1 now comes in handy in this chapter as well. The first two sections of this chapter is devoted to characterizing the permutations under study combinatorially. The rest of the chapter is focused on limit shape theorems for random Erdős Szekeres permutations and for random square Young tableaux. It is advisable to read Chapter 1 before reading this chapter, to get a sense of what the author is trying to accomplish. Sometimes if one is not very careful, it is easy to get lost and forget the main purpose of all the hard work; this can be specially the case for non-experts in the field. The chapter ends with a short description of the so-called Arctic circle phenomenon, which appears when some results are interpreted by the asymptotic behaviour of interacting particle system. The arctic circle phenomenon for square Young tableau jump processes in proved at the end of the chapter. Chapters 4 and 5 are devoted to corner growth processes and their limit shapes (in Chapter 4) and distribution (in Chapter 5). The corner growth process is a random walk on the Young Graph which is defined by the rule that each new cell is always added in a position chosen uniformly randomly among the available places. This is a different type of random walk than the one already considered in the first chapter of the book, to which we did not allude to earlier. The major focus in Chapter 4 is a result of \\textit{H. Rost} [Z. Wahrscheinlichkeitstheor. Verw. Geb. 58, 41--53 (1981; Zbl 0451.60097)] on the limit shape for the corner growth process: For a Young diagram \\(\\lambda=(\\lambda_1, \\ldots, \\lambda_k)\\), let \\(\\text{set}_\\lambda\\) denote the planar set associated with \\(\\lambda\\), defined as \\[ \\text{set}_\\lambda=\\cup_{1\\leq j\\leq k, 1\\leq j\\leq \\lambda_i} ([i-1, i]\\times [j-1, j]). \\] Let \\((\\lambda^{(n)})_{n=1}^\\infty\\) denote the corner growth process, and define the set \\(\\Lambda_{CG}\\) by \\[ \\Lambda_{CG}=\\{(x,y)\\in \\mathbb{R}^2:x,y\\geq 0, \\sqrt{x}+\\sqrt{y}\\leq 6^{1/4}\\}. \\] Then, for any \\(0<\\epsilon <1\\) a \\(n\\rightarrow \\infty\\) we have that \\[ \\mathbb{P}\\left((1-\\epsilon)\\Lambda_{CG}\\subseteq \\frac{1}{\\sqrt{n}}\\text{set}_{\\lambda^{(n)}}\\subseteq(1+\\epsilon)\\Lambda_{CG}\\right)\\rightarrow 1. \\] While proving this theorem, we are led to interesting mathematics about Legendre transforms, last-passage percolation and exclusion processes. Towards the end of the chapter, some results on multicorner growth processes are also discussed. In Chapter 5, the work of \\textit{K. Johansson} [Commun. Math. Phys. 209, No. 2, 437--476 (2000; Zbl 0969.15008)] on a connection between corner growth processes and longest increasing subsequences in generalized permutations are studied. This connection is studied via the Robinson-Schensted-Knuth (RSK) algorithm and this connection might also assuage some of the readers who might have been wondering what the corner growth process has to do with the subject of the book. While proving the main theorem of this chapter, the RSK algorithm is discussed, as well as semistandard young tableaux and orthogonal polynomials also make an appearance, Random matrix theory rears itself here and this may be a good motivation for some readers (like the reviewer himself) to learn a bit more of this area which is finding increasing applications in mathematics and physics. The book as a whole, is a wonderful addition for the specialists as well as the motivated non-specialist. Although a thorough background in probability theory is essential for understanding the book, it should also be noted that this book is not for the faint of heart. There are numerous exercises after each chapter which adds upon some of the things discussed in the book. The exercises are marked in order of difficulty with coffee cups ranging from one to five (five for the research level problems). It may however be noted that some of the problems would require many more cups of coffee to solve, then is recommended by the author.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "zbmath:6371549",
+    "title": "The surprising mathematics of longest increasing subsequences",
+    "source": "zbmath"
+  },
+  {
+    "doi": "10.1017/bsl.2023.30",
+    "arxivId": null,
+    "authors": [
+      "Johan van Benthem",
+      "Thomas Icard"
+    ],
+    "publicationDate": "2023-07-26",
+    "sourceUrl": "https://doi.org/10.1017/bsl.2023.30",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "Reasoning with quantifier expressions in natural language combines logical and arithmetical features, transcending strict divides between qualitative and quantitative. Our topic is this cooperation of styles as it occurs in common linguistic usage and its extension into the broader practice of natural language plus ‘grassroots mathematics’. We begin with a brief review of $\\mathsf {FO}(\\#)$, first-order logic with counting operators and cardinality comparisons. This system is known to be of very high complexity, and drowns out finer aspects of the combination of logic and counting. We therefore move to a small fragment that can represent numerical syllogisms and basic reasoning about comparative size: monadic first-order logic with counting, $\\mathsf {MFO}(\\#)$. We provide normal forms that allow for axiomatization, determine which arithmetical notions can be defined on finite and on infinite models, and conversely, we discuss which logical notions can be defined out of purely arithmetical ones, and what sort of (non-)classical logics can be induced. Next, we investigate a series of strengthenings of $\\mathsf {MFO}(\\#)$, again using normal form methods. The monadic second-order version is close, in a precise sense, to additive Presburger Arithmetic, while versions with the natural device of tuple counting take us to Diophantine equations, making the logic undecidable. We also define a system $\\mathsf {ML}(\\#)$ that combines basic modal logic over binary accessibility relations with counting, needed to formulate ubiquitous reasoning patterns such as the Pigeonhole Principle. We prove decidability of $\\mathsf {ML}(\\#)$, and provide a new kind of bisimulation matching the expressive power of the language. As a complement to the fragment approach pursued here, we also discuss two other ways of lowering the complexity of $\\mathsf {FO}(\\#)$ by changing the semantics of counting in natural ways. A first approach replaces cardinalities by abstract but well-motivated values of ‘mass’ or other mereological aggregating notions. A second approach keeps the cardinalities but generalizes the meaning of counting to work in models that allow dependencies between variables. Finally, we return to our starting point in natural language, confronting the architecture of our formal systems with linguistic quantifier vocabulary and syntax, as well as with natural reasoning modules such as the monotonicity calculus. In addition to these encounters with formal semantics, we discuss the role of counting in semantic evaluation procedures for quantifier expressions and determine, for instance, which binary quantifiers are computable by finite ‘semantic automata’. We conclude with some general thoughts on yet further entanglements of logic and counting in formal systems, on rethinking the qualitative/quantitative divide, and on connecting our analysis to empirical findings in cognitive science.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "openalex:W4385272558",
+    "title": "INTERLEAVING LOGIC AND COUNTING",
+    "source": "openalex"
+  }
+]
