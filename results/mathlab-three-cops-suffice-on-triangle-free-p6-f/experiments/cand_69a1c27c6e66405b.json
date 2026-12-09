@@ -1,0 +1,16 @@
+[
+  {
+    "purpose": "Exhaustively verify all claimed properties of the Clebsch graph Cl: connectivity, SRG(16,5,0,2), triangle-freeness, induced-P_6-freeness, the 2-cop evasion invariant |N[r] & N[c]| = 2 for all r != c, and the explicit 2-turn 3-cop capture strategy.",
+    "ok": true,
+    "stdout": "SRG params: 16 {5} {0} {2}\nCl has induced P6: False\n|N[r] & N[c]| for r != c: {2}\nUncovered count: 4\nCLEBSCH_VERIFIED\n",
+    "isolation": "seatbelt",
+    "codeHash": "6207d3ddc0b1ce0519ddb360f0a8c097c82aab8225e2acc7a251bcc7e648d2c9"
+  },
+  {
+    "purpose": "Sanity-check Lemmas L2 and L3 across all valid (v_1, H_1, v_2, H_2, v_3, H_3) configurations on several concrete connected (P_6, K_3)-free graphs (Clebsch, Petersen, Grotzsch, Q_3, C_6, and the 10-vertex graph J' with |D_1|=|D_2|=|D_3|=2).",
+    "ok": true,
+    "stdout": "Clebsch: OK (H3 configs=960, D1 pairs=0)\nPetersen: OK (H3 configs=120, D1 pairs=0)\nGrotzsch: OK (H3 configs=110, D1 pairs=0)\nQ_3: OK (H3 configs=48, D1 pairs=0)\nJ_prime: OK (H3 configs=50, D1 pairs=12)\nALL_SANITY_CHECKS_PASSED\n",
+    "isolation": "seatbelt",
+    "codeHash": "faeb64bf55efce2691bc82e3ccea20d48f51db5fbddd7739948b6f73dc548e03"
+  }
+]

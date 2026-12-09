@@ -1,0 +1,329 @@
+{
+  "researchId": "res_cc3d69e681ee4c22",
+  "packageType": "FULL",
+  "createdAt": "2026-12-09T01:17:35.523Z",
+  "state": "COMPLETED",
+  "reason": "GitHub sync (research-summary)",
+  "mainResultStatus": "REVIEWED_UNFORMALIZED",
+  "isMockRun": false,
+  "significance": {
+    "tier": "C",
+    "labelZh": "C 级 · 已知结果复现 / 文献核验级",
+    "labelEn": "Tier C · Replication / Exposition of Known Result",
+    "headlineZh": "主要结论均已被现有文献涵盖，属于复现、特化或整理性工作",
+    "headlineEn": "Main claims are covered by existing literature — replication or exposition",
+    "detailZh": "结论已由前人给出且未形式化，主要价值在于把细节补全、验证无误，作为自己后续研究的可靠基石。",
+    "detailEn": "The result is known and unformalized; its main value is as a verified learning note or foundation for follow-up work.",
+    "benchmarkZh": "大致相当于：高质量学习复现笔记 / 文献验证记录，不适合作为原创研究论文投稿。",
+    "benchmarkEn": "Comparable to a rigorous study/replication note — not suitable as an original research submission.",
+    "nextStepZh": "把这份已验证的结论沉淀到经验库，以此为基础转向真正尚未解决的开放子问题。",
+    "nextStepEn": "Save the verified lemmas as building blocks and pivot to an open subproblem not covered by prior papers.",
+    "formalVerified": false,
+    "finalReviewPassed": true,
+    "noveltyAudited": true,
+    "reclassification": "REPLICATION_STUDY",
+    "theorems": [
+      {
+        "claimId": "thm:main-upper-c-le-3",
+        "classification": "IMPLIED_BY_KNOWN_RESULT",
+        "methodNovelty": "Low: the nested-component / Gyarfas-path confinement argument ($H_1 \\supseteq H_2 \\supseteq H_3$) is the standard method used for the $P_t$-free bound and for the Liu result; no distinct method is demonstrated for the cop-number bound itself.",
+        "impliedBy": "Liu, The Cop Number of Graphs with Forbidden Induced Subgraphs, arXiv:1908.11478, Corollary 1 (triangle-free special case of the general $(P_k, C_l)$-free / $(P_k, H)$-free bound $c(G) \\le k-3$); Joret, Kaminski and Theis, arXiv:0804.4145, gives only the weaker $c(G) \\le k-2 = 4$ for $P_6$-free graphs and does not by itself imply $c(G) \\le 3$."
+      },
+      {
+        "claimId": "thm:upper-capture-by-6-cop-turns",
+        "classification": "INCONCLUSIVE",
+        "methodNovelty": "Inconclusive: the explicit six-move strategy using $H_1, H_2, H_3$, Lemma lem:singleton and Lemma lem:D1 is concrete, but without a capture-time comparison in the literature its novelty cannot be assessed; the underlying confinement method is standard, as noted above.",
+        "impliedBy": "None established: the cop-number part follows from Liu as above, but the six-turn bound is not shown to follow directly from any cited known result."
+      },
+      {
+        "claimId": "thm:clebsch-structure-SRG-16-5-0-2-P6-free",
+        "classification": "KNOWN",
+        "methodNovelty": "Low: the $\\mathbb{F}_2^5 / \\langle \\mathbf{1} \\rangle$ and subset-of-[5] models and the case analysis by $S_5$ symmetry are standard presentations of the folded 5-cube.",
+        "impliedBy": "Standard Clebsch graph theory and the Chudnovsky-Seymour-Spirkl-Zhong classification of connected triangle-free $P_6$-free graphs, in which the Clebsch graph is listed as an example; the $P_6$-free property is also part of that classification, not proved by diameter alone."
+      },
+      {
+        "claimId": "thm:clebsch-cop-number-3",
+        "classification": "INCONCLUSIVE",
+        "methodNovelty": "Inconclusive: the counting argument using $|N[r] \\cap N[c]| = 2$ from $\\lambda=0$ and $\\mu=2$ is elementary and standard in form for strongly regular graphs, but no prior application to the Clebsch graph was located, so novelty cannot be assessed; do not treat this as evidence of originality.",
+        "impliedBy": "Upper bound only: implied by Liu arXiv:1908.11478 as in the first claim. Lower bound: none established."
+      }
+    ]
+  },
+  "evidence": {
+    "labels": [
+      "AI_REVIEWED",
+      "EMPIRICALLY_SUPPORTED (2 successful sandboxed computation(s))",
+      "HUMAN_REVIEWED"
+    ],
+    "lemmaClaims": 6,
+    "ledgerRootHash": "b07a6c35bce7cec7cf58dd3620b5205b12f4b89a51d042b36c0057bb16d51a92",
+    "note": "Hashes prove the records were not changed, not that their content is correct."
+  },
+  "ablations": {
+    "literature": true,
+    "adversarialReview": true
+  },
+  "evaluationRun": false,
+  "artifactHashes": {
+    "ai-usage-disclosure.md": "91f017042b093d94ab92693d4572d6c8a528ccd676fa81987466e9b649b09027",
+    "claude-review.json": "5b2c0614908b79810c2cb77b21cdefa8fd3f663583f5f2b60f8f7214c24783cc",
+    "evidence-ledger.json": "c93bef56b7eb8cf6188f33bb36ce763ed310bff9132fa4f0448d08237af92af3",
+    "experiments/cand_69a1c27c6e66405b.json": "1d233139be8696938c0eda0054af14c3d542174623ec858b4b738f36449f4daf",
+    "failed-approaches.json": "4a05bda81f0537bf0e1c904b108ea96095b7c31d7acaa0d03ec58fef5e61c393",
+    "final-review-final-claude.json": "5b2c0614908b79810c2cb77b21cdefa8fd3f663583f5f2b60f8f7214c24783cc",
+    "formal-verification.json": "0e0075702e8ce7a1ae3aed0c039701b014990601142f0927d13d4188e22bcf21",
+    "gemini-review.json": "ee07729c2062520dc756a9ac6db73e4e53b0f0e5c4fae31412a5c9ff4ccd52ac",
+    "gpt-review.json": "cbcbf77a905ad9ad3b0b68b9d7b484218d10b2ea9a43d9336bbaf530f6144e6f",
+    "limitations.md": "7764de4d4ba4643c34500c74ceaa9ad282cfc80e07c18df5777dec6befe1871a",
+    "literature-report.json": "7bf65bb1ab5cd12f5946a896dd1e2462a26f70a232d1c0c5794a76ccf3da8820",
+    "novelty-report.json": "7105b013ed2efbcb08d49eb2782ee1078f44a63554e195d37d6540994fe996a5",
+    "original-problem.json": "1a68a6fe24fdf0c0d73e77a76ccad201d536700f146676ba1356a0234a444d48",
+    "paper.pdf": "a7960e1533726f56f99ac6995023bd9b2ac79c9c2bb11271ef801488648f4577",
+    "paper.tex": "0bbdd43312a677681100680010b2aa22c60c87ca2756d956a756f1089fd4461d",
+    "references.bib": "e6e62934daf8b296463b5f96bd227fc257a7d0624305aff7dc3823640e6ba3b7",
+    "reproduce.sh": "9d87ec351ebe53bb8f53e573171be6086ad09283aca90e9746e73b825a9b3d12",
+    "research-summary.md": "611f17c3d7edb1ce89ae3f3ff9ae23c2c4f52e2e96699c8ffc520b0a77403bf8",
+    "theorem-statements.json": "418e970f2d293c05575c70a942049231f5523260e73f4857fb0f3c0bc34679b0"
+  },
+  "manuscriptHash": "0bbdd43312a677681100680010b2aa22c60c87ca2756d956a756f1089fd4461d",
+  "modelVersions": [
+    {
+      "slot": "final:claude",
+      "provider": "claude-cli",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "calls": 12,
+      "tokens": 541563
+    },
+    {
+      "slot": "formalizer",
+      "provider": "codex-cli",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "calls": 5,
+      "tokens": 925910
+    },
+    {
+      "slot": "literature",
+      "provider": "muse-email",
+      "model": "Muse (email reply 2026-12-08T16:46:23.000Z, DKIM/SPF pass)",
+      "effort": null,
+      "calls": 1,
+      "tokens": 0
+    },
+    {
+      "slot": "novelty",
+      "provider": "muse-email",
+      "model": "Muse (email reply 2026-12-09T00:00:08.000Z, DKIM/SPF pass)",
+      "effort": null,
+      "calls": 1,
+      "tokens": 0
+    },
+    {
+      "slot": "novelty",
+      "provider": "muse-email",
+      "model": "Muse (email reply 2026-12-09T00:55:26.000Z, DKIM/SPF pass)",
+      "effort": null,
+      "calls": 1,
+      "tokens": 0
+    },
+    {
+      "slot": "planner",
+      "provider": "claude-cli",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "calls": 1,
+      "tokens": 28246
+    },
+    {
+      "slot": "reviewer:claude",
+      "provider": "claude-cli",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "calls": 3,
+      "tokens": 97574
+    },
+    {
+      "slot": "solver:gemini",
+      "provider": "antigravity-cli",
+      "model": "gemini-4-neon-high",
+      "effort": null,
+      "calls": 2,
+      "tokens": 202527
+    },
+    {
+      "slot": "writer",
+      "provider": "claude-cli",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "calls": 16,
+      "tokens": 998445
+    }
+  ],
+  "researchConfiguration": {
+    "mode": "exploratory",
+    "runMode": "subscription",
+    "slots": [
+      {
+        "slot": "planner",
+        "role": "planner",
+        "provider": "claude-cli",
+        "model": "claude-opus-5-5",
+        "effort": "medium",
+        "billing": "subscription"
+      },
+      {
+        "slot": "solver:gemini",
+        "role": "solver",
+        "provider": "antigravity-cli",
+        "model": "gemini-4-neon-high",
+        "billing": "subscription"
+      },
+      {
+        "slot": "reviewer:claude",
+        "role": "reviewer",
+        "provider": "claude-cli",
+        "model": "claude-sonnet-5-5",
+        "effort": "medium",
+        "billing": "subscription"
+      },
+      {
+        "slot": "repairer:gemini",
+        "role": "repairer",
+        "provider": "antigravity-cli",
+        "model": "gemini-4-neon-medium",
+        "billing": "subscription"
+      },
+      {
+        "slot": "formalizer",
+        "role": "formalizer",
+        "provider": "codex-cli",
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "billing": "subscription"
+      },
+      {
+        "slot": "writer",
+        "role": "writer",
+        "provider": "claude-cli",
+        "model": "claude-opus-5-5",
+        "effort": "medium",
+        "billing": "subscription"
+      },
+      {
+        "slot": "final:gpt",
+        "role": "final-reviewer",
+        "provider": "codex-cli",
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "billing": "subscription"
+      },
+      {
+        "slot": "final:gemini",
+        "role": "final-reviewer",
+        "provider": "antigravity-cli",
+        "model": "gemini-4-neon-medium",
+        "billing": "subscription"
+      },
+      {
+        "slot": "final:claude",
+        "role": "final-reviewer",
+        "provider": "claude-cli",
+        "model": "claude-opus-5-5",
+        "effort": "medium",
+        "billing": "subscription"
+      },
+      {
+        "slot": "literature",
+        "role": "literature",
+        "provider": "muse-email",
+        "billing": "manual"
+      },
+      {
+        "slot": "novelty",
+        "role": "novelty",
+        "provider": "muse-email",
+        "billing": "manual"
+      }
+    ],
+    "budget": {
+      "maxRounds": 20,
+      "maxModelCalls": 200,
+      "maxRuntimeMinutes": 1440,
+      "maxApiCostUsd": 0,
+      "maxParallelSolvers": 2,
+      "maxParallelReviewers": 3,
+      "maxContextTokens": 60000,
+      "maxToolExecutions": 500,
+      "maxRepairAttempts": 8,
+      "stagnationThreshold": 5,
+      "escalateAfterRepairs": 3,
+      "maxBranches": 4,
+      "maxActionsPerBranch": 12,
+      "maxLemmaAttempts": 3,
+      "paidApiFallback": false
+    },
+    "trustedAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "requireHumanApproval": true,
+    "solverStrategy": "escalate",
+    "finalReviewers": [
+      "final:claude"
+    ],
+    "searchPolicy": "v1-linear",
+    "routingPolicy": "static",
+    "formalAlignment": "ai-reverse",
+    "independentFormalization": false,
+    "routingRules": {},
+    "ablations": {
+      "literature": true,
+      "adversarialReview": true
+    }
+  },
+  "verificationStatus": {
+    "leanPassed": false,
+    "leanStatementAligned": true,
+    "toolchain": null,
+    "axioms": null
+  },
+  "reviewStatus": {
+    "policy": [
+      "final:claude"
+    ],
+    "policyPass": true,
+    "strictTriplePass": false,
+    "finals": [
+      {
+        "slot": "final:claude",
+        "model": "claude-opus-5-5",
+        "verdict": "PASS",
+        "hash": "0bbdd43312a677681100680010b2aa22c60c87ca2756d956a756f1089fd4461d"
+      }
+    ],
+    "openIssues": 5
+  },
+  "noveltyAuditStatus": {
+    "classes": [
+      "thm:main-upper-c-le-3:IMPLIED_BY_KNOWN_RESULT",
+      "thm:upper-capture-by-6-cop-turns:INCONCLUSIVE",
+      "thm:clebsch-structure-SRG-16-5-0-2-P6-free:KNOWN",
+      "thm:clebsch-cop-number-3:INCONCLUSIVE"
+    ],
+    "reclassification": "REPLICATION_STUDY"
+  },
+  "requiredDependencies": {
+    "lean": "leanprover/lean4:v4.36.0",
+    "latex": "tectonic",
+    "python": "sympy==1.14.0 mpmath==1.3.0 z3-solver==5.4.1.0 (only for experiments)"
+  },
+  "softwareVersions": {
+    "mathlab": "0.1.0",
+    "node": "v24.14.1",
+    "leanVersion": null
+  },
+  "reproduction": "sh reproduce.sh",
+  "submission": "MathLab never submits anywhere. The human researcher decides whether and where to submit."
+}

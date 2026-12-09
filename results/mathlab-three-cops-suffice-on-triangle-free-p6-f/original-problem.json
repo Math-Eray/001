@@ -1,0 +1,9 @@
+{
+  "researchId": "res_cc3d69e681ee4c22",
+  "title": "Three cops suffice on triangle-free P6-free graphs, and this is tight",
+  "statement": "Theorem. Let G be a finite connected graph containing no induced P_6 (path on 6 vertices) and no triangle. Then c(G) <= 3. Moreover, the bound is attained: the Clebsch graph (the folded 5-cube, strongly regular with parameters (16,5,0,2)) is triangle-free, contains no induced P_6, and has cop number exactly 3.",
+  "inputKind": "natural",
+  "attachments": [],
+  "statementHash": "a2c7e9dd21c262f80f7740f4b666aa64f1d5d0f5cb07ac456a9997357fdf63e2",
+  "frozenAt": "2026-12-08T16:39:06.987Z"
+}

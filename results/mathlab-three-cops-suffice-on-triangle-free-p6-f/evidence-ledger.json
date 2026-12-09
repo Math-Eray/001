@@ -1,0 +1,699 @@
+{
+  "format": "mathlab-evidence-ledger/1",
+  "researchId": "res_cc3d69e681ee4c22",
+  "generatedAt": "2026-12-09T01:17:35.522Z",
+  "problem": {
+    "title": "Three cops suffice on triangle-free P6-free graphs, and this is tight",
+    "statement": "Theorem. Let G be a finite connected graph containing no induced P_6 (path on 6 vertices) and no triangle. Then c(G) <= 3. Moreover, the bound is attained: the Clebsch graph (the folded 5-cube, strongly regular with parameters (16,5,0,2)) is triangle-free, contains no induced P_6, and has cop number exactly 3.",
+    "statementHash": "a2c7e9dd21c262f80f7740f4b666aa64f1d5d0f5cb07ac456a9997357fdf63e2",
+    "frozenAt": "2026-12-08T16:39:07.000Z"
+  },
+  "strategy": {
+    "engine": "mathlab-2.0-phase1",
+    "searchPolicy": "v1-linear",
+    "routingPolicy": "static",
+    "solverStrategy": "escalate",
+    "schedulerWeights": "w0-2026-12-01",
+    "finalReviewers": [
+      "final:claude"
+    ],
+    "mode": "exploratory"
+  },
+  "budgetUsage": {
+    "contextTokensMax": 14171,
+    "costUsd": 0,
+    "modelCalls": 46,
+    "toolExecutions": 6
+  },
+  "claims": [
+    {
+      "claimId": "main",
+      "nodeId": "hn_ca3d5763337541e3",
+      "label": "Main statement",
+      "statement": "Theorem. Let G be a finite connected graph containing no induced P_6 (path on 6 vertices) and no triangle. Then c(G) <= 3. Moreover, the bound is attained: the Clebsch graph (the folded 5-cube, strongly regular with parameters (16,5,0,2)) is triangle-free, contains no induced P_6, and has cop number exactly 3.",
+      "labels": [
+        {
+          "label": "AI_REVIEWED",
+          "meaning": "An AI referee in an isolated context found no remaining error. Not a proof; models can be wrong."
+        },
+        {
+          "label": "EMPIRICALLY_SUPPORTED",
+          "meaning": "Computations agree on the tested cases only. Not a proof.",
+          "qualifier": "2 successful sandboxed computation(s)"
+        },
+        {
+          "label": "HUMAN_REVIEWED",
+          "meaning": "A person approved the result in MathLab."
+        }
+      ],
+      "statementVersion": 1,
+      "statementHash": "a2c7e9dd21c262f80f7740f4b666aa64f1d5d0f5cb07ac456a9997357fdf63e2",
+      "status": "ESTABLISHED",
+      "level": "REVIEWED",
+      "chain": {
+        "routes": [
+          {
+            "route": "hr_c4d190f312d245ad",
+            "status": "OPEN",
+            "stepLevel": "NONE",
+            "stepRef": null,
+            "premises": [
+              "hn_d2a0586f39474415",
+              "hn_ed74eb6f0d5c48b1",
+              "hn_7d898b1c27d041fb",
+              "hn_b885185cbd08449b",
+              "hn_b965f7c4ee6d44c2",
+              "hn_4f07a0866c1c4cbc",
+              "hn_f5a5e413d6a2407d",
+              "hn_a6121b26e0bb4d05",
+              "hn_16bfd0d9743443b9",
+              "hn_a4741297a4ba4271",
+              "hn_dfeb6f40f7b94bf9"
+            ],
+            "candidate": null,
+            "failure": null
+          },
+          {
+            "route": "hr_7b0da4a161ff4bb8",
+            "status": "ESTABLISHED",
+            "stepLevel": "REVIEWED",
+            "stepRef": "rev_c8bf04a72907479c",
+            "premises": [
+              "hn_4eafeb9fa0ab4744",
+              "hn_bfe36389a7da4c51",
+              "hn_6ccebd8a0a1f4931",
+              "hn_c078e474387d4488",
+              "hn_1fa3e9c86cf642ab",
+              "hn_ddb7b74747c345e3"
+            ],
+            "candidate": "cand_69a1c27c6e66405b",
+            "failure": null
+          }
+        ],
+        "candidates": [
+          "cand_69a1c27c6e66405b"
+        ],
+        "reviews": [
+          "rev_c8bf04a72907479c"
+        ],
+        "verification": []
+      },
+      "dependencies": [
+        "hn_4eafeb9fa0ab4744",
+        "hn_bfe36389a7da4c51",
+        "hn_6ccebd8a0a1f4931",
+        "hn_c078e474387d4488",
+        "hn_1fa3e9c86cf642ab",
+        "hn_ddb7b74747c345e3"
+      ]
+    },
+    {
+      "claimId": "lemma:hn_4eafeb9fa0ab4744",
+      "nodeId": "hn_4eafeb9fa0ab4744",
+      "label": "L1",
+      "statement": "The class of (P_6, K_3)-free graphs is closed under taking induced subgraphs. Moreover: (i) every connected induced-P_6-free graph has diameter at most 4; (ii) every induced-P_6-free graph contains no induced cycle C_k with k >= 7; (iii) every non-bipartite (P_6, K_3)-free graph contains an induced C_5.",
+      "labels": [
+        {
+          "label": "AI_REVIEWED",
+          "meaning": "An AI referee in an isolated context found no remaining error. Not a proof; models can be wrong."
+        }
+      ],
+      "statementVersion": 1,
+      "statementHash": "cb317fd28ce3868fd6dd8975b53c78018a10bc2bfdca3017f594368bb5c22e3c",
+      "status": "ESTABLISHED",
+      "level": "REVIEWED",
+      "chain": {
+        "routes": [],
+        "candidates": [],
+        "reviews": [],
+        "verification": []
+      },
+      "dependencies": []
+    },
+    {
+      "claimId": "lemma:hn_bfe36389a7da4c51",
+      "nodeId": "hn_bfe36389a7da4c51",
+      "label": "L2",
+      "statement": "Let G be a connected (P_6, K_3)-free graph. Let v_1 \\in V(G), let H_1 be a connected component of G - N[v_1], let v_2 \\in N(v_1) have a neighbor in H_1, let H_2 be a connected component of H_1 - N[v_2], let v_3 \\in N(v_2) \\cap V(H_1) have a neighbor in H_2, and let H_3 be a connected component of H_2 - N[v_3]. Then: (a) H_2 is a connected component of G - (N[v_1] \\cup N[v_2]) and H_3 is a connected component of G - (N[v_1] \\cup N[v_2] \\cup N[v_3]); (b) there exists v_4 \\in N(v_3) \\cap V(H_2) with a neighbor in H_3; (c) V(H_3) \\subseteq N(v_4), and consequently |V(H_3)| = 1. Writing V(H_3) = {r}, we have v_4 ~ r, the sequence (v_1, v_2, v_3, v_4, r) induces P_5, and N(r) \\subseteq N(v_1) \\cup N(v_2) \\cup N(v_3).",
+      "labels": [
+        {
+          "label": "AI_REVIEWED",
+          "meaning": "An AI referee in an isolated context found no remaining error. Not a proof; models can be wrong."
+        }
+      ],
+      "statementVersion": 1,
+      "statementHash": "a94852d70a161bccfe2ebea4d61a793c25e1233bba6990222673201c4065ad61",
+      "status": "ESTABLISHED",
+      "level": "REVIEWED",
+      "chain": {
+        "routes": [],
+        "candidates": [],
+        "reviews": [],
+        "verification": []
+      },
+      "dependencies": []
+    },
+    {
+      "claimId": "lemma:hn_6ccebd8a0a1f4931",
+      "nodeId": "hn_6ccebd8a0a1f4931",
+      "label": "L3",
+      "statement": "Under the hypotheses and notation of L2, let D_1 = (N(r) \\cap N(v_1)) \\setminus (N(v_2) \\cup N(v_3)). For any two distinct vertices x_1, x_1' \\in D_1, we have N(x_1') \\subseteq N(x_1) \\cup N(v_2).",
+      "labels": [
+        {
+          "label": "AI_REVIEWED",
+          "meaning": "An AI referee in an isolated context found no remaining error. Not a proof; models can be wrong."
+        }
+      ],
+      "statementVersion": 1,
+      "statementHash": "681eb97ebfb09256887aa13d8d2b0951c422e173a553fc8e8d87fb4e0fd5ef80",
+      "status": "ESTABLISHED",
+      "level": "REVIEWED",
+      "chain": {
+        "routes": [],
+        "candidates": [],
+        "reviews": [],
+        "verification": []
+      },
+      "dependencies": []
+    },
+    {
+      "claimId": "lemma:hn_c078e474387d4488",
+      "nodeId": "hn_c078e474387d4488",
+      "label": "L4",
+      "statement": "Every finite connected (P_6, K_3)-free graph G satisfies c(G) <= 3 (in fact, 3 cops can guarantee capture in at most 6 cop turns).",
+      "labels": [
+        {
+          "label": "AI_REVIEWED",
+          "meaning": "An AI referee in an isolated context found no remaining error. Not a proof; models can be wrong."
+        }
+      ],
+      "statementVersion": 1,
+      "statementHash": "48f60fdfcf8c4100e9af672dfa394b92b98d4ba9322c2bef7b5e9093f1f6435d",
+      "status": "ESTABLISHED",
+      "level": "REVIEWED",
+      "chain": {
+        "routes": [],
+        "candidates": [],
+        "reviews": [],
+        "verification": []
+      },
+      "dependencies": []
+    },
+    {
+      "claimId": "lemma:hn_1fa3e9c86cf642ab",
+      "nodeId": "hn_1fa3e9c86cf642ab",
+      "label": "L5",
+      "statement": "The Clebsch graph Cl (on GF(2)^4 with connection set S = {e_1, e_2, e_3, e_4, (1,1,1,1)}) is isomorphic to the folded 5-cube on GF(2)^5 / <(1,1,1,1,1)>, is connected, is strongly regular with parameters (16, 5, 0, 2) (hence triangle-free), and is induced-P_6-free.",
+      "labels": [
+        {
+          "label": "AI_REVIEWED",
+          "meaning": "An AI referee in an isolated context found no remaining error. Not a proof; models can be wrong."
+        }
+      ],
+      "statementVersion": 1,
+      "statementHash": "1be7acb19cc1ea721966e492559b41a000c83fc5731fff0ced612cbff90d3616",
+      "status": "ESTABLISHED",
+      "level": "REVIEWED",
+      "chain": {
+        "routes": [],
+        "candidates": [],
+        "reviews": [],
+        "verification": []
+      },
+      "dependencies": []
+    },
+    {
+      "claimId": "lemma:hn_ddb7b74747c345e3",
+      "nodeId": "hn_ddb7b74747c345e3",
+      "label": "L6",
+      "statement": "The Clebsch graph Cl has cop number c(Cl) = 3.",
+      "labels": [
+        {
+          "label": "AI_REVIEWED",
+          "meaning": "An AI referee in an isolated context found no remaining error. Not a proof; models can be wrong."
+        }
+      ],
+      "statementVersion": 1,
+      "statementHash": "0fd16545c526f1ed50ed83d3e687751e2d77020937cc162d3c03308ef24adc5f",
+      "status": "ESTABLISHED",
+      "level": "REVIEWED",
+      "chain": {
+        "routes": [],
+        "candidates": [],
+        "reviews": [],
+        "verification": []
+      },
+      "dependencies": []
+    }
+  ],
+  "manuscript": {
+    "hash": "0bbdd43312a677681100680010b2aa22c60c87ca2756d956a756f1089fd4461d",
+    "claims": [
+      {
+        "id": "C1",
+        "mapsTo": "main"
+      },
+      {
+        "id": "C2",
+        "mapsTo": "main"
+      },
+      {
+        "id": "C3",
+        "mapsTo": "main"
+      },
+      {
+        "id": "C4",
+        "mapsTo": "main"
+      }
+    ]
+  },
+  "models": [
+    {
+      "provider": "claude-cli",
+      "model": "claude-opus-5-5",
+      "reportedModel": "claude-opus-5-5",
+      "calls": 29
+    },
+    {
+      "provider": "muse-email",
+      "model": null,
+      "reportedModel": null,
+      "calls": 3
+    },
+    {
+      "provider": "muse-email",
+      "model": null,
+      "reportedModel": "Muse (email reply 2026-12-08T16:46:23.000Z, DKIM/SPF pass)",
+      "calls": 1
+    },
+    {
+      "provider": "codex-cli",
+      "model": "gpt-6.2-sol",
+      "reportedModel": "gpt-6.2-sol",
+      "calls": 5
+    },
+    {
+      "provider": "claude-cli",
+      "model": "claude-sonnet-5-5",
+      "reportedModel": "claude-sonnet-5-5",
+      "calls": 3
+    },
+    {
+      "provider": "antigravity-cli",
+      "model": "gemini-4-neon-high",
+      "reportedModel": "gemini-4-neon-high",
+      "calls": 2
+    },
+    {
+      "provider": "claude-cli",
+      "model": "claude-opus-5-5",
+      "reportedModel": null,
+      "calls": 1
+    },
+    {
+      "provider": "muse-email",
+      "model": null,
+      "reportedModel": "Muse (email reply 2026-12-09T00:00:08.000Z, DKIM/SPF pass)",
+      "calls": 1
+    },
+    {
+      "provider": "muse-email",
+      "model": null,
+      "reportedModel": "Muse (email reply 2026-12-09T00:55:26.000Z, DKIM/SPF pass)",
+      "calls": 1
+    }
+  ],
+  "toolchain": [
+    {
+      "runner": "uv",
+      "uv": "uv 0.11.7 (9d177269e 2026-04-15 aarch64-apple-darwin)",
+      "python": "3.12.13",
+      "executable": null,
+      "packages": {
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0",
+        "z3": "5.4.1"
+      }
+    },
+    {
+      "lean": "",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": null
+    }
+  ],
+  "records": {
+    "candidate:cand_69a1c27c6e66405b": {
+      "type": "candidate",
+      "hash": "01254385c746f7b2b94a0db81d0784e32c1361b07296b16353e4246b3de33a9e"
+    },
+    "review:rev_c8bf04a72907479c": {
+      "type": "review",
+      "hash": "6c3ac42cb4e2b60fe68e9ddbb87fd9c7b3758fc61945ef6643aab07310b5de1a"
+    },
+    "action:act_7af04195579f4f42": {
+      "type": "action:model:PLANNING",
+      "hash": "399d721113b1e8b0b507880104052f0c10d3dd8f24d7de0b9cf1ca088d634d06"
+    },
+    "action:act_8c06a0b1f4bf4f6f": {
+      "type": "action:tool:LITERATURE_DB",
+      "hash": "bba2191978b89ce60ee50c76165c60000d4f3ad2d5326b05222d21ba14b7308d"
+    },
+    "action:act_f6ee524cf62d4f7c": {
+      "type": "action:model:LITERATURE_MUSE",
+      "hash": "2a2508a2e32bc71f42f1efc40848a758fe2890131063211a6397f2c38ef858fb"
+    },
+    "action:act_2af6bdc5341a4490": {
+      "type": "action:model:LITERATURE_MUSE",
+      "hash": "09d3998c2a854295a1bff9409ba2ba6214eae23fb54d07892aedddc77046788f"
+    },
+    "action:act_69ec546f938c41aa": {
+      "type": "action:model:FORMALIZE_STATEMENT",
+      "hash": "f7c79b99a4582d15f29dd0fdeeb4c8788f2f5ca6e4574fbb3f22fc7d40dd92ea"
+    },
+    "action:act_6123e4a0c0144f41": {
+      "type": "action:model:STATEMENT_ALIGNMENT",
+      "hash": "6e7eebf7200c812593155eeb1d2f6c2386a7398a037a31c8055412dfd898e4d8"
+    },
+    "action:act_84a070f2d46d4eb5": {
+      "type": "action:model:REVERSE_TRANSLATION",
+      "hash": "2f8cb16beca034fdc9291e31943c9e6b5f74c248b1c71f145dec8db623c22744"
+    },
+    "action:act_f732e0bdaa5c47d9": {
+      "type": "action:model:REVERSE_ALIGNMENT",
+      "hash": "153c96ef6fba3afdc4575da45e7cc0fcd028e3413be699d8d2a56e44ab2ba019"
+    },
+    "action:act_3d9f183d24544960": {
+      "type": "action:model:PARALLEL_PROVING",
+      "hash": "8d76b655d61709e7e0fee5e951fed5588133b36ff25190b5978d54fb1a8d2ff4"
+    },
+    "action:act_a0026a04461349f8": {
+      "type": "action:tool:SYMPY",
+      "hash": "061cc584bc36553ea41907f2bbb6b360877605913bc06c55df72d7157cf0a419"
+    },
+    "action:act_0e54cecf57de47f3": {
+      "type": "action:tool:SYMPY",
+      "hash": "00564d0692f3921f1a9af646b3a59110b2f4f5283d36f89a63725021a5195597"
+    },
+    "action:act_6982cef2ddfe4de8": {
+      "type": "action:model:ADVERSARIAL_REVIEW",
+      "hash": "552c5bf7f183a8a3e36aba235b29ed23482fd2c6b7eb26d6e5b9c59828204251"
+    },
+    "action:act_4807540e48a24adb": {
+      "type": "action:model:FORMAL_VERIFICATION",
+      "hash": "dbd2dee1cfb5e1c88bdefd8b0d05f6120cb45b21ad8fa2cf0e2a287ae9d98e40"
+    },
+    "action:act_2ab96c2bd31845eb": {
+      "type": "action:tool:LEAN_VERIFY",
+      "hash": "5847983b05616267eb3c3d2f22d0d36effa2ce7c31152f0d8c682135d28e60a1"
+    },
+    "action:act_e7b17bc482474123": {
+      "type": "action:model:FORMAL_VERIFICATION",
+      "hash": "f785d56526b4a22a893d3e87db6b720762ec66eed744b8f936a196a6b53ea46b"
+    },
+    "action:act_0c413517969b494d": {
+      "type": "action:tool:LEAN_VERIFY",
+      "hash": "09a311843e670ba3cfbdd609afc51f332e785149de8d4865c1154200c1284bf3"
+    },
+    "action:act_4f78f6d980c8467d": {
+      "type": "action:model:FORMAL_VERIFICATION",
+      "hash": "008dbe9b7a406e153893db16e7b52a060b409d79ead0e3234471546b42c1256b"
+    },
+    "action:act_b1247bfb8ee243f7": {
+      "type": "action:tool:LEAN_VERIFY",
+      "hash": "0d41756a6d43114ccd290f4fc3d89b7b8b3ed81ea9043c05fe186e09800c4068"
+    },
+    "action:act_b3e303d44a2f4f7b": {
+      "type": "action:model:FORMAL_VERIFICATION",
+      "hash": "740c69346ad30e40191e8b68791448a6d94025192124076377f91e29cf94e7a5"
+    },
+    "action:act_42a8c87fed5b4847": {
+      "type": "action:tool:LEAN_VERIFY",
+      "hash": "cda6d6b9cc1b4c99f0f8a7751226b95360c8f6bc305353be2f17feb1b6c3bf1a"
+    },
+    "action:act_e9793460bbe54626": {
+      "type": "action:model:MANUSCRIPT_GENERATION",
+      "hash": "2fa5f8f8afe999aad7d1957e86b286f2a062f15e40c65cd11161d8195606935c"
+    },
+    "action:act_c4c4e741ce64481f": {
+      "type": "action:tool:CITATION_CHECK",
+      "hash": "e1b0ef8fd970370d2c4a55ad4818aa1da18b4a535806c2b6aeecd2e0852742bc"
+    },
+    "action:act_95d0de3ecb8247f2": {
+      "type": "action:tool:MANUSCRIPT_BUILD",
+      "hash": "e6a567a087508b20073121eeed71df21d3f959122fa3f09725e6be5b47d76608"
+    },
+    "action:act_3d14e9d96a4541fb": {
+      "type": "action:model:FINAL_REVIEW",
+      "hash": "937ff3c80fbe13b366932608e5e69afad2e036f029b321dfcf2ef8acc032b0ad"
+    },
+    "action:act_f22cbb45e27c4724": {
+      "type": "action:model:MANUSCRIPT_GENERATION",
+      "hash": "f96e5ec2b1299b0414f372ca09854100d96b585b9afcbaff0527c60e1c303b22"
+    },
+    "action:act_13f02cd52ad84b1d": {
+      "type": "action:tool:CITATION_CHECK",
+      "hash": "e1b0ef8fd970370d2c4a55ad4818aa1da18b4a535806c2b6aeecd2e0852742bc"
+    },
+    "action:act_0220e34fd0e24616": {
+      "type": "action:tool:MANUSCRIPT_BUILD",
+      "hash": "52e486806cc3a843f96f0826a22ed289f9d4270347d9766f6d3e0f7931909669"
+    },
+    "action:act_35e55f09da674509": {
+      "type": "action:model:FINAL_REVIEW",
+      "hash": "5ab8144b9bed5b32bf9fc13e7dd959fb3815e826f6adc8def3d42e8c0bb9d346"
+    },
+    "action:act_707ac7b51bf6475a": {
+      "type": "action:model:MANUSCRIPT_GENERATION",
+      "hash": "53c23d66261419abc406951234ad03a69e20da833ebbcbc536026b923965d466"
+    },
+    "action:act_62a47e97cc6541e8": {
+      "type": "action:tool:CITATION_CHECK",
+      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "action:act_b64c6dfc8e6243ab": {
+      "type": "action:tool:MANUSCRIPT_BUILD",
+      "hash": "8b4c5809ea700ae7726fc1855ff1888386db6d5db28a3f5bfa87557f3644b1dc"
+    },
+    "action:act_641eb78486444887": {
+      "type": "action:model:MANUSCRIPT_GENERATION",
+      "hash": "6e748eaf00aaf4fc5ee2516435ba8f868618971f7249e8cbd4a8af62b784bc1f"
+    },
+    "action:act_795e4f3ed07d43e9": {
+      "type": "action:tool:CITATION_CHECK",
+      "hash": "9d9e54a7f2e0f6e9f1ef58e656eb912d6f4ad2759ebbc0987544ae2917f47cf8"
+    },
+    "action:act_d201fda4806b4068": {
+      "type": "action:tool:MANUSCRIPT_BUILD",
+      "hash": "b9d6680ae437024019c73cbcd9bbb195cb0c6a248f720a4d4661c8fc5ab244d2"
+    },
+    "action:act_f1192531284441ab": {
+      "type": "action:model:MANUSCRIPT_GENERATION",
+      "hash": "310543bcedc2e385b520e14d293230eb67104574336c57add88a14485570dc4f"
+    },
+    "action:act_e0625daa81384e6b": {
+      "type": "action:tool:CITATION_CHECK",
+      "hash": "9d9e54a7f2e0f6e9f1ef58e656eb912d6f4ad2759ebbc0987544ae2917f47cf8"
+    },
+    "action:act_f721272495b74a7c": {
+      "type": "action:tool:MANUSCRIPT_BUILD",
+      "hash": "cf9cd5b8ff3ea8a13234d1dea391976eea6ff5fe3389c1f86f013c7042d13520"
+    },
+    "action:act_c7fc6987659b40b8": {
+      "type": "action:model:FINAL_REVIEW",
+      "hash": "74af4d08e7af423039d60ef83670def4e35315bb8137f96f8be9d03e18eb1738"
+    },
+    "action:act_0a99a9ce2a1a4d62": {
+      "type": "action:model:MANUSCRIPT_GENERATION",
+      "hash": "29844aefde8830c7e59ba828546538fbda15988eaf5650d06b8e5ea3a0910341"
+    },
+    "action:act_b68e2d9e3f3f4f2d": {
+      "type": "action:tool:CITATION_CHECK",
+      "hash": "21d8b61e7ac15307476f0e94b5bb3fd740acd18b4aba88c7956c2311599e9741"
+    },
+    "action:act_1bc0f2585c294327": {
+      "type": "action:tool:MANUSCRIPT_BUILD",
+      "hash": "d8ff6ae499ef6623a330bee798091f3f96845135a5a31140d0261eb1b079f1c9"
+    },
+    "action:act_c242cab5c08d476f": {
+      "type": "action:model:MANUSCRIPT_GENERATION",
+      "hash": "91c0bd82497df326304b93e91b09dfdc6bd7fe025de44745da72b731b91f798e"
+    },
+    "action:act_3381e32d5c7248a5": {
+      "type": "action:tool:CITATION_CHECK",
+      "hash": "9f07cc8455b91b5e8ee6d3925d2ef22abe50d395a0f36ac0133ec685aa67f576"
+    },
+    "action:act_bd2a61e07d4646cc": {
+      "type": "action:tool:MANUSCRIPT_BUILD",
+      "hash": "f42e2d454bb9d0c9ead1bb638f1bac25ea40f9dab57d0dfe46fc00ae89d04a7f"
+    },
+    "action:act_e0785bae67064825": {
+      "type": "action:model:FINAL_REVIEW",
+      "hash": "15b7d34ef1387a9cdb8c6937ec384c2785613bdd85e881b578be16045a693c7d"
+    },
+    "action:act_91f605f2a96b456b": {
+      "type": "action:model:MANUSCRIPT_GENERATION",
+      "hash": "55bdc3f79659d56f7825126faa845dcc82b6c90ac64af75ff3f34c154c84ff4f"
+    },
+    "action:act_db536b1b52814461": {
+      "type": "action:tool:CITATION_CHECK",
+      "hash": "6153f46581f4c77d096f2e3c0de36e8bb6202e0949d6e8162f2e8539a78d313c"
+    },
+    "action:act_d859a5f88476408f": {
+      "type": "action:tool:MANUSCRIPT_BUILD",
+      "hash": "52f06e5a0517fffe525bf0a6c6579bef622147a617d8486d96ee8db0945a9614"
+    },
+    "action:act_c884f8d7f1a14e91": {
+      "type": "action:model:FINAL_REVIEW",
+      "hash": "b1249137a463cf08c1047798f34251abd943e32d22df333bdb938f6b3f3aa6f0"
+    },
+    "action:act_0cd9aa3ed2ad4d2e": {
+      "type": "action:model:MANUSCRIPT_GENERATION",
+      "hash": "88aad341af92609f2d29642dcab7beb594fe86899d5701fa375a65ea20c383c2"
+    },
+    "action:act_11ae1c67c73f4956": {
+      "type": "action:tool:CITATION_CHECK",
+      "hash": "21665fed23ca8ba7b46de110ea667e645cf0ae2a0ffd7d47c5adc8bd5c81b987"
+    },
+    "action:act_907a56f0e6f4431b": {
+      "type": "action:tool:MANUSCRIPT_BUILD",
+      "hash": "3f025e7f32995c236dfa364e6c6acd284daf11827459b72936be4afd67384b47"
+    },
+    "action:act_a5f8c5a69af84d54": {
+      "type": "action:model:MANUSCRIPT_GENERATION",
+      "hash": "9ca42d7337f52164c5350143ac96d96bfbb2c2d8b17e2e7ba28a9c8c4ac872b1"
+    },
+    "action:act_5ff1c55929164184": {
+      "type": "action:tool:CITATION_CHECK",
+      "hash": "21665fed23ca8ba7b46de110ea667e645cf0ae2a0ffd7d47c5adc8bd5c81b987"
+    },
+    "action:act_74262b60fd9042e7": {
+      "type": "action:tool:MANUSCRIPT_BUILD",
+      "hash": "12742190436c464eb6bd4827c35bdcf271f2d58411abf25c5a48c4e45f5c37d4"
+    },
+    "action:act_0568f32a52d245fe": {
+      "type": "action:model:FINAL_REVIEW",
+      "hash": "c8a71f98831e7b0a751bbbdba6f981f855de686244a0721b2e18682a766ef689"
+    },
+    "action:act_57320031551c458b": {
+      "type": "action:model:MANUSCRIPT_GENERATION",
+      "hash": "3053f12b169afc9bc0f923be27ead2e0d5546677c03673e96d28ddbcc0f207ce"
+    },
+    "action:act_407def3404f243b3": {
+      "type": "action:tool:CITATION_CHECK",
+      "hash": "27e7336394b44d309e16df6990a2d8c78cc595ab977be8da3b1ac1a9c09f0b62"
+    },
+    "action:act_b2ebaa7779bd4dc5": {
+      "type": "action:tool:MANUSCRIPT_BUILD",
+      "hash": "fe90d6d84ee660f47a92ec8f1c409c13734d796ad1c98e7fb9fcf98f20fd1328"
+    },
+    "action:act_c1ae5c836112483f": {
+      "type": "action:model:FINAL_REVIEW",
+      "hash": "651dea767da12f82ab68dae25c65d5c1e62f03d31abb705077768e93ec1e9e16"
+    },
+    "action:act_555c051e9fb442db": {
+      "type": "action:model:MANUSCRIPT_GENERATION",
+      "hash": "a288d38f7bd8014d913b47b7d5b5c7910493fcbee124e74c9b78e06cbc68f93e"
+    },
+    "action:act_965a620c2d6d4e99": {
+      "type": "action:tool:CITATION_CHECK",
+      "hash": "b73b3a735a74f46c3b9bf8028988695d98d5538b32e8ec0fa4de59d29cffa002"
+    },
+    "action:act_e5df9cc431cb4388": {
+      "type": "action:tool:MANUSCRIPT_BUILD",
+      "hash": "252f6ee59bb7682b0f43e3ead0dfa2b39368468694c6e37308f29343f689d0c6"
+    },
+    "action:act_c7f38296776a40dc": {
+      "type": "action:model:FINAL_REVIEW",
+      "hash": "c2b4260650306adcb404002b07340a7c550c675670209bdb465ea95eb6a6c5be"
+    },
+    "action:act_02004da0f1684f2c": {
+      "type": "action:model:MANUSCRIPT_GENERATION",
+      "hash": "6e6a8c705f88dea7690422d865db2fdad95e5116b972296392e0b269de011ecc"
+    },
+    "action:act_b1457ad5f29a4820": {
+      "type": "action:tool:CITATION_CHECK",
+      "hash": "2623225461ccaca839b2b23e8a1b98ff7d1adbfff61af0a0e9665417d81b563b"
+    },
+    "action:act_9cc63282bf764c7e": {
+      "type": "action:tool:MANUSCRIPT_BUILD",
+      "hash": "2fc9a2ce3edc40adc7363d5faf6c91391a15592c4ed1d8347503cb143cc72f73"
+    },
+    "action:act_5197ae02a1a5418a": {
+      "type": "action:model:FINAL_REVIEW",
+      "hash": "edce3b4fa2611b1aee7e2238a7d99c49d5610993fb2abac6d9bfed1e008471a9"
+    },
+    "action:act_aa26fcd2ee5a486b": {
+      "type": "action:model:MANUSCRIPT_GENERATION",
+      "hash": "c725eac3eb5137a04c0c7af3f32339e36702c4bbf0b2c55c1f8deb3220f97e95"
+    },
+    "action:act_4e6d1050a6714eef": {
+      "type": "action:tool:CITATION_CHECK",
+      "hash": "21665fed23ca8ba7b46de110ea667e645cf0ae2a0ffd7d47c5adc8bd5c81b987"
+    },
+    "action:act_278303176f254bbe": {
+      "type": "action:tool:MANUSCRIPT_BUILD",
+      "hash": "b093e7763648a79fa71763799d7c02e84f244433f9885694b05424d33a4a9e51"
+    },
+    "action:act_9a854e7b7dc14e96": {
+      "type": "action:model:FINAL_REVIEW",
+      "hash": "4180cce2449beebdf7199f583d830a7202b3ce59a726c8d2ff743a9a478d477b"
+    },
+    "action:act_8b6d1a88a3ef4c12": {
+      "type": "action:model:MANUSCRIPT_GENERATION",
+      "hash": "a487d05ff44a16586299b6e37253e53ab403ab56f8335c55da82a7751327182b"
+    },
+    "action:act_c959b9201c734674": {
+      "type": "action:model:MANUSCRIPT_GENERATION",
+      "hash": "33644947b291dc411192d87a99d60206c6ea0d3e04cb94242a0b2b76ad7e7478"
+    },
+    "action:act_0a5912b39c1e4d9a": {
+      "type": "action:tool:CITATION_CHECK",
+      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "action:act_08bcdd4adf184f49": {
+      "type": "action:tool:MANUSCRIPT_BUILD",
+      "hash": "d250bc38f59c7a7cc6db462e63f5bb0319d890bade5565722cb4702d089e801b"
+    },
+    "action:act_a1997689db354f49": {
+      "type": "action:model:FINAL_REVIEW",
+      "hash": "bbc191a96063e20e8602da800e6739a929b2fe7d8ce597b1602c8ae215e402a1"
+    },
+    "action:act_00c961326de94685": {
+      "type": "action:tool:NOVELTY_DB",
+      "hash": "d900da9b9859cfe343a37693e2f59848e3ac414191a6a116c891c7309f924c98"
+    },
+    "action:act_03d8840746ad44fc": {
+      "type": "action:model:NOVELTY_AUDIT",
+      "hash": "edcadb50955d801131ec44b3f5d729a0e3b8d93a9ed16d30a0a7e29600da54d0"
+    },
+    "action:act_0a1014eee4e3424d": {
+      "type": "action:model:NOVELTY_AUDIT",
+      "hash": "82add70c66e3a7f7a684f50d8da70944b34b61999665f020ba7b30ee991f3777"
+    },
+    "action:act_aa797657e0fc4d41": {
+      "type": "action:model:MANUSCRIPT_GENERATION",
+      "hash": "22ea706c5cb1b3e29ea67df7406dd9267e0ab9ef59888c709bf221539cffc9d7"
+    },
+    "action:act_b37790579ddd4d94": {
+      "type": "action:tool:CITATION_CHECK",
+      "hash": "21665fed23ca8ba7b46de110ea667e645cf0ae2a0ffd7d47c5adc8bd5c81b987"
+    },
+    "action:act_29be814eb46f4511": {
+      "type": "action:tool:MANUSCRIPT_BUILD",
+      "hash": "64b7e2fde2c29e01d6ce1d75f929fb91f69053c58837c3df7e79d69dd101644b"
+    },
+    "action:act_7c24ba0a873a47e7": {
+      "type": "action:model:FINAL_REVIEW",
+      "hash": "a377ee6538e6b7d00f9e3d03c49483bb5eddec4f506feb5580fbd98a044c37df"
+    },
+    "action:act_dea5d0922ec347b1": {
+      "type": "action:model:NOVELTY_AUDIT",
+      "hash": "3d50e4563cf6bc5b24266cc980c2658041da43430f0adb5acccdbece7ef55325"
+    },
+    "action:act_a3ee3c99f3cd47d0": {
+      "type": "action:model:NOVELTY_AUDIT",
+      "hash": "3be0660aacc2080ba919ef958b38b33f617327ef015326ac3f81232a7c1e4a87"
+    }
+  },
+  "rootHash": "b07a6c35bce7cec7cf58dd3620b5205b12f4b89a51d042b36c0057bb16d51a92"
+}

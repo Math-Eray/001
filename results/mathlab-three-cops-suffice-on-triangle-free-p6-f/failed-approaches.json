@@ -1,0 +1,10 @@
+[
+  {
+    "kind": "approach",
+    "description": "Structural analysis around an induced C_5 (for non-bipartite graphs) with 3 cops sliding on consecutive vertices of C_5",
+    "reason": "Proved that every vertex is at distance <= 2 from any induced C_5, N_2(C_5) is an independent set with neighbors only in the degree-2 attachment classes A_i, and B_4 \\cup B_5 \\cup N_2(C_5) is an independent set undominated by three consecutive vertices of C_5. However, restricting cops to stay on three consecutive vertices of shifting C_5's allows the robber to loop on the Clebsch graph.",
+    "verification_status": "MODEL_CLAIMED",
+    "retry_conditions": null,
+    "created_at": "2026-12-08T17:04:43.100Z"
+  }
+]

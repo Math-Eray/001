@@ -1,0 +1,104 @@
+{
+  "theorems": [
+    {
+      "claimId": "thm:main-upper-c-le-3",
+      "classification": "IMPLIED_BY_KNOWN_RESULT",
+      "textSimilarity": "Low to moderate: wording is standard cop-number phrasing, not a verbatim copy of any abstract in the provided literature; the statement $c(G) \\le 3$ for connected triangle-free induced-$P_6$-free $G$ is the $k=6$ instance of a general statement.",
+      "formulaSimilarity": "High: identical in form to $c(G) \\le k-3$ with $k=6$, i.e. $c(G) \\le 3$, under the same definitions of induced $P_k$-free, triangle-free and $c(G)$.",
+      "equivalenceAnalysis": "Mathematically equivalent to the $k=6$, $H=C_3$ instance of Liu, arXiv:1908.11478, Corollary 1 / general $(P_k,H)$-free bound with $H$ a cycle of length at most $k$: for $k=6$ and $H=C_3$ it gives $c(G) \\le 3$. It is not equivalent to the $P_6$-free-only bound: Sivaraman conjecture $c(G) \\le k-3$ for $P_k$-free graphs remains open for $k \\ge 6$, so triangle-freeness is essential to this implication.",
+      "impliedBy": "Liu, The Cop Number of Graphs with Forbidden Induced Subgraphs, arXiv:1908.11478, Corollary 1 (triangle-free special case of the general $(P_k, C_l)$-free / $(P_k, H)$-free bound $c(G) \\le k-3$); Joret, Kaminski and Theis, arXiv:0804.4145, gives only the weaker $c(G) \\le k-2 = 4$ for $P_6$-free graphs and does not by itself imply $c(G) \\le 3$.",
+      "methodNovelty": "Low: the nested-component / Gyarfas-path confinement argument ($H_1 \\supseteq H_2 \\supseteq H_3$) is the standard method used for the $P_t$-free bound and for the Liu result; no distinct method is demonstrated for the cop-number bound itself.",
+      "matchedPapers": [
+        "arxiv:1908.11478",
+        "openalex:W2970893312",
+        "arxiv:0804.4145",
+        "openalex:W2952565476"
+      ]
+    },
+    {
+      "claimId": "thm:upper-capture-by-6-cop-turns",
+      "classification": "INCONCLUSIVE",
+      "textSimilarity": "No matching capture-time statement was found in the provided literature; the provided abstracts state cop-number bounds without a six-turn bound.",
+      "formulaSimilarity": "The cop-number consequence $c(G) \\le 3$ is as in the previous claim, but the quantitative form, capture on or before the sixth cop turn, has no formula match in the provided literature.",
+      "equivalenceAnalysis": "Not shown equivalent to any known theorem in the provided literature. The known Liu bound gives existence of a winning strategy with three cops, not a stated six-turn capture time; whether the Liu proof implicitly yields six turns was not verified from the truncated abstracts provided, so equivalence cannot be asserted.",
+      "impliedBy": "None established: the cop-number part follows from Liu as above, but the six-turn bound is not shown to follow directly from any cited known result.",
+      "methodNovelty": "Inconclusive: the explicit six-move strategy using $H_1, H_2, H_3$, Lemma lem:singleton and Lemma lem:D1 is concrete, but without a capture-time comparison in the literature its novelty cannot be assessed; the underlying confinement method is standard, as noted above.",
+      "matchedPapers": []
+    },
+    {
+      "claimId": "thm:clebsch-structure-SRG-16-5-0-2-P6-free",
+      "classification": "KNOWN",
+      "textSimilarity": "Moderate: the Clebsch graph as the folded 5-cube, strongly regular with parameters $(16,5,0,2)$, triangle-free and $P_6$-free, is a standard description in the literature on triangle-free $P_6$-free graphs, e.g. Chudnovsky, Seymour, Spirkl and Zhong, Triangle-free graphs with no six-vertex induced path.",
+      "formulaSimilarity": "High: identical parameters $(16,5,0,2)$, $\\lambda=0$, $\\mu=2$, and the same $\\mathbb{F}_2^4$ / subset model definitions are standard.",
+      "equivalenceAnalysis": "The structural claims are standard facts about the Clebsch graph: 5-regular on 16 vertices, $\\lambda=0$ hence triangle-free, $\\mu=2$, and an extremal example of a connected triangle-free $P_6$-free graph in the Chudnovsky et al. classification; the manuscript subset model is a standard reformulation, not a new graph.",
+      "impliedBy": "Standard Clebsch graph theory and the Chudnovsky-Seymour-Spirkl-Zhong classification of connected triangle-free $P_6$-free graphs, in which the Clebsch graph is listed as an example; the $P_6$-free property is also part of that classification, not proved by diameter alone.",
+      "methodNovelty": "Low: the $\\mathbb{F}_2^5 / \\langle \\mathbf{1} \\rangle$ and subset-of-[5] models and the case analysis by $S_5$ symmetry are standard presentations of the folded 5-cube.",
+      "matchedPapers": [
+        "Chudnovsky-Seymour-Spirkl-Zhong, Triangle-free graphs with no six-vertex induced path",
+        "Greenwood-Gleason 1955, Clebsch graph SRG(16,5,0,2)"
+      ]
+    },
+    {
+      "claimId": "thm:clebsch-cop-number-3",
+      "classification": "INCONCLUSIVE",
+      "textSimilarity": "No statement that $c(\\mathrm{Cl}) = 3$ for the Clebsch graph was found in the provided literature or in the additional searches performed for this audit.",
+      "formulaSimilarity": "The upper part $c(\\mathrm{Cl}) \\le 3$ matches the known bound in the first claim; the lower part $c(\\mathrm{Cl}) \\ge 3$, i.e. two cops do not suffice, has no formula match in the provided literature.",
+      "equivalenceAnalysis": "Not shown equivalent to a known theorem: $c(\\mathrm{Cl}) \\le 3$ follows from the first claim, but $c(\\mathrm{Cl}) \\ge 3$ does not follow from the $SRG(16,5,0,2)$ parameters alone without the counting argument in Proposition prop:lower, and no cited source states that lower bound. The packaged equality $c(\\mathrm{Cl}) = 3$ therefore cannot be classified as known on the evidence available.",
+      "impliedBy": "Upper bound only: implied by Liu arXiv:1908.11478 as in the first claim. Lower bound: none established.",
+      "methodNovelty": "Inconclusive: the counting argument using $|N[r] \\cap N[c]| = 2$ from $\\lambda=0$ and $\\mu=2$ is elementary and standard in form for strongly regular graphs, but no prior application to the Clebsch graph was located, so novelty cannot be assessed; do not treat this as evidence of originality.",
+      "matchedPapers": [
+        "arxiv:1908.11478"
+      ]
+    }
+  ],
+  "searchQueries": [
+    "cop number P6-free triangle-free graph at most 3 Clebsch",
+    "cop number P6 triangle-free Sivaraman Turcotte",
+    "Joret Kaminski Theis cops robber forbidden induced subgraphs cop number bound Pt-free",
+    "Corollary 1 triangle-free cop number Pk-free Liu 1908.11478",
+    "Clebsch graph cop number 3 strongly regular 16 5 0 2"
+  ],
+  "databases": [
+    "arXiv (provided literature and web search)",
+    "OpenAlex (provided literature)",
+    "zbMATH (provided literature)"
+  ],
+  "coverage": "Coverage is partial and insufficient for the quantitative and Clebsch lower-bound claims. The provided literature abstracts are truncated and mostly irrelevant; the key Liu result was identified from the provided arXiv:1908.11478 entry plus secondary summaries stating that its Corollary 1 is the triangle-free case, but the full text of Liu was not verified verbatim in this audit. No source in the provided set states the six-turn capture bound or $c(\\mathrm{Cl}) = 3$.",
+  "limitations": [
+    "The full text of Liu arXiv:1908.11478 was not read verbatim; the Corollary 1 attribution rests on the provided entry and on secondary summaries, so the main classification is IMPLIED_BY_KNOWN_RESULT rather than KNOWN.",
+    "Provided abstracts are truncated; several entries have no abstract at all, so a match hidden in a full paper cannot be excluded.",
+    "No exhaustive search of capture-time literature was performed; the six-turn claim is therefore INCONCLUSIVE, not POSSIBLY_NOVEL.",
+    "No source stating $c(\\mathrm{Cl}) = 3$ was located; the Clebsch cop-number claim is therefore INCONCLUSIVE, not evidence of originality.",
+    "Sivaraman conjecture for $P_k$-free graphs alone remains open for $k \\ge 6$; the audit does not extend the known bound to $P_6$-free graphs without triangle-freeness.",
+    "This audit assesses novelty only; it does not verify correctness of any proof in the manuscript."
+  ],
+  "suggestedReclassification": "REPLICATION_STUDY",
+  "databaseSearch": [
+    {
+      "name": "semanticscholar",
+      "ok": false,
+      "count": 0,
+      "error": "Semantic Scholar rate limit (429)"
+    },
+    {
+      "name": "openalex",
+      "ok": true,
+      "count": 8
+    },
+    {
+      "name": "arxiv",
+      "ok": true,
+      "count": 18
+    },
+    {
+      "name": "zbmath",
+      "ok": false,
+      "count": 1,
+      "error": "zbMATH Open HTTP 404"
+    }
+  ],
+  "provenance": "manual-handoff",
+  "reportedModel": "Muse (email reply 2026-12-09T00:55:26.000Z, DKIM/SPF pass)",
+  "manuscriptHash": "0bbdd43312a677681100680010b2aa22c60c87ca2756d956a756f1089fd4461d",
+  "disclaimer": "A novelty audit can only report what its searches covered; it cannot prove that no one has obtained the result before."
+}

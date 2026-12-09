@@ -1,0 +1,4 @@
+{
+  "status": "MISSING",
+  "note": "No final review from slot final:gpt exists for the current manuscript hash (configured final reviewers: final:claude). A missing review is never counted as PASS."
+}

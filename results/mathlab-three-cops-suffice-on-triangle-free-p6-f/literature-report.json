@@ -1,0 +1,800 @@
+[
+  {
+    "doi": null,
+    "arxivId": "2512.18468",
+    "authors": [
+      "Daniel Berend",
+      "Michael D. Boshernitzan"
+    ],
+    "publicationDate": "2025-12-20",
+    "sourceUrl": "https://arxiv.org/abs/2512.18468",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "We study a variant of the classical cop-robber game played on compact metric graphs, where each edge is assigned a positive length and identified with a real interval of corresponding length. In this setting, both the cop and the robber move continuously along the edges, subject to upper bounds on their speeds. The cop has no knowledge of the robber's location and must choose a continuous path through the graph that is guaranteed to intersect the robber's trajectory at some point in time. We show that for every compact metric graph, there exists a constant s > 0 such that if the cop's speed exceeds s times the robber's speed, then the cop can guarantee capture.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "arxiv:2512.18468",
+    "title": "A cop-robber game on metric graphs",
+    "source": "arxiv"
+  },
+  {
+    "doi": null,
+    "arxivId": "2111.06079",
+    "authors": [
+      "Uttam K. Gupta",
+      "Suchismita Mishra",
+      "Dinabandhu Pradhan"
+    ],
+    "publicationDate": "2021-11-11",
+    "sourceUrl": "https://arxiv.org/abs/2111.06079",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "The game of cops and robber is a turn based vertex pursuit game played on a connected graph between a team of cops and a single robber. The cops and the robber move alternately along the edges of the graph. We say the team of cops win the game if a cop and the robber are at the same vertex of the graph. The minimum number of cops required to win in each component of a graph is called the cop number of the graph. Sivaraman [Discrete Math. 342(2019), pp. 2306-2307] conjectured that for every $t\\geq 5$, the cop number of a connected $P_t$-free graph is at most $t-3$, where $P_t$ denotes a path on $t$~vertices. Turcotte [Discrete Math. 345 (2022), pp. 112660] showed that the cop number of any $2K_2$-free graph is at most $2$, which was earlier conjectured by Sivaraman and Testa. Note that if a connected graph is $2K_2$-free, then it is also $P_5$-free. Liu showed that the cop number of a connected ($P_t$, $H$)-free graph is at most $t-3$, where $H$ is a cycle of length at most $t$ or a claw. So the conjecture of Sivaraman is true for ($P_5$, $H$)-free graphs, where $H$ is a cycle of length at most $5$ or a claw. In this paper, we show that the cop number of a connected ($P_5,H$)-free graph is at most $2$, where $H\\in \\{C_4$, $C_5$, diamond, paw, $K_4$, $2K_1\\cup K_2$, $K_3\\cup K_1$, $P_3\\cup P_1\\}$.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "arxiv:2111.06079",
+    "title": "Cops and robber on subclasses of $P_5$-free graphs",
+    "source": "arxiv"
+  },
+  {
+    "doi": null,
+    "arxivId": "1703.04427",
+    "authors": [
+      "David Offner",
+      "Kerry Ojakian"
+    ],
+    "publicationDate": "2017-03-13",
+    "sourceUrl": "https://arxiv.org/abs/1703.04427",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "We investigate extremal graphs related to the game of Cops and Robbers. We focus on graphs where a single cop can catch the robber; such graphs are called cop-win. The capture time of a cop-win graph is the minimum number of moves the cop needs to capture the robber. We consider graphs that are extremal with respect to capture time, i.e. their capture time is as large as possible given their order. We give a new characterization of the set of extremal graphs. For our alternative approach we assign a rank to each vertex of a graph, and then study which configurations of ranks are possible. We partially determine which configurations are possible, enough to prove some further extremal results. We leave a full classification as an open question.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "arxiv:1703.04427",
+    "title": "Capture-time Extremal Cop-Win Graphs",
+    "source": "arxiv"
+  },
+  {
+    "doi": null,
+    "arxivId": "1811.06155",
+    "authors": [
+      "Devvrit Khatri",
+      "Natasha Komarov",
+      "Aaron Krim-Yee",
+      "Nithish Kumar",
+      "Ben Seamone",
+      "Virgélot Virgile",
+      "AnQi Xu"
+    ],
+    "publicationDate": "2018-11-15",
+    "sourceUrl": "https://arxiv.org/abs/1811.06155",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "We consider the well-studied cops and robbers game in the context of oriented graphs, which has received surprisingly little attention to date. We examine the relationship between the cop numbers of an oriented graph and its underlying undirected graph, giving a surprising result that there exists at least one graph $G$ for which every strongly connected orientation of $G$ has cop number strictly less than that of $G$. We also refute a conjecture on the structure of cop-win digraphs, study orientations of outerplanar graphs, and study the cop number of line digraphs. Finally, we consider some the aspects of optimal play, in particular the capture time of cop-win digraphs and properties of the relative positions of the cop(s) and robber.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "arxiv:1811.06155",
+    "title": "A study of cops and robbers in oriented graphs",
+    "source": "arxiv"
+  },
+  {
+    "doi": null,
+    "arxivId": "2301.00434",
+    "authors": [
+      "Nancy Clarke",
+      "Joshua Forkin",
+      "Glenn Hurlbert"
+    ],
+    "publicationDate": "2023-01-01",
+    "sourceUrl": "https://arxiv.org/abs/2301.00434",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "Here we merge the two fields of Cops and Robbers and Graph Pebbling to introduce the new topic of Cops and Robbers Pebbling. Both paradigms can be described by moving tokens (the cops) along the edges of a graph to capture a special token (the robber). In Cops and Robbers, all tokens move freely, whereas, in Graph Pebbling, some of the chasing tokens disappear with movement while the robber is stationary. In Cops and Robbers Pebbling, some of the chasing tokens (cops) disappear with movement, while the robber moves freely. We define the cop pebbling number of a graph to be the minimum number of cops necessary to capture the robber in this context, and present upper and lower bounds and exact values, some involving various domination parameters, for an array of graph classes, including paths, cycles, trees, chordal graphs, high girth graphs, and cop-win graphs, as well as graph products. Furthermore we show that the analogous inequality for Graham's Pebbling Conjecture fails for cop pebbling and posit a conjecture along the lines of Meyniel's Cops and Robbers Conjecture that may hold for cop pebbling. We also offer several new problems.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "arxiv:2301.00434",
+    "title": "Cops and robbers pebbling in graphs",
+    "source": "arxiv"
+  },
+  {
+    "doi": "10.1016/j.disc.2023.113353",
+    "arxivId": null,
+    "authors": [
+      "Gupta, Uttam K.",
+      "Mishra, Suchismita",
+      "Pradhan, Dinabandhu"
+    ],
+    "publicationDate": "2023",
+    "sourceUrl": "https://zbmath.org/7676434",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "zbMATH Open Web Interface contents unavailable due to conflicting licenses.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "zbmath:7676434",
+    "title": "Cops and robber on subclasses of \\(P_5\\)-free graphs",
+    "source": "zbmath"
+  },
+  {
+    "doi": "10.11575/cdm.v5i2.62032",
+    "arxivId": "0804.4145",
+    "authors": [
+      "Gwenaël Joret",
+      "Marcin Kamiński",
+      "Dirk Oliver Theis"
+    ],
+    "publicationDate": "2008-04-25",
+    "sourceUrl": "https://arxiv.org/abs/0804.4145",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "The two-player, complete information game of Cops and Robber is played on undirected finite graphs. A number of cops and one robber are positioned on vertices and take turns in sliding along edges. The cops win if, after a move, a cop and the robber are on the same vertex. The minimum number of cops needed to catch the robber on a graph is called the cop number of that graph. In this paper, we study the cop number in the classes of graphs defined by forbidding one or more graphs as either subgraphs or induced subgraphs. In the case of a single forbidden graph we completely characterize (for both relations) the graphs which force bounded cop number. En passant, we bound the cop number in terms of tree-width.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "arxiv:0804.4145",
+    "title": "The Cops and Robber game on graphs with forbidden (induced) subgraphs",
+    "source": "arxiv"
+  },
+  {
+    "doi": "10.1007/s00373-012-1246-z",
+    "arxivId": "0803.0538",
+    "authors": [
+      "Nancy E. Clarke",
+      "Samuel Fiorini",
+      "Gwenaël Joret",
+      "Dirk Oliver Theis"
+    ],
+    "publicationDate": "2008-03-04",
+    "sourceUrl": "https://arxiv.org/abs/0803.0538",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "The Cops and Robber game is played on undirected finite graphs. A number of cops and one robber are positioned on vertices and take turns in sliding along edges. The cops win if they can catch the robber. The minimum number of cops needed to win on a graph is called its cop number. It is known that the cop number of a graph embedded on a surface $X$ of genus $g$ is at most $3g/2 + 3$, if $X$ is orientable (Schroeder 2004), and at most $2g+1$, otherwise (Nowakowski & Schroeder 1997). We improve the bounds for non-orientable surfaces by reduction to the orientable case using covering spaces. As corollaries, using Schroeder's results, we obtain the following: the maximum cop number of graphs embeddable in the projective plane is 3; the cop number of graphs embeddable in the Klein Bottle is at most 4, and an upper bound is $3g/2 + 3/2$ for all other $g$.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "arxiv:0803.0538",
+    "title": "A note on the Cops & Robber game on graphs embedded in non-orientable surfaces",
+    "source": "arxiv"
+  },
+  {
+    "doi": null,
+    "arxivId": "1908.11478",
+    "authors": [
+      "Mingrui Liu"
+    ],
+    "publicationDate": "2019-08-29",
+    "sourceUrl": "https://arxiv.org/abs/1908.11478",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "In the game of Cops and Robber, a team of cops attempts to capture a robber on a graph $G$. Initially, all cops occupy some vertices in $G$ and the robber occupies another vertex. In each round, a cop can move to one of its neighbors or stay idle, after which the robber does the same. The robber is caught by a cop if the cop lands on the same vertex which is currently occupied by the robber. The minimum number of cops needed to guarantee capture of a robber on $G$ is called the {\\em cop number} of $G$, denoted by $c(G)$. We say a family $\\cal F$ of graphs is {\\em cop-bounded} if there is a constant $M$ so that $c(G)\\leq M$ for every graph $G\\in \\cal F$. Joret, Kaminński, and Theis [Contrib. Discrete Math. 2010] proved that the class of all graphs not containing a graph $H$ as an induced subgraph is cop-bounded if and only if $H$ is a linear forest; morerover, $C(G)\\leq k-2$ if if $G$ is induced-$P_k$-free for $k\\geq 3$. In this paper, we consider the cop number of a family of graphs forbidding certain two graphs and generalized some previous results.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "arxiv:1908.11478",
+    "title": "The Cop Number of Graphs with Forbidden Induced Subgraphs",
+    "source": "arxiv"
+  },
+  {
+    "doi": null,
+    "arxivId": "0712.2908",
+    "authors": [
+      "Dirk Oliver Theis"
+    ],
+    "publicationDate": "2007-12-18",
+    "sourceUrl": "https://arxiv.org/abs/0712.2908",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "The Cops and Robber game is played on undirected finite graphs. $k$ cops and one robber are positioned on vertices and take turn in moving along edges. The cops win if, after a move, a cop and the robber are on the same vertex. A graph is called $k$-copwin, if the cops have a winning strategy. It is known that planar graphs are 3-copwin (Aigner & Fromme, 1984) and that outerplanar graphs are 2-copwin (Clarke, 2002). In this short note, we prove that series-parallel (i.e., graphs with no $K_4$ minor) graphs are 2-copwin. It is a well-known trick in the literature of cops & robber games to define variants of the game which impose restrictions on the possible strategies of the cops (see Clarke, 2002). For our proof, we define the ``cops & robber game with exits''. Our proof yields a winning strategy for the cops.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "arxiv:0712.2908",
+    "title": "The Cops & Robber game on series-parallel graphs",
+    "source": "arxiv"
+  },
+  {
+    "doi": "10.1016/j.tcs.2020.06.032",
+    "arxivId": "1812.06230",
+    "authors": [
+      "Masood Masjoody",
+      "Ladislav Stacho"
+    ],
+    "publicationDate": "2018-12-15",
+    "sourceUrl": "https://arxiv.org/abs/1812.06230",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "It is known that the class of all graphs not containing a graph $H$ as an induced subgraph is cop-bounded if and only if $H$ is a forest whose every component is a path. In this study, we characterize all sets $\\mathscr{H}$ of graphs with some $k\\in \\mathbb{N}$ bounding the diameter of members of $\\mathscr{H}$ from above, such that $\\mathscr{H}$-free graphs, i.e. graphs with no member of $\\mathscr{H}$ as an induced subgraph, are cop-bounded. This, in particular, gives a characterization of cop-bounded classes of graphs defined by a finite set of connected graphs as forbidden induced subgraphs. Furthermore, we extend our characterization to the case of cop-bounded classes of graphs defined by a set $\\mathscr{H}$ of forbidden graphs such that there is $k\\in\\mathbb{N}$ bounding the diameter of components of members of $\\mathscr{H}$ from above.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "arxiv:1812.06230",
+    "title": "Cops and Robbers on Graphs with a Set of Forbidden Induced Subgraphs",
+    "source": "arxiv"
+  },
+  {
+    "doi": "10.1007/s00373-007-0738-8",
+    "arxivId": "math/0602191",
+    "authors": [
+      "David R. Wood"
+    ],
+    "publicationDate": "2006-02-09",
+    "sourceUrl": "https://arxiv.org/abs/math/0602191",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "A \\emph{clique} is a set of pairwise adjacent vertices in a graph. We determine the maximum number of cliques in a graph for the following graph classes: (1) graphs with $n$ vertices and $m$ edges; (2) graphs with $n$ vertices, $m$ edges, and maximum degree $Δ$; (3) $d$-degenerate graphs with $n$ vertices and $m$ edges; (4) planar graphs with $n$ vertices and $m$ edges; and (5) graphs with $n$ vertices and no $K_5$-minor or no $K_{3,3}$-minor. For example, the maximum number of cliques in a planar graph with $n$ vertices is $8(n-2)$.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "arxiv:math/0602191",
+    "title": "On the maximum number of cliques in a graph",
+    "source": "arxiv"
+  },
+  {
+    "doi": null,
+    "arxivId": "0907.3497",
+    "authors": [
+      "Daniel Bruce",
+      "Chinh T. Hoang",
+      "Joe Sawada"
+    ],
+    "publicationDate": "2009-07-20",
+    "sourceUrl": "https://arxiv.org/abs/0907.3497",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "We provide a certifying algorithm for the problem of deciding whether a P5- free graph is 3-colorable by showing there are exactly six finite graphs that are P5-free and not 3-colorable and minimal with respect to this property.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "arxiv:0907.3497",
+    "title": "A certifying algorithm for 3-colorability of P5-free graphs",
+    "source": "arxiv"
+  },
+  {
+    "doi": null,
+    "arxivId": "2408.11002",
+    "authors": [
+      "Sandip Das",
+      "Harmender Gahlawat"
+    ],
+    "publicationDate": "2024-08-20",
+    "sourceUrl": "https://arxiv.org/abs/2408.11002",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "Cops and Robber is a well-studied two-player pursuit-evasion game played on a graph, where a group of cops tries to capture the robber. The \\emph{cop number} of a graph is the minimum number of cops required to capture the robber. Gavenčiak et al.~[Eur. J. of Comb. 72, 45--69 (2018)] studied the game on intersection graphs and established that the cop number for the class of string graphs is at most 15, and asked as an open question to improve this bound for string graphs and subclasses of string graphs. We address this question and establish that the cop number of a string graph is at most 13. To this end, we develop a novel \\textit{guarding} technique. We further establish that this technique can be useful for other Cops and Robber games on graphs admitting a representation. In particular, we show that four cops have a winning strategy for a variant of Cops and Robber, named Fully Active Cops and Robber, on planar graphs, addressing an open question of Gromovikov et al.~[Austr. J. Comb. 76(2), 248--265 (2020)]. In passing, we also improve the known bounds on the cop number of boxicity 2 graphs. Finally, as a corollary of our result on the cop number of string graphs, we establish that the chromatic number of string graphs with girth at least $5$ is at most $14$.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "arxiv:2408.11002",
+    "title": "On the Cop Number of String Graphs",
+    "source": "arxiv"
+  },
+  {
+    "doi": null,
+    "arxivId": "2410.17678",
+    "authors": [
+      "Nicholas Crawford",
+      "Vesna Iršič Chenoweth"
+    ],
+    "publicationDate": "2024-10-23",
+    "sourceUrl": "https://arxiv.org/abs/2410.17678",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "A generalization of hyperopic cops and robber, analogous to the $k$-visibility cops and robber, is introduced in this paper. For a positive integer $k$ the $k$-hyperopic game of cops and robber is defined similarly as the usual cops and robber game, but with the robber being omniscient and invisible to the cops that are at distance at most $k$ away from the robber. The cops win the game if, after a finite number of rounds, a cop occupies the same vertex as robber. Otherwise, robber wins. The minimum number of cops needed to win the game on a graph $G$ is the $k$-hyperopic cop number $c_{H,k}(G)$ of $G$. In addition to basic properties of the new invariant, cop-win graphs are characterized and a general upper bound in terms of the matching number of the graph is given. The invariant is also studied on trees where the upper bounds mostly depend on the relation between $k$ and the diameter of the tree. It is also proven that the 2-hyperopic cop number of outerplanar graphs is at most 2 and an upper bound in terms of the number of vertices of the graph is presented for $k \\geq 3$.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "arxiv:2410.17678",
+    "title": "$k$-Hyperopic Cops and Robber",
+    "source": "arxiv"
+  },
+  {
+    "doi": null,
+    "arxivId": "2408.02225",
+    "authors": [
+      "Alexander Clow",
+      "Melissa A. Huggan",
+      "M. E. Messinger"
+    ],
+    "publicationDate": "2024-08-05",
+    "sourceUrl": "https://arxiv.org/abs/2408.02225",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "This paper considers the Cops and Attacking Robbers game, a variant of Cops and Robbers, where the robber is empowered to attack a cop in the same way a cop can capture the robber. In a graph $G$, the number of cops required to capture a robber in the Cops and Attacking Robbers game is denoted by $\\attCop(G)$. We characterise the triangle-free graphs $G$ with $\\attCop(G) \\leq 2$ via a natural generalisation of the cop-win characterisation by Nowakowski and Winkler \\cite{nowakowski1983vertex}. We also prove that all bipartite planar graphs $G$ have $\\attCop(G) \\leq 4$ and show this is tight by constructing a bipartite planar graph $G$ with $\\attCop(G) = 4$. Finally we construct $17$ non-isomorphic graphs $H$ of order $58$ with $\\attCop(H) = 6$ and $\\cop(H)=3$. This provides the first example of a graph $H$ with $\\attCop(H) - \\cop(H) \\geq 3$ extending work by Bonato, Finbow, Gordinowicz, Haidar, Kinnersley, Mitsche, Prałat, and Stacho \\cite{bonato2014robber}. We conclude with a list of conjectures and open problems.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "arxiv:2408.02225",
+    "title": "Cops and Attacking Robbers with Cycle Constraints",
+    "source": "arxiv"
+  },
+  {
+    "doi": "10.1016/j.dam.2020.06.019",
+    "arxivId": "1910.14200",
+    "authors": [
+      "Andrea C. Burgess",
+      "Rosalind A. Cameron",
+      "Nancy E. Clarke",
+      "Peter Danziger",
+      "Stephen Finbow",
+      "Caleb W. Jones",
+      "David A. Pike"
+    ],
+    "publicationDate": "2019-10-31",
+    "sourceUrl": "https://arxiv.org/abs/1910.14200",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "We introduce the game of Surrounding Cops and Robbers on a graph, as a variant of the original game of Cops and Robbers. In contrast to the original game in which the cops win by occupying the same vertex as the robber, they now win by occupying each of the robber's neighbouring vertices. We denote by $σ(G)$ the {\\em surrounding cop number} of $G$, namely the least number of cops required to surround a robber in the graph $G$. We present a number of results regarding this parameter, including general bounds as well as exact values for several classes of graphs. Particular classes of interest include product graphs, graphs arising from combinatorial designs, and generalised Petersen graphs.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "arxiv:1910.14200",
+    "title": "Cops that surround a robber",
+    "source": "arxiv"
+  },
+  {
+    "paperId": "sivaraman-2019-gyarfas-path-argument",
+    "doi": "10.1016/j.disc.2019.04.020",
+    "arxivId": null,
+    "title": "An application of the Gyarfas path argument",
+    "authors": [
+      "Vaidy Sivaraman"
+    ],
+    "publicationDate": "2019",
+    "sourceUrl": "https://doi.org/10.1016/j.disc.2019.04.020",
+    "source": "muse-handoff",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "Gives a shorter proof of the Joret-Kaminski-Theis bound c(G)<=t-2 for connected P_t-free graphs via the Gyarfas path argument, and conjectures the improvement to t-3.",
+    "relevantTheorems": [
+      "Conjecture (Sivaraman): for every t >= 5, the cop number of a connected P_t-free graph is at most t-3.",
+      "For t=6 this conjecture is exactly c(G)<=3 for all connected P_6-free graphs, without any triangle-free hypothesis."
+    ],
+    "location": "Discrete Mathematics 342 (2019) 2306-2307",
+    "evidence": "Conjecture wording verified from Chudnovsky et al. (arXiv:2301.13175) and Gupta, Mishra and Pradhan (arXiv:2111.06079), both of which quote Sivaraman, Discrete Math. 342 (2019) 2306-2307, as conjecturing c(G)<=t-3 for t>=5; DOI verified via OpenAlex record.",
+    "relevance": 0.85,
+    "verification": "UNVERIFIED"
+  },
+  {
+    "paperId": "chudnovsky-norin-seymour-turcotte-2024-p5-free",
+    "doi": "10.1137/23M1549912",
+    "arxivId": "2301.13175",
+    "title": "Cops and robbers on P_5-free graphs",
+    "authors": [
+      "Maria Chudnovsky",
+      "Sergey Norin",
+      "Paul Seymour",
+      "Jeremie Turcotte"
+    ],
+    "publicationDate": "2024",
+    "sourceUrl": "https://arxiv.org/abs/2301.13175",
+    "source": "muse-handoff",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "Proves that every connected P_5-free graph has cop number at most two, solving Sivaraman's conjecture for t=5.",
+    "relevantTheorems": [
+      "Theorem 1.1: If G is a connected P_5-free graph, then c(G) <= 2.",
+      "Key lemma: every connected P_5-free graph G with independence number at least three contains a three-vertex induced path a-b-c such that every neighbour of c is also adjacent to one of a, b."
+    ],
+    "location": "SIAM Journal on Discrete Mathematics 38(1) (2024) 845-856, Theorem 1.1",
+    "evidence": "Abstract verified on the arXiv page (journal reference SIAM J. Discrete Math. 38(1):845-856, March 2024; related DOI 10.1137/23M1549912). The paper states it proves Sivaraman's conjecture for P_5-free graphs and notes the conjecture might generalise to larger t.",
+    "relevance": 0.8,
+    "verification": "UNVERIFIED"
+  },
+  {
+    "paperId": "clow-meger-2025-path-constraints",
+    "doi": null,
+    "arxivId": "2509.10941",
+    "title": "Cops and Robbers on Graphs with Path Constraints",
+    "authors": [
+      "Alexander Clow",
+      "Erin Meger"
+    ],
+    "publicationDate": "2025-09-13",
+    "sourceUrl": "https://arxiv.org/abs/2509.10941",
+    "source": "muse-handoff",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "Studies Sivaraman's conjecture for P_k-free graphs. States that for k>=6 the conjecture remains widely open, and proves bounds for (P_k, E)-free graphs and for graphs by longest-path length.",
+    "relevantTheorems": [
+      "For k>=6, Sivaraman's conjecture c(G)<=k-3 for connected P_k-free graphs remains widely open.",
+      "All (P_k, E)-free graphs have cop number at most ceil((k-1)/2)+3, where E is the claw with two subdivided edges.",
+      "If G has longest path of length p, then c(G) <= ceil(2p/3)+3.",
+      "The Petersen graph is a P_6-free graph with cop number 3, so Sivaraman's conjecture predicts a tight upper bound for k=6."
+    ],
+    "location": "arXiv:2509.10941, abstract and introduction",
+    "evidence": "Abstract and introduction verified from the arXiv record: it explicitly says the conjecture remains widely open for k>=6, and it names the Petersen graph as a P_6-free graph with cop number 3 showing the conjectured k=6 bound would be tight.",
+    "relevance": 0.75,
+    "verification": "UNVERIFIED"
+  },
+  {
+    "paperId": "clow-2026-long-short-holes",
+    "doi": null,
+    "arxivId": "2610.36290",
+    "title": "Cops and Robbers on Graphs without Long or Short Holes",
+    "authors": [
+      "Alexander Clow"
+    ],
+    "publicationDate": "2026-10-26",
+    "sourceUrl": "https://arxiv.org/abs/2610.36290",
+    "source": "muse-handoff",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "Considers Sivaraman's conjecture for graphs with no long holes, which generalises P_k-free graphs, with some forbidden shorter holes; proves bounds in terms of hole lengths.",
+    "relevantTheorems": [
+      "For t>=13, (C_4,...,C_t, C_k, C_{k+1},...)-free graphs have cop number at most ceil((k-2)/floor(t/4))+1.",
+      "(C_4, C_5, C_k, C_{k+1},...)-free graphs have cop number at most ceil((k-2)/2)."
+    ],
+    "location": "arXiv:2610.36290, abstract",
+    "evidence": "Abstract verified from the arXiv record; it restates that Sivaraman conjectured c(G)<=k-3 for k>=5 and that Chudnovsky et al. proved the P_5 case.",
+    "relevance": 0.65,
+    "verification": "UNVERIFIED"
+  },
+  {
+    "paperId": "gupta-pradhan-swain-2026-claw-fork",
+    "doi": null,
+    "arxivId": "2610.20129",
+    "title": "Cop number of P_k-free graphs without a claw or a fork",
+    "authors": [
+      "Uttam K. Gupta",
+      "Dinabandhu Pradhan",
+      "Rashmi Rekha Swain"
+    ],
+    "publicationDate": "2026-10-14",
+    "sourceUrl": "https://arxiv.org/abs/2610.20129",
+    "source": "muse-handoff",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "Improves Liu's (P_k, claw)-free bound: every (P_k, claw)-free graph has cop number at most ceil((k-1)/2); every (P_k, fork)-free graph has cop number at most ceil(2(k-1)/3); every (P_7, fork)-free graph has cop number at most 3, tight.",
+    "relevantTheorems": [
+      "For k>=5, if G is (P_k, claw)-free then c(G) <= ceil((k-1)/2); for k=6 this gives c(G)<=3.",
+      "For k>=5, if G is (P_k, fork)-free then c(G) <= ceil(2(k-1)/3)."
+    ],
+    "location": "arXiv:2610.20129, abstract and introduction, Table 1",
+    "evidence": "Abstract verified from the arXiv record; Table 1 in the paper lists the (P_k, K_{1,3})-free bound k-3 as Liu and the new ceil((k-1)/2) bound, and cites Joret et al. and Sivaraman for the k-2 bound.",
+    "relevance": 0.6,
+    "verification": "UNVERIFIED"
+  },
+  {
+    "paperId": "turcotte-2022-2k2-free",
+    "doi": "10.1016/j.disc.2021.112660",
+    "arxivId": "2001.03124",
+    "title": "Cops and robbers on 2K_2-free graphs",
+    "authors": [
+      "Jeremie Turcotte"
+    ],
+    "publicationDate": "2022",
+    "sourceUrl": "https://arxiv.org/abs/2001.03124",
+    "source": "muse-handoff",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "Proves the cop number of any 2K_2-free graph is at most 2, proving a conjecture of Sivaraman and Testa; also shows the upper bound of 3 on the cop number of 2K_1+K_2-free (co-diamond-free) graphs is best possible.",
+    "relevantTheorems": [
+      "Theorem 4.6: If G is a connected 2K_2-free graph, then c(G) <= 2.",
+      "Restates Joret et al. Theorem 1.4: if G is a connected P_t-free graph (t>=3), then c(G)<=t-2; and Sivaraman's Conjecture 1.5: c(G)<=t-3 for t>=5."
+    ],
+    "location": "Discrete Mathematics 345 (2022) 112660",
+    "evidence": "Abstract and Theorem 4.6 verified from the arXiv record (arXiv:2001.03124); DOI 10.1016/j.disc.2021.112660 verified via a Crossref record citing the paper.",
+    "relevance": 0.55,
+    "verification": "UNVERIFIED"
+  },
+  {
+    "paperId": "baird-et-al-2014-minimum-order-k-cop-win",
+    "doi": "10.11575/cdm.v9i1.62207",
+    "arxivId": null,
+    "title": "On the minimum order of k-cop-win graphs",
+    "authors": [
+      "William Baird",
+      "Andrew Beveridge",
+      "Anthony Bonato",
+      "Paolo Codenotti",
+      "Aaron Maurer",
+      "John McCauley",
+      "Silviya Valeva"
+    ],
+    "publicationDate": "2014",
+    "sourceUrl": "https://cdm.ucalgary.ca/article/download/62207/46763/177964",
+    "source": "muse-handoff",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "Determines minimum-order graphs with a given cop number, focusing on k=2,3: the minimum order of a connected graph with cop number 3 is 10, and the Petersen graph is the unique isomorphism type with this property.",
+    "relevantTheorems": [
+      "m_3 = M_3 = 10, witnessed uniquely (up to isomorphism) by the Petersen graph: the Petersen graph has cop number 3 and is the smallest connected 3-cop-win graph."
+    ],
+    "location": "Contributions to Discrete Mathematics 9(1) (2014) 70-84",
+    "evidence": "Abstract verified from the Contributions to Discrete Mathematics record; the paper states the Petersen graph is 3-cop-win and the unique order-10 example. The Petersen graph is the induced subgraph of the Clebsch graph on the non-neighbours of a vertex, but an induced subgraph alone does not transfer a cop-number lower bound to the Clebsch graph, so this does not establish c(Clebsch)=3.",
+    "relevance": 0.55,
+    "verification": "UNVERIFIED"
+  },
+  {
+    "paperId": "aigner-fromme-1984-game-cops-robbers",
+    "doi": "10.1016/0166-218X(84)90073-8",
+    "arxivId": null,
+    "title": "A game of cops and robbers",
+    "authors": [
+      "Martin Aigner",
+      "Michael Fromme"
+    ],
+    "publicationDate": "1984",
+    "sourceUrl": "https://doi.org/10.1016/0166-218X(84)90073-8",
+    "source": "muse-handoff",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "Introduces the cop number for multiple cops and proves that every connected planar graph has cop number at most 3, via the isometric-path (guarding) lemma.",
+    "relevantTheorems": [
+      "Theorem 1: If G is a planar graph, then c(G) <= 3.",
+      "Isometric Path Lemma: if P is an isometric path in G, then one cop can guard P.",
+      "If G has girth at least 5 and minimum degree delta, then c(G) >= delta (lower bound; does not apply to the Clebsch graph, which has girth 4)."
+    ],
+    "location": "Discrete Applied Mathematics 8 (1984) 1-11",
+    "evidence": "Theorem and lemma verified from multiple citing surveys and papers (Bonato-Mohar survey; Guarding isometric subgraphs, arXiv:2406.01068), which quote Aigner and Fromme, Discrete Appl. Math. 8(1):1-11, 1984, DOI 10.1016/0166-218X(84)90073-8.",
+    "relevance": 0.5,
+    "verification": "UNVERIFIED"
+  },
+  {
+    "paperId": "nowakowski-winkler-1983-vertex-to-vertex-pursuit",
+    "doi": "10.1016/0012-365X(83)90160-7",
+    "arxivId": null,
+    "title": "Vertex-to-vertex pursuit in a graph",
+    "authors": [
+      "Richard Nowakowski",
+      "Peter Winkler"
+    ],
+    "publicationDate": "1983",
+    "sourceUrl": "https://doi.org/10.1016/0012-365X(83)90160-7",
+    "source": "muse-handoff",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "Introduces the vertex-to-vertex pursuit game and characterises cop-win (cop number 1) graphs as exactly the dismantlable graphs.",
+    "relevantTheorems": [
+      "A nonempty finite graph has cop number 1 if and only if it is dismantlable.",
+      "Defines retractions; the family of cop-win graphs is closed under retraction."
+    ],
+    "location": "Discrete Mathematics 43 (1983) 235-239",
+    "evidence": "Title, authors, journal, pages and DOI verified via MathWorld (Cop Number) and OpenAlex records; the dismantlability characterisation is quoted in the Cop-win graph literature.",
+    "relevance": 0.45,
+    "verification": "UNVERIFIED"
+  },
+  {
+    "paperId": "berarducci-intrigila-1993-cop-number-graph",
+    "doi": "10.1006/aama.1993.1019",
+    "arxivId": null,
+    "title": "On the cop number of a graph",
+    "authors": [
+      "Alessandro Berarducci",
+      "Benedetto Intrigila"
+    ],
+    "publicationDate": "1993",
+    "sourceUrl": "https://doi.org/10.1006/aama.1993.1019",
+    "source": "muse-handoff",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "Studies the cop number, including its behaviour under retracts.",
+    "relevantTheorems": [
+      "If H is a retract of G, then c(H) <= c(G)."
+    ],
+    "location": "Advances in Applied Mathematics 14 (1993) 389-403",
+    "evidence": "Theorem verified from the Bonato survey (Theorem 2.2, citing Berarducci-Intrigila, Adv. Appl. Math. 14 (1993) 389-403) and from Crossref records giving DOI 10.1006/aama.1993.1019.",
+    "relevance": 0.45,
+    "verification": "UNVERIFIED"
+  },
+  {
+    "paperId": "bonato-nowakowski-2011-game-cops-robbers-graphs",
+    "doi": "10.1090/stml/061",
+    "arxivId": null,
+    "title": "The Game of Cops and Robbers on Graphs",
+    "authors": [
+      "Anthony Bonato",
+      "Richard J. Nowakowski"
+    ],
+    "publicationDate": "2011",
+    "sourceUrl": "https://doi.org/10.1090/stml/061",
+    "source": "muse-handoff",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "Monograph surveying the game of Cops and Robbers: definitions, cop-win characterisation, bounds including Aigner-Fromme and Joret-Kaminski-Theis, and Meyniel's conjecture.",
+    "relevantTheorems": [
+      "Survey treatment of the cop number, dismantlability, retracts, and the P_t-free bound c(G)<=t-2."
+    ],
+    "location": "Student Mathematical Library, vol. 61, American Mathematical Society, 2011",
+    "evidence": "Bibliographic data verified via the Cop-win graph literature and the book's DOI 10.1090/stml/061.",
+    "relevance": 0.4,
+    "verification": "UNVERIFIED"
+  },
+  {
+    "doi": "10.1007/s00453-020-00706-6",
+    "arxivId": null,
+    "authors": [
+      "Konrad K. Dabrowski",
+      "Carl Feghali",
+      "Matthew Johnson",
+      "Giacomo Paesani",
+      "Daniël Paulusma",
+      "Paweł Rzążewski"
+    ],
+    "publicationDate": "2020-04-29",
+    "sourceUrl": "https://doi.org/10.1007/s00453-020-00706-6",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "A graph isH-free if it contains no induced subgraph isomorphic to H. We prove new complexity results for the two classical cycle transversal problemsFeedback Vertex SetandOdd Cycle Transversalby showing that they can be solved in polynomial time on $$(sP_1+ P_3)$$ (sP1+P3) -free graphs for every integer $$s\\ge 1$$ s≥1 . We show the same result for the variantsConnected Feedback Vertex SetandConnected Odd Cycle Transversal. We also prove that the latter two problems are polynomial-time solvable on cographs; this was already known forFeedback Vertex SetandOdd Cycle Transversal. We complement these results by proving thatOdd Cycle TransversalandConnected Odd Cycle Transversalare -complete on $$(P_2+ P_5,P_6)$$ (P2+P5,P6) -free graphs.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "openalex:W2965260888",
+    "title": "On Cycle Transversals and Their Connected Variants in the Absence of a Small Linear Forest",
+    "source": "openalex"
+  },
+  {
+    "doi": "10.25911/5d5fccb4bf636",
+    "arxivId": null,
+    "authors": [
+      "Seiji Armstrong"
+    ],
+    "publicationDate": "2014-01-01",
+    "sourceUrl": "http://hdl.handle.net/1885/150458",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "Quantum optics is an extremely fruitful area of research in that it allows the probing of fundamental and basic science, as well as the opportunity to investigate potential applications that exploit these exotic phenomena. Entanglement is a uniquely quantum phenomenon that is a key feature of quantum mechanics. In this thesis we investigate the scalability of entangled states of light, as well as modest demonstrations of one-way quantum computations, based on a resource that exploits entanglement. Scalability has been a bottleneck of entanglement experiments since the first demonstrations began surfacing a few decades ago. In Part II of this thesis we investigate different methods of multiplexing quantum light modes in order to achieve a scalable architecture. 2 experiments are presented in spatial multiplexing, that lead to programmable linear optics networks that can produce up to 8 entangled modes. Building on this, and shifting domains we then demonstrate temporal multiplexing, where we entangle tens of thousands of quantum modes together in a highly entangled state called a cluster state. This is several orders of magnitude larger than any entangled state created to date, in any platform (be it atomic or electronic). The highly entangled cluster state is a universal resource for quantum computing, and we investigate a particular class of computations in Part III. We demonstrate that a cluster state consisting of only 4 highly entangled quantum modes is sufficient for universal 1-mode Gaussian quantum computing. Further, we demonstrate a tuneable entanglement gate that can be retrofitted to cluster states of arbitrary size or shape. Although the experiments in Part II and Part III are conceptually quite different, they employ very similar optical and electronic equipment. These experimental techniques as well as a survey of relevant quantum optics theory is presented in Part I.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "openalex:W2907804511",
+    "title": "Experiments in quantum optics : scalable entangled states and quantum computation with cluster states",
+    "source": "openalex"
+  },
+  {
+    "doi": "10.1007/s00373-009-0867-3",
+    "arxivId": "1309.0978",
+    "authors": [
+      "Nicolas Derhy",
+      "Christophe Picouleau",
+      "Nicolas Trotignon"
+    ],
+    "publicationDate": "2013-09-04",
+    "sourceUrl": "https://arxiv.org/abs/1309.0978",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "The three-in-a-tree algorithm of Chudnovsky and Seymour decides in time $O(n^4)$ whether three given vertices of a graph belong to an induced tree. Here, we study four-in-a-tree for triangle-free graphs. We give a structural answer to the following question: what does a triangle-free graph look like if no induced tree covers four given vertices? Our main result says that any such graph must have the \"same structure\", in a sense to be defined precisely, as a square or a cube. We provide an $O(nm)$-time algorithm that given a triangle-free graph $G$ together with four vertices outputs either an induced tree that contains them or a partition of $V(G)$ certifying that no such tree exists. We prove that the problem of deciding whether there exists a tree $T$ covering the four vertices such that at most one vertex of $T$ has degree at least 3 is NP-complete.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "arxiv:1309.0978",
+    "title": "The four-in-a-tree problem in triangle-free graphs",
+    "source": "arxiv"
+  },
+  {
+    "doi": "10.19086/aic.2025.5",
+    "arxivId": "2204.12683",
+    "authors": [
+      "Zdeněk Dvořák",
+      "Bernard Lidický",
+      "Luke Postle"
+    ],
+    "publicationDate": "2022-04-27",
+    "sourceUrl": "https://arxiv.org/abs/2204.12683",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "We prove that up to two exceptions, every connected subcubic triangle-free graph has fractional chromatic number at most 11/4. This is tight unless further exceptional graphs are excluded, and improves the known bound on the fractional chromatic number of subcubic triangle-free planar graphs.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "arxiv:2204.12683",
+    "title": "11/4-colorability of subcubic triangle-free graphs",
+    "source": "arxiv"
+  },
+  {
+    "doi": null,
+    "arxivId": "1012.5921",
+    "authors": [
+      "Xin Zhang",
+      "Guizhen Liu",
+      "Jian-Liang Wu"
+    ],
+    "publicationDate": "2010-12-29",
+    "sourceUrl": "https://arxiv.org/abs/1012.5921",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "it is shown that each triangle-free 1-planar graph with maximum degree $Δ\\geq7$ can be $Δ$-colorable by Discharging Method.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "arxiv:1012.5921",
+    "title": "Edge Coloring of Triangle-Free 1-Planar Graphs",
+    "source": "arxiv"
+  },
+  {
+    "doi": null,
+    "arxivId": "0903.1756",
+    "authors": [
+      "Guy Wolfovitz"
+    ],
+    "publicationDate": "2009-03-10",
+    "sourceUrl": "https://arxiv.org/abs/0903.1756",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "We consider the triangle-free process: given an integer n, start by taking a uniformly random ordering of the edges of the complete n-vertex graph K_n. Then, traverse the ordered edges and add each traversed edge to an (initially empty) evolving graph - unless its addition creates a triangle. We study the evolving graph at around the time where Θ(n^{3/2 + ε}) edges have been traversed for any fixed ε\\in (0,10^{-10}). At that time and for any fixed triangle-free graph F, we give an asymptotically tight estimation of the expected number of copies of F in the evolving graph. For F that is balanced and have density smaller than 2 (e.g., for F that is a cycle of length at least 4), our argument also gives a tight concentration result for the number of copies of F in the evolving graph. Our analysis combines Spencer's original branching process approach for analysing the triangle-free process and the semi-random method.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "arxiv:0903.1756",
+    "title": "Triangle-free Subgraphs at the Triangle-Free Process",
+    "source": "arxiv"
+  },
+  {
+    "doi": null,
+    "arxivId": "1901.00043",
+    "authors": [
+      "Sebastián González Hermosillo de la Maza",
+      "Yifan Jing",
+      "Masood Masjoody"
+    ],
+    "publicationDate": "2018-12-31",
+    "sourceUrl": "https://arxiv.org/abs/1901.00043",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "In this research, we determine the structure of (claw, bull)-free graphs. We show that every connected (claw, bull)-free graph is either an expansion of a path, an expansion of a cycle, or the complement of a triangle-free graph; where an expansion of a graph $G$ is obtained by replacing its vertices with disjoint cliques and adding all edges between cliques corresponding to adjacent vertices of $G$. This result also reveals facts about the structure of triangle-free graphs, which might be of independent interest.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "arxiv:1901.00043",
+    "title": "On the structure of (claw,bull)-free graphs",
+    "source": "arxiv"
+  },
+  {
+    "doi": null,
+    "arxivId": null,
+    "authors": [
+      "Masood Masjoody"
+    ],
+    "publicationDate": "2019-06-18",
+    "sourceUrl": "https://summit.sfu.ca/_flysystem/fedora/2024-12/etd20359a.pdf",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": "In this thesis we study the game of cops and robbers on some special class of graphs, including planar graphs and geometric graphs. Moreover, under some conditions on graph diameter, we characterize all sets H of graphs with bounded diameter for which H-free graphs are cop-bounded. Furthermore, we extend our characterization to the case of cop-bounded classes of graphs defined by a set H of forbidden graphs such that the components of members of H have bounded diameter.",
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "UNVERIFIED",
+    "paperId": "openalex:W2997026268",
+    "title": "Cops and robbers on geometric graphs and graphs with a set of forbidden subgraphs",
+    "source": "openalex"
+  },
+  {
+    "doi": "10.1007/s10255-022-1109-1",
+    "arxivId": null,
+    "authors": [
+      "Mingrui Liu",
+      "Mei Lu"
+    ],
+    "publicationDate": "2022-07-01",
+    "sourceUrl": "https://doi.org/10.1007/s10255-022-1109-1",
+    "accessStatus": "ABSTRACT_ONLY",
+    "abstract": null,
+    "relevantTheorems": [],
+    "location": null,
+    "evidence": null,
+    "relevance": 0,
+    "verification": "VERIFIED",
+    "paperId": "openalex:W3003028482",
+    "title": "The Game of Cops and Robbers on Directed Graphs with Forbidden Subgraphs",
+    "source": "openalex"
+  }
+]

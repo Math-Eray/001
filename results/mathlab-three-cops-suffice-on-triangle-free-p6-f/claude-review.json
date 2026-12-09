@@ -1,0 +1,57 @@
+{
+  "reviewId": "rev_3f138b0f68144905",
+  "reviewer": "final:claude",
+  "provider": "claude-cli",
+  "model": "claude-opus-5-5",
+  "manuscriptHash": "0bbdd43312a677681100680010b2aa22c60c87ca2756d956a756f1089fd4461d",
+  "verdict": "PASS",
+  "issues": [
+    {
+      "id": "R16-1",
+      "severity": "MINOR",
+      "category": "exposition",
+      "location": "Section 5, Remarks and Limitations, item 3 (Role of the hypotheses), first sentence",
+      "description": "The sentence says the strategy places cops only after the robber has chosen a start. That is false. In the proof of Theorem 1.2, all three cops are placed at $v_1$ before the robber chooses $r^{(0)}$. Only the later choices ($v_2,v_3,v_4,x_1$) depend on where the robber is. The proof itself is correct; only this description of it is wrong.",
+      "evidence": "\"The strategy places cops only after the robber has chosen a start, and it chooses $v_2$ using connectivity\" versus Section 4: \"Fix $v_1\\in V(G)$ and place Cops~1, 2 and~3 at $v_1$. Let $r^{(0)}$ be the robber's start.\"",
+      "requiredRepair": "Rewrite it, for example: 'The cops start at a fixed vertex $v_1$; the later targets $v_2,v_3,\\dots$ are chosen adaptively from the robber's position, and $v_2$ exists by connectivity (Lemma 2.3 applied to $G$).'"
+    },
+    {
+      "id": "R16-2",
+      "severity": "MINOR",
+      "category": "exposition",
+      "location": "Lemma 2.4 (lem:basic), title and closing annotation",
+      "description": "The lemma is titled 'Hereditary closure and odd cycles', but its statement and proof never mention odd cycles; they cover diameter. The annotation 'not used in the proof of the main theorem beyond context' is also awkwardly worded.",
+      "evidence": "\"\\begin{lemma}[Hereditary closure and odd cycles]\" ... \"Every connected induced-$P_6$-free graph has diameter at most $4$.\"",
+      "requiredRepair": "Retitle the lemma to 'Hereditary closure and diameter' and change the annotation to 'Proved; not used in the proofs below.'"
+    },
+    {
+      "id": "R16-3",
+      "severity": "MINOR",
+      "category": "edge-case",
+      "location": "Proposition 4.3 (prop:lower), statement 'that is, $c(\\mathrm{Cl})\\ge 3$'; Section 1 definition of $c(G)$",
+      "description": "This re-opens iss_2305fc3deb44433a and iss_ab9fdb3a40e24b4c with evidence from the current text. Section 1 defines $c(G)$ as the least winning $k$, and the current version has no monotonicity remark anywhere. The proposition proves only that two cops lose and then concludes $c\\ge 3$, which also needs one cop to lose. The fix is easy: the invariant argument works unchanged when $c_1^{(t)}=c_2^{(t)}$, so one cop also loses. But the text does not say this.",
+      "evidence": "Section 1: \"The \\emph{cop number} $c(G)$ is the least $k$ for which the cops have a strategy that captures the robber...\" (no monotonicity sentence follows). Proposition 4.3: \"Two cops cannot capture the robber on $\\mathrm{Cl}$; that is, $c(\\mathrm{Cl})\\ge 3$.\"",
+      "requiredRepair": "Add one sentence: a $k$-cop winning strategy gives a $(k+1)$-cop winning strategy by letting the extra cop shadow cop 1; or note that the invariant proof allows $c_1=c_2$ and so also covers one cop.",
+      "duplicateOf": "iss_2305fc3deb44433a"
+    },
+    {
+      "id": "R16-4",
+      "severity": "MINOR",
+      "category": "exposition",
+      "location": "Preamble, \\fancyhead[L]",
+      "description": "This re-opens iss_204689be3f9b4615 and iss_8057abf8e6964ab0. The running header is still cut off mid-phrase. It also writes P6 and K3 as plain text, outside math mode.",
+      "evidence": "\\fancyhead[L]{\\footnotesize\\color{black!60}\\textit{Three cops suffice on connected (P6,K3)-free graphs, with }}",
+      "requiredRepair": "Use a complete short header, for example '\\textit{Three cops suffice on connected $(P_6,K_3)$-free graphs}'.",
+      "duplicateOf": "iss_4f05656b377c4738"
+    }
+  ],
+  "coverage": "I checked every step of the manuscript. Lemmas 2.1–2.4 are correct. Lemma 3.1: parts (a) and (b), the distinctness checks, every adjacency in the induced-P_6 argument of (c), the reduction to a single vertex by triangle-freeness, and (3.1) are all correct. In Lemma 3.2, the ten non-edges of Case 1 and both six-vertex configurations of Case 2 hold. The Theorem 3.1 strategy is sound stage by stage: Stages 1–3, Case A (the walk $v_1\\\\to v_2\\\\to v_3\\\\to v_4\\\\to r$ under threats from $v_2,v_3$) and Case B (the four possibilities, then the walk $v_3\\\\to v_2\\\\to v_1\\\\to x_1'$), with capture by turn 6. Lemma 4.1: the quotient isomorphism, the adjacency rule $|A\\\\triangle B|\\\\in\\\\{1,4\\\\}$ and the listed adjacencies are correct. Lemma 4.2: connectivity, $(16,5,0,2)$, triangle-freeness and the induced-P_6 case analysis via the $S_5$ reductions are correct. In Proposition 4.3 the counting $|N[r]\\\\cap N[c]|=2$ and the invariant hold. The direct three-cop strategy in the Remark covers every vertex. I also compared the Lean statement with the natural-language theorem. TriangleFree, InducedP6Free via Fin 6 ↪ V, the move legality, the capture predicate (it covers capture at both cop turns and robber turns), CopsWin/RobberEvades quantifier order and the definition of Cl all match. The known gaps (no strong-regularity conjunct, no RobberEvades Cl 1, no six-turn bound) were raised before and resolved, so I do not raise them again. The disclosure checks out: the paper is consistently presented as a replication study, and I found no claim of originality.",
+  "summary": "The mathematics is correct and complete. The upper-bound strategy (nested components, then the reduction to a single vertex, then the domination argument via $D_1$) checks out step by step. The Clebsch graph's structure and the two-cop lower bound are proved correctly. The Lean statement (unverified) matches the main claims, apart from gaps already raised and resolved. I found no CRITICAL or MAJOR issues. There are four MINOR issues. Two are re-opened from earlier rounds: the step from 'two cops lose' to $c\\\\ge 3$ still needs a monotonicity sentence, and the running header is still truncated. The other two are new: Remark 3 wrongly describes when the cops are placed, and Lemma 2.4 has the wrong title. The paper is consistently presented as a replication study and makes no originality claim. Verdict: PASS.",
+  "modelVerdict": "PASS",
+  "ruleAdjustments": [
+    "R16-3: duplicate of resolved issue iss_2305fc3deb44433a without new evidence",
+    "R16-4: duplicate of resolved issue iss_4f05656b377c4738 without new evidence"
+  ],
+  "provenance": "live-call",
+  "sessionId": "cb8a1a6e-c04d-4f9c-a9dc-1283105c810e"
+}
